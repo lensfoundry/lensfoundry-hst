@@ -140,7 +140,7 @@ From GitHub, a sparse checkout fetches the same slice:
 
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/lensfoundry/lensfoundry-hst
-cd HST_lenses_data_reduction && git sparse-checkout set --no-cone 'data/stamps/slacs/*/*/*/f606W*/' info/
+cd lensfoundry-hst && git sparse-checkout set --no-cone 'data/stamps/slacs/*/*/*/f606W*/' info/
 git checkout main
 ```
 
