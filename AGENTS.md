@@ -3047,6 +3047,52 @@ the merged framework: the connectivity backstop is a per-instrument config — O
 (blobs measured to be contaminants), OFF for JWST (blobs measured to be real structure).** The
 JWST repo has no backstop code; do not port it.
 
+### The 2026-11-29 final PSF audit — fresh full-kernel sweep, and three small fixes
+
+A from-scratch audit of all 303 products (`diagnostics/psf_final_audit/`, gitignored;
+`audit.py` regenerates): finiteness, unit sum, centring, single core, EE monotonicity
+(−0.005 gate), detached blobs, negative flux in the trim window, hybrid wing positivity,
+error-map presence/shape/positivity, trimmed = renormalised central crop, header↔record↔stamp
+consistency, and no injected kernel sharper than its own model sidecar. **Every kernel
+passes**; the flags that came up are explained classes, not defects: the trimmed kernel is
+the central crop renormalised to unit sum (so its L1 to the raw crop ≈ the wing beyond the
+crop — expected, flux is conserved); the 3 F450W argmax "offsets" are the documented flat
+plateau cores (inner centroids within 0.26 px); the EE dips (≤0.19) all sit at r ≈ 1.35–1.77″,
+far outside every trim window, i.e. the documented cosmetic outer-wing floors of the
+star-built kernels; no hybrid keeps a net-negative wing; every kernel is unit-sum, centred,
+never sharper than its model sidecar. Literature anchors checked: ACS/WFC EE(0.5″) = 0.914
+(Bohlin 2016 / ACS ISR 2020-08, Table 5.1 of the DHB), WFC3/UVIS F606W EE(0.4″) ≈ 0.91
+(DHB ch. 9.1.3), WFC3/IR EE(0.38″) ≈ 0.84 (ISR 2009-37), WFPC2 EE(0.5″) ≈ 0.912 (Holtzman
+convention) — kernels sit where their class should (pure models a few % low at 0.5″ from the
+documented STDPSF/focus-diverse wing deficit; hybrids at the star value; drizzle leaves EE
+unchanged beyond 3 px). Three genuine defects found and fixed:
+- **The `empirical_median` kernels never got the full-kernel backstop.** `make_psf_median.py`
+  relied on `trim_kernel_to_amplitude`'s internal backstop, which cleans only the trimmed
+  copy — the archival full kernels carried the star-stack blobs (2 px on F475X, 17 px on
+  F600LP) the 2026-11-28 refresh had zeroed everywhere else; the donor-pool rebuild later
+  that day reintroduced them. Fixed in the script (it now runs `remove_detached_components`
+  on the full kernel too) and all 24 median products rebuilt — FWHM, trim sizes and donor
+  pools unchanged.
+- **7 products had no error maps at all** (6 vetoed hybrids — J0216-0813 f555W, J0936+0913
+  f160W, J1023+4230 f814W, J0214-0405 f814W, J0029+2544 and J0742+3341 f814W — plus the
+  rebuilt J0747+5055 hybrid): make_psf.py's hybrid path deletes the pure-model err maps and
+  `make_psf_err_injected.py` was never re-run for them, which is also why their records
+  lacked `instrument`/`filter`/`err_*` keys (that script restores them). Repaired with the
+  script's own machinery (`diagnostics/psf_final_audit/fix_err_maps.py`): all 303 products
+  now carry `psf_kernel_err.fits` + `psf_err.fits` (`model_vs_stars+phase[+wing]`,
+  err_frac 0.012–0.027).
+- **J1203+2535 f450W_visit2 still carries the superseded width scale 0.7207** (the n=1
+  value): the 2026-11-18 F450W campaign rebuilt 10 kernels before the scale was re-derived
+  to 0.80 and missed this 11th. Not fixed here — it needs re-injection, and the
+  `data/drizzle_files` inputs are on the external disk (`bash scripts/run_psf_inject_all.sh
+  --lens J1203+2535 --filt f450W_visit2` or the campaign route when the disk is attached;
+  a surgical stretch was considered but is unverifiable locally — the visit2's only
+  star-check star is S/N 6).
+- **Documented, deliberately not fixed:** 64 F814W kernels carry blur 0.0395 vs the final
+  0.0377 (built before the calibration settled; the 0.002 det px difference is ~0.02% in
+  FWHM — a rebuild would be over-engineering); PSFSCALE/PSFBLUR cards are absent on kernels
+  that predate the cards, whose applied values differ from current by ≲0.3%.
+
 ### PSF model-error calibration (`psf_model_error.py`, `psf_model_error_injected.py`)
 
 ```bash

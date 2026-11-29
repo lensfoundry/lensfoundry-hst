@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import info_json
 import stamp_paths
 # make_psf's work is under main(), so importing it only brings in the helpers.
-from make_psf import trim_kernel_to_amplitude, measure_fwhm, write_fits
+from make_psf import trim_kernel_to_amplitude, measure_fwhm, write_fits, remove_detached_components
 
 
 def donor_kernels(filt, target_lens, scale, psf_json, pool_samples=None):
@@ -145,6 +145,14 @@ def main():
         kernel = np.median(stack, axis=0)
         method = 'empirical_median'
     kernel /= kernel.sum()
+    # The connectivity backstop on the FULL kernel (2026-11-29): make_psf.py's own build
+    # paths run it explicitly and trim_kernel_to_amplitude cleans only the trimmed copy, so
+    # a median that inherits detached star-stack blobs from its donors would ship them in the
+    # archival kernel.  Zero them here too, or the archival kernel is not clean.
+    kernel, n_detached = remove_detached_components(kernel, a.trim_threshold)
+    if n_detached:
+        kernel /= kernel.sum()
+        print(f'  connectivity backstop (median kernel): zeroed {n_detached}px in detached blobs')
     pedestal_frac = 0.0            # the donors are already pedestal-corrected (2026-11-03)
     trimmed, trim_size = trim_kernel_to_amplitude(kernel, a.trim_threshold)
     trim_half = trim_size // 2

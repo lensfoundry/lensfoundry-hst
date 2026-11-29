@@ -136,7 +136,7 @@
                     2.2267,
                     2.3013
                 ],
-                "phase_err_frac": 0.00809,
+                "phase_err_frac": 0.00809008,
                 "empirical_check": {
                     "fwhm_pix": 2.0416,
                     "fwhm_pix_model": 2.232,
@@ -168,7 +168,15 @@
                 "wing_radius_px": 12.0,
                 "wing_frac": 0.014507,
                 "wing_n_stars": 22,
-                "wing_err_frac": 0.03059928
+                "wing_err_frac": 0.00643705,
+                "instrument": "ACS/WFC",
+                "filter": "F814W",
+                "psf_err_frac": 0.0138061,
+                "psf_err_frac_core": 0.01209085,
+                "psf_err_frac_wing": 0.00666481,
+                "err_method": "model_vs_stars+phase+wing",
+                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
+                "err_lower_bound": false
             }
         },
         "J0801+4727": {
@@ -1350,7 +1358,7 @@
                     2.161,
                     2.4193
                 ],
-                "phase_err_frac": 0.025583,
+                "phase_err_frac": 0.02558296,
                 "empirical_check": {
                     "fwhm_pix": 2.0317,
                     "fwhm_pix_model": 2.1693,
@@ -1377,7 +1385,16 @@
                     "n_stars": 20,
                     "pedestal_frac": 3.5e-05,
                     "poor_wings": false
-                }
+                },
+                "instrument": "ACS/WFC",
+                "filter": "F814W",
+                "psf_err_frac": 0.02717006,
+                "psf_err_frac_core": 0.02707439,
+                "psf_err_frac_wing": 0.00227806,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             }
         },
         "J0217-0513": {
@@ -2419,7 +2436,7 @@
                     2.3608,
                     2.4516
                 ],
-                "phase_err_frac": 0.009938,
+                "phase_err_frac": 0.00993765,
                 "empirical_check": {
                     "fwhm_pix": 2.3726,
                     "fwhm_pix_model": 2.3694,
@@ -2446,7 +2463,16 @@
                     "n_stars": 10,
                     "pedestal_frac": 0.000124,
                     "poor_wings": true
-                }
+                },
+                "instrument": "WFC3/UVIS",
+                "filter": "F814W",
+                "psf_err_frac": 0.01477158,
+                "psf_err_frac_core": 0.01366182,
+                "psf_err_frac_wing": 0.00561733,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/WFC3UVIS_F814W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             }
         },
         "J0201+3228": {
@@ -2695,7 +2721,7 @@
                     2.3732,
                     2.442
                 ],
-                "phase_err_frac": 0.008534,
+                "phase_err_frac": 0.00853417,
                 "empirical_check": {
                     "fwhm_pix": 1.8108,
                     "fwhm_pix_model": 2.3685,
@@ -2722,7 +2748,16 @@
                     "n_stars": 25,
                     "pedestal_frac": 4.9e-05,
                     "poor_wings": false
-                }
+                },
+                "instrument": "WFC3/UVIS",
+                "filter": "F814W",
+                "psf_err_frac": 0.01386632,
+                "psf_err_frac_core": 0.0126837,
+                "psf_err_frac_wing": 0.00560346,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/WFC3UVIS_F814W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             }
         },
         "J0755+3445": {
@@ -4840,7 +4875,7 @@
                     2.199,
                     2.2804
                 ],
-                "phase_err_frac": 0.009126,
+                "phase_err_frac": 0.00912625,
                 "empirical_check": {
                     "fwhm_pix": 2.1089,
                     "fwhm_pix_model": 2.1962,
@@ -4867,7 +4902,16 @@
                     "n_stars": 11,
                     "pedestal_frac": 6.5e-05,
                     "poor_wings": false
-                }
+                },
+                "instrument": "ACS/WFC",
+                "filter": "F555W",
+                "psf_err_frac": 0.01430918,
+                "psf_err_frac_core": 0.01427932,
+                "psf_err_frac_wing": 0.00092404,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/ACSWFC_F555W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -6196,7 +6240,7 @@
                     3.8299,
                     4.0112
                 ],
-                "phase_err_frac": 0.013077,
+                "phase_err_frac": 0.01307652,
                 "empirical_check": {
                     "fwhm_pix": 3.8847,
                     "fwhm_pix_model": 3.8317,
@@ -6223,7 +6267,16 @@
                     "n_stars": 11,
                     "pedestal_frac": 7.9e-05,
                     "poor_wings": true
-                }
+                },
+                "instrument": "WFC3/IR",
+                "filter": "F160W",
+                "psf_err_frac": 0.01463242,
+                "psf_err_frac_core": 0.01407471,
+                "psf_err_frac_wing": 0.00400129,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/WFC3IR_F160W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
@@ -7232,7 +7285,7 @@
                     2.2057,
                     2.2941
                 ],
-                "phase_err_frac": 0.00784,
+                "phase_err_frac": 0.00783972,
                 "empirical_check": {
                     "fwhm_pix": 2.2216,
                     "fwhm_pix_model": 2.2001,
@@ -7259,7 +7312,16 @@
                     "n_stars": 16,
                     "pedestal_frac": 2.7e-05,
                     "poor_wings": false
-                }
+                },
+                "instrument": "ACS/WFC",
+                "filter": "F814W",
+                "psf_err_frac": 0.01204928,
+                "psf_err_frac_core": 0.01194028,
+                "psf_err_frac_wing": 0.0016171,
+                "err_method": "model_vs_stars+phase",
+                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
+                "err_lower_bound": false,
+                "wing_err_frac": null
             }
         },
         "J1029+6115": {
