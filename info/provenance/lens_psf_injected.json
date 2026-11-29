@@ -5272,23 +5272,23 @@
             },
             "f450W_visit2": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 4.5016,
+                "fwhm_pix": 4.897,
                 "kernel_size": 35,
-                "trimmed_kernel_size": 31,
+                "trimmed_kernel_size": 35,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
-                "wing_scatter": 0.002361,
+                "wing_scatter": 0.002767,
                 "n_frames": 2,
                 "n_stars": 25,
                 "n_passes": 1,
                 "blur_sigma_det_px": 0.0,
-                "width_scale": 0.7207,
+                "width_scale": 0.8,
                 "star_fwhm_pix": [
-                    3.7391,
-                    4.309,
-                    4.9451
+                    4.24,
+                    4.677,
+                    5.4034
                 ],
-                "phase_err_frac": 0.043508
+                "phase_err_frac": 0.03903
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
