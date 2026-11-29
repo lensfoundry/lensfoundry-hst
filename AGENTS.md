@@ -3083,11 +3083,11 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
   err_frac 0.012–0.027).
 - **J1203+2535 f450W_visit2 still carries the superseded width scale 0.7207** (the n=1
   value): the 2026-11-18 F450W campaign rebuilt 10 kernels before the scale was re-derived
-  to 0.80 and missed this 11th. Not fixed here — it needs re-injection, and the
-  `data/drizzle_files` inputs are on the external disk (`bash scripts/run_psf_inject_all.sh
-  --lens J1203+2535 --filt f450W_visit2` or the campaign route when the disk is attached;
-  a surgical stretch was considered but is unverifiable locally — the visit2's only
-  star-check star is S/N 6).
+  to 0.80 and missed this 11th. **FIXED 2026-11-29** — its `data/drizzle_files` inputs turned
+  out to be on the main disk after all (the disk copy was only a safety backup): rebuilt with
+  `make_psf.py --lens J1203+2535 --filt f450W_visit2 --sample swells`, which now carries
+  PSFSCALE=0.80, FWHM 4.897 px (pool 4.74–4.90), zero blobs, and the err map from the same
+  machinery (`ensemble_broadened+phase`, err_frac 0.0839 — pool 0.0799–0.0861).
 - **Documented, deliberately not fixed:** 64 F814W kernels carry blur 0.0395 vs the final
   0.0377 (built before the calibration settled; the 0.002 det px difference is ~0.02% in
   FWHM — a rebuild would be over-engineering); PSFSCALE/PSFBLUR cards are absent on kernels
