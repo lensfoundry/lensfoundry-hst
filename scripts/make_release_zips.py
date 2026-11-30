@@ -9,10 +9,13 @@ F606W), so a user downloads one file per (sample, filter) they want. Every zip k
 repo-relative paths, so unzipping several archives (or one into a clone) fills one consistent
 tree, and each carries the matching rows of info/manifest.csv as manifest.csv.
 
-Only TRACKED files go in (git ls-files): the science stamps, noise maps, masks, positions,
-PSFs and dataset QC PNGs. Gitignored renders are regenerable (scripts/regenerate_files.py) and
-stay out. Regenerate info/manifest.csv first (make_manifest.py); this script refuses a band the
-manifest lists that has no tracked files.
+Files come from the ON-DISK tree (the 2026-11-27 untracking took the products off git; the
+tree restores with fetch_data.py): the science stamps, noise maps, masks, positions, PSFs
+and dataset QC PNGs, matched by name (INCLUDE_PATTERNS). The regenerable renders
+(stamp<S>.png, stamp<S>_positions.png) stay out, as does everything else. Regenerate
+info/manifest.csv first (make_manifest.py); this script refuses a band the manifest lists
+that has no product files, and warns when a core product (sci, noise, mask, positions,
+psf.fits) is missing.
 
 Output: release/<sample>_all.zip and release/<sample>_<filter>.zip (gitignored). The Zenodo
 upload itself is manual.
@@ -24,9 +27,9 @@ Usage:
 """
 import argparse
 import csv
+import fnmatch
 import io
 import os
-import subprocess
 import sys
 import zipfile
 
@@ -34,13 +37,24 @@ ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ws_path, 'info', 'manifest.csv')
 OUT_DIR = os.path.join(ws_path, 'release')
 
+# The shipped products, matched against a band directory's file names. psf*.fits covers
+# psf.fits / psf_err.fits / psf_analytic.fits; the regenerable renders (stamp<S>.png,
+# stamp<S>_positions.png) and the lens-level files (primary_band.json, *_bands.png) stay out.
+INCLUDE_PATTERNS = ('psf*.fits', 'stamp*_sci.fits', 'stamp*_noise.fits', 'stamp*_mask.fits',
+                    'stamp*_positions.json', 'stamp*_dataset.png')
+CORE_PRODUCTS = ('stamp*_sci.fits', 'stamp*_noise.fits', 'stamp*_mask.fits',
+                 'stamp*_positions.json', 'psf.fits')
 
-def tracked_files():
-    out = subprocess.run(['git', 'ls-files', 'data/stamps'], cwd=ws_path, check=True,
-                         capture_output=True, text=True).stdout
+
+def product_files(rows):
     by_dir = {}
-    for f in out.splitlines():
-        by_dir.setdefault(os.path.dirname(f), []).append(f)
+    for r in {r['path'] for r in rows}:
+        dir_path = os.path.join(ws_path, r)
+        if not os.path.isdir(dir_path):
+            continue
+        names = [n for n in sorted(os.listdir(dir_path))
+                 if any(fnmatch.fnmatch(n, pat) for pat in INCLUDE_PATTERNS)]
+        by_dir[r] = [os.path.join(r, n) for n in names]
     return by_dir
 
 
@@ -49,8 +63,11 @@ def write_zip(path, rows, files_by_dir, header, dry_run):
     for r in rows:
         band_files = files_by_dir.get(r['path'], [])
         if not band_files:
-            raise SystemExit(f"{r['path']}: in the manifest but no tracked files "
-                             f"(regenerate info/manifest.csv?)")
+            raise SystemExit(f"{r['path']}: in the manifest but no product files on disk "
+                             f"(fetch_data.py restore pending? regenerate info/manifest.csv?)")
+        for pat in CORE_PRODUCTS:
+            if not any(fnmatch.fnmatch(os.path.basename(f), pat) for f in band_files):
+                print(f'  WARNING {r["path"]}: no {pat.replace("*", "<S>")} on disk')
         files += band_files
     size = sum(os.path.getsize(os.path.join(ws_path, f)) for f in files)
     print(f'  {os.path.relpath(path, ws_path):34s} {len(rows):3d} bands  {len(files):5d} files  '
@@ -77,7 +94,7 @@ def main():
     with open(MANIFEST) as f:
         reader = csv.DictReader(f)
         header, rows = reader.fieldnames, list(reader)
-    files_by_dir = tracked_files()
+    files_by_dir = product_files(rows)
     os.makedirs(OUT_DIR, exist_ok=True)
     for sample in sorted({r['sample'] for r in rows}):
         if a.sample and sample != a.sample:
