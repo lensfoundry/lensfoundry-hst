@@ -63,6 +63,13 @@ because a merge or cherry-pick between branches carrying different reductions wo
 otherwise replace one's bytes with the other's silently.
 """
 import os
+import warnings
+
+from astropy.wcs import FITSFixedWarning
+
+# MAST headers carry OBSGEO-X/Y/Z cards that astropy 'obsfix'-rewrites to OBSGEO-L/B/H on
+# every WCS() call; the fix is harmless, so silence the per-call FITSFixedWarning (2026-11-30).
+warnings.simplefilter('ignore', FITSFixedWarning)
 
 # The pipeline's standard stamp size, in arcsec: the tracked, hand-masked set.
 DEFAULT_SIZE = 12.0
