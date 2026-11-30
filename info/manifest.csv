@@ -212,8 +212,8 @@ slacs,multi_band,complex,by-eye difficult morphology (Sam); LACosmic tuned to ke
 slacs,multi_band,prime,,J1430+4105,f160W,f160W,WFC3/IR,2396.926268,12,data/stamps/slacs/multi_band/prime/J1430+4105/f160W,2,1,hybrid_inject_stdpsf,0.285,0.575,1.5195,yes
 slacs,multi_band,prime,,J1430+4105,f606W,f606W,WFPC2/WF3,4400.0,12,data/stamps/slacs/multi_band/prime/J1430+4105/f606W,2,1,inject_wfpc2_psfdb,0.285,0.575,1.5195,yes
 slacs,multi_band,prime,,J1430+4105,f814W,f814W,ACS/WFC,2128.0,12,data/stamps/slacs/multi_band/prime/J1430+4105/f814W,2,1,hybrid_inject_acs_fdpsf,0.285,0.575,1.5195,yes
-slacs,multi_band,complex,late-type spiral deflector (Bolton L; by-eye list),J1432+6317,f606W,f606W,WFPC2/WF3,4400.0,12,data/stamps/slacs/multi_band/complex/J1432+6317/f606W,2,1,inject_wfpc2_psfdb,0.123,0.664,1.258,yes
-slacs,multi_band,complex,late-type spiral deflector (Bolton L; by-eye list),J1432+6317,f814W,f814W,ACS/WFC,2200.0,12,data/stamps/slacs/multi_band/complex/J1432+6317/f814W,2,1,hybrid_inject_acs_fdpsf,0.123,0.664,1.258,yes
+slacs,multi_band,complex,late-type spiral deflector (Bolton L; by-eye list),J1432+6317,f606W,f606W,WFPC2/WF3,4400.0,20,data/stamps/slacs/multi_band/complex/J1432+6317/f606W,2,1,inject_wfpc2_psfdb,0.123,0.664,1.258,yes
+slacs,multi_band,complex,late-type spiral deflector (Bolton L; by-eye list),J1432+6317,f814W,f814W,ACS/WFC,2200.0,20,data/stamps/slacs/multi_band/complex/J1432+6317/f814W,2,1,hybrid_inject_acs_fdpsf,0.123,0.664,1.258,yes
 slacs,multi_band,multi_galaxy,Auger E* (close companions),J1436+3640,f160W,f160W,WFC3/IR,2396.926268,30,data/stamps/slacs/multi_band/multi_galaxy/J1436+3640/f160W,2,1,hybrid_inject_stdpsf,0.185,0.758,,
 slacs,multi_band,multi_galaxy,Auger E* (close companions),J1436+3640,f606W,f606W,WFPC2/WF3,1600.0,30,data/stamps/slacs/multi_band/multi_galaxy/J1436+3640/f606W,2,1,inject_wfpc2_psfdb,0.185,0.758,,
 slacs,multi_band,multi_galaxy,Auger E* (close companions),J1436+3640,f606W_visit2,f606W,WFPC2/WF3,1600.0,30,data/stamps/slacs/multi_band/multi_galaxy/J1436+3640/f606W_visit2,2,1,inject_wfpc2_psfdb,0.185,0.758,,

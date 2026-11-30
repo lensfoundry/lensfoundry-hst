@@ -5299,14 +5299,14 @@
                         "deflector_tie_mas": 21.4,
                         "deflector_tie_px": 0.427,
                         "filt": "f606W",
-                        "prefix": "stamp12",
+                        "prefix": "stamp20",
                         "reprojection_shift_mas": 49.99
                     },
                     {
                         "deflector_tie_mas": null,
                         "deflector_tie_px": null,
                         "filt": "f814W",
-                        "prefix": "stamp12",
+                        "prefix": "stamp20",
                         "reprojection_shift_mas": 0.0
                     }
                 ],
@@ -5318,7 +5318,7 @@
                 "display_vmax_value": null,
                 "drizzle_pass": "cr",
                 "marked_filt": "f814W",
-                "marked_prefix": "stamp12",
+                "marked_prefix": "stamp20",
                 "n_positions": 2,
                 "n_positions_on_contaminant": 0,
                 "pixel_scale_arcsec": 0.05,
@@ -5334,7 +5334,8 @@
                 ],
                 "search_box_size": 2,
                 "snap_moved_px_max": 1.95,
-                "snap_moved_px_mean": 1.71
+                "snap_moved_px_mean": 1.71,
+                "note": "carried from stamp12 onto the 20\" grid 2026-11-30 (arcsec offsets, centre preserved; integer 80 px grid offset verified per band)"
             }
         },
         "J1436+3640": {
