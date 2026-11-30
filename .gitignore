@@ -103,3 +103,6 @@ scripts/bolton_investigations/
 
 # Release archives built by scripts/make_release_zips.py (uploaded to Zenodo, not tracked).
 release/
+
+# fcntl lock files of the merged info_json.update (2026-11-28)
+info/**/*.lock
