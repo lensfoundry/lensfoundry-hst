@@ -962,7 +962,9 @@
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "late-type spiral deflector (Bolton L; by-eye list)",
-                "etherington_gold": true
+                "etherington_gold": true,
+                "note": "stamp_size 20 (2026-11-30): the disk deflector's light overflows a 12\" stamp -- the same disk-deflector case as swells' 20\" move (2026-11-10); centre preserved from the 12\" set.",
+                "stamp_size": 20
             },
             "J1436+3640": {
                 "band_mode": "multi_band",

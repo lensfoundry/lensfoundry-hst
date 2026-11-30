@@ -889,9 +889,9 @@ noise FITS (from the weight map), and a 3-panel PNG.
   are `stamp12_*`, a 20″ re-cut is `stamp20_*`, so a re-cut at another size cannot clobber the
   standard set. **Each lens has one modelling size**, its `stamp_size` in
   `info/samples/lens_samples.json` (a lens's own value, else its sample's: the multi_galaxy lenses are 30″,
-  every swells lens 20″ (2026-11-10 — the disk deflectors overflow a 12″ stamp), every other lens 12″), and every tool's
-  `--size` defaults to it, so a lens given smaller stamps needs no flag anywhere; its
-  `stamp<S>_*` then needs a `!data/stamps/**/stamp<S>_*` line in `.gitignore` to be tracked.
+  every swells lens 20″ (2026-11-10 — the disk deflectors overflow a 12″ stamp), slacs
+  J1432+6317 20″ (2026-11-30 — the same disk-deflector case), every other lens 12″), and every tool's
+  `--size` defaults to it, so a lens given larger stamps needs no flag anywhere.
   The size also keys the QC mosaics (`data/mosaics/` for the modelling size,
   `data/mosaics_<S>arcsec/` otherwise) and the stamp-QC record
   (`info/provenance/lens_stamp_qc[_<S>arcsec].json`). `make_stamps.py`, `make_mosaics.py` and
