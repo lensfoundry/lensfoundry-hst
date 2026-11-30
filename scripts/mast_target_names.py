@@ -325,6 +325,29 @@ def deflector_radec(lens, sample=None):
     return (float(c.ra.deg), float(c.dec.deg), False)
 
 
+def catalogue_coord(lens, sample=None):
+    """SkyCoord of the lens's catalogue position (the ``info/coords/`` tables).
+
+    The lensfoundry-core seam hook (``make_stamps`` cuts about it); ``sample`` is accepted
+    for signature parity with the JWST profile and unused — the merged coords table keys
+    by lens alone and raises on a J-name collision. KeyError names the table if the lens
+    is in none of them.
+    """
+    import sys
+    coords_dir = os.path.join(_INFO_DIR, 'coords')
+    if coords_dir not in sys.path:
+        sys.path.insert(0, coords_dir)
+    from lens_coords import lens_coords
+    try:
+        ra, dec = lens_coords[lens]
+    except KeyError:
+        raise KeyError(
+            f"{lens} not in any info/coords/*_coords.py table (info/coords/lens_coords.py)") from None
+    from astropy.coordinates import SkyCoord
+    import astropy.units as u
+    return SkyCoord(ra, dec, unit=(u.hourangle, u.deg), frame='icrs')
+
+
 RADII_JSON = os.path.join(_INFO_DIR, 'catalogues', 'lens_einstein_radii.json')
 PRIMARY_BAND_JSON = os.path.join(_INFO_DIR, 'provenance', 'lens_primary_band.json')
 
