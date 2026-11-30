@@ -3197,30 +3197,34 @@
         },
         "J1432+6317": {
             "f606W": {
-                "prefix": "stamp12",
+                "prefix": "stamp20",
                 "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.05,
-                "display": "S/N, radial-subtracted + as-observed (f814W mask outlined)",
-                "source": "edited_from_f814W",
-                "n_excluded_px": 275,
-                "brush_width": 0.025,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f814W",
+                "n_excluded_px": 15162,
+                "brush_width": 0.015,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
-                "proposal_px": 160,
-                "n_added_px": 115,
-                "n_erased_px": 0,
-                "bcfill": true
+                "proposal_px": 15162,
+                "n_added_px": 0,
+                "n_erased_px": 0
             },
             "f814W": {
-                "brush_radius_px": 6,
-                "brush_width": 0.025,
-                "display": "S/N, radial-subtracted + as-observed",
+                "prefix": "stamp20",
                 "drizzle_pass": "cr",
-                "n_excluded_px": 160,
                 "pixel_scale_arcsec": 0.05,
-                "prefix": "stamp12",
-                "source": "drawn",
-                "bcfill": true
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 15330,
+                "brush_width": 0.015,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 769,
+                "n_added_px": 14561,
+                "n_erased_px": 0
             }
         },
         "J1436+3640": {

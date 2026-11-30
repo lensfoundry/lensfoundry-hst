@@ -2378,24 +2378,24 @@
         },
         "J1432+6317": {
             "f606W": {
-                "prefix": "stamp12",
+                "prefix": "stamp20",
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.004774,
+                "frac_masked": 0.094762,
                 "bcfill": false,
-                "output": "data/stamps/slacs/multi_band/complex/J1432+6317/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1432+6317/f606W/stamp20_dataset.png"
             },
             "f814W": {
-                "prefix": "stamp12",
+                "prefix": "stamp20",
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.002778,
+                "frac_masked": 0.095812,
                 "bcfill": false,
-                "output": "data/stamps/slacs/multi_band/complex/J1432+6317/f814W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1432+6317/f814W/stamp20_dataset.png"
             }
         },
         "J1436+3640": {
