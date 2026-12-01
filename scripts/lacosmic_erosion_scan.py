@@ -93,4 +93,11 @@ def run(sample, lens, filt, instr, combos):
               f'landing on real signal: {eroded:>4} = {frac:>6.1%} of the source')
 
 if __name__ == '__main__':
-    run(*sys.argv[1:5], [(4.5,5.0),(6.0,5.0),(8.0,8.0),(10.0,12.0)])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('sample', help='sample name (e.g. slacs)')
+    ap.add_argument('lens', help='lens J-name')
+    ap.add_argument('filt', help='filter key (e.g. f814W)')
+    ap.add_argument('instr', choices=['acs', 'uvis'], help='instrument family')
+    a = ap.parse_args()
+    run(a.sample, a.lens, a.filt, a.instr, [(4.5, 5.0), (6.0, 5.0), (8.0, 8.0), (10.0, 12.0)])

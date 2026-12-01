@@ -921,6 +921,15 @@ noise FITS (from the weight map), and a 3-panel PNG.
   a CR science stamp (`--pass nocrrej` on a band that has a CR pass) is tagged,
   `stamp12_nocrrej_*`, so it can never be read as the science stamp. Until 2026-10-26 the
   prefix encoded the pass (`cutout_cr_*` for CR, `cutout_*` for no-CR).
+- **Pre-DRZPASS archive stamps can sit ~1 px off a fresh cut — expected, not a
+  regression.** Stamps cut before 2026-10-26 carry no `DRZPASS` card, and their mosaics
+  predate the later re-drizzles, so a fresh `lensfoundry.make_stamps` run on the same
+  band can land the peak a pixel away (measured 2026-12-01: dinos J0849-0412 f475X, one
+  row, the overlap pixel-identical under the shift; the same class on J0008-0004
+  f814W/f606W in the 2026-11-30 core parity checks). The shipped stamp stays canonical —
+  its masks and positions are valid on its own grid. If a future release ever re-cuts one
+  of these bands, cut with `--center-from` onto the old stamp's grid so they stay valid;
+  never treat the offset as a code regression.
 - **Recentring.** The stamp recentres on the galaxy, and the peak search prefers the CR
   mosaic — a brightest-pixel search on a CR-laden no-CR mosaic locks onto cosmic rays. Don't
   reach for `--median-size` for a bad recentre; check a `*_cr_*` mosaic is present.
