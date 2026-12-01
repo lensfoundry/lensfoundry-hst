@@ -453,7 +453,7 @@ def redshift_text(z, kind, fmt='{:g}'):
 def primary_band(lens, sample=None):
     """(band, source): the lens's PRIMARY band -- the one the mask and arc-mask GUIs draw first
     (the other bands start from its mask), the one positions are clicked on, and the one to
-    model first. Ported from JWST_lenses_data_reduction 2026-11-10. `source` says where it
+    model first. Ported from lensfoundry-jwst 2026-11-10. `source` says where it
     came from:
       'visual'   ``best_band_visual`` in lens_samples.json, chosen by eye with
                  lensfoundry.choose_best_band (always wins);

@@ -1560,7 +1560,7 @@ uv run python -m lensfoundry.choose_best_band --sample swells       # review by 
 uv run python -m lensfoundry.make_band_overview --sample swells     # just the figures
 ```
 
-Ported from JWST_lenses_data_reduction (2026-11-10; the code there is the reference). A lens's
+Ported from lensfoundry-jwst (2026-11-10; the code there is the reference). A lens's
 **primary band** is the one the mask and arc-mask GUIs draw first (the other bands start from a
 reprojection of its mask), the one positions are clicked on, and the one to model first. The
 fixed `_BAND_PRIORITY` order in `lensfoundry.make_masks` (f475X > f814W > f606W > ...) was chosen for
