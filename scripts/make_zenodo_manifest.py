@@ -6,7 +6,7 @@
 
 The HST Zenodo record (concept DOI 10.5281/zenodo.24052764) holds the release/<name>.zip
 archives built by make_release_zips.py; each unzips into repo-relative data/stamps/... paths.
-The manifest pins the VERSION record (24052765) in every URL, so the hashes can never shift
+The manifest pins the VERSION record (24667617) in every URL, so the hashes can never shift
 under a fetch (concept-record file URLs 404 anyway; a new data version means re-running this
 script with the new record id in ZENODO_VERSION_URL). Per-file hashes are computed from the
 zip contents -- the bytes a downloader actually gets -- and checked against the working tree
@@ -31,7 +31,7 @@ RELEASE = os.path.join(ws_path, 'release')
 ARCHIVES_CSV = os.path.join(ws_path, 'info', 'zenodo_archives.csv')
 FILES_CSV = os.path.join(ws_path, 'info', 'zenodo_files.csv')
 
-ZENODO_VERSION_URL = 'https://zenodo.org/records/24052765/files'
+ZENODO_VERSION_URL = 'https://zenodo.org/records/24667617/files'
 
 
 def sha256_of(buf, h=None):
