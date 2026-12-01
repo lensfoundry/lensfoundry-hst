@@ -26,11 +26,11 @@ data/stamps/**/*.png
 # ── QC renders and arc masks ───────────────────────────────────────────────────
 # stamp<S>.png, *_positions.png, *_dataset.png and *_bands.png are all covered by the
 # data/stamps/**/*.png rule above (a positions overlay rebuilds with no GUI:
-#     uv run python scripts/make_positions.py --sample <sample> --overlays-only
+#     uv run python -m lensfoundry.make_positions --sample <sample> --overlays-only
 # ). Every *_mask_arcs.fits additionally stays out of git (2026-10-21: their quality is
 # not vouched for; arc masks are optional products). Nothing is deleted: the files stay
 # on disk beside the sci they were drawn on, and their provenance stays in the tracked
-# info/provenance/lens_arc_masks.json, so make_arc_masks.py still counts them done and
+# info/provenance/lens_arc_masks.json, so lensfoundry.make_arc_masks still counts them done and
 # skips them (--force to redraw). Drop this line to track them again.
 data/stamps/**/*_mask_arcs.fits
 
@@ -104,5 +104,5 @@ scripts/bolton_investigations/
 # Release archives built by scripts/make_release_zips.py (uploaded to Zenodo, not tracked).
 release/
 
-# fcntl lock files of the merged info_json.update (2026-11-28)
+# fcntl lock files of the merged lensfoundry.info_json.update (2026-11-28)
 info/**/*.lock
