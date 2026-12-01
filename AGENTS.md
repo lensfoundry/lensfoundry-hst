@@ -4035,7 +4035,7 @@ uv run python scripts/fetch_data.py --all --check                   # verify, do
 ```
 
 **The HST data record is PUBLISHED: concept DOI `10.5281/zenodo.24052764`** (version
-`10.5281/zenodo.24052765`, 28 files, 2026-11-26). Two tracked CSVs are the fetch manifest:
+`10.5281/zenodo.24667617`, 28 files, v2 2026-12-01; v1 2026-11-26). Two tracked CSVs are the fetch manifest:
 `info/zenodo_archives.csv` (one row per zip: sha256, size, URL) and `info/zenodo_files.csv`
 (one row per data file: path, archive, sha256, size). Both are built by
 `scripts/make_zenodo_manifest.py` from the zips in `release/`, hashing the **zip contents**,
