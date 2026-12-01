@@ -2320,44 +2320,6 @@
                 "detector_core_dipole": 1.95
             }
         },
-        "J1432+6317": {
-            "f814W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "display": "S/N, radial-subtracted + as-observed (detect arc region outlined)",
-                "bcfill": true,
-                "source": "edited_from_detect",
-                "n_arc_px": 2596,
-                "polarity": "saved True=excluded (al.Mask2D); ~mask = arc region",
-                "brush_width": 0.016667,
-                "brush_radius_px": 4,
-                "n_positions_shown": 0,
-                "subtract_radial": true,
-                "proposal_from": "detect",
-                "proposal_px": 130,
-                "n_added_px": 2596,
-                "n_erased_px": 0,
-                "detector_components": [
-                    {
-                        "area_px": 50,
-                        "peak_snr": 15.68,
-                        "peak_snr_smoothed": 11.24,
-                        "r_arcsec": 1.859,
-                        "r_over_theta_e": 1.478,
-                        "tangential_deg": 17.9,
-                        "mirror_snr": -1.39
-                    }
-                ],
-                "detector_bands": "f606W-f814W",
-                "detector_theta_e_arcsec": 1.258,
-                "detector_band_offset_px": [
-                    0.212,
-                    0.147
-                ],
-                "detector_core_dipole": 3.68
-            }
-        },
         "J1451-0239": {
             "f814W": {
                 "prefix": "stamp12",
