@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run psf_star_check.py on every band of a sample that has a PSF record (the model against
+# Run lensfoundry.psf_star_check on every band of a sample that has a PSF record (the model against
 # the real PSF stars, one twin per star). Usage: run_psf_star_check_all.sh [SAMPLE] [--blur S]
 # Logs to data/run_logs/<lens>_<filt>_starcheck.log. Bands with no stars are quick no-ops.
 set -u
@@ -12,7 +12,7 @@ mkdir -p data/run_logs
 ok=0; failed=0
 while read -r lens filt; do
   log="data/run_logs/${lens}_${filt}_starcheck.log"
-  if uv run python scripts/psf_star_check.py --sample "$SAMPLE" --lens "$lens" --filt "$filt" "$@" > "$log" 2>&1; then
+  if uv run python -m lensfoundry.psf_star_check --sample "$SAMPLE" --lens "$lens" --filt "$filt" "$@" > "$log" 2>&1; then
     ok=$((ok + 1)); tail -1 "$log"
   else
     failed=$((failed + 1)); echo "FAILED $lens $filt (see $log)"

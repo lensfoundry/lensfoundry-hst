@@ -43,12 +43,12 @@ from stwcs.updatewcs import updatewcs
 # fwrite/cluster_write copyin, to dodge the macOS U-state write-path lost-wakeup.
 # Must run before AstroDrizzle. Import from this script's own dir regardless of cwd.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mmap_fits_write
+from lensfoundry import mmap_fits_write
 import stamp_paths
 mmap_fits_write.install()
 import mast_target_names
 import visit_wcs
-import info_json
+from lensfoundry import info_json
 
 # WFC3/UVIS native plate scale, UVIS1 x-axis (WFC3 DHB 2024 s4.1.1: 0.0396"/px x,
 # 0.0393 y on chip 1; 0.0398 both on chip 2). Drizzle to the native scale -- like
@@ -76,7 +76,7 @@ FINAL_SCALE = 0.0396
 # 1.202->1.199) and the 8x8 block ratio flat (J1110 1.389->1.397), while weight uniformity
 # gets 3-13% worse. 0.7 was NOT warranted; reverted to 1.0 on 2026-09-29 (gallery
 # re-drizzled, stamps re-cut on the same grid, PSFs rebuilt; factors unchanged). Keep
-# make_psf_inject.py's WFC3/UVIS final_pixfrac equal to this. See AGENTS.md *BELLS GALLERY*.
+# lensfoundry.make_psf_inject's WFC3/UVIS final_pixfrac equal to this. See AGENTS.md *BELLS GALLERY*.
 FINAL_PIXFRAC = 1.0
 
 # DQ bits treated as GOOD so they are not drizzled out (and not mistaken for CRs by

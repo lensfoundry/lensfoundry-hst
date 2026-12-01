@@ -53,9 +53,9 @@ from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.wcs.utils import proj_plane_pixel_scales
 
-import info_json
+from lensfoundry import info_json
 import stamp_paths
-import make_psf
+from lensfoundry import make_psf
 import psf_models
 from psf_model_error import (align_resid, build_model_kernel, collect_targets,
                              split_residuals, unit, ws_path)

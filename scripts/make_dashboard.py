@@ -27,7 +27,7 @@ ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ws_path, 'scripts'))
 import stamp_paths  # noqa: E402
 import mast_target_names  # noqa: E402
-import info_json  # noqa: E402
+from lensfoundry import info_json  # noqa: E402
 
 THUMB_PX = 260
 MOSAIC_W = 1600

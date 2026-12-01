@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a PSF for every drizzled product. make_psf.py defaults to --pass auto (the kernel
+# Build a PSF for every drizzled product. lensfoundry.make_psf defaults to --pass auto (the kernel
 # is named for the CR pass; stars are detected in the no-CR mosaic where one exists, since
 # LACosmic eats star cores) and --method auto, which since 2026-11-03 ships the HYBRID
 # kernel wherever a model exists: the model injected into the band's frames and drizzled
@@ -7,7 +7,7 @@
 # field has no usable stars (WFPC2), the ePSF where the band has no model (SL2S F475X /
 # F600LP). See AGENTS.md *PSF generation* / *The 2026-11-03 PSF audit*. Run
 # make_psf_err_injected.py afterwards for the model-tier / hybrid error maps (and
-# psf_star_check.py --error-maps before it, for the measured model term).
+# lensfoundry.psf_star_check --error-maps before it, for the measured model term).
 #
 # Usage: run_psf_all.sh [SAMPLE] [--all|--models-only|--empirical-only]
 #   (default SAMPLE: mast_target_names.DEFAULT_SAMPLE;  default mode: --all)
@@ -18,7 +18,7 @@
 #                  or a pre-2026-11-03 record); (re)build the rest plus any product not yet
 #                  built. The skip set is "empirical AND already recorded", so a lens with
 #                  no entry still builds.
-#   --empirical-only  build every product with make_psf.py --method empirical: no model
+#   --empirical-only  build every product with lensfoundry.make_psf --method empirical: no model
 #                  fallback, so a too-star-poor field FAILS and is listed for review. Used
 #                  for the SL2S samples (2026-10-04), whose F475X/F600LP bands have no
 #                  STDPSF grid yet; what to do with the failures is decided afterwards.
@@ -27,6 +27,7 @@
 # rather than the roster: a PSF can only be built from a mosaic that exists, so the
 # products on disk are the right thing to iterate. Written for macOS bash 3.2.
 SD="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; WS="$(dirname "$SD")"
+cd "$WS"   # the lensfoundry profile autodetect resolves <cwd>/scripts/mast_target_names.py
 LOG="$WS/data/run_logs"; mkdir -p "$LOG"
 
 MODE="all"; SAMPLE_ARG=""
@@ -72,7 +73,7 @@ for filt in f606W f814W f555W f160W f438W f450W f475X f600LP; do
           skip=$((skip+1)); echo "skip empirical (exists): $lens $key"; continue ;;
       esac
     fi
-    if uv run --project "$WS" python "$SD/make_psf.py" --lens "$lens" --filt "$key" \
+    if uv run --project "$WS" python -m lensfoundry.make_psf --lens "$lens" --filt "$key" \
          --sample "$SAMPLE" $METHOD_ARG > "$LOG/${lens}_${key}_psf.log" 2>&1; then
       ok=$((ok+1))
     else

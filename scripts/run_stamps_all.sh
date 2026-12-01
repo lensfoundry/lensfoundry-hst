@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate every stamp. make_stamps.py defaults to --pass auto, which cuts from
+# Regenerate every stamp. lensfoundry.make_stamps defaults to --pass auto, which cuts from
 # the LACosmic CR pass where one exists (optical: clean, ~99% core flux retained) and
 # falls back to no-CR for F160W, which has no CR pass.
 #
@@ -9,12 +9,12 @@
 # --bcfill cuts from the bad-column-filled drizzles (data/drizzled_bcfill/) into the SAME
 # data/stamps/ tree under a TAGGED name (stamp12_bcfill_{sci,noise}.fits; see AGENTS.md
 # *Bad-column fill* and stamp_paths.py). Only ACS/WFPC2 bands have a bcfill drizzle; a band
-# without one globs to nothing, which is harmless. A band keeps ONE stamp: make_stamps.py
+# without one globs to nothing, which is harmless. A band keeps ONE stamp: lensfoundry.make_stamps
 # refuses to put a second reduction's stamp beside an existing one unless --force, which
 # this runner does not pass -- so on main (standard stamps) a --bcfill run refuses every
 # band, and on the bcfill branch a plain run does. That refusal is the point.
 #
-# SIZE_ARCSEC, if given, is passed to make_stamps.py --size. Omitted, each lens is cut at its
+# SIZE_ARCSEC, if given, is passed to lensfoundry.make_stamps --size. Omitted, each lens is cut at its
 # own modelling size (its stamp_size in info/samples/lens_samples.json, else 12"). A size
 # writes stamp<size>_* files beside the modelling ones (see scripts/stamp_paths.py), so
 # running at a second size adds a product set rather than replacing the standard one; the
@@ -24,9 +24,10 @@
 # and that is correct: a stamp can only be cut from a mosaic that exists, so the products
 # on disk -- not the roster of lenses -- are the right thing to iterate.
 SD="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; WS="$(dirname "$SD")"
+cd "$WS"   # the lensfoundry profile autodetect resolves <cwd>/scripts/mast_target_names.py
 LOG="$WS/data/run_logs"; mkdir -p "$LOG"
 # Pull the optional --bcfill flag out of the args, leaving SAMPLE=$1 and SIZE=$2. bcfill reads
-# data/drizzled_bcfill/ and writes tagged stamps into data/stamps/ (make_stamps.py --bcfill).
+# data/drizzled_bcfill/ and writes tagged stamps into data/stamps/ (lensfoundry.make_stamps --bcfill).
 BCFILL=""; ARGS=()
 for _arg in "$@"; do
   if [ "$_arg" = "--bcfill" ]; then BCFILL="--bcfill"; else ARGS+=("$_arg"); fi
@@ -62,7 +63,7 @@ for filt in f606W f814W f555W f160W f438W f450W f475X f600LP; do
     ls "$d"/*_sci.fits >/dev/null 2>&1 || continue
     lens=$(basename "$(dirname "$d")")
     key=$(basename "$d")
-    if uv run --project "$WS" python "$SD/make_stamps.py" --lens "$lens" --filt "$key" \
+    if uv run --project "$WS" python -m lensfoundry.make_stamps --lens "$lens" --filt "$key" \
          --sample "$SAMPLE" ${SIZE_ARG[@]+"${SIZE_ARG[@]}"} $BCFILL > "$LOG/${lens}_${key}${TAG}_cut.log" 2>&1; then
       ok=$((ok+1))
     else

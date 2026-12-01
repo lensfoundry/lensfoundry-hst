@@ -4,7 +4,7 @@ WFPC2 / WFC3 PSF MAST-database query + cutout-download helpers.
 Vendored (trimmed, tqdm-free) from the STScI hst_notebooks module of the same
 name by Fred Dauphin (July 2024):
   spacetelescope/hst_notebooks notebooks/WFC3/mast_api_psf/mast_api_psf.py
-We keep only the query + single-file download path used by make_psf.py's WFPC2
+We keep only the query + single-file download path used by lensfoundry.make_psf's WFPC2
 F606W model tier, and drop the multiprocessing/tqdm progress-bar downloaders so
 the module has no dependency beyond astroquery + requests (both pinned in pyproject.toml).
 

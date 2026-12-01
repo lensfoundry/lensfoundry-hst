@@ -29,7 +29,7 @@ re-measures the residual, which should be ~0 (idempotent); a tie is skipped if i
 `--min-shift` or under 3 sigma.
 
 Re-cut (`--recut`) re-cuts the target band's 12" stamp about the REFERENCE stamp's central-pixel
-sky position (`make_stamps.py --center-from`), so the reference band's stamp, and every mask
+sky position (`lensfoundry.make_stamps --center-from`), so the reference band's stamp, and every mask
 drawn on it, is untouched. A mask that already exists on the target band was drawn on that band's
 DATA. It therefore moves with the data, not with the sky: the new stamp is an integer-pixel
 window of the same mosaic, so the shift is recovered exactly by matching the old and new sci
@@ -56,7 +56,7 @@ from scipy import ndimage as ndi
 
 WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(WS, 'scripts'))
-import info_json  # noqa: E402
+from lensfoundry import info_json  # noqa: E402
 import stamp_paths  # noqa: E402
 from stamp_paths import find_prefix  # noqa: E402
 
@@ -232,7 +232,7 @@ def recut(sample, lens, band, ref):
     old_sci = fits.getdata(os.path.join(cdir, f'{prefix}_sci.fits')).astype(float)
     mpath = os.path.join(cdir, f'{prefix}_mask.fits')
     old_mask = fits.getdata(mpath).astype(bool) if os.path.exists(mpath) else None
-    subprocess.run(['uv', 'run', 'python', os.path.join(WS, 'scripts', 'make_stamps.py'),
+    subprocess.run(['uv', 'run', 'python', '-m', 'lensfoundry.make_stamps',
                     '--sample', sample, '--lens', lens, '--filt', band,
                     '--center-from', os.path.join(rdir, f'{rprefix}_sci.fits')],
                    check=True, cwd=WS, stdout=subprocess.DEVNULL)

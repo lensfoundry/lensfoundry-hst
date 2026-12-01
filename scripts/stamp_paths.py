@@ -22,11 +22,11 @@ stamps needs no flag anywhere; .gitignore must then track its `stamp<S>_*` too. 
 
     stamp12_sci.fits            science image
     stamp12_noise.fits          1-sigma noise map
-    stamp12.png                 3-panel QC render (gitignored, rebuilt by make_stamps.py)
-    stamp12_mask.fits           contaminant mask (hand-drawn, make_masks.py)
-    stamp12_mask_arcs.fits      optional arc mask (make_arc_masks.py; gitignored)
-    stamp12_positions.json      lensed-image positions (hand-marked, make_positions.py)
-    stamp12_dataset.png         sci/noise/PSF/mask QC panel (make_dataset_subplots.py)
+    stamp12.png                 3-panel QC render (gitignored, rebuilt by lensfoundry.make_stamps)
+    stamp12_mask.fits           contaminant mask (hand-drawn, lensfoundry.make_masks)
+    stamp12_mask_arcs.fits      optional arc mask (lensfoundry.make_arc_masks; gitignored)
+    stamp12_positions.json      lensed-image positions (hand-marked, lensfoundry.make_positions)
+    stamp12_dataset.png         sci/noise/PSF/mask QC panel (lensfoundry.make_dataset_subplots)
     psf.fits                    modelling PSF kernel (trimmed)
     psf_err.fits                its per-pixel error map
     psf_analytic[_err].fits     model tier only: the pre-broadening analytic kernel
@@ -42,7 +42,7 @@ CR-rejected pass where one exists (ACS, WFPC2, WFC3/UVIS) and from the no-CR pas
 does (WFC3/IR F160W); either way it is `stamp<S>_*`. Which pass it came from is recorded in
 the stamp header (`DRZPASS`, written since 2026-10-26; `stamp_pass()` infers it for older
 stamps) and in info/provenance/lens_stamp_qc.json. Only a no-CR comparison stamp cut beside a
-CR science stamp (`make_stamps.py --pass nocrrej` on a band that has a CR pass) is tagged in
+CR science stamp (`lensfoundry.make_stamps --pass nocrrej` on a band that has a CR pass) is tagged in
 the name, `stamp<S>_nocrrej_*`, so it can never be mistaken for the science stamp.
 
 **A variant reduction is tagged in the name too.** `variant` ('bcfill', 'crfill',
@@ -55,7 +55,7 @@ etc.; AGENTS.md, *Bad-column fill*), so `drizzled_root` is variant-keyed:
 and a stamp cut from it carries the variant after the size: `stamp12_bcfill_sci.fits`,
 `stamp12_bcfill_crfill_sci.fits`. Only the sci/noise stamps and their PNG are tagged; the
 mask, positions and PSF describe the band's grid, which every reduction shares. The
-invariant is ONE reduction's stamp per band and size: make_stamps.py refuses to write a
+invariant is ONE reduction's stamp per band and size: lensfoundry.make_stamps refuses to write a
 second beside an existing one unless --force, and every reader resolves the stamp through
 `find_stamp` rather than spelling the filename, which raises AmbiguousStampError if two
 reductions ever share a directory. The tag lives in the name, not only in a header card,
@@ -76,7 +76,7 @@ DEFAULT_SIZE = 12.0
 
 # The reduction axes a drizzle/cut can be run with, in the order their tags compose:
 # --bcfill --crfill gives 'bcfill_crfill' (and data/drizzled_bcfill_crfill/), never
-# 'crfill_bcfill'. make_stamps.py builds its variant from this; find_stamp parses with it.
+# 'crfill_bcfill'. lensfoundry.make_stamps builds its variant from this; find_stamp parses with it.
 VARIANT_COMPONENTS = ('bcfill', 'crfill', 'drop')
 STAMP_KINDS = ('sci', 'noise')
 NOCR_TAG = 'nocrrej'   # tags a no-CR comparison stamp cut beside a CR science stamp
@@ -240,7 +240,7 @@ def stamp_variant(path):
 def stamp_pass(sci_path):
     """'cr' or 'nocrrej': the drizzle pass a science stamp was cut from.
 
-    Read from the DRZPASS header card where make_stamps.py wrote one (2026-10-26 on).
+    Read from the DRZPASS header card where lensfoundry.make_stamps wrote one (2026-10-26 on).
     Older stamps are inferred from the name and the instrument: a `_nocrrej` tag means
     no-CR, and otherwise the science stamp is the CR pass on every instrument except
     WFC3/IR, which has no CR pass (AGENTS.md, *Cosmic-ray rejection*).

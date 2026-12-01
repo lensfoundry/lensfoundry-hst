@@ -45,10 +45,10 @@ import matplotlib.pyplot as plt
 ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ws_path, 'info', 'coords'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import info_json
+from lensfoundry import info_json
 import stamp_paths
 # make_psf's work is under main(), so importing it only brings in the helpers.
-from make_psf import trim_kernel_to_amplitude, measure_fwhm, write_fits, remove_detached_components
+from lensfoundry.make_psf import trim_kernel_to_amplitude, measure_fwhm, write_fits, remove_detached_components
 
 
 def donor_kernels(filt, target_lens, scale, psf_json, pool_samples=None):

@@ -28,7 +28,7 @@ is reprojected the same way (`make_masks.reproject_mask_bool`, nearest) and draw
 outline in that band's colour; the arc mask, where present, as a dashed white outline.
 
 THE FIGURE IS IN THE GUI FRAME: pixel axes, origin 'upper' (row 0 at the top), so it matches
-what make_masks.py shows -- East LEFT, North DOWN -- with a 1" scale bar. Give positions
+what lensfoundry.make_masks shows -- East LEFT, North DOWN -- with a 1" scale bar. Give positions
 read off it as (column, row).
 
 Usage:
@@ -56,8 +56,8 @@ ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mast_target_names
 import stamp_paths
-import make_masks
-import detect_arcs
+from lensfoundry import make_masks
+from lensfoundry import detect_arcs
 
 # Central wavelength (nm) of every filter in the stamp tree; unknown filters are dropped
 # with a note. f606W_visit2 is the shorter second visit of the split-visit lens J0822+2652 (AGENTS.md).

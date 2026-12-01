@@ -2,7 +2,7 @@
 """
 Tile every lens's stamp into per-filter-group QC mosaics.
 
-Reads the postage stamps already written by make_stamps.py
+Reads the postage stamps already written by lensfoundry.make_stamps
 (data/stamps/<sample>/<band_mode>/<category>/<lens>/<filt>/stamp12_{sci,noise}.fits) and lays every
 available lens out on a 5-wide grid, one mosaic per (filter group, data type). Nothing
 is re-drizzled or re-cut - this only reads existing stamp FITS files.
@@ -14,17 +14,17 @@ scripts stay in sync. For the SLACS and swells samples:
     f555W          - ACS/WFC
     f160W          - WFC3/IR only (NICMOS F160W products were deleted, see AGENTS.md)
 gallery (WFC3/UVIS, no cross-filter merging) gets one group per filter: f438W, f606W,
-f814W. A sample not listed in mosaic_groups.py (bells is; the SL2S samples are not) falls
+f814W. A sample not listed in lensfoundry.mosaic_groups (bells is; the SL2S samples are not) falls
 back to one group per filter subdirectory found on disk.
 
-Each mosaic panel shows the full stamp as cut by make_stamps.py (12" square by
+Each mosaic panel shows the full stamp as cut by lensfoundry.make_stamps (12" square by
 default). Colour/stretch is inferno + an asinh stretch (astropy.visualization), the
 standard astronomy image convention: it handles the negative background-noise pixels
 smoothly (no NaN-masking artifacts) while still showing faint outskirts and bright
 cores together.
 
 --size mosaics the stamp<size>_* stamps of another size into their own
-data/mosaics_<size>arcsec/ instead, mirroring make_stamps.py so the two sizes' QC PNGs
+data/mosaics_<size>arcsec/ instead, mirroring lensfoundry.make_stamps so the two sizes' QC PNGs
 never overwrite each other -- see stamp_paths.py.
 
 Usage:
@@ -49,9 +49,9 @@ ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import info_json
+from lensfoundry import info_json
 import mast_target_names
-import mosaic_groups
+from lensfoundry import mosaic_groups
 import stamp_paths
 
 NCOLS = 5
@@ -151,7 +151,7 @@ def load_signal_noise_snr(sci_path, noise_path):
     """Load a stamp pair and derive signal-to-noise.
 
     Zero-weight pixels carry the 1e8 sentinel from noise_map_via_weight_map_from
-    (make_stamps.py); they're masked to NaN here, same convention as
+    (lensfoundry.make_stamps); they're masked to NaN here, same convention as
     make_stamps.plot_stamps. Wherever noise is NaN, snr is forced to 0 rather than
     NaN, so a masked pixel reads as "no signal" instead of "no data" on the SNR panel.
     """

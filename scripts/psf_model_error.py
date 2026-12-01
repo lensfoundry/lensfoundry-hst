@@ -62,7 +62,7 @@ from astropy.wcs.utils import proj_plane_pixel_scales
 from scipy.ndimage import shift as ndshift
 from scipy.optimize import minimize
 
-import make_psf
+from lensfoundry import make_psf
 import psf_models
 import stamp_paths
 

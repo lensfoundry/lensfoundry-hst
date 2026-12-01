@@ -33,7 +33,7 @@ from astropy.io import fits
 
 ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_psf import remove_detached_components, trim_kernel_to_amplitude  # noqa: E402
+from lensfoundry.make_psf import remove_detached_components, trim_kernel_to_amplitude  # noqa: E402
 
 THR = 1e-3
 

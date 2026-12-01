@@ -37,14 +37,14 @@ from stwcs.updatewcs import updatewcs
 # Resolve MAST target names (some lenses are archived under GAL-* not SDSS<LENS>).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mast_target_names
-import info_json
+from lensfoundry import info_json
 import stamp_paths
 
 # Route large FITS output writes through mmap+memcpy (vm_fault path) instead of
 # fwrite/cluster_write copyin, to dodge the macOS U-state write-path lost-wakeup.
 # Must run before AstroDrizzle. Output SIZE is not a reliable predictor of the wedge
 # (NICMOS hung on a sub-MB write), so this is wired in here despite the modest WF3 output.
-import mmap_fits_write
+from lensfoundry import mmap_fits_write
 mmap_fits_write.install()
 
 # ── Configuration ──────────────────────────────────────────────────────────────
@@ -997,7 +997,7 @@ info_json.update(exptime_json_path, sample, lens, product_key, exptime)
 # Stamp the noise model into the products. Nothing else distinguishes a calibrated
 # WFPC2 weight map from the two earlier uncalibrated generations (exptime-only, and
 # IVM built from the bogus ERR=sqrt(SCI) array), and they are not separable by
-# inspection -- so make_stamps.py keys its "do not use for a likelihood" warning on
+# inspection -- so lensfoundry.make_stamps keys its "do not use for a likelihood" warning on
 # this keyword rather than on the instrument name.
 _ivm_model = ('SCI/gain+floor^2' if _a.wht_type == 'IVM' else _a.wht_type)
 print('\n=== Copying final products to output directory ===')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Model-PSF fallback for make_psf.py: evaluate an STScI STDPSF library grid when a field
+Model-PSF fallback for lensfoundry.make_psf: evaluate an STScI STDPSF library grid when a field
 has too few field stars for an empirical ePSF (SLACS WFPC2/WF3 fields in particular are
 star-poor -- Anderson & King 2000 build the ePSF from rich globular-cluster fields, which
 these are not, so a library model is the right fallback there).
@@ -26,7 +26,7 @@ Caveat (Anderson 2016, WFC3/IR ISR): the STDPSF is the *detector-frame* ePSF. Th
 drizzled-frame PSF differs -- AstroDrizzle resampling broadens point sources -- and the
 rigorous route is to inject artificial stars into the flt and drizzle them. This module's
 resample omits that broadening, so the analytic model kernel runs slightly sharp; the
-pipeline therefore injects it and re-drizzles (make_psf_inject.py), and the injected kernel
+pipeline therefore injects it and re-drizzles (lensfoundry.make_psf_inject), and the injected kernel
 is the canonical model-tier product. The model tier is a fallback
 for star-poor fields; the empirical ePSF (built from stars in the drizzled image itself)
 is the true drizzled PSF and is always preferred when enough stars exist.
@@ -42,6 +42,15 @@ import urllib.request
 
 import numpy as np
 from photutils.psf import GriddedPSFModel
+
+# The shared geometry/blur utilities (North-up rotation, cubic resample, drop-box
+# broadening, scaling/blur, the connected-support cut) are single-homed in the
+# lensfoundry core since the 2026-12-01 import re-point -- imported under their
+# historical private names so the model tier below is unchanged.
+from lensfoundry.psf_models import (_northup_M, _grid_from_M, drop_convolve_box,
+                                    analytic_drop_broaden, scale_kernel, gaussian_blur,
+                                    resample_centered as _resample_centered,
+                                    connected_support as _connected_support)
 
 ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # HST_INFO_DIR: per-shard private info dir for parallel kernel rebuilds
@@ -95,7 +104,6 @@ _PIVOT = {
 
 _GRID_CACHE = {}
 
-
 # ── Detector-frame -> North-up rotation ──────────────────────────────────────────
 # Every model ePSF here (STDPSF, the WFPC2 F606W DB build, the ACS focus-diverse ePSF)
 # is in the *detector* frame: its x/y axes are the exposure's detector axes, so its
@@ -106,31 +114,6 @@ _GRID_CACHE = {}
 # North-up mosaic itself. We rotate via the exposure CD matrix rather than an ORIENTAT
 # angle so rotation, parity (detector-to-sky handedness) and scale are all handled at once.
 
-def _northup_M(cd_det, out_scale, oversample, pix_per_src):
-    """2x2 map: output-subpixel index offset [i(col); j(row)] -> source-pixel offset
-    [dcol; drow], taking a detector-frame ePSF into the North-up output grid.
-
-    `cd_det` is the exposure CD (deg per detector pixel; its columns are how detector
-    x,y map to sky). The output grid is North-up at `out_scale` arcsec/output-pixel
-    (CD_out = diag(-s, s), matching every drizzled product: CD1_1<0, CD2_2>0). `pix_per_src`
-    is source pixels per detector pixel (the ePSF supersampling; 1 when sampling a
-    GriddedPSFModel directly in detector pixels). Reduces to an isotropic scale when the
-    detector frame is itself North-up.
-    """
-    s = out_scale / 3600.0
-    cd_out = np.array([[-s, 0.0], [0.0, s]])
-    return pix_per_src * (np.linalg.inv(np.asarray(cd_det, float)) @ cd_out) / oversample
-
-
-def _grid_from_M(cx, cy, M, n):
-    """Sampling coords (xx=col, yy=row) for an n x n stamp centred at (cx, cy) under map M."""
-    offs = np.arange(n) - (n - 1) / 2.0
-    I, J = np.meshgrid(offs, offs)          # I: col(x) offset, J: row(y) offset
-    xx = cx + M[0, 0] * I + M[0, 1] * J
-    yy = cy + M[1, 0] * I + M[1, 1] * J
-    return xx, yy
-
-
 def _base_filter(filt):
     """Strip a split-visit suffix (f606W_visit2 -> f606W) for filter-library lookups.
 
@@ -139,7 +122,6 @@ def _base_filter(filt):
     filter's. Without this the STDPSF path KeyErrors on the raw directory name.
     """
     return re.sub(r'_visit\d+$', '', filt)
-
 
 def _resolve_filter(inst_key, filt):
     """Exact STDPSF filter if published, else the nearest by pivot wavelength."""
@@ -153,7 +135,6 @@ def _resolve_filter(inst_key, filt):
         raise KeyError(f'unknown filter {filt!r}; add its pivot wavelength to _PIVOT')
     nearest = min(avail, key=lambda f: abs(_PIVOT[f] - _PIVOT[fu]))
     return nearest, True
-
 
 def _grid_path(inst_key, stdpsf_filt):
     subdir = _LIB[inst_key]['subdir']
@@ -176,7 +157,6 @@ def _grid_path(inst_key, stdpsf_filt):
             f'       empirical PSF instead (add include stars to info/overrides/psf_stars.json).')
     return local
 
-
 def _load_grid(inst_key, stdpsf_filt):
     ck = (inst_key, stdpsf_filt)
     if ck not in _GRID_CACHE:
@@ -184,7 +164,6 @@ def _load_grid(inst_key, stdpsf_filt):
         _GRID_CACHE[ck] = GriddedPSFModel.read(
             path, format='stdpsf', detector_id=_LIB[inst_key]['detector_id'])
     return _GRID_CACHE[ck]
-
 
 def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blur_sigma_det=None):
     """Oversampled model-PSF stamp for (inst_key, filt) at the detector grid centre.
@@ -236,9 +215,8 @@ def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blu
         stamp /= stamp.sum()
     return stamp
 
-
-# ── Cheap analytic drizzle-broadening (fast fallback for make_psf_inject.py) ─────
-# make_psf_inject.py's artificial-star injection + re-drizzle is the rigorous way to give
+# ── Cheap analytic drizzle-broadening (fast fallback for lensfoundry.make_psf_inject) ─────
+# lensfoundry.make_psf_inject's artificial-star injection + re-drizzle is the rigorous way to give
 # a model-tier kernel the resampling broadening AstroDrizzle puts on a real point source
 # (Anderson 2016) -- but it needs the persisted data/drizzle_files/ inputs and a real
 # re-drizzle per lens. When that isn't available (inputs cleared, injection failed for any
@@ -252,52 +230,6 @@ def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blu
 # North-up is a rotated square in output-pixel space, not axis-aligned unless the roll is
 # ~0; approximating it as axis-aligned here is exactly the "cheap" trade this function is
 # for. It is not a substitute for the real injection where that's available.
-
-def drop_convolve_box(kernel, box_width_pix):
-    """Convolve `kernel` with a `box_width_pix`-wide box (axis-aligned, same width both
-    axes), done in Fourier space so a fractional width is exact: the box's transform is
-    `sinc(box_width_pix * f)` per axis. `box_width_pix <= 0` is a no-op (returns `kernel`
-    unchanged) -- native-scale drizzle with no oversampling has nothing to broaden.
-    """
-    if box_width_pix <= 0:
-        return np.asarray(kernel, dtype=float)
-    kernel = np.asarray(kernel, dtype=float)
-    ny, nx = kernel.shape
-    fy = np.fft.fftfreq(ny)[:, None]
-    fx = np.fft.rfftfreq(nx)[None, :]
-    transfer = np.sinc(box_width_pix * fy) * np.sinc(box_width_pix * fx)
-    return np.fft.irfft2(np.fft.rfft2(kernel) * transfer, s=kernel.shape)
-
-
-def analytic_drop_broaden(kernel, pixfrac, native_scale, out_scale, n_frames=1):
-    """Cheap analytic approximation to AstroDrizzle's resampling broadening of a point
-    source, applied to an already-North-up, output-pixel-scale kernel (e.g. the analytic
-    model kernel make_psf.py just wrote, before injection promotion).
-
-    `n_frames` (contributing dithered exposures) matters: a single frame's drop-box is the
-    full `pixfrac * native_scale / out_scale` box, but with N frames at different sub-pixel
-    dither phases the box averages down -- the same "interlacing limit" (r -> 1, R -> 1 as
-    dithering gets dense) casertano_r assumes in make_stamps.py -- so the effective box is
-    scaled by `1/sqrt(n_frames)`. This is calibrated, not guessed: on J0008-0004 F606W
-    (pixfrac=1, native/out=1.99, 4 frames) the n=1 box overshoots the real injected FWHM
-    (4.35 -> 4.67px analytic vs the true re-drizzled 4.42px); n=4 lands at 4.43px, matching
-    to 0.01px. `n_frames=1` (default) is the conservative no-dither-correction box, for a
-    caller that doesn't know or care to pass the frame count.
-
-    Returns `(broadened, box_width_pix)`: the drop-convolved, unit-sum-renormalised kernel
-    (clipped to non-negative first -- the Fourier convolution can ring slightly negative at
-    the sub-percent level in the wings) and the box width actually used (output pixels,
-    post dither-scaling), for the caller to log. See the section docstring above for why
-    this is only a cheap stand-in, not the real re-drizzle injection.
-    """
-    box_width = (pixfrac * native_scale / out_scale) / np.sqrt(max(1, n_frames))
-    broadened = drop_convolve_box(kernel, box_width)
-    broadened = np.clip(broadened, 0.0, None)
-    total = broadened.sum()
-    if total > 0:
-        broadened = broadened / total
-    return broadened, box_width
-
 
 # ── WFPC2 F606W native ePSF from the MAST PSF database ───────────────────────────
 # The STDPSF library carries no WFPC2 F606W grid, so model_psf() substitutes WFPC2
@@ -315,7 +247,6 @@ def analytic_drop_broaden(kernel, pixfrac, native_scale, out_scale, n_frames=1):
 # F814W grid, but no error calibration exists for it, while the DB bootstrap gives one.
 # F606W keeps its original cache paths; other filters get wfpc2_<filt>_psfdb/.
 WFPC2_DB_FILTERS = ('F450W', 'F606W', 'F814W')   # F450W: J1103+5322 (SWELLS GO-11978)
-
 
 def _wfpc2_db_cache(filt):
     f = filt.upper()
@@ -338,7 +269,6 @@ _F606W_DB = dict(
     defect_core_r=3.5,    # replaced by the median OUTSIDE this radius of the centroid
                           # (the core is protected: a steep PSF trips a median filter)
 )
-
 
 def _clean_db_stamp(sub, centroid, cfg):
     """Remove hot pixels / CR hits from one DB cutout, outside a protected core.
@@ -364,7 +294,6 @@ def _clean_db_stamp(sub, centroid, cfg):
     out = sub.copy()
     out[bad] = med[bad]
     return out, int(bad.sum())
-
 
 def wfpc2_f606w_db_epsf(oversample, size, out_scale, cd_detector=None,
                         force_rebuild=False, return_ensemble=False, filt='F606W'):
@@ -398,7 +327,6 @@ def wfpc2_f606w_db_epsf(oversample, size, out_scale, cd_detector=None,
         print(f'  WARNING: WFPC2 {filt} DB error ensemble unavailable ({exc})')
         ensemble, method = [], None
     return point, ensemble, method
-
 
 def _wfpc2_f606w_collect_stars(force_rebuild=False, filt='F606W'):
     """Query + download (cached) the WF3 F606W MAST PSF-DB star cutouts as EPSFStars.
@@ -478,33 +406,6 @@ def _wfpc2_f606w_collect_stars(force_rebuild=False, filt='F606W'):
                            f'(<{cfg["min_stars"]})')
     return stars
 
-
-def _connected_support(data, thresh=1e-3):
-    """Zero everything outside the >=thresh x peak component that holds the peak.
-
-    The DB cutouts are all cut on the INTEGER detector lattice, and with ~130 stars the
-    wing of the EPSFBuilder result is unconstrained: the measured per-star wing noise
-    (~2e-3 of the star peak) should average down to ~2e-4 over 128 stars, but the build
-    amplifies it ~20x (ensemble std 3e-3), landing as a lattice of clumps AND holes at
-    1e-3-3e-2 of peak across the whole grid (found 2026-11-17). They carry ~0 net flux
-    (the clumps and holes cancel to 0.4%) but up to 9% in |flux|, and they survive into
-    the injected kernels as free-floating blobs. A real PSF is connected at every level
-    in its wing, so the cut removes only noise: FWHM unchanged, flux change <0.5%.
-    psf_models must stay importable without make_psf (circular import), so this duplicates
-    make_psf.remove_detached_components -- keep the two in step.
-    """
-    from scipy import ndimage
-    arr = np.asarray(data, float)
-    peak = arr.max()
-    if peak <= 0:
-        return arr
-    lab, n = ndimage.label(arr >= thresh * peak)
-    if n <= 1:
-        return np.where(lab == 1, arr, 0.0)
-    keep = lab[np.unravel_index(np.argmax(arr), arr.shape)]
-    return np.where(lab == keep, arr, 0.0)
-
-
 def _wfpc2_f606w_db_build(force_rebuild=False, filt='F606W'):
     """(oversampled ePSF array, arcsec/pixel sampling) for WF3 F606W, cached to FITS."""
     from astropy.io import fits
@@ -534,11 +435,9 @@ def _wfpc2_f606w_db_build(force_rebuild=False, filt='F606W'):
     print(f'    built WF3 {filt} MAST-PSF-DB ePSF from {len(stars)} stars -> {cache}')
     return data, samp
 
-
 # JACKKNIFE_MAX_STARS mirrors make_psf.JACKKNIFE_MAX_STARS (duplicated, not imported --
 # psf_models must stay importable standalone / without a make_psf -> psf_models cycle).
 _JACKKNIFE_MAX_STARS = 6
-
 
 def _reduce_ensemble(items, n_boot=100, rng=None):
     """Turn a list of raw per-item arrays (e.g. one North-up kernel per contributing
@@ -566,7 +465,6 @@ def _reduce_ensemble(items, n_boot=100, rng=None):
             m = m / m.sum()
         members.append(m)
     return members, method
-
 
 def _wfpc2_f606w_db_ensemble(force_rebuild=False, n_boot=100, rng=None, filt='F606W'):
     """Bootstrap (or jackknife if star-poor) ensemble of the detector-frame, oversampled
@@ -627,7 +525,6 @@ def _wfpc2_f606w_db_ensemble(force_rebuild=False, n_boot=100, rng=None, filt='F6
           f'({method}) -> {cache}')
     return members, samp, method
 
-
 # ── ACS/WFC focus-diverse ePSF (preferred ACS model over the static STDPSF) ──────
 # The STDPSF library carries no ACS/WFC F555W grid and is one static, grid-centre,
 # fixed-focus PSF. acstools.focus_diverse_epsfs instead serves an *observation-matched*,
@@ -672,63 +569,17 @@ def _fd_detector_position(rootname, calibrated_dir, catalogue_coord):
         return None
     return None
 
-
-def _resample_centered(src, src_scale, out_scale, oversample, size,
-                       cd_detector=None, det_scale=None):
-    """Cubic-resample `src` (centred on its centroid) onto the make_psf output grid.
-
-    `src` is sampled at `src_scale` arcsec/pixel; the returned (size*oversample)^2 stamp is
-    at `out_scale/oversample` arcsec/pixel -- matching model_psf()'s convention so
-    oversampled_to_kernel() can bin it. Unit-sum normalised.
-
-    When `cd_detector` (exposure CD, deg/detector-pixel) and `det_scale` (arcsec/detector-
-    pixel) are given, the detector-frame `src` is rotated into the North-up output frame;
-    otherwise it is only scaled (legacy behaviour, leaving the roll misorientation in place).
-    """
-    from photutils.centroids import centroid_com
-    from scipy.ndimage import map_coordinates
-    src = np.asarray(src, dtype=float)
-    ny, nx = src.shape
-    # centre on the ePSF core (fall back to the geometric centre if the centroid is bad)
-    py, px = np.unravel_index(np.argmax(src), src.shape)
-    win = 15
-    y0, x0 = max(0, py - win // 2), max(0, px - win // 2)
-    # centroid_com returns (x, y) -- column first (see make_psf.oversampled_to_kernel).
-    cx, cy = centroid_com(src[y0:y0 + win, x0:x0 + win])
-    cx, cy = x0 + cx, y0 + cy
-    if not (np.isfinite(cx) and np.isfinite(cy)):
-        cx, cy = nx / 2.0, ny / 2.0
-
-    n = size * oversample
-    if cd_detector is not None and det_scale is not None:
-        # src is supersampled relative to the detector by det_scale/src_scale.
-        M = _northup_M(cd_detector, out_scale, oversample,
-                       pix_per_src=det_scale / src_scale)
-        xx, yy = _grid_from_M(cx, cy, M, n)
-    else:
-        step = (out_scale / oversample) / src_scale     # source pixels per output subpixel
-        offs = (np.arange(n) - (n - 1) / 2.0) * step
-        xx, yy = np.meshgrid(cx + offs, cy + offs)
-    stamp = map_coordinates(src, [yy.ravel(), xx.ravel()], order=3,
-                            mode='constant', cval=0.0).reshape(n, n)
-    stamp = np.clip(stamp, 0.0, None)
-    if stamp.sum() > 0:
-        stamp /= stamp.sum()
-    return stamp
-
-
 _ACS_FD_GRID_SHAPE = (90, 101, 101)   # 90 fiducials x a 101x101, 4x-supersampled ePSF
 
 # ── Model width calibration (2026-11-03; the JWST repo's finding 3, in HST form) ────────
 # info/overrides/psf_model_calibration.json: {"blur_sigma_det_px": {inst_key: {FILT: sigma}}}
 # -- an extra Gaussian blur, in DETECTOR pixels, applied to the model PSF before it is
-# injected or resampled, calibrated by scripts/psf_star_check.py --calibrate against the real
+# injected or resampled, calibrated by lensfoundry.psf_star_check --calibrate against the real
 # PSF stars (each star against its noiseless twin at the same position, frames and weights).
 # The model ePSFs are built from stars and need none in principle; measured, ACS/WFC's
 # focus-diverse ePSF and STDPSF F814W match their stars to 1%, but WFC3/IR F160W's STDPSF is
 # 6-7% narrower than its stars. A missing entry means no blur.
 CALIBRATION_JSON = os.path.join(_INFO_ROOT, 'overrides', 'psf_model_calibration.json')
-
 
 def model_blur_sigma(inst_key, filt):
     """The calibrated extra blur (detector px) for (inst_key, filt), or 0.0."""
@@ -737,7 +588,6 @@ def model_blur_sigma(inst_key, filt):
     with open(CALIBRATION_JSON) as f:
         cal = json.load(f)
     return float(cal.get('blur_sigma_det_px', {}).get(inst_key, {}).get(_base_filter(filt).upper(), 0.0) or 0.0)
-
 
 def model_width_scale(inst_key, filt):
     """The calibrated width SCALE for (inst_key, filt), or 1.0. A stretch of the model about
@@ -750,36 +600,6 @@ def model_width_scale(inst_key, filt):
     with open(CALIBRATION_JSON) as f:
         cal = json.load(f)
     return float(cal.get('width_scale', {}).get(inst_key, {}).get(_base_filter(filt).upper(), 1.0) or 1.0)
-
-
-def scale_kernel(img, s):
-    """`img` resampled about its centre so features move to s x their radius (s < 1 narrows),
-    flux-conserving (the resample preserves surface brightness, so the sum scales as s^2).
-    Cubic interpolation, matching _resample_centered."""
-    if s is None or abs(s - 1.0) < 1e-6:
-        return img
-    from scipy.ndimage import map_coordinates
-    img = np.asarray(img, float)
-    c = [(n - 1) / 2.0 for n in img.shape]
-    yy, xx = np.indices(img.shape, dtype=float)
-    out = map_coordinates(img, [c[0] + (yy - c[0]) / s, c[1] + (xx - c[1]) / s],
-                          order=3, mode='constant', cval=0.0)
-    return out / s ** 2
-
-
-def gaussian_blur(img, sigma_px):
-    """`img` convolved with a Gaussian of `sigma_px`, exactly, through its Fourier transfer
-    function. scipy.ndimage.gaussian_filter truncates its kernel at 4 sigma and so does
-    nothing below sigma ~0.13 px and only crudely below ~0.5 px (the JWST repo's first
-    calibration mistook that for a 0.33 px blur)."""
-    if sigma_px is None or sigma_px <= 0:
-        return img
-    img = np.asarray(img, float)
-    ky = np.fft.fftfreq(img.shape[0])[:, None]
-    kx = np.fft.fftfreq(img.shape[1])[None, :]
-    return np.real(np.fft.ifft2(np.fft.fft2(img) * np.exp(-2 * np.pi ** 2 * sigma_px ** 2 * (kx ** 2 + ky ** 2))))
-
-
 
 def acs_fd_grid(root, retries=3):
     """The focus-diverse ePSF grid of exposure `root` (acstools psf_retriever, cached under
@@ -823,7 +643,6 @@ def acs_fd_grid(root, retries=3):
         except OSError:
             pass
     raise RuntimeError(f'focus-diverse ePSF for {root} unusable after {retries} fetches ({last})')
-
 
 def acs_focus_diverse_psf(lens, filt, rootnames, calibrated_dir, catalogue_coord,
                           oversample, size, out_scale, return_ensemble=False):

@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """Bring stamp noise maps in line with info/overrides/noise_corr_factors.json without re-cutting.
 
-make_stamps.py writes noise = NOISEK * NOISECOR / sqrt(WHT) and records NOISECOR/NOISECRS in
+lensfoundry.make_stamps writes noise = NOISEK * NOISECOR / sqrt(WHT) and records NOISECOR/NOISECRS in
 the noise header. When the JSON's factor for a stamp changes, multiplying the noise map by
 new/old is exact, and the science pixels, pixel grid, masks and positions are untouched. A
 re-cut, by contrast, would re-read the mosaic. A stamp with the PSF error folded in (PSFERRAP)
-is NOT linear in the factor and is skipped with a message; re-cut it with make_stamps.py
+is NOT linear in the factor and is skipped with a message; re-cut it with lensfoundry.make_stamps
 --center-from instead.
 
     uv run python scripts/rescale_noise_factor.py --sample slacs bells    # dry run
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(WS, 'info', 'coords'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stamp_paths                                   # noqa: E402
 import mast_target_names                              # noqa: E402
-from make_stamps import resolve_corr_factor          # noqa: E402
+from lensfoundry.make_stamps import resolve_corr_factor          # noqa: E402
 
 
 def main():

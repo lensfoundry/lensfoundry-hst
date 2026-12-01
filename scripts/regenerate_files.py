@@ -14,7 +14,7 @@ Stages, in the order they run:
 
   stamp-pngs     data/stamps/**/stamp12.png        LIGHT: redrawn from the tracked
                   sci/noise stamps (make_stamps.plot_stamps). No mosaic needed.
-  positions-pngs  data/stamps/**/*_positions.png        LIGHT: make_positions.py
+  positions-pngs  data/stamps/**/*_positions.png        LIGHT: lensfoundry.make_positions
                   --overlays-only, redrawn from the tracked positions JSONs. No GUI.
   drizzle         data/calibrated/ data/reference_files/  HEAVY: MAST download + CRDS +
                   data/drizzle_files/ data/drizzled/      AstroDrizzle via the per-instrument
@@ -64,9 +64,9 @@ ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 scripts_dir = os.path.join(ws_path, 'scripts')
 sys.path.insert(0, scripts_dir)
 import stamp_paths
-import info_json
+from lensfoundry import info_json
 import mast_target_names
-from make_stamps import plot_stamps
+from lensfoundry.make_stamps import plot_stamps
 
 LIGHT_STAGES = ['stamp-pngs', 'positions-pngs']
 HEAVY_STAGES = ['drizzle', 'stamps', 'psf']
@@ -101,7 +101,7 @@ def sample_instruments(sample):
 
 def stage_stamp_pngs(sample, dry_run):
     """Redraw the 3-panel stamp12[_<variant>].png beside every tracked sci/noise stamp
-    in the default-size tree. Same renderer and the same title fields as make_stamps.py
+    in the default-size tree. Same renderer and the same title fields as lensfoundry.make_stamps
     (drizzle pass, size and recentring offset come from info/provenance/lens_stamp_qc.json; the size
     falls back to the stamp's CUTSIZE card)."""
     root = os.path.join(stamp_paths.stamps_root(ws_path), sample)
@@ -146,7 +146,7 @@ def stage_positions_pngs(sample, dry_run):
     if not os.path.isdir(root):
         print(f"  no stamps under {root}; nothing to render")
         return True
-    return run([sys.executable, os.path.join(scripts_dir, 'make_positions.py'),
+    return run([sys.executable, '-m', 'lensfoundry.make_positions',
                 '--sample', sample, '--overlays-only'], dry_run)
 
 

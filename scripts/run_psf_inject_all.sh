@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build a drizzle-broadened, injection-drizzled model PSF (make_psf_inject.py, the Anderson
+# Build a drizzle-broadened, injection-drizzled model PSF (lensfoundry.make_psf_inject, the Anderson
 # 2016 route) for the MODEL-tier products -- the only ones it improves. An empirical ePSF is
 # already the true drizzled PSF (cut from the drizzled mosaic), so injection is a no-op there;
 # by default this runner skips empirical products and only (re)builds the model tier.
 #
-# NOTE: make_psf.py now auto-chains into make_psf_inject.py (promote=True) right after
+# NOTE: lensfoundry.make_psf now auto-chains into lensfoundry.make_psf_inject (promote=True) right after
 # building a model-tier product, so run_psf_all.sh already leaves every model-tier lens
 # promoted -- this runner is rarely needed for routine use. It's still useful to: re-run
 # injection/promotion alone after an injection-code change (without re-running the analytic
@@ -29,6 +29,7 @@
 # from info/provenance/lens_psf.json, writes per-product logs, and reports ok/failed/skipped. Requires
 # the persisted data/drizzle_files/ inputs (present after a normal drizzle run). bash 3.2.
 SD="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; WS="$(dirname "$SD")"
+cd "$WS"   # the lensfoundry profile autodetect resolves <cwd>/scripts/mast_target_names.py
 LOG="$WS/data/run_logs"; mkdir -p "$LOG"
 
 MODE="models"; SAMPLE_ARG=""
@@ -66,7 +67,7 @@ for filt in f606W f814W f555W f160W f438W f450W f475X f600LP; do
         *) skip=$((skip+1)); echo "skip non-model: $lens $key"; continue ;;
       esac
     fi
-    if uv run --project "$WS" python "$SD/make_psf_inject.py" --lens "$lens" --filt "$key" \
+    if uv run --project "$WS" python -m lensfoundry.make_psf_inject --lens "$lens" --filt "$key" \
          --sample "$SAMPLE" > "$LOG/${lens}_${key}_psf_inject.log" 2>&1; then
       ok=$((ok+1)); echo "ok: $lens $key"
     else

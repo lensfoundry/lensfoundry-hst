@@ -43,7 +43,7 @@ quirks, query MAST as ``SDSS<LENS>``" (beyond the two layout keys). Eight keys a
                    target-name query and take the lens's data from these programs, keeping
                    the visits whose footprint covers the lens (``mast_archive.py``). For
                    survey data filed under other target names (CANDELS 'ANY', COSMOS ...).
-  ``stamp_box``   side (px) of make_stamps.py's brightest-pixel search box around the
+  ``stamp_box``   side (px) of lensfoundry.make_stamps's brightest-pixel search box around the
                    catalogue position, overriding the default 100. For a lens whose arc
                    outshines the deflector in its centre band (SL2S J0904-0059 in F606W).
   ``stamp_size``   the lens's MODELLING stamp side in arcsec, overriding the default 12".
@@ -52,7 +52,7 @@ quirks, query MAST as ``SDSS<LENS>``" (beyond the two layout keys). Eight keys a
                    A sample-level ``stamp_size`` sets it for every lens of a sample; a
                    per-lens value wins. The multi_galaxy lenses carry 30" (2026-10-30).
   ``stamp_center`` ``["HH:MM:SS.sss", "+DD:MM:SS.ss"]``: the sky position every band's
-                   stamp is centred on, skipping make_stamps.py's peak search. For a
+                   stamp is centred on, skipping lensfoundry.make_stamps's peak search. For a
                    multi-galaxy deflector, the light-weighted centroid of its member galaxies
                    (the multi_galaxy lenses, 2026-10-29), so the whole group sits in the stamp.
   ``note``         free text recording why the lens is in the sample; not read by code.
@@ -80,6 +80,32 @@ SAMPLES_JSON = os.path.join(_INFO_DIR, 'samples', 'lens_samples.json')
 DEFAULT_SAMPLE = 'slacs'
 BAND_MODES = ('single_band', 'multi_band')
 CATEGORIES = ('prime', 'complex', 'limited', 'multi_galaxy')
+
+# Per-sample QC-mosaic group tables (group_name -> filter precedence list), declared on the
+# profile for lensfoundry.mosaic_groups: the split-visit f606W_visit2 panels fold into
+# f606W (the primary, longer-exptime visit), and swells' f450W_visit2 into f450W. Moved
+# here from the core's transitional _HST_GROUPS at the 2026-12-01 import re-point; dinos
+# and sl2s are deliberately absent -- one singleton group per filter found on disk.
+_SLACS_GROUPS = {
+    'f814W':       ['f814W'],
+    'f606W':       ['f606W', 'f606W_visit2'],
+    'f555W':       ['f555W'],
+    'f160W':       ['f160W'],
+    'f450W':       ['f450W'],     # WFPC2, swells J1103+5322 only
+}
+# swells adds the 2026-11-09 SWELLS-only lenses: GO-11978 WFPC2 F450W (J1203+2535's split
+# visit included) and GO-12292 ACS F435W.
+_SWELLS_GROUPS = dict(_SLACS_GROUPS)
+_SWELLS_GROUPS['f450W'] = ['f450W', 'f450W_visit2']
+_SWELLS_GROUPS['f435W'] = ['f435W']
+_GALLERY_FILTERS = ['f438W', 'f606W', 'f814W']   # F225W/F275W products deleted 2026-09-29
+
+MOSAIC_GROUPS = {
+    'slacs':       _SLACS_GROUPS,
+    'swells':      _SWELLS_GROUPS,
+    'gallery':     {f: [f] for f in _GALLERY_FILTERS},
+    'bells':       {'f814W': ['f814W']},
+}
 
 
 class NoMastData(Exception):
@@ -255,7 +281,7 @@ def uvis_filters(sample):
 
 
 def center_bands(sample):
-    """Ordered bands whose mosaic may define a lens's shared stamp centre: make_stamps.py
+    """Ordered bands whose mosaic may define a lens's shared stamp centre: lensfoundry.make_stamps
     uses the first one drizzled for that lens. A sample-level ``center_bands`` list in
     lens_samples.json overrides the default ``["f814W"]`` (which keeps the old behaviour: a
     lens without F814W centres each band on itself). The SL2S samples set
@@ -430,8 +456,8 @@ def primary_band(lens, sample=None):
     model first. Ported from JWST_lenses_data_reduction 2026-11-10. `source` says where it
     came from:
       'visual'   ``best_band_visual`` in lens_samples.json, chosen by eye with
-                 choose_best_band.py (always wins);
-      'arc_snr'  ``best_band_arc_snr``, choose_primary_band.py's measurement in
+                 lensfoundry.choose_best_band (always wins);
+      'arc_snr'  ``best_band_arc_snr``, lensfoundry.choose_primary_band's measurement in
                  info/provenance/lens_primary_band.json (arc S/N in the ring annulus,
                  discounted where the PSF under-resolves theta_E);
       (None, None) when neither exists, and callers fall back to their fixed band order."""
@@ -451,7 +477,7 @@ def primary_band(lens, sample=None):
 
 def set_best_band_visual(lens, band, note, sample=None):
     """Record the band chosen BY EYE for `lens` as ``best_band_visual`` in lens_samples.json
-    (choose_best_band.py), with a note saying how. Visual inspection only: not necessarily the
+    (lensfoundry.choose_best_band), with a note saying how. Visual inspection only: not necessarily the
     band with the highest arc S/N (that is ``best_band_arc_snr`` in lens_primary_band.json).
     Dumps with ensure_ascii=False so the file keeps its literal unicode."""
     global _cache

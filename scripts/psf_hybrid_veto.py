@@ -28,8 +28,8 @@ from astropy.io import fits
 
 ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import info_json  # noqa: E402
-from make_psf import trim_kernel_to_amplitude  # noqa: E402
+from lensfoundry import info_json  # noqa: E402
+from lensfoundry.make_psf import trim_kernel_to_amplitude  # noqa: E402
 
 PSF_JSON = os.path.join(ws_path, 'info', 'provenance', 'lens_psf.json')
 WING_KEYS = ('wing_radius_px', 'wing_frac', 'wing_n_stars', 'wing_err_frac', 'model_method')

@@ -38,9 +38,9 @@ from astropy.visualization import ImageNormalize, LogStretch
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import info_json
+from lensfoundry import info_json
 import mast_target_names
-import mosaic_groups
+from lensfoundry import mosaic_groups
 import stamp_paths
 from make_mosaics import short_filt, plot_mosaic, camera_tag
 

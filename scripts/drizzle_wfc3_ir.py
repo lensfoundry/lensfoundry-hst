@@ -32,12 +32,12 @@ from stwcs.updatewcs import updatewcs
 # fwrite/cluster_write copyin, to dodge the macOS U-state write-path lost-wakeup.
 # Must run before AstroDrizzle. Import from this script's own dir regardless of cwd.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mmap_fits_write
+from lensfoundry import mmap_fits_write
 import stamp_paths
 mmap_fits_write.install()
 import mast_target_names
 import mast_archive
-import info_json
+from lensfoundry import info_json
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 _p = argparse.ArgumentParser()

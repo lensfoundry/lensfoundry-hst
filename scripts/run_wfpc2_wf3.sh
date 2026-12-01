@@ -3,7 +3,7 @@
 # each product to the lens's reddest fitted band (ACS F814W, else F600LP, else F475X), and
 # cut the stamps.
 #
-# The full documented run order is drizzle -> align_wfpc2_to_acs.py -> make_stamps.py.
+# The full documented run order is drizzle -> align_wfpc2_to_acs.py -> lensfoundry.make_stamps.
 # The align step is NOT optional and was missing from this script until 2026-07-26:
 # WFPC2 F606W carries only a GSC240 solution, ~0.3-0.9" off in absolute astrometry, so
 # skipping it yields stamps that look perfect in isolation (right centre, calibrated
@@ -33,6 +33,7 @@
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS="$(dirname "$SCRIPT_DIR")"
+cd "$WS"   # the lensfoundry profile autodetect resolves <cwd>/scripts/mast_target_names.py
 LOGDIR="$WS/data/run_logs"; mkdir -p "$LOGDIR"
 ALIGN_JSON="$WS/info/overrides/wfpc2_alignment.json"
 
@@ -161,7 +162,7 @@ run_product() {
   if [ -n "$NOCUT" ]; then
     echo "OK (no stamp)"; return 0
   fi
-  if ! uv run --project "$WS" python "$SCRIPT_DIR/make_stamps.py" --lens "$lens" \
+  if ! uv run --project "$WS" python -m lensfoundry.make_stamps --lens "$lens" \
          --filt "$key" --sample "$SAMPLE" $BCFILL >> "$log" 2>&1; then
     echo "CUTOUT FAILED (see $log)"; return 1
   fi
