@@ -101,7 +101,7 @@ git+https://github.com/lensfoundry/lensfoundry@v1.0.0` — a GitHub release, not
 `ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))` (three `dirname`s
 in `scripts/stale_scripts/`), and the shell runners take `WS="$(dirname "$SD")"` off
 `BASH_SOURCE`, so the checkout can be moved or cloned anywhere with no edit. Don't
-reintroduce an absolute path literal — an absolute `path` in
+reintroduce an absolute path literal — absolute paths in
 18 scripts broke on a move (2026-09-08). A move *does* invalidate `.venv` (its `activate`
 and console-script shebangs carry the old absolute path, and `uv sync` alone won't rewrite
 them): `rm -rf .venv && uv sync`. Historical logs under `data/run_logs/` and
@@ -979,8 +979,8 @@ let them drift" rule is dead, **edit the core only**. The repo profile is the si
 import seam (core modules write `from lensfoundry import profile as mast_target_names`;
 `profile.use()` / `LENSFOUNDRY_PROFILE` / cwd autodetect pick the satellite up); the
 filter tables are carried jointly; the stamp layout and variants stay each repo's own
-`stamp_paths.py`. The per-file verdicts behind the merge:
-the 2026-11-27 divergence inventory (internal working notes, not published).
+`stamp_paths.py`. The per-file verdicts behind the merge: the 2026-11-27 divergence
+inventory (internal working notes, not published).
 
 What changed HERE on 2026-11-28:
 - `mast_target_names.resolve_sample(parser, args, ...)` is the JWST argparse-integrated form
