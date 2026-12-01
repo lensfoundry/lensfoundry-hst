@@ -13,7 +13,11 @@ grid mean is the one kernel that recovers an injected Sersic galaxy unbiased.
 
 The empirical ePSF from the field stars is built beside it as the CHECK
 (psf_kernel_empirical.fits, `empirical_check` in the record), and SHIPS only with
---method empirical, where the band has no model (WFC3/UVIS F475X/F600LP), or if the
+--method empirical, where the band's empirical primary is deliberate (WFC3/UVIS
+F475X/F600LP: their only model route is a nearest-pivot STDPSF proxy -- F467M/F621M,
+resolvable since 2026-11-25 -- and a wrong-filter proxy is fallback-grade, never the
+shipped kernel: the WFPC2-F555W-for-F606W lesson, AGENTS.md *PSF generation*; the proxy's
+verified role is calibration measurement, e.g. the UVIS blur widths), or if the
 injection fails: isolated field stars in the full drizzled science frame, postage stamps,
 an oversampled effective PSF (ePSF) with photutils (DAOStarFinder -> extract_stars ->
 EPSFBuilder), point-sampled to the image scale (its samples are already pixel-integrated),
@@ -35,7 +39,9 @@ diverged ePSF or wings failing the pedestal/scatter gate, or with --method model
 a model PSF at the deflector position via scripts/psf_models.py (ACS: focus-diverse ePSF,
 else STDPSF; WFPC2 F606W: the MAST PSF-database ePSF, else STDPSF; WFC3/IR and the
 gallery UVIS bands: STDPSF) and auto-chain make_psf_inject.py so the canonical kernel is
-drizzle-broadened. SL2S F475X/F600LP have no model grid; make_psf_median.py covers them.
+drizzle-broadened. WFC3/UVIS F475X/F600LP stay empirical by decision: their only model
+grid is the nearest-pivot proxy (F467M/F621M), which is fallback-grade -- never shipped
+as a band kernel; make_psf_median.py covers the star-poor ones.
 
 Outputs (data/psf/<sample>/<band_mode>/<category>/<lens>/<filt>/):
   * psf_kernel.fits  -- image-scale, odd, unit-sum: a drop-in al.Kernel2D at the band
@@ -951,6 +957,18 @@ def lens_products_rootnames(sample, lens, filt_key):
     return list(val) if val else []
 
 
+def _record_update(a, psf_json, sample, lens, filt, record):
+    """info_json.update, or under --output a lens_psf_record_<lens>.json in the scratch dir
+    (a scratch run must not touch the real provenance)."""
+    if a.output:
+        os.makedirs(a.output, exist_ok=True)
+        dest = os.path.join(a.output, f'lens_psf_record_{lens}.json')
+        with open(dest, 'w') as f:
+            json.dump(record, f, indent=1)
+    else:
+        info_json.update(psf_json, sample, lens, filt, record)
+
+
 # ── Main ────────────────────────────────────────────────────────────────────────
 HYBRID_TAPER = 2.0   # px: the model->ePSF switch is a linear ramp over wing_radius +- this
 
@@ -1150,7 +1168,12 @@ def main():
     p.add_argument('--kernel-size', dest='kernel_size', type=int, default=None,
                    help='odd side (pixels) of the delivered image-scale kernel')
     p.add_argument('--output', default=None,
-                   help='output dir, default data/psf/<sample>/<band_mode>/<category>/<lens>/<filt>')
+                   help='scratch dir: write every product here (the trimmed psf.fits and the '
+                        'lens_psf record too, as lens_psf_record_<lens>.json) and leave the '
+                        'stamp tree and info/provenance/lens_psf.json alone. Also suppresses '
+                        'the injection chain, so a scratch model run never promotes into the '
+                        'real tree. Default: the normal products in '
+                        'data/psf/<sample>/<band_mode>/<category>/<lens>/<filt>')
     a = p.parse_args()
 
     drizzled_dir = os.path.join(ws_path, 'data', 'drizzled', stamp_paths.lens_rel(a.sample, a.lens), a.filt)
@@ -1160,7 +1183,7 @@ def main():
     # No-data outcome: matches the drizzle/stamp scripts -- record null, exit 0.
     if not os.path.isdir(drizzled_dir) or not _has_products(drizzled_dir):
         print(f'=== NO DATA: {a.lens} {a.filt} (no drizzled products in {drizzled_dir})')
-        info_json.update(psf_json, a.sample, a.lens, a.filt, None)
+        _record_update(a, psf_json, a.sample, a.lens, a.filt, None)
         sys.exit(0)
 
     os.makedirs(output_dir, exist_ok=True)
@@ -1381,7 +1404,7 @@ def main():
     # ── Write the trimmed modelling kernel (psf.fits) into the band's stamp dir ─────
     # stamp_paths.psf_stamp_dir pins it to the default-size tree (the kernel is not
     # size-keyed), beside the sci/noise/mask a fit consumes.
-    stamps_dir = stamp_paths.psf_stamp_dir(ws_path, a.sample, a.lens, a.filt)
+    stamps_dir = a.output or stamp_paths.psf_stamp_dir(ws_path, a.sample, a.lens, a.filt)
     os.makedirs(stamps_dir, exist_ok=True)
     thdr = khdr.copy()
     thdr['PSFKIND'] = ('trimmed', 'amplitude-trimmed modelling kernel')
@@ -1405,7 +1428,7 @@ def main():
             ehdr['PSFEFRAC'] = (round(err_frac, 8), 'integrated PSF error fraction')
             write_fits(arr, ehdr, dest)
 
-    info_json.update(psf_json, a.sample, a.lens, a.filt, {
+    rec = {
         'method': method_used,
         'n_stars': n_stars,
         'n_crowded_rejected': qa['n_crowded_rejected'],
@@ -1422,7 +1445,8 @@ def main():
         'err_method': err_method,
         'err_source': err_source,
         'n_boot_valid': n_boot_valid,
-    })
+    }
+    _record_update(a, psf_json, a.sample, a.lens, a.filt, rec)
     print('  done')
 
     # Model tier lacks drizzle broadening (see make_psf_inject.py docstring) -- auto-chain
@@ -1434,26 +1458,34 @@ def main():
     # leaving the sharp, un-broadened analytic model canonical -- and only if that fallback
     # itself fails does the analytic model stay canonical.
     if method_used.startswith('model'):
-        try:
-            import make_psf_inject
-            print(f'  model-tier build ({method_used}) -> running drizzle-broadened '
-                  f'injection + promoting to canonical ...')
-            make_psf_inject.run_injection(a.lens, a.filt, a.sample,
-                                          drizzle_pass=drizzle_pass,
-                                          trim_threshold=a.trim_threshold, promote=True)
-        except Exception as exc:
-            print(f'  WARNING: injection failed ({exc}); trying the cheap analytic '
-                  f'drizzle-broadening fallback instead ...')
+        if a.output:
+            # the chain promotes into the real stamp tree and writes lens_psf.json --
+            # a scratch run must do neither (the fallback's promotion moves files in
+            # output_dir, which IS the scratch dir, but writes its record here too)
+            print('  --output scratch run: the injection chain is suppressed (no promotion)')
+        else:
             try:
-                record = make_psf_inject.analytic_broadened_fallback(
-                    output_dir, stamps_dir, sci_hdr, method_used, drizzle_pass,
-                    trim_threshold=a.trim_threshold)
-                info_json.update(psf_json, a.sample, a.lens, a.filt, dict(record))
-                print(f'  promoted: broadened_{method_used} is now the canonical PSF '
-                      f'(analytic model kept as *_analytic)')
-            except Exception as exc2:
-                print(f'  WARNING: analytic broadening fallback also failed ({exc2}); '
-                      f'canonical PSF stays the un-broadened analytic model ({method_used})')
+                import make_psf_inject
+                print(f'  model-tier build ({method_used}) -> running drizzle-broadened '
+                      f'injection + promoting to canonical ...')
+                make_psf_inject.run_injection(a.lens, a.filt, a.sample,
+                                              drizzle_pass=drizzle_pass,
+                                              trim_threshold=a.trim_threshold, promote=True)
+            except Exception as exc:
+                print(f'  WARNING: injection failed ({exc}); trying the cheap analytic '
+                      f'drizzle-broadening fallback instead ...')
+                try:
+                    record2 = make_psf_inject.analytic_broadened_fallback(
+                        output_dir, stamps_dir, sci_hdr, method_used, drizzle_pass,
+                        trim_threshold=a.trim_threshold)
+                    rec = dict(rec, **dict(record2))
+                    _record_update(a, psf_json, a.sample, a.lens, a.filt, rec)
+                    print(f'  promoted: broadened_{method_used} is now the canonical PSF '
+                          f'(analytic model kept as *_analytic)')
+                except Exception as exc2:
+                    print(f'  WARNING: analytic broadening fallback also failed ({exc2}); '
+                          f'canonical PSF stays the un-broadened analytic model ({method_used})')
+            rec = info_json.load(psf_json)[a.sample][a.lens][a.filt]
 
     # ── The empirical check on a model-tier product ──────────────────────────────────
     # The field-star ePSF (where there were enough stars) beside the canonical kernel now on
@@ -1471,8 +1503,8 @@ def main():
         vhdr['PSFPXSCL'] = (round(scale, 5), 'kernel pixel scale (arcsec)')
         vhdr['PSFPED'] = (round(emp['pedestal_frac'], 6), 'sky residual removed (fraction of peak)')
         write_fits(emp['kernel'], vhdr, os.path.join(output_dir, 'psf_kernel_empirical.fits'))
-        info_json.update(psf_json, a.sample, a.lens, a.filt,
-                         dict(info_json.load(psf_json)[a.sample][a.lens][a.filt], empirical_check=check))
+        rec = dict(rec, empirical_check=check)
+        _record_update(a, psf_json, a.sample, a.lens, a.filt, rec)
         print(f'  check: empirical ({n_stars} stars) FWHM {check["fwhm_pix"]} px vs model '
               f'{check["fwhm_pix_model"]} px, peak ratio {check["peak_ratio"]:.3f}, core L1 {check["l1_core"]:.3f}')
     elif method_used.startswith('model'):
@@ -1491,7 +1523,10 @@ def main():
         if os.path.exists(os.path.join(output_dir, stale)):
             os.remove(os.path.join(output_dir, stale))
     if method_used.startswith('model') and emp is not None and not emp['poor'] and wing_r:
-        rec = info_json.load(psf_json)[a.sample][a.lens][a.filt]
+        if not a.output:
+            # the chain's promotion (or the fallback) has written its own record; re-read
+            # it so the hybrid extends THAT, not the pre-chain record
+            rec = info_json.load(psf_json)[a.sample][a.lens][a.filt]
         model_method = rec['method']
         canon_path = os.path.join(output_dir, 'psf_kernel.fits')
         with fits.open(canon_path) as hdul:
@@ -1516,7 +1551,7 @@ def main():
             for key in ('wing_radius_px', 'wing_frac', 'wing_n_stars', 'wing_err_frac',
                         'model_method'):
                 rec.pop(key, None)
-            info_json.update(psf_json, a.sample, a.lens, a.filt, rec)
+            _record_update(a, psf_json, a.sample, a.lens, a.filt, rec)
         else:
             shutil.copy(canon_path, os.path.join(output_dir, 'psf_kernel_model.fits'))
             trimmed_h, trim_h = trim_kernel_to_amplitude(hyb, a.trim_threshold)
@@ -1565,7 +1600,7 @@ def main():
                        fwhm_pix=round(fwhm_h, 4) if fwhm_h else None, kernel_size=int(hyb.shape[0]),
                        trimmed_kernel_size=int(trim_h), wing_radius_px=float(wing_r), wing_frac=round(f_wing, 6),
                        wing_n_stars=n_stars, wing_err_frac=round(emp_err_frac, 8) if emp_err_frac else None)
-            info_json.update(psf_json, a.sample, a.lens, a.filt, rec)
+            _record_update(a, psf_json, a.sample, a.lens, a.filt, rec)
             print(f'  HYBRID shipped: {model_method} core inside {wing_r:g} px, ePSF wing beyond '
                   f'({f_wing:.3f} of the flux; {n_stars} stars); FWHM {fwhm_h:.2f} px, trimmed {trim_h} px')
 

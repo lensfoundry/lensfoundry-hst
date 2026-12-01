@@ -2316,8 +2316,13 @@ stars ever arrive.
 Used for WFPC2/WFC3, and for ACS only when the focus-diverse retrieval fails.
 - **Neither our WFPC2 F606W nor our ACS F555W has an exact STDPSF grid** — the library skips
   them. `_resolve_filter` substitutes the nearest published band by pivot wavelength (WFPC2
-  F606W→**F555W**, ACS F555W→**F606W**) with a printed NOTE. WFC3/IR F160W and ACS F814W are
+  F606W→**F555W**, ACS F555W→**F606W**, and since 2026-11-25 UVIS F475X→**F467M** and
+  F600LP→**F621M**) with a printed NOTE. WFC3/IR F160W and ACS F814W are
   exact. (The ACS F555W substitution only bites if the focus-diverse path above also fails.)
+  **A substitution is fallback-grade, never a shipped band kernel** (the F555W-for-F606W
+  lesson above): the UVIS proxies' verified role is calibration measurement (the UVIS blur
+  widths above were derived through the F467M proxy), and the F475X/F600LP bands keep their
+  empirical kernels as canonical — no shipped kernel is a substituted filter.
 - **WFPC2 grids are per-chip** (3×3 fiducials × 4 chips) — select WF3 with `detector_id=3`;
   ACS/WFC has two chips (`detector_id=1`); WFC3/IR is single-detector.
 - The STDPSF is defined on the **detector native scale**, so it is resampled to the drizzled
@@ -2477,6 +2482,14 @@ dither-corrected box (n=4) lands at 4.43px. Distinguished from a real injected b
 `PSFINJ=False`/`PSFBROAD=True` and method `broadened_<...>` — never silently mistaken for
 the rigorous re-drizzled kernel; if the fallback also fails, the analytic model stays
 canonical as before.
+
+**`make_psf.py --output` is a full scratch redirect (2026-12-01).** The trimmed psf.fits,
+the err maps AND the record (as `lens_psf_record_<lens>.json`) all land in the scratch dir,
+and the injection chain is suppressed, so a scratch model-tier run can no longer promote
+into the real tree or rewrite `lens_psf.json`. Until this fix an `--output` comparison run
+on a model-tier band did exactly that — observed live on dinos J0849-0412 f475X, where a
+scratch run promoted the band to `inject_stdpsf` mid-comparison (recovered byte-identical
+from the release zips). The same fix is in the lensfoundry core's make_psf.
 
 ### Pedestal subtraction (`subtract_pedestal`) — the empirical kernel only, the measured sky residual
 
@@ -2717,7 +2730,8 @@ lens core's S/N) with each candidate kernel. Results and verdicts, per finding:
    stars), 1.03–1.06 (UVIS, through the F467M proxy), 1.067 (F160W STDPSF)**. ACS needs
    nothing; **F160W's STDPSF is 6–7% narrower than its stars** (the "model-vs-truth" the
    calibrated error maps already carry) and a blur calibration like JWST's would close it —
-   NOT done; UVIS F475X/F600LP have no model of their own.
+   NOT done; UVIS F475X/F600LP have no model of their own (the nearest-pivot proxies
+  F467M/F621M exist since 2026-11-25 but are fallback-grade — the bands stay empirical).
 4. **A star-built kernel is not the PSF a faint, extended source sees — AGREES, and it is the
    reason the model is now canonical.** Bright stars' cores carry ERR weights **100–1000×
    below the sky's** (WHT core/annulus 0.001–0.02 at the stars against 0.05 at an ACS lens
