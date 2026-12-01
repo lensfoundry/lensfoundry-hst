@@ -83,12 +83,12 @@ Each lens and filter has one folder, `data/stamps/<sample>/<band_mode>/<category
 
 The `12` in the names is the stamp size: 12 arcseconds on a side (`swells` bands are
 `stamp20_*` instead, and `multi_galaxy` bands `stamp30_*`). A stamp cut at a non-standard size
-(`make_stamps.py --size 16`) is written beside these as `stamp16_*` and is not kept in git.
+(`lensfoundry.make_stamps --size 16`) is written beside these as `stamp16_*` and is not kept in git.
 The PSF has no size in its name because it does not depend on the stamp size.
 A few lenses carry extra files beside these (for example `psf_injected.fits`, an
 alternative PSF kept for comparison); the files in the table are the ones to use.
 Each lens folder also holds `primary_band.json` (which band is the best to model first, and
-whether that was measured from the arc S/N or chosen by eye — see `choose_primary_band.py`)
+whether that was measured from the arc S/N or chosen by eye — see `lensfoundry.choose_primary_band`)
 and `stamp<S>_bands.png`, a side-by-side figure of every band on one shared stretch.
 
 **Orientation.** North is towards increasing row number and West towards increasing column
@@ -220,7 +220,7 @@ uv run python scripts/regenerate_files.py --sample slacs                # downlo
 
 ```bash
 uv run python scripts/drizzle_acs_wfc.py --sample slacs --lens J0029-0055 --filt f814W
-uv run python scripts/make_stamps.py    --sample slacs --lens J0029-0055 --filt f814W
+uv run python -m lensfoundry.make_stamps    --sample slacs --lens J0029-0055 --filt f814W
 ```
 
 There is one combining script per camera (`drizzle_acs_wfc.py`, `drizzle_wfpc2_wf3.py`,

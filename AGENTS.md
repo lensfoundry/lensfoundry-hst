@@ -120,7 +120,7 @@ conda env was dropped).
 
 On macOS, AstroDrizzle's large buffered FITS writes hit a kernel lost-wakeup
 (`tofile → write() → cluster_write → copyin → lck_rw_sleep`) that wedges the process into
-an unkillable U-state (only a reboot clears it). `scripts/mmap_fits_write.py` monkeypatches
+an unkillable U-state (only a reboot clears it). `lensfoundry.mmap_fits_write` monkeypatches
 `astropy.io.fits.file._array_to_file` to write via `mmap`+`memcpy` (the `vm_fault` path),
 dodging the hang; it is a no-op off macOS and byte-identical to stock astropy. Every
 drizzle script imports it and calls `install()` before AstroDrizzle. `DRIZZLE_MMAP_DEBUG=1`
@@ -146,8 +146,8 @@ HST image reduction for gravitational-lens samples (SLACS, BELLS). Per lens+filt
 
 `--sample` defaults to **`slacs`** everywhere; it sets the `<sample>` level of every
 `data/` path, so a wrong value silently writes a correct product into the wrong tree.
-**Exception (2026-11-25): the interactive GUI tools (`make_masks.py`, `make_arc_masks.py`,
-`make_positions.py`, `choose_best_band.py`) resolve the sample from `--lens` when `--sample`
+**Exception (2026-11-25): the interactive GUI tools (`lensfoundry.make_masks`, `lensfoundry.make_arc_masks`,
+`lensfoundry.make_positions`, `lensfoundry.choose_best_band`) resolve the sample from `--lens` when `--sample`
 is not given** — each lens sits in exactly one sample, so `mast_target_names.resolve_sample`
 looks it up in the roster (an unknown lens is an error, never a silent `slacs` fallthrough);
 an explicit `--sample` always wins.
@@ -212,7 +212,7 @@ resume. Documented for operators in `README.md`.
 ### `run_wfpc2_wf3.sh` — the single WFPC2 driver (three traps it exists to avoid)
 
 It runs the full three-stage order (`drizzle_wfpc2_wf3.py` → `align_wfpc2_to_acs.py` →
-`make_stamps.py`) for every lens, reads per-lens alignment from
+`lensfoundry.make_stamps`) for every lens, reads per-lens alignment from
 `info/overrides/wfpc2_alignment.json`, expands the split-visit lenses into per-visit products,
 and retries failures once. It carries **no exclusion list** — the drizzle script measures
 each lens's dither coverage and skips any that can't reach 0.05″/px, reported as
@@ -303,7 +303,7 @@ data/
   reference_files/                        ← CRDS reference files (auto-downloaded once)
 
 diagnostics/                            ← QC + investigation figures, GITIGNORED IN FULL
-  arc_detection/<sample>/               ← the only subfolder a script writes (detect_arcs.py)
+  arc_detection/<sample>/               ← the only subfolder a script writes (lensfoundry.detect_arcs)
   masks/                                ← is the contaminant-mask boundary right?
   feature_vetting/                      ← is this feature lensed?
   cr_defects/                           ← instrumental: CRs, LACosmic scans, dead columns
@@ -317,7 +317,7 @@ convention `<lens>_<filt>_<topic>.png` is unchanged, and `diagnostics/README.md`
 split for anyone browsing the folder directly.
 
 **What goes in which `diagnostics/` subfolder.** `arc_detection/` is the only one a script
-owns — `detect_arcs.py` writes it (`--out-dir` defaults to `arc_detection/<sample>/`), so leave
+owns — `lensfoundry.detect_arcs` writes it (`--out-dir` defaults to `arc_detection/<sample>/`), so leave
 its layout alone. The other four are for hand analysis and split **by the question asked**, not
 by lens: `masks/` = *is the contaminant-mask boundary in the right place* (mask checks,
 proposals, pull-backs); `feature_vetting/` = *is this feature lensed* (colour against the
@@ -417,7 +417,7 @@ drizzled as separate per-visit datasets (`--pa <PA_V3>` or `--visit <rootname pr
 `f606W`**, any shorter visit `_visit2` (`_visit3`, ... if a lens ever has more). Outcome:
 **J0822+2652** = `f606W` (4×1100s) + `f606W_visit2` (2×1100s); **J0728+3835** = `f606W`
 only (its other, 2-frame visit has 1 x-dither-phase, can't reach 0.05″, dropped — never gets
-a product or suffix at all). `align_wfpc2_to_acs.py --f606-dir` and `make_stamps.py --filt
+a product or suffix at all). `align_wfpc2_to_acs.py --f606-dir` and `lensfoundry.make_stamps --filt
 f606W_visit2` handle the suffixed dir; the primary needs no flag, same as any other filter.
 
 **The combine criterion is the MEASURED visit-to-visit WCS offset, not the roll (2026-10-29).**
@@ -478,12 +478,12 @@ F160W as an *independent* check where present. Verified J0252+0039: 0.66″ → 
 uv run python scripts/align_wfpc2_to_acs.py --lens J0252+0039   # or --all
 ```
 
-**Run order: ACS + WFPC2 drizzles → `align_wfpc2_to_acs.py` → `make_stamps.py`.**
+**Run order: ACS + WFPC2 drizzles → `align_wfpc2_to_acs.py` → `lensfoundry.make_stamps`.**
 
 **`--target`/`--ref`: the mis-fit band is not always F606W.** A GAIA-grade solution is a
 property of the *delivered WCS*, not the instrument, and can fail on ACS/WFC3-IR too.
 J1016+3859 (non-Gold SLACS) came down with a bare `-GSC240` fit on its ACS F814W (the
-`force_copy` COPY visit), 0.60″ off its own F160W; since `make_stamps.py` centres every band
+`force_copy` COPY visit), 0.60″ off its own F160W; since `lensfoundry.make_stamps` centres every band
 on `--center-band f814W`, that dragged all three stamps ~0.6–0.9″ off the deflector (the
 reference-band trap). So `align_lens` takes `--target` (band whose CRVAL moves, default F606W)
 and `--ref` (the frame, default F814W); products record `ASTROREF` alongside `GSC240FX`. Fixed
@@ -539,7 +539,7 @@ resampling — see *Drizzle correlated noise*.
    (overstates true noise 2.11× at sky). Do **not** build IVM from it. The model used is
    `var_DN = SCI/gain + floor²` (Poisson slope from header `ATODGAIN=7.0`; additive floor
    measured per frame from its own blank sky via `measure_noise_floor()`). `K=1` is correct
-   for WFPC2. Products carry `IVMMODEL='SCI/gain+floor^2'`; `make_stamps.py` warns when the
+   for WFPC2. Products carry `IVMMODEL='SCI/gain+floor^2'`; `lensfoundry.make_stamps` warns when the
    keyword is absent (three indistinguishable generations of WFPC2 weight map exist). A
    pre-fix product **cannot be rescued by a scale factor** — it needs a re-drizzle.
 
@@ -673,12 +673,12 @@ pixfrac 1; 0.652 / 0.074 / 0.982 at pixfrac 0.6). So **for drizzle alone the rig
 R = 1/r (r = 1 − p/3s per axis, C(0) = r² in 2D) is exactly 1/√C(0): the factor by which
 √N × the *measured per-pixel rms* of a drizzled image understates an N-pixel aperture's
 noise — the correction for anyone who estimates σ from the image itself (Bolton's SLACS
-reductions do), **not** a correction to the ERR map. `make_stamps.py` stamps it as `CASR`;
+reductions do), **not** a correction to the ERR map. `lensfoundry.make_stamps` stamps it as `CASR`;
 it predicts the measured 1/√C(0) to ~5% (WFPC2 2.39 vs 2.36; ACS 1.50 vs 1.49 once the ERR
 deficit below is divided out).
 
 **What the stamps' noise maps do get wrong — and what the factor corrects.** Measured over
-all 157 stamps (`scripts/measure_corr_factor.py`, raw results and plots in
+all 157 stamps (`lensfoundry.measure_corr_factor`, raw results and plots in
 `diagnostics/corr_factor/`, gitignored, ~10 min to regenerate), ΣC over the drop window comes
 out *above* 1, and the excess is in the input frames, not the drizzle:
 - **The ACS and WFC3/UVIS `ERR` arrays understate the per-pixel noise by ~9–16% in rms**
@@ -698,7 +698,7 @@ out *above* 1, and the excess is in the input frames, not the drizzle:
 The accounting closes: ACS J0008 = 1.24 (white) × 1.00 (drizzle) + 8 lags × ~0.015
 (structure) ≈ 1.36 = the measured ΣC of 1.355.
 
-**The factors: `info/overrides/noise_corr_factors.json`, applied by default by `make_stamps.py`**
+**The factors: `info/overrides/noise_corr_factors.json`, applied by default by `lensfoundry.make_stamps`**
 (precedence 1.0 < JSON per instrument/filter < its `_lens_overrides` < explicit
 `--corr-factor`; keyed by instrument/detector then filter, because F606W and F814W each occur
 on two instruments; `NOISECRS` = `json`/`lens`/`cli`/`none` says which applied). **Every
@@ -722,7 +722,7 @@ per-lens overrides** — the factor tracks observing conditions (epoch, sky leve
 GALLERY UVIS and SLACS F555W keep their 2026-09-26 values; their mosaics were not rebuilt
 in the 2026-10-06 campaign.
 
-**Statistic: the patch-median ACF** (`measure_corr_factor.py`, `acf_patch`) — the same
+**Statistic: the patch-median ACF** (`lensfoundry.measure_corr_factor`, `acf_patch`) — the same
 kernel-window ACF computed on every 10″ sub-patch of the ±30″ region and medianed. The old
 region-wide ACF picks up localised structure (bright extended structure in part of a field,
 or a spiral deflector, read 12.5 and 2.29 where the patch statistic reads 1.03 and 1.04);
@@ -786,11 +786,11 @@ Consequences:
 - **The old numbers are superseded**: ~1.24 ACS / ~1.17 F160W (1.44″ block sums on one lens,
   floor-dominated), ~1.6 UVIS (the pixfrac scan's ratio against the empirical rms), ~1.1
   F606W (no recorded measurement), and "empirical rms 1.47× the ERR map" (wrong direction).
-- The noise-map change **moves S/N-based thresholds** (`detect_arcs.py` reads the noise map).
+- The noise-map change **moves S/N-based thresholds** (`lensfoundry.detect_arcs` reads the noise map).
   Arc masks and positions made before 2026-09-26 were drawn on uncorrected S/N and were not
   redone; they are hand-checked products, and a ≤26% S/N change doesn't move them materially.
 - **Re-measure after any re-drizzle that changes pixfrac, scale, or dither handling**
-  (`uv run python scripts/measure_corr_factor.py`, ~10 min; it prints the per-band medians;
+  (`uv run python -m lensfoundry.measure_corr_factor`, ~10 min; it prints the per-band medians;
   copy them into the JSON by hand). A pixfrac change alone will not move them (see *Output
   pixel scales*), but the check is cheap.
 
@@ -811,7 +811,7 @@ input frame and clears the DQ bits before drizzling, so the weight map comes out
   `drizzle_wfpc2_wf3.py --bcfill` fills WF3 bits **2|256** in SCI, interior-only, before
   `build_ivm_files`. Both stamp `BCFILL=True`. **Not for WFC3/IR** — no bad columns there.
 - Products go to `data/drizzled_bcfill/` (work dir `data/drizzle_files_bcfill/`, both
-  gitignored); `make_stamps.py --bcfill` cuts into the same `data/stamps/` band dir under a
+  gitignored); `lensfoundry.make_stamps --bcfill` cuts into the same `data/stamps/` band dir under a
   **tagged name** (`stamp12_bcfill_{sci,noise}.fits`). A second reduction in a dir that
   already holds one is refused unless `--force` (which removes the other's sci/noise/png).
 - `run_acs_all.sh` / `run_wfpc2_wf3.sh` take `--bcfill` as a second arg (after the sample);
@@ -829,7 +829,7 @@ per-pixel √(WHT_filled/WHT_baseline) — which reproduces the standard stripe 
 **Traps learned doing the 2026-09-22 revert** (105 bands re-cut standard):
 - **Peak-finding recentres differently on a filled vs unfilled mosaic** (a pixel or two; on
   J1403+0006 and J1538+5817 f606W it jumped to the neighbour). To re-cut a band onto an
-  existing stamp's grid use **`make_stamps.py --center-from <stamp>`**, which cuts on that
+  existing stamp's grid use **`lensfoundry.make_stamps --center-from <stamp>`**, which cuts on that
   stamp's central sky position and skips peak-finding.
 - **`data/drizzled/` is gitignored and can silently be older than a variant tree.** 17 WFPC2
   F606W mosaics were July products on a different frame from the 2026-08-13 bcfill campaign.
@@ -852,7 +852,7 @@ J1213+6708 and J1250+0523 f814W, whose tracks cross the ring: both CRs are clean
 from the science image, and absent in the other band; dropping the exposure instead costs
 ~12% of the S/N over the whole stamp).
 
-`--crfill` (`drizzle_acs_wfc.py`, `make_stamps.py`) exists to measure that trade:
+`--crfill` (`drizzle_acs_wfc.py`, `lensfoundry.make_stamps`) exists to measure that trade:
 - Requires `--cr --cr-method lacosmic` (hard error otherwise). Fills along whichever axis a
   pixel's own gap is shorter (a CR is an arbitrary blob, not a column); pixels with no
   anchors stay flagged. Stamps carry `CRFILL=True` and a tagged name.
@@ -861,24 +861,25 @@ from the science image, and absent in the other band; dropping the exposure inst
   <20 px), `--crfill-n-tracks N` (the N largest, ranked globally). Frame-wide filling lies
   about ~1.4% of all pixels. The run prints every track kept — check it against the noise map.
 - `--exclude-frames ROOTNAME[,...]` builds the frame-drop alternative (`_drop` variant tree,
-  `DROPFRMS` card, `make_stamps.py --drop`).
+  `DROPFRMS` card, `lensfoundry.make_stamps --drop`).
 - `info/overrides/lens_crfill.json` records the two branch-only streak-repaired stamps (J1213+6708,
   J1250+0523 f814W; `on_main: false`).
 
 **Two traps from that work, both general:**
-- **`make_stamps.py` writes `info/provenance/lens_stamp_qc.json` even with `--output` pointing
-  elsewhere**, so a scratch cut overwrites the tracked stamp's provenance. Fix the JSON by
-  hand afterwards (or make the script skip the update when `--output` is set).
+- **The `--output`/`lens_stamp_qc.json` trap is closed in the core**: a
+  `lensfoundry.make_stamps --output <scratch>` run does not touch
+  `info/provenance/lens_stamp_qc.json` (the pre-split script updated it even on a
+  scratch cut, so a scratch run overwrote the tracked stamp's provenance).
 - **A re-drizzle of J1213+6708 f814W lands 180 mas (3.6 px) from the archived product** — it
   is the one `--align tweakreg` lens, so TweakReg re-solves. Never compare a fresh product
   against its archived stamp; build a fresh no-op reference (`--crfill --crfill-radius 0.001`
   fills 0 px) and difference against that. Also check a "control re-run" actually drizzled:
   the script prints *"already exist, skipping"* and exits 0.
 
-## Stamps (`scripts/make_stamps.py`)
+## Stamps (`lensfoundry.make_stamps`)
 
 ```bash
-uv run python scripts/make_stamps.py --lens J0029-0055 --filt f606W
+uv run python -m lensfoundry.make_stamps --lens J0029-0055 --filt f606W
 ```
 
 Cuts a square stamp (default 12″) from `data/drizzled/` into `data/stamps/`: a sci FITS, a
@@ -894,7 +895,7 @@ noise FITS (from the weight map), and a 3-panel PNG.
   `--size` defaults to it, so a lens given larger stamps needs no flag anywhere.
   The size also keys the QC mosaics (`data/mosaics/` for the modelling size,
   `data/mosaics_<S>arcsec/` otherwise) and the stamp-QC record
-  (`info/provenance/lens_stamp_qc[_<S>arcsec].json`). `make_stamps.py`, `make_mosaics.py` and
+  (`info/provenance/lens_stamp_qc[_<S>arcsec].json`). `lensfoundry.make_stamps`, `make_mosaics.py` and
   the GUI tools take `--size`, `run_stamps_all.sh [SAMPLE] [SIZE]` passes it through, and every
   stamp carries `CUTSIZE` in its header. Before 2026-10-26 a non-default size went to a
   parallel `data/cutouts_<S>arcsec/` tree; its 20″ FITS were purged on 2026-10-04 and only
@@ -953,16 +954,19 @@ noise FITS (from the weight map), and a 3-panel PNG.
     `info/provenance/lens_masks.json`, `info/provenance/lens_arc_masks.json` and
     `info/provenance/lens_dataset_subplots.json` carry the same `bcfill` key, for the same reason.
 
-## The 2026-11-28 GUI merge with the JWST repo
+## The 2026-11-28 GUI merge with the JWST repo — superseded by the core split
 
-The GUI stack and its support modules are now BYTE-IDENTICAL files in both repos
-(`cmp`-verified): `make_masks.py`, `make_arc_masks.py`, `make_positions.py`,
-`choose_best_band.py`, `choose_primary_band.py`, `make_band_overview.py`, `display_look.py`,
-`isophote_model.py`, `info_json.py`, `positions_io.py`. The repo profile is the single import
-seam (a try/except: `import lens_samples as mast_target_names` in the JWST repo, else
-`import mast_target_names` here); the filter tables are carried jointly; the stamp layout and
-variants stay each repo's own `stamp_paths.py`. **Edit one and copy to the other — never let
-them drift.** The per-file verdicts behind the merge:
+The GUI stack and its support modules were merged byte-identical into both repos on
+2026-11-28 (`cmp`-verified): make_masks, make_arc_masks, make_positions,
+choose_best_band, choose_primary_band, make_band_overview, display_look,
+isophote_model, info_json, positions_io. **On 2026-12-01 they left both repos'
+`scripts/` for the `lensfoundry` core package** (the same files, seam lines only;
+imported as `lensfoundry.make_masks` etc.): the "edit one and copy to the other — never
+let them drift" rule is dead, **edit the core only**. The repo profile is the single
+import seam (core modules write `from lensfoundry import profile as mast_target_names`;
+`profile.use()` / `LENSFOUNDRY_PROFILE` / cwd autodetect pick the satellite up); the
+filter tables are carried jointly; the stamp layout and variants stay each repo's own
+`stamp_paths.py`. The per-file verdicts behind the merge:
 the 2026-11-27 divergence inventory (internal working notes, not published).
 
 What changed HERE on 2026-11-28:
@@ -996,14 +1000,14 @@ What changed HERE on 2026-11-28:
 - The band overview gained the JWST extras: extra-galaxy centres marked (cyan x), the
   measured-centre offset line in the header, and the θ_E circle centred on the deflector.
 
-## Masks (`scripts/make_masks.py`)
+## Masks (`lensfoundry.make_masks`)
 
 ```bash
-uv run python scripts/make_masks.py --sample slacs                   # best band per lens
-uv run python scripts/make_masks.py --lens J0008-0004 --filt f606W     # force the draw band
-uv run python scripts/make_masks.py --lens J0008-0004 --filt f160W --force  # redo one band
-uv run python scripts/make_masks.py --sample slacs --filt f555W      # review f814W's mask
-uv run python scripts/make_masks.py --lens J0008-0004 --propose-from none  # blank canvas
+uv run python -m lensfoundry.make_masks --sample slacs                   # best band per lens
+uv run python -m lensfoundry.make_masks --lens J0008-0004 --filt f606W     # force the draw band
+uv run python -m lensfoundry.make_masks --lens J0008-0004 --filt f160W --force  # redo one band
+uv run python -m lensfoundry.make_masks --sample slacs --filt f555W      # review f814W's mask
+uv run python -m lensfoundry.make_masks --lens J0008-0004 --propose-from none  # blank canvas
 ```
 
 Interactive, manual tool — not part of the automated per-lens pipeline above. For each lens
@@ -1015,9 +1019,9 @@ lens, filt) in `info/provenance/lens_masks.json`. A lens that already has a mask
 to redraw), so a long GUI session across a sample is resumable.
 
 **GITIGNORED BANDS ARE SKIPPED BY EVERY SWEEP (`--include-ignored` opts back in).**
-`make_masks.discover_targets` — the single discovery used by `make_masks.py`,
-`make_arc_masks.py`, `make_positions.py` and `detect_arcs.py`, with a matching guard in
-`make_dataset_subplots.py`, `make_mosaics.py` and `make_psf_mosaics.py` — drops any stamp
+`make_masks.discover_targets` — the single discovery used by `lensfoundry.make_masks`,
+`lensfoundry.make_arc_masks`, `lensfoundry.make_positions` and `lensfoundry.detect_arcs`, with a matching guard in
+`lensfoundry.make_dataset_subplots`, `make_mosaics.py` and `make_psf_mosaics.py` — drops any stamp
 directory that `.gitignore` excludes, and says so. **A gitignored band is by construction not
 a science product**, so hand-drawn work written there would be non-regenerable *and* invisible
 to every clone. No band is ignored today (the three SNAP F814W diagnostics that motivated the
@@ -1032,7 +1036,7 @@ stays pending and the next run re-offers it. An all-False mask would be a legiti
 nothing" mask, and that is exactly the ambiguity to avoid: an absent file means "not drawn
 yet", where an empty one would silently mark the lens finished. (Under `--force` on a lens
 that already has a mask, drawing nothing likewise writes nothing, so the existing mask
-survives untouched.) `make_arc_masks.py` refuses an empty draw for a different reason — there
+survives untouched.) `lensfoundry.make_arc_masks` refuses an empty draw for a different reason — there
 an empty arc region would mask out the whole stamp.
 
 **State: every science band has a contaminant mask** (see *Current state* at the top). Most
@@ -1300,7 +1304,7 @@ flattened lens light, and lensed light in isophote fits.
 - **Read the paper's per-lens notes before inferring image pairs from geometry**, and register
   the bands before measuring colours or centres (J1406+5226's "double" was a coincidence
   measured through a misregistered band).
-- **A `make_masks.py --force` redraw REPLACES the band's `lens_masks.json` record**, so a
+- **A `lensfoundry.make_masks --force` redraw REPLACES the band's `lens_masks.json` record**, so a
   hand-added `note`/`edited` key is lost. Re-add it after any redraw.
 - **An isophote model's outer edge fakes objects.** Beyond the outermost fitted isophote the
   model is zero, so the residual shows the raw envelope as a bright ellipse; features found there
@@ -1326,7 +1330,7 @@ positions GUI and overlay PNGs, the mask/arc-mask Scribbler GUIs, the `_dataset.
 (synthetic-pixel test through `aplt.subplot_imaging_dataset`), and the
 `stamp<S>_bands.png` band overviews — the overviews were the one exception (drawn North-up,
 `origin='lower'`) until Sam called the flip on 2026-11-25 after the mismatch with the
-positions overlays bit mid-review; `make_band_overview.py` now draws `origin='upper'` like
+positions overlays bit mid-review; `lensfoundry.make_band_overview` now draws `origin='upper'` like
 everything else, with the compass arrow pointing N-down. The `al.Clicker` click → stored
 (y, x) conversion (`row = cy − y/scale`) matches the GUI panels, and the stored positions are
 WCS-correct (verified: the re-marked J1403+0006 N knot landed on the independently measured
@@ -1438,7 +1442,7 @@ the very pixels being judged.
 - **Two brushes, from `al.Scribbler`'s two built-in scribble segments**: `'1'` WHITE
   **adds** to the mask, `'2'` BLACK **erases**, on either panel. `make_masks.scribbles_from`
   reads `get_scribble_masks()` for the provenance counts and `mask_from()` for the mask
-  written, `(proposal | painted) & ~erased` — both upstream. `make_arc_masks.py` inherits
+  written, `(proposal | painted) & ~erased` — both upstream. `lensfoundry.make_arc_masks` inherits
   the eraser (its arc region is `painted & ~erased`).
 - **The decision comes AFTER the GUI closes**: `[a]` apply proposal+edits (default), `[d]`
   keep only what you drew (rejecting the proposal outright), `[s]` skip and write nothing. A
@@ -1474,7 +1478,7 @@ either panel**; the two halves are read back and UNIONed onto the single-band ma
 same stroke lands at the same sky position from either side (verified: identical masks from
 a left-panel and a right-panel stroke). Each panel is stretched independently — their dynamic
 ranges differ by orders of magnitude, so a shared scale would flatten one. A reviewed
-proposal adds an outline to both panels. `make_arc_masks.py` has the same flag, also on by
+proposal adds an outline to both panels. `lensfoundry.make_arc_masks` has the same flag, also on by
 default.
 
 **All of this is `al.Scribbler`'s own since autolens 2026.10.7 (switched over 2026-10-08).**
@@ -1486,9 +1490,9 @@ are all upstream. `radial_median_subtract` / `mask_boundary` are imported from
 `make_masks.mask_boundary` for the Clicker). **The display stretch changed with it**: the GUI
 hands the raw S/N (or signal) array to the Scribbler, which maps each panel through its own
 arcsinh stretch about the panel's sky level (`display_util.arcsinh_stretch`), so `--stretch` /
-`--asinh-a` / `--vmin-percent` / `--vmax-percent` are gone from `make_masks.py` (in
-`make_arc_masks.py` they render only the QC PNG). `stretched_display` (percentile + astropy
-`AsinhStretch(a)`) stays for `make_positions.py`'s Clicker and the QC PNGs. The `display`
+`--asinh-a` / `--vmin-percent` / `--vmax-percent` are gone from `lensfoundry.make_masks` (in
+`lensfoundry.make_arc_masks` they render only the QC PNG). `stretched_display` (percentile + astropy
+`AsinhStretch(a)`) stays for `lensfoundry.make_positions`'s Clicker and the QC PNGs. The `display`
 field in `info/provenance/lens_masks.json` reads
 `S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch)`.
 
@@ -1505,11 +1509,11 @@ ones elsewhere; that key records what was displayed, not a different grid — th
 bcfill stamps share their geometry to <1e-3 px, so every mask is valid on `main`'s standard
 stamps.
 
-### Dataset QC subplots (`scripts/make_dataset_subplots.py`) — auto-rebuilt with every mask
+### Dataset QC subplots (`lensfoundry.make_dataset_subplots`) — auto-rebuilt with every mask
 
 ```bash
-uv run python scripts/make_dataset_subplots.py --sample slacs              # all lenses
-uv run python scripts/make_dataset_subplots.py --lens J1451-0239 --filt f814W --force
+uv run python -m lensfoundry.make_dataset_subplots --sample slacs              # all lenses
+uv run python -m lensfoundry.make_dataset_subplots --lens J1451-0239 --filt f814W --force
 ```
 
 Assembles the four FITS products a lens model actually consumes — sci, noise, PSF, mask — into
@@ -1528,41 +1532,41 @@ all four components are required, so an unmasked band is reported and skipped, n
 - Panels use the pipeline's own look (inferno + `PercentileInterval(99)` + `AsinhStretch(0.1)`)
   via an `Axes.imshow` patch, since autolens's vendored plotter only knows linear/log norms; the
   dedicated log10 panels stay log10.
-- **`make_masks.py` regenerates this PNG automatically for every band it writes a mask to**
+- **`lensfoundry.make_masks` regenerates this PNG automatically for every band it writes a mask to**
   (`--no-dataset-subplot` opts out), so the subplot always describes the mask on disk rather
   than a previous draw. The hook is deliberately best-effort — the hand-drawn mask is the
   non-regenerable product, so a plotting failure prints the retry command and is swallowed
-  rather than costing a mask that was just drawn. `make_arc_masks.py` does **not** trigger it:
+  rather than costing a mask that was just drawn. `lensfoundry.make_arc_masks` does **not** trigger it:
   its product is `stamp12_mask_arcs.fits`, which the subplot doesn't read.
 
-## The primary band (`choose_primary_band.py`, `choose_best_band.py`, `make_band_overview.py`)
+## The primary band (`lensfoundry.choose_primary_band`, `lensfoundry.choose_best_band`, `lensfoundry.make_band_overview`)
 
 ```bash
-uv run python scripts/choose_primary_band.py                    # measure every lens, render overviews
-uv run python scripts/choose_best_band.py --sample swells       # review by eye (GUI)
-uv run python scripts/make_band_overview.py --sample swells     # just the figures
+uv run python -m lensfoundry.choose_primary_band                    # measure every lens, render overviews
+uv run python -m lensfoundry.choose_best_band --sample swells       # review by eye (GUI)
+uv run python -m lensfoundry.make_band_overview --sample swells     # just the figures
 ```
 
 Ported from JWST_lenses_data_reduction (2026-11-10; the code there is the reference). A lens's
 **primary band** is the one the mask and arc-mask GUIs draw first (the other bands start from a
 reprojection of its mask), the one positions are clicked on, and the one to model first. The
-fixed `_BAND_PRIORITY` order in `make_masks.py` (f475X > f814W > f606W > ...) was chosen for
+fixed `_BAND_PRIORITY` order in `lensfoundry.make_masks` (f475X > f814W > f606W > ...) was chosen for
 SLACS/gallery and need not hold per lens elsewhere — swells disks are bright and extended in
 every band, and which band shows the arc best depends on the source colour and on how well the
 band's PSF resolves θ_E.
 
 - **Resolution (`mast_target_names.primary_band`)**: `best_band_visual` (in
   `lens_samples.json`, chosen by eye) > `best_band_arc_snr` (the measurement) > the fixed order.
-  `make_masks.pick_display_filt` consults it, so `make_masks.py`, `make_arc_masks.py`,
-  `make_positions.py` and `make_rgb.py` all open the same band.
-- **The measurement** (`choose_primary_band.py`): per band, the signed arc S/N in the ring
+  `make_masks.pick_display_filt` consults it, so `lensfoundry.make_masks`, `lensfoundry.make_arc_masks`,
+  `lensfoundry.make_positions` and `make_rgb.py` all open the same band.
+- **The measurement** (`lensfoundry.choose_primary_band`): per band, the signed arc S/N in the ring
   annulus |r − θ_E| < max(0.25θ_E, FWHM, 0.15″) after subtracting the azimuthal-median lens
   profile (log-log interpolated across the annulus), times min(1, θ_E/(5·FWHM)) — a clicked
   position's precision goes as FWHM/S/N while the ring is under-resolved. Abstains
   (`best_band_arc_snr = null`) when no band reaches S/N 15, and skips lenses with a null θ_E
   in the catalogue. It is a **guide, not a verdict** — biased redward on bright compact lenses
   (lens light leaks into the annulus) — which is why the by-eye choice wins.
-- **The by-eye choice** (`choose_best_band.py`): shows the band overview, accepts with Enter,
+- **The by-eye choice** (`lensfoundry.choose_best_band`): shows the band overview, accepts with Enter,
   skips with `n` (NOT `s` — matplotlib binds that to save-figure), quits with `q`;
   single-band lenses are never shown. **Accepting the measured suggestion marks the record
   `reviewed` and keeps its `arc_snr` source; picking a different band writes
@@ -1576,7 +1580,7 @@ band's PSF resolves θ_E.
   band, ~13 s of dead time between lenses on a 3-band swells lens; the batched re-render
   reuses the GUI's fits through `isophote_display`'s cache, ~0.2 s per lens). The one
   remaining per-lens wait is the display build itself (one isophote fit per band).
-- **The band overview** (`make_band_overview.py`): one figure per lens, bands in wavelength
+- **The band overview** (`lensfoundry.make_band_overview`): one figure per lens, bands in wavelength
   order — full stamp, zoom on the lens (±max(2.5θ_E, 1.5″); a quarter of the stamp, 7.5″, for
   the group-centred multi_galaxy lenses, whose group a 2.5θ_E zoom cuts apart), isophote-subtracted zoom — all as
   S/N on **one stretch shared by every band** (a per-band stretch makes a faint band look as
@@ -1596,19 +1600,19 @@ band's PSF resolves θ_E.
   (`isophote_model.deflector_pixel`), not the group centroid. Written as `stamp<S>_bands.png` in the lens's stamps dir (gitignored since 2026-11-27).
 - Provenance: `info/provenance/lens_primary_band.json` (per lens: suggestion, resolved primary
   and its source, per-band S/N/FWHM/score) plus `primary_band.json` in the lens's stamps dir.
-- **Re-run `choose_primary_band.py` after any stamp re-cut or PSF rebuild** — the measurement
+- **Re-run `lensfoundry.choose_primary_band` after any stamp re-cut or PSF rebuild** — the measurement
   reads the stamps and `lens_psf.json`, and the overview reads both plus the masks.
 
-## Image positions (`scripts/make_positions.py`, `scripts/run_positions_all.sh`)
+## Image positions (`lensfoundry.make_positions`, `scripts/run_positions_all.sh`)
 
 ```bash
-uv run python scripts/make_positions.py --sample slacs               # best band per lens
-uv run python scripts/make_positions.py --lens J0008-0004 --filt f606W # force the band
+uv run python -m lensfoundry.make_positions --sample slacs               # best band per lens
+uv run python -m lensfoundry.make_positions --lens J0008-0004 --filt f606W # force the band
 bash scripts/run_positions_all.sh                                      # every sample
 bash scripts/run_positions_all.sh slacs --force                      # one sample, re-mark
 ```
 
-Interactive, manual tool (the positions analogue of `make_masks.py`). For each lens it opens
+Interactive, manual tool (the positions analogue of `lensfoundry.make_masks`). For each lens it opens
 PyAutoLens's `al.Clicker` GUI over the lens's best stamp; you **double-click** each lensed
 image of the source (2 for a double, 4 for a quad), each click snapping to the brightest pixel
 within a `--snap-radius` disc (default 1). The clicks are saved as an `al.Grid2DIrregular` in
@@ -1620,7 +1624,7 @@ band. Provenance per (sample, lens, marked-filt) in `info/provenance/lens_positi
 **One mark per lens, then broadcast to every band, one file per band** under that band's pass
 prefix (f160W → `stamp12_positions.json`). There is no per-band judgement to preserve, so
 unlike the mask tools there is no `--broadcast` switch. Trees/skip/`--size` behave as in
-`make_masks.py`; `run_positions_all.sh [SAMPLE] [flags…]` sweeps the samples. The JSONs are
+`lensfoundry.make_masks`; `run_positions_all.sh [SAMPLE] [flags…]` sweeps the samples. The JSONs are
 non-regenerable, so they live in the git-tracked `data/stamps/` tree.
 
 **POSITION SETS: one per source (2026-11-01).** A lens with two sources or two source planes
@@ -1628,7 +1632,7 @@ needs its images grouped per source, because each group maps back to its OWN sou
 In the GUI the number keys select the set being marked (1 = source 1, the default; 2 = source
 2; ...), the title names the active set and each set is drawn in its own colour. **Esc** closes
 the GUI (as in the mask GUI; closing the window still works). The file stays
-`{prefix}_positions.json`, read and written ONLY through `scripts/positions_io.py`: one set is
+`{prefix}_positions.json`, read and written ONLY through `lensfoundry.positions_io`: one set is
 written exactly as before (a single `Grid2DIrregular`, byte-identical), several as autoconf's
 list type, and `read_sets` always returns a list, so every existing file reads as one set. The
 provenance record keeps `positions_arcsec` flattened and adds `n_sets` / `positions_arcsec_by_set`
@@ -1677,7 +1681,7 @@ r ≈ 2.1–2.3″ is now masked), J1029+6115. J1718+6424 stays empty (multi_gal
 tangent points differ by 21–56 mas between bands (measured on the f160W pairs), so the same
 arcsec offset is a different sky position in each band — up to a whole f160W pixel.
 `reproject_positions` does pixel → world → pixel per band, exact for any pixel scale, stamp
-size or tangent point. `make_positions.py --rebroadcast` re-derives every non-marked band from
+size or tangent point. `lensfoundry.make_positions --rebroadcast` re-derives every non-marked band from
 the marked band's own JSON without reopening the GUI — use it after any re-cut or re-tie.
 
 **`--search-box-size` default is 1 (2026-11-17; was 2 since 2026-09-17, and 5 before that).**
@@ -1708,7 +1712,7 @@ correction produces a 0–2 px stamp shift, and **the two do not match**. Conseq
   reprojection** (`reproject_mask_bool` assumes only the grid changed; on J1636+4707 it would
   have moved the mask 1.63 px when the pixels had not moved). Shift by the cross-correlation
   integer; the `MASKSHFT` header card records it.
-- **`make_stamps.py` does NOT write `stamp12_dataset.png` — `make_masks.py` does**, so a
+- **`lensfoundry.make_stamps` does NOT write `stamp12_dataset.png` — `lensfoundry.make_masks` does**, so a
   re-cut (or any mask edited outside the GUI) leaves that QC subplot stale, silently.
 - **`data/mosaics/` is built from the stamps**, so it goes stale too (untracked since
   2026-11-27).
@@ -1745,7 +1749,7 @@ mask; `stamp12_positions.png` is a QC *view* of that JSON, one per band, rebuilt
 JSON plus the sci stamp with **no GUI and no re-clicking**:
 
 ```bash
-uv run python scripts/make_positions.py --sample slacs --overlays-only
+uv run python -m lensfoundry.make_positions --sample slacs --overlays-only
 ```
 
 Without that flag "regenerable" would have meant re-marking by hand, since `--force` reopens
@@ -1764,11 +1768,11 @@ only the main galaxy is subtracted and its companions stay visible. Where no iso
 converges the panel is left unsubtracted (a note is printed): gallery F438W (the deflector is
 not detected, 5 bands) and the SL2S F475X/F606W stamps of J1359+5535, J0218-0802 and
 J0849-0412, where the arcs outshine it. `stamp12.png` is also an ignored QC render (rebuilt
-by `make_stamps.py`); `_dataset.png` is still tracked, so do not generalise the rule
+by `lensfoundry.make_stamps`); `_dataset.png` is still tracked, so do not generalise the rule
 (`_mask_arcs.png` left git with the arc masks on 2026-10-21, see *Arc masks*).
 
 **The GUI shows two panels — as-observed LEFT, isophote-subtracted RIGHT (since
-2026-11-01).** The subtraction (`scripts/isophote_model.py`: elliptical isophotes free in
+2026-11-01).** The subtraction (`lensfoundry.isophote_model`: elliptical isophotes free in
 ellipticity and PA, centre fixed on the deflector, contaminants excluded, fitted within ±6″;
 shown smoothed by a 1.5 px Gaussian on a red-blue map, red = light the model lacks) replaced
 the radial median as the default because the 2026-11-01 review sheets read far better with
@@ -1832,7 +1836,7 @@ them tiny; display only, the snap sees the whole frame. Zoom is automatically of
   checked.** A click at the edge of a blanked region can land inside it; `process_lens` tests
   every saved position against the mask and prints a per-position WARNING naming the offender,
   with `n_positions_on_contaminant` in the provenance. (The opposite call to
-  `make_arc_masks.py`, which *outlines* the contaminant without filling: there you judge those
+  `lensfoundry.make_arc_masks`, which *outlines* the contaminant without filling: there you judge those
   pixels, here their verdict is already in.)
 
 **Three display-only levers make the arcs visible under the deflector light.** All three
@@ -1852,37 +1856,37 @@ so the saved positions are bit-identical either way — and each is recorded in
   by default); overrides `--vmax-percent`. Also applied to the QC overlay PNG (while
   `--mask-center` deliberately is not — the overlay should still show the deflector).
 
-The shared machinery lives in `make_masks.py` (`stretched_display` gained `exclude=`/
-`vmax_value=`, plus `central_disc`); `make_masks.py` takes `--subtract-radial` **OFF by
-default** — a contaminant mask is judged against the real sky — while `make_arc_masks.py`
+The shared machinery lives in `lensfoundry.make_masks` (`stretched_display` gained `exclude=`/
+`vmax_value=`, plus `central_disc`); `lensfoundry.make_masks` takes `--subtract-radial` **OFF by
+default** — a contaminant mask is judged against the real sky — while `lensfoundry.make_arc_masks`
 has it **on**.
 
-## Arc masks (`scripts/make_arc_masks.py`)
+## Arc masks (`lensfoundry.make_arc_masks`)
 
 ```bash
-uv run python scripts/make_arc_masks.py --sample slacs               # best band per lens
-uv run python scripts/make_arc_masks.py --lens J0330-0020 --force      # one lens, redraw
-uv run python scripts/make_arc_masks.py --lens J0330-0020 --detect-snr 3.0   # looser proposal
-uv run python scripts/make_arc_masks.py --lens J0330-0020 --propose-from none  # blank canvas
+uv run python -m lensfoundry.make_arc_masks --sample slacs               # best band per lens
+uv run python -m lensfoundry.make_arc_masks --lens J0330-0020 --force      # one lens, redraw
+uv run python -m lensfoundry.make_arc_masks --lens J0330-0020 --detect-snr 3.0   # looser proposal
+uv run python -m lensfoundry.make_arc_masks --lens J0330-0020 --propose-from none  # blank canvas
 ```
 
-The second hand-drawn mask tool, and the **opposite polarity to `make_masks.py`**: you paint
+The second hand-drawn mask tool, and the **opposite polarity to `lensfoundry.make_masks`**: you paint
 *only* the arcs / multiple images, and everything unpainted is masked out — the deflector
 included. The product isolates the lensed source, for a source-only fit, an arc S/N
 measurement, or a source-plane analysis.
 
 | tool | you paint | product |
 |---|---|---|
-| `make_masks.py` | what to REMOVE (contaminants) | `stamp12_mask.fits` |
-| `make_arc_masks.py` | the ARCS to KEEP | `stamp12_mask_arcs.fits` |
+| `lensfoundry.make_masks` | what to REMOVE (contaminants) | `stamp12_mask.fits` |
+| `lensfoundry.make_arc_masks` | the ARCS to KEEP | `stamp12_mask_arcs.fits` |
 
 - **The saved array is in `al.Mask2D` convention (`True` = EXCLUDED) in both files**, so they
   load through the same reader and can't be swapped by polarity — but that means the arc
   mask is the **inverse of what you painted** (`saved = ~painted`; `~mask` is the arc
-  region). Header records it: `MASKTYPE='ARCS'`, `MASKPOL`, `NARCPX`. A `make_masks.py`
+  region). Header records it: `MASKTYPE='ARCS'`, `MASKPOL`, `NARCPX`. A `lensfoundry.make_masks`
   scribble, by contrast, is saved verbatim.
 - **`--subtract-radial` is ON by default here** (the arcs are the subject and are usually
-  invisible under the galaxy envelope), and images already marked by `make_positions.py` are
+  invisible under the galaxy envelope), and images already marked by `lensfoundry.make_positions` are
   **marked with a `+` CROSS in the display** as a drawing guide (`--no-show-positions` off,
   `--cross-size` for the arm length; silently inactive where no positions file exists). Both
   are display-only. **Crosses, not rings (2026-09-21)**: every other annotation on this GUI
@@ -1897,16 +1901,16 @@ measurement, or a source-plane analysis.
   inverted array would instead leave edge slivers unmasked. Verified across the f160W regrid
   (0.06″/200px vs 0.05″/240px): same sky area to 0.06%, same annulus radii to half a pixel.
 - Everything else — one draw per **band** (`--broadcast` to share it, same default and same
-  reasoning as `make_masks.py`), band priority, `--size` routing, skip/`--force`
-  — is `make_masks.py`'s, imported rather than re-implemented. It gets the **black erase
+  reasoning as `lensfoundry.make_masks`), band priority, `--size` routing, skip/`--force`
+  — is `lensfoundry.make_masks`'s, imported rather than re-implemented. It gets the **black erase
   brush** (`'2'`) for free from the shared GUI helper — the arc region is `painted & ~erased`, so an
   over-painted stroke is trimmed rather than undone whole. Provenance in
   `info/provenance/lens_arc_masks.json`; a per-band QC PNG (`stamp12_mask_arcs.png`) outlines the
   region over the radial-subtracted image.
 - **`--propose-from` IS now wired up, default `auto` (2026-09-15; union added 2026-09-16)** — the arc region you
-  review comes from the automatic detector (`scripts/detect_arcs.py`, below), so arc masking
+  review comes from the automatic detector (`lensfoundry.detect_arcs`, below), so arc masking
   is *correcting an outline*, not drawing one. The review loop and its code are
-  `make_masks.py`'s: outline on every panel, white adds / black erases, and `confirm_proposal`
+  `lensfoundry.make_masks`'s: outline on every panel, white adds / black erases, and `confirm_proposal`
   after the GUI closes — `[a]` apply proposal+edits, `[d]` keep only what you drew, `[s]` skip
   and write nothing. Provenance gains `source` = `accepted_from_detect` / `edited_from_detect`
   / `drawn`, `proposal_px`, `n_added_px`, `n_erased_px`, and the detector's own numbers
@@ -1914,7 +1918,7 @@ measurement, or a source-plane analysis.
   radii and peak S/N). `--propose-from <band>` proposes another band's arc mask instead —
   still the judgement call it always was (an arc detected in one filter is often simply absent
   in another), which is why it is reviewed and never broadcast — and `--propose-from none` is
-  the old blank canvas. `--broadcast` is mutually exclusive with it, as in `make_masks.py`.
+  the old blank canvas. `--broadcast` is mutually exclusive with it, as in `lensfoundry.make_masks`.
   `--detect-*` pass parameters through; `--detect-snr` (default 3.5) is the one to reach for.
 - **Sources COMBINE BY UNION, which is what makes the second band cheap (2026-09-16).**
   `auto` = the detector **plus** the highest-priority other band that already has an arc mask,
@@ -1948,7 +1952,7 @@ measurement, or a source-plane analysis.
   the 126 previously tracked files were `git rm --cached` on **both `main` and `bcfill`**.
   **Nothing was deleted**: the files stay on disk beside the sci they were drawn on, and their
   provenance stays in the tracked
-  `info/provenance/lens_arc_masks.json`, so `make_arc_masks.py` still counts those bands done and
+  `info/provenance/lens_arc_masks.json`, so `lensfoundry.make_arc_masks` still counts those bands done and
   skips them (`--force` to redraw). A fresh clone has the provenance but **not the masks**.
   Since the 2026-11-27 history strip (release plan step 8), the 126 tracked arc masks survive
   only in the archive repo `lensfoundry/lensfoundry-hst-archive` (pre-strip commit `87d45bc~1`)
@@ -1956,15 +1960,15 @@ measurement, or a source-plane analysis.
 - **Arc masks are optional products.** A band or a whole sample without one (BELLS and all
   of SL2S have none) is complete, not outstanding work.
 
-## Automatic arc detection (`scripts/detect_arcs.py`)
+## Automatic arc detection (`lensfoundry.detect_arcs`)
 
 ```bash
-uv run python scripts/detect_arcs.py --sample slacs         # QC figures + summary, no products
-uv run python scripts/detect_arcs.py --lens J0330-0020 --snr 3.0   # tune one lens
-uv run python scripts/detect_arcs.py --fetch-theta-e          # refresh the Einstein-radius cache
+uv run python -m lensfoundry.detect_arcs --sample slacs         # QC figures + summary, no products
+uv run python -m lensfoundry.detect_arcs --lens J0330-0020 --snr 3.0   # tune one lens
+uv run python -m lensfoundry.detect_arcs --fetch-theta-e          # refresh the Einstein-radius cache
 ```
 
-Finds the arcs and hands the region to `make_arc_masks.py --propose-from detect` as a
+Finds the arcs and hands the region to `lensfoundry.make_arc_masks --propose-from detect` as a
 **proposal**. It writes no mask and no product of its own — QC figures and a summary JSON
 under `diagnostics/arc_detection/<sample>/` (untracked), plus a **contact sheet** of the whole
 sample on one page, which is how to judge a sweep before opening any GUI.
@@ -2008,7 +2012,7 @@ blue star-forming galaxy, so the detector builds a **blue-excess image** `be = B
 estimator.** An earlier claim here that WFPC2 f606W sat up to 0.11″ off ACS f814W came from a
 flux-weighted centroid that walks onto the blue arc, run on PSF-matched frames. Cross-matched
 field sources (the only check the deflector cannot bias) give a median vector offset of
-0.002–0.026″. `detect_arcs.py` records the band offset (`band_offset_px`) and flags anything
+0.002–0.026″. `lensfoundry.detect_arcs` records the band offset (`band_offset_px`) and flags anything
 over 0.8 px for `align_wfpc2_to_acs.py` rather than shifting pixels itself; fitting a shift
 by minimising the colour residual was tried and is worse than useless. Check any astrometry
 claim against field sources, never against a PSF-matched frame.
@@ -2074,16 +2078,16 @@ and flagged rather than corrected).
 θ_E is reported and skipped (`gallery` is f606W-only and is not in Auger+2009 — Shu+2016
 Table 2 has θ_E for all 15 if it is ever wanted; 4 of 24 non-Gold SLACS lenses run today).
 
-## PSF generation (`scripts/make_psf.py`, `scripts/psf_models.py`)
+## PSF generation (`lensfoundry.make_psf`, `scripts/psf_models.py`)
 
 ```bash
-uv run python scripts/make_psf.py --lens J0252+0039 --filt f814W
+uv run python -m lensfoundry.make_psf --lens J0252+0039 --filt f814W
 bash scripts/run_psf_all.sh            # every drizzled product; globs data/drizzled/ like run_stamps_all.sh
 bash scripts/run_psf_all.sh --models-only   # skip existing empirical builds; rebuild only the model tier
 ```
 
 > **Code changed on 2026-11-03; every product rebuilt on 2026-11-04/05 (this branch).** The
-> 2026-11-03 PSF audit (its own subsection below) changed what `make_psf.py` ships: the
+> 2026-11-03 PSF audit (its own subsection below) changed what `lensfoundry.make_psf` ships: the
 > injected model is now canonical wherever a model exists, the field-star ePSF is
 > point-sampled (not block-summed) and is the check beside it, the pedestal is the measured
 > sky residual, the star gate is set against the model. The 2026-11-04/05 rebuild campaign
@@ -2101,7 +2105,7 @@ bash scripts/run_psf_all.sh --models-only   # skip existing empirical builds; re
 is keyed on `INSTRUME` alone because the drizzled primary header says `DETECTOR=PC`, the
 aperture — see *WFPC2: the lens is on WF3*). **Since 2026-11-03 the shipped kernel is the
 model PSF injected into the band's own frames and drizzled as the science was** (the
-Anderson 2016 route, `make_psf_inject.py`; `PSFMETH` `inject_*`) **wherever a model
+Anderson 2016 route, `lensfoundry.make_psf_inject`; `PSFMETH` `inject_*`) **wherever a model
 exists** — ACS/WFC the focus-diverse ePSF (STDPSF if its retrieval fails), WFC3/IR and the
 gallery UVIS bands STDPSF, WFPC2 the MAST PSF-database ePSF — and beside it the **empirical
 ePSF** from the field stars (photutils `DAOStarFinder → extract_stars → EPSFBuilder`) is
@@ -2117,7 +2121,7 @@ ePSF ships only with `--method empirical`, where no model exists (WFC3/UVIS F475
   `psf_kernel_phase_std.fits` (the sub-pixel-phase scatter, see *injection*).
 - **the band's stamp dir** (modelling-ready): **`psf.fits`** —
   the **trimmed** kernel, cut to the amplitude-`--trim-threshold` (default 1e-3 of peak)
-  radius and pass-matched to `stamp12_sci.fits`. Written by `make_psf.py` itself.
+  radius and pass-matched to `stamp12_sci.fits`. Written by `lensfoundry.make_psf` itself.
 
   **Which stamp dir is `stamp_paths.psf_stamp_dir()`'s call, not the caller's**: the one
   stamp dir for the band, `data/stamps/<sample>/<band_mode>/<category>/<lens>/<filt>/`, so the four products a fit
@@ -2135,19 +2139,19 @@ ePSF ships only with `--method empirical`, where no model exists (WFC3/UVIS F475
     deliberately takes no size and always resolves in the default-size tree, so a `--size 20`
     stamp still pairs with the one kernel instead of looking for one that by design is not
     there.
-  - Every writer and reader goes through it: `make_psf.py`, `make_psf_inject.py` (incl.
-    `_promote`'s move-aside), `make_psf_err_injected.py`, `make_stamps.py --psf-err`,
-    `make_psf_mosaics.py`, and `make_dataset_subplots.py` (which resolves the psf component
+  - Every writer and reader goes through it: `lensfoundry.make_psf`, `lensfoundry.make_psf_inject` (incl.
+    `_promote`'s move-aside), `make_psf_err_injected.py`, `lensfoundry.make_stamps --psf-err`,
+    `make_psf_mosaics.py`, and `lensfoundry.make_dataset_subplots` (which resolves the psf component
     through it, so the psf does not obey its `--size`).
 
-For **empirical** builds, `make_psf.py` also writes a per-pixel **PSF error map** alongside
+For **empirical** builds, `lensfoundry.make_psf` also writes a per-pixel **PSF error map** alongside
 each kernel — `psf_kernel_err.fits` (full) and `psf_err.fits` (trimmed, same grid
 as the kernel) — from a bootstrap/jackknife over the star sample. See the *PSF uncertainty*
-open-item bullet below for the method, JSON scalars, and the `make_stamps.py --psf-err`
+open-item bullet below for the method, JSON scalars, and the `lensfoundry.make_stamps --psf-err`
 effective-noise folding that propagates it into a fit. Model-tier builds do not (yet) carry
 one.
 
-For a **model-tier** build, `make_psf.py` immediately auto-chains
+For a **model-tier** build, `lensfoundry.make_psf` immediately auto-chains
 `make_psf_inject.run_injection(..., promote=True)` (see *Drizzle-broadened model PSF by
 injection* below) — so `psf_kernel.fits` / `psf.fits` end up holding the
 **drizzle-broadened injected kernel**, the more correct product, not the sharper analytic
@@ -2283,8 +2287,8 @@ kernel's shape and the trim radius. The build now, in `_wfpc2_f606w_collect_star
    (STDPSF F555W, wrong filter) is the least-verified product this ePSF replaced. The
    wing uncertainty ships in the ensemble error map instead.
 As a backstop for every other build path, `make_psf.remove_detached_components` (same rule)
-runs inside `trim_kernel_to_amplitude` and on every full kernel in `make_psf.py` and
-`make_psf_inject.py` — it also removes the small detached blobs (≤0.3% of flux) that field
+runs inside `trim_kernel_to_amplitude` and on every full kernel in `lensfoundry.make_psf` and
+`lensfoundry.make_psf_inject` — it also removes the small detached blobs (≤0.3% of flux) that field
 companions print into the empirical wings of some f160W/f475X/f600LP kernels.
 
 **The 2026-11-17/18 campaign and its three follow-up fixes.** 163 of the 165-product union
@@ -2351,12 +2355,12 @@ can be trusted. Verified against the WCS chain on all three detectors (ACS/WFPC2
 Without a CD the model is left unrotated with a printed NOTE (a degraded but not wrong-scale
 fallback).
 
-### Drizzle-broadened model PSF by injection (`make_psf_inject.py`, the Anderson 2016 route)
+### Drizzle-broadened model PSF by injection (`lensfoundry.make_psf_inject`, the Anderson 2016 route)
 
 Every model tier above is a **detector-frame** ePSF that `psf_models` resamples/rotates to
 North-up *analytically* — reproducing orientation and scale but **not** the extra blur
 AstroDrizzle's resampling puts on a point source, so the analytic model kernel runs sharp
-(Anderson 2016, WFC3/IR ISR). `make_psf_inject.py` implements the rigorous fix that ISR
+(Anderson 2016, WFC3/IR ISR). `lensfoundry.make_psf_inject` implements the rigorous fix that ISR
 names: inject the model PSF as artificial stars into the individual exposures and **re-drizzle
 them exactly as the science frames were**, so the drizzled star carries the broadening,
 North-up orientation, and exposure-average weighting for free — all produced by the real
@@ -2440,7 +2444,7 @@ to the true drizzled PSF, downstream modelling should read it, not the sharp ana
 reading the CURRENT `info/provenance/lens_psf.json` method for that product: `promote=True` for a
 model-tier primary (`model...` not yet promoted, or `inject...` already promoted — either
 way this is the model tier and injection is what it needs), `promote=False` for an
-`empirical` primary. `make_psf.py` calls it with `promote=True` explicitly right after
+`empirical` primary. `lensfoundry.make_psf` calls it with `promote=True` explicitly right after
 building a model-tier product, so:
 
 - **`data/psf/<...>/psf_kernel.fits` / `<psf stamp dir>/psf.fits`** (the stamp
@@ -2465,11 +2469,11 @@ purely for the validation comparison above; nothing canonical changes there beca
 empirical build is already correct.
 
 Runners: `bash scripts/run_psf_all.sh` already leaves every model-tier lens promoted (the
-auto-chain runs inside `make_psf.py`); `bash scripts/run_psf_inject_all.sh` (model tier only
+auto-chain runs inside `lensfoundry.make_psf`); `bash scripts/run_psf_inject_all.sh` (model tier only
 by default, matching `model...` or `inject...` methods; `--all` also runs empirical products
 for validation) is for re-promoting after an injection-only code change, or building the rare
 lens whose injected product doesn't exist yet, without re-running the analytic model build.
-A failed injection (e.g. `data/drizzle_files/` was cleared) degrades inside `make_psf.py` to
+A failed injection (e.g. `data/drizzle_files/` was cleared) degrades inside `lensfoundry.make_psf` to
 the **cheap analytic drizzle-broadening fallback** (`make_psf_inject.analytic_broadened_fallback`
 / `psf_models.analytic_drop_broaden`, 2026-07-31): it convolves the already-North-up analytic
 kernel with a box the drizzle drop projects onto the output grid — `pixfrac * native_scale /
@@ -2483,13 +2487,14 @@ dither-corrected box (n=4) lands at 4.43px. Distinguished from a real injected b
 the rigorous re-drizzled kernel; if the fallback also fails, the analytic model stays
 canonical as before.
 
-**`make_psf.py --output` is a full scratch redirect (2026-12-01).** The trimmed psf.fits,
+**`lensfoundry.make_psf --output` is a full scratch redirect (2026-12-01).** The trimmed psf.fits,
 the err maps AND the record (as `lens_psf_record_<lens>.json`) all land in the scratch dir,
 and the injection chain is suppressed, so a scratch model-tier run can no longer promote
 into the real tree or rewrite `lens_psf.json`. Until this fix an `--output` comparison run
 on a model-tier band did exactly that — observed live on dinos J0849-0412 f475X, where a
 scratch run promoted the band to `inject_stdpsf` mid-comparison (recovered byte-identical
-from the release zips). The same fix is in the lensfoundry core's make_psf.
+from the release zips). The fix now lives only in the lensfoundry core's make_psf — the
+repo's copy left `scripts/` in the 2026-12-01 split re-point.
 
 ### Pedestal subtraction (`subtract_pedestal`) — the empirical kernel only, the measured sky residual
 
@@ -2569,7 +2574,7 @@ cores** as cosmic rays and masks them in most frames — the drizzled star gets 
 its core and many stars fall below the `min_snr`/shape gates and are dropped. The extended
 deflector is preserved (why LACosmic beats driz_cr), so the CR *science* image keeps the
 true PSF while the CR-*built* star PSF is the corrupted one (J0008 f814W: 3 stars + a core
-hole vs 11 clean stars from no-CR). So `make_psf.py` builds the empirical ePSF from the
+hole vs 11 clean stars from no-CR). So `lensfoundry.make_psf` builds the empirical ePSF from the
 **least-CR-rejected mosaic on disk**: `star_pass` defaults to a `*_nocrrej_*` pass when
 present, else the output pass. It's decoupled from the stamp name — the kernel is still
 `psf.fits` (`PSFPASS=cr, PSFSTARP=nocrrej`) because the point-source PSF is
@@ -2629,7 +2634,7 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
   `ensemble_err()` raises unless the analytic file is a genuine `bootstrap`/`jackknife` map
   with no `PSFINJ`. The bad files were removed and regenerated; full account in
   `agents_history.md` (internal, unpublished) § PSF.
-  **The empirical error map** (`make_psf.py`): the star sample is resampled and the ePSF rebuilt —
+  **The empirical error map** (`lensfoundry.make_psf`): the star sample is resampled and the ePSF rebuilt —
   bootstrap-with-replacement (`--n-boot`, default 100), or leave-one-out jackknife when
   `< JACKKNIFE_MAX_STARS`=6 stars (bootstrap draws degenerate at tiny N) — and the per-pixel
   std of the (unit-sum, co-registered) ensemble is the error map. Written as parallel
@@ -2681,7 +2686,7 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
     its own. As of 2026-09-26: F160W 0.0237 (n=5, real injected comparisons), gallery F606W
     0.0398 (n=12), F814W 0.0242 (n=4), F438W 0.0201 (n=3) — the gallery three from the
     analytic stand-in, so group medians only. **Rebuild the F160W truth kernels
-    (`make_psf_inject.py --filt f160W` on the five empirical lenses) whenever PSF code
+    (`lensfoundry.make_psf_inject --filt f160W` on the five empirical lenses) whenever PSF code
     changes**: the August ones predated the x/y centring fix and inflated the F160W
     calibration by ~50% (0.0361 → 0.0237 once rebuilt).
 - **STDPSF has no *ensemble* uncertainty and never will** — a single static detector-frame
@@ -2773,8 +2778,8 @@ model, `psf_kernel_blend.fits` the weight, `psf_kernel_empirical.fits` the ePSF 
 `wing_radius_px`, `wing_frac`, `wing_n_stars`, `wing_err_frac`. A band whose ePSF is poor or
 absent ships the pure model (WFPC2, star-poor fields); a band with no model the ePSF.
 
-**The model's width is calibrated against the stars (`scripts/psf_star_check.py`; the JWST
-repo's finding 3 in HST form).** `psf_star_check.py --lens L --filt F` injects the model at
+**The model's width is calibrated against the stars (`lensfoundry.psf_star_check`; the JWST
+repo's finding 3 in HST form).** `lensfoundry.psf_star_check --lens L --filt F` injects the model at
 every selected star's own position into the band's frames and drizzles it
 (`make_psf_inject.injected_mosaic`), so each real star has a noiseless twin at the same
 phase, frames and weights; it records per star the real and twin FWHM, their ratio, the core
@@ -2819,14 +2824,14 @@ F160W calibration).** In this order, per sample where noted:
    pipeline or PSF step reads them, and any re-drizzle regenerates them.
 2. Star checks and the width calibration, once per camera+filter (the F160W one is done):
    `bash scripts/run_psf_star_check_all.sh <sample>` for every sample, then
-   `psf_star_check.py --calibrate`, re-run the bands of any camera+filter whose residual is
-   not a few mas, `--calibrate` again, then `psf_star_check.py --error-maps`.
+   `lensfoundry.psf_star_check --calibrate`, re-run the bands of any camera+filter whose residual is
+   not a few mas, `--calibrate` again, then `lensfoundry.psf_star_check --error-maps`.
 3. The kernels: `bash scripts/run_psf_all.sh <sample>` for each of the six samples (~250
    bands at 1–5 min each: the injection drizzle dominates). Then
    `uv run python scripts/make_psf_median.py --lens J1358+5459 --filt f600LP --sample sl2s`
    and `... --lens J0830+5116 --filt f814W --sample bells --donor bells/J0747+4448`.
 4. Error maps: `uv run python scripts/make_psf_err_injected.py` (all samples).
-5. Downstream: `make_dataset_subplots.py --sample S --force` and `make_psf_mosaics.py
+5. Downstream: `lensfoundry.make_dataset_subplots --sample S --force` and `make_psf_mosaics.py
    --sample S` per sample, `make_manifest.py`; commit the tracked `psf.fits` / `psf_err.fits`,
    `info/provenance/lens_psf*.json`, the calibration JSON, the mosaics and the manifest.
 
@@ -2845,7 +2850,7 @@ with a phase term; `empirical_median`/`_donor` (2) followed their donors. The re
 the no-CR passes re-drizzled first (124 bands; `data/drizzled/` held no no-CR pass for 40
 SLACS ACS bands and no mosaics at all for F555W and gallery — see *Cosmic-ray rejection* for
 why those bands are no-CR-only now), and a per-band star check against which the model width
-was calibrated (`psf_star_check.py`, `info/overrides/psf_model_calibration.json`). Known
+was calibrated (`lensfoundry.psf_star_check`, `info/overrides/psf_model_calibration.json`). Known
 outcomes: J1213+6708 f814W (`--align tweakreg`) ships the analytic broadened fallback (the
 lattice trap); J0217-0513 f814W's kernel is genuinely ~4.1 px FWHM — the 6-visit CANDELS
 stack's own stars measure 4.05–4.12 px; WFPC2 F606W/F814W width calibration is hand-set to 0
@@ -2871,7 +2876,7 @@ analytic fallback on the lattice trap before `science_lattice_wcs` and was redon
   a scale fix because 15 of 26 F606W star-check records had twin crops miscut by 1–12 px
   (stars at the mosaic edge or with a lattice mismatch; their ratios and residuals were
   garbage, and they were also the 2026-11-05 blur veto's "flat χ² landscape" evidence and the
-  `err_frac ≈ 4.9` map's outliers). `psf_star_check.py` now guards both ends (`band()` skips
+  `err_frac ≈ 4.9` map's outliers). `lensfoundry.psf_star_check` now guards both ends (`band()` skips
   a star whose real/twin crops disagree by >1 px; `load_checks` filters legacy records the
   same way). On the well-centred pairs the per-star scale fits are tight (F606W median
   **0.832**, 16–84% 0.76–0.91) and track the FWHM ratios per star. `--calibrate-scale`
@@ -2930,7 +2935,7 @@ detached inside it — the full kernel reads clean); re-trimming ran the crop-le
 them. Final state: **0 detached blobs in all 303 full and all 303 trimmed kernels.** The
 `psf_kernel_empirical.fits` / `_model` / `_blend` sidecar evidence files are deliberately
 left as built; only shipped kernels are cleaned. A blob refresh is now part of any future
-rebuild (`make_psf.py` lines ~1310/1502 apply it at build), so this one-time refresh is the
+rebuild (`lensfoundry.make_psf` lines ~1310/1502 apply it at build), so this one-time refresh is the
 only campaign needed.
 
 **Class A — two catastrophically broken ePSF builds, replaced with donor medians:**
@@ -2958,7 +2963,7 @@ regenerates it). Findings:
   a −0.355 wing; its trimmed kernel renormalised to ≈ the model, so the modelling impact was
   small). Also J0216-0813 f555W (−0.027), J0936+0913 f160W (−0.025), J0747+5055 f814W
   (−0.017), J0214-0405 f814W (−0.015), J0029+2544 and J0742+3341 f814W (−0.002). **Fix:
-  `make_psf.py` now vetoes the hybrid whenever `f_wing ≤ 0` — measured AFTER the backstop,
+  `lensfoundry.make_psf` now vetoes the hybrid whenever `f_wing ≤ 0` — measured AFTER the backstop,
   because zeroing positive speckle over a negative floor can itself tip the wing negative
   (J1023 read +0.051 before, −0.26 after) — and ships the pure injected model instead**
   (stale wing keys are stripped from the record). Widening the scan to every hybrid found
@@ -3089,7 +3094,7 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
   pools unchanged.
 - **7 products had no error maps at all** (6 vetoed hybrids — J0216-0813 f555W, J0936+0913
   f160W, J1023+4230 f814W, J0214-0405 f814W, J0029+2544 and J0742+3341 f814W — plus the
-  rebuilt J0747+5055 hybrid): make_psf.py's hybrid path deletes the pure-model err maps and
+  rebuilt J0747+5055 hybrid): lensfoundry.make_psf's hybrid path deletes the pure-model err maps and
   `make_psf_err_injected.py` was never re-run for them, which is also why their records
   lacked `instrument`/`filter`/`err_*` keys (that script restores them). Repaired with the
   script's own machinery (`diagnostics/psf_final_audit/fix_err_maps.py`): all 303 products
@@ -3099,7 +3104,7 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
   value): the 2026-11-18 F450W campaign rebuilt 10 kernels before the scale was re-derived
   to 0.80 and missed this 11th. **FIXED 2026-11-29** — its `data/drizzle_files` inputs turned
   out to be on the main disk after all (the disk copy was only a safety backup): rebuilt with
-  `make_psf.py --lens J1203+2535 --filt f450W_visit2 --sample swells`, which now carries
+  `lensfoundry.make_psf --lens J1203+2535 --filt f450W_visit2 --sample swells`, which now carries
   PSFSCALE=0.80, FWHM 4.897 px (pool 4.74–4.90), zero blobs, and the err map from the same
   machinery (`ensemble_broadened+phase`, err_frac 0.0839 — pool 0.0799–0.0861).
 - **Documented, deliberately not fixed:** 64 F814W kernels carry blur 0.0395 vs the final
@@ -3149,7 +3154,7 @@ only**. `psf_model_error_injected.py` does the honest per-lens comparison wherev
 ## Tracking JSONs in `info/`
 
 Every tracking JSON is nested `{sample: {lens: {...}}}` (matching `lens_samples.json` and the
-`data/<sample>/<band_mode>/<category>/<lens>/...` layout); read and write them only through `scripts/info_json.py`
+`data/<sample>/<band_mode>/<category>/<lens>/...` layout); read and write them only through `lensfoundry.info_json`
 (`load`/`update`). The one exception is `lens_einstein_radii.json`, below.
 
 Updated automatically by every run:
@@ -3175,8 +3180,8 @@ Written by hand:
   zero-weight holes; see *Masks* → J0841+3824).
 - **`noise_corr_factors.json`** — `{instrument/detector: {filter: factor}}` plus
   `_lens_overrides: {sample: {lens: {filter: factor}}}` (the 9 low-sky GO-17130 F475X fields): the
-  noise-map inflation `make_stamps.py` applies by default — an ERR deficit plus faint
-  structure, not drizzle. Values are copied in from `measure_corr_factor.py`'s printed
+  noise-map inflation `lensfoundry.make_stamps` applies by default — an ERR deficit plus faint
+  structure, not drizzle. Values are copied in from `lensfoundry.measure_corr_factor`'s printed
   summary (see *Drizzle correlated noise*); its `_method` key records how they were measured.
 
 Not written by a pipeline run, and the odd one out in `info/`:
@@ -3186,7 +3191,7 @@ Not written by a pipeline run, and the odd one out in `info/`:
   four survey series, plus one θ_E from a fifth paper (J2141-0001, below). The `source` field
   is the only thing that says which**, so read it before pooling or comparing them:
   - **85 SLACS** from Auger+2009 (SLACS IX) via VizieR, `RE` kpc → arcsec on flat
-    H0=70/**Ωm=0.3**. Refreshed on demand (`detect_arcs.py --fetch-theta-e`). **11 of them
+    H0=70/**Ωm=0.3**. Refreshed on demand (`lensfoundry.detect_arcs --fetch-theta-e`). **11 of them
     have no `RE`** — Auger has no lens model for them — so `theta_e_arcsec`/`RE_kpc` are
     `null`, but `zlens`/`zsrc`/`sigma_kms` are real (the fetch used to drop these rows whole;
     they are kept now because the downstream lens-modelling code reads its redshifts from
@@ -3371,7 +3376,7 @@ earlier samples are also in the history file; each roster lens carries a `note` 
 
 **Multi-galaxy stamps are 30″ and centred on the deflector GROUP (2026-10-30; now the `multi_galaxy` category).** Such a lens sets `stamp_size: 30` and carries a `stamp_center`:
 the light-weighted centroid (0.5″ apertures) of its member galaxies (≥ 25% of the brightest
-member's flux, listed in the lens's `note`). `make_stamps.py` cuts every band on that sky
+member's flux, listed in the lens's `note`). `lensfoundry.make_stamps` cuts every band on that sky
 point with no peak search — centring on the catalogue galaxy puts J1436+3640's brightest
 member 2.9″ off-centre and leaves 1.2–1.5% of the group's light at the edge of a 20″ stamp.
 **Mask with the group in mind: a member galaxy is part of the lens model, not a contaminant.**
@@ -3439,7 +3444,7 @@ JSON entries — was deleted; their QC mosaics followed on 2026-10-25.) See *BEL
 WFC3/UVIS reduction* below for the pipeline and its caveats. Gallery positions live in
 `info/coords/gallery_coords.py` (Shu+2016 Table 1), reached like every sample's through
 `info/coords/lens_coords.py` (see *Common output WCS across filters*). PSF products exist for all 27 science bands (WFC3/UVIS
-is keyed in `make_psf.py`/`psf_models.py`). **F225W/F275W are confirmed
+is keyed in `lensfoundry.make_psf`/`psf_models.py`). **F225W/F275W are confirmed
 unusable for lens science across the whole sample** (arc undetected, not just the deflector
 — see *BELLS GALLERY* below); **J1110+2808's F275W is pure noise, but its F814W/F438W DO show the lensed
 images** — the older "F606W only" claim was wrong and is corrected below. The F225W/F275W
@@ -3633,7 +3638,7 @@ GSC240-only keeps them.
 
 **Unequal-length WFC3/IR stacks** (`drizzle_wfc3_ir.py`). These are drizzled with
 IVM = 1/(ERR·EXPTIME)², which gives each frame a true 1/σ²_rate weight. They are stamped
-`IRIVMEXP` and `make_stamps.py` then uses K = 1. Equal-length stacks keep the ERR path. (The
+`IRIVMEXP` and `lensfoundry.make_stamps` then uses K = 1. Equal-length stacks keep the ERR path. (The
 rule was calibrated on J0959+0206's F160W, the one unequal-length stack in the repo — that
 band was later dropped for its WCS; the weighting rule stands.)
 
@@ -3675,7 +3680,7 @@ patch-median statistic (2026-10-06)*. SL2S F475X is 1.21, with 9 low-sky GO-1713
 
 **PSFs.** The first pass was empirical only (`run_psf_all.sh --empirical-only`). Fallbacks were then
 chosen for the 22 products with too few stars (2026-10-05):
-- **WFPC2 F606W (18) and ACS F814W (2)** use `make_psf.py --method auto`: the usual model
+- **WFPC2 F606W (18) and ACS F814W (2)** use `lensfoundry.make_psf --method auto`: the usual model
   tiers (WFPC2: MAST PSF DB; ACS: focus-diverse ePSF, else STDPSF), with the injection step.
   The WF3 chip's 80″ field gave 0 usable stars in every SL2S WFPC2 field.
 - **J1358+5459 F600LP (2 stars)** uses (as did J0233-0438 F475X, 0 stars, before its removal)
@@ -3723,7 +3728,7 @@ matching the SLACS convention.
   wht>0 boxes) so they register pixel-for-pixel.
 
 ACS, WFPC2, and WFC3/UVIS default to **CR-only** (`--nocrrej` adds the no-CR pass; ACS/UVIS
-`--no-cr` skips CR). WFC3/IR F160W has no CR pass at all — `make_stamps.py` falls back to
+`--no-cr` skips CR). WFC3/IR F160W has no CR pass at all — `lensfoundry.make_stamps` falls back to
 the science pass for recentring (acceptable: FLTs are already up-the-ramp CR-rejected;
 re-run with `--cr` if a recentre looks wrong).
 
@@ -3804,10 +3809,10 @@ target), F814W second, and does **not** `rm` the output dir first (unlike
   before (integer CRPIX offsets only), stamps re-cut with `--center-from` onto identical
   grids (masks, positions, arc masks untouched), sky-subtracted flux within 3″ identical,
   peak 3.5% lower (the box blur), factors re-measured **identical** (1.24 / 1.18 / 1.26),
-  PSFs rebuilt. `make_psf_inject.py`'s UVIS `final_pixfrac` hardcode must track
+  PSFs rebuilt. `lensfoundry.make_psf_inject`'s UVIS `final_pixfrac` hardcode must track
   `FINAL_PIXFRAC`, or model-tier injections get a different drop from the science mosaic.
   Excess noise is only slightly above native ACS at the drop scale (1.18–1.26 visible UVIS vs
-  1.17–1.18 ACS). `make_stamps.py` applies the measured factor by default — see *Drizzle
+  1.17–1.18 ACS). `lensfoundry.make_stamps` applies the measured factor by default — see *Drizzle
   correlated noise*.
 - **CR pass, ERR weighting**: same LACosmic-then-plain-mean route as ACS/WFPC2
   (`resetbits=0` on the CR pass, `4096` on no-CR), same `--wht-type ERR` with `K=1` (UVIS
@@ -3824,7 +3829,7 @@ target), F814W second, and does **not** `rm` the output dir first (unlike
     locks onto noise or a field source, not the lens. Cut with `--center-band f814W`
     (default) so the stamp geometry is at least correct even though nothing but noise
     should be expected there.
-- **PSF support: WFC3/UVIS is wired in** (`make_psf.py`/`psf_models.py` key off `ACS/WFC`,
+- **PSF support: WFC3/UVIS is wired in** (`lensfoundry.make_psf`/`psf_models.py` key off `ACS/WFC`,
   `WFC3/IR`, `WFPC2`, and `WFC3/UVIS`): 27 science products, 19 empirical + 8
   `inject_stdpsf` (UVIS uses the same STDPSF machinery as ACS/WFC3). See *PSF generation* above (F160W hybrid quality gate) for the empirical/model split rationale.
 - **Per-lens caveat: J1110+2808 — F275W is noise, but F814W and F438W DO detect the lensed
@@ -3948,7 +3953,7 @@ one mosaic per (filter group, panel type), written to `data/mosaics/<sample>/`. 
 re-drizzled, re-cut, or rebuilt — pure visualization over what's already on disk in
 `data/stamps/`.
 
-- **Filter groups** come from `scripts/mosaic_groups.py`, shared by both scripts so they
+- **Filter groups** come from `lensfoundry.mosaic_groups`, shared by both scripts so they
   stay in sync. For the SLACS samples and `swells`: `f814W`, `f606W` (including the
   split-visit `f606W_visit2` key, tried only if the lens has no bare `f606W`), `f555W`,
   `f160W`. The WFPC2 F606W and ACS F555W groups were one merged `f606W_f555W` group until
