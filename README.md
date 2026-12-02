@@ -4,6 +4,12 @@
 > ([github.com/lensfoundry/lensfoundry-hst](https://github.com/lensfoundry/lensfoundry-hst))
 > and Samuel C. Lange (The Chinese University of Hong Kong).**
 
+> **Docs: [the lensfoundry guide](https://github.com/lensfoundry/guide)** — setup, folder
+> structure, modifying data, adding samples, org rules and command references for the whole
+> project. The shared GUI/PSF/data tools come from the
+> [lensfoundry core](https://github.com/lensfoundry/lensfoundry) package (pinned in
+> `pyproject.toml`, installed by `uv sync`).
+
 This repository turns Hubble Space Telescope (HST) archive images of **strong gravitational
 lenses** into clean, ready-to-model image stamps.
 
@@ -15,10 +21,11 @@ uncertain every pixel is, how blurred the telescope makes a point of light, whic
 ignore, and roughly where the multiple images are. This repository produces all of that, for
 163 lenses from six published lens surveys.
 
-**Most people only need the finished products in `data/stamps/`** — they are in git, so a
-plain clone has them, and they are also on **Zenodo
-([doi.org/10.5281/zenodo.24052764](https://doi.org/10.5281/zenodo.24052764))**:
-`uv run python scripts/fetch_data.py --sample slacs` downloads a sample's products with
+**Most people only need the finished products in `data/stamps/`** — git carries the
+hand-made files (masks, positions) and the pipeline, and `uv run python
+scripts/fetch_data.py --sample slacs` restores a sample's stamps, noise maps and PSFs from
+**Zenodo
+([doi.org/10.5281/zenodo.24052764](https://doi.org/10.5281/zenodo.24052764))** with
 integrity checks. Re-running the reduction is only needed to change how it was done.
 
 **Recommended analysis tool: [PyAutoLens](https://github.com/PyAutoLabs/PyAutoLens)**, from

@@ -6,6 +6,13 @@ wrong products. Where a decision is stated as settled, a measurement was made an
 followed from it; the result is summarised here, so don't re-derive or re-litigate it without
 new evidence.
 
+> **`main` is protected (2026-12-02):** every change lands via a pull request from a fork —
+> direct pushes, force pushes and branch deletion are rejected for everyone, admins
+> included. User-facing how-to docs (setup, folder structure, adding samples, org rules,
+> command references) live in the central guide repo
+> [lensfoundry/guide](https://github.com/lensfoundry/guide); this file stays the operational
+> reference.
+
 > **AGENTS.md documents intent, not always state.** This doc has repeatedly described
 > decisions the code never implemented (argparse defaults, runners reading a JSON, a
 > pipeline stage). Before running any batch campaign or reporting what's outstanding,
