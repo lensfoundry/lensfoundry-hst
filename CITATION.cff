@@ -4,14 +4,17 @@ message: >-
   (The Chinese University of Hong Kong), and cite the survey papers for the
   lenses you use (see README.md).
 type: software
-title: "lensfoundry-hst: ready-to-model strong lens imaging data from HST"
+title: "lensfoundry-hst: reduction pipeline (software) for the ready-to-model HST strong-lens imaging data"
 abstract: >-
-  Hubble Space Telescope imaging of galaxy-scale strong gravitational lenses
-  from the SLACS, SWELLS, BELLS, BELLS GALLERY, SL2S and Project Dinos samples,
-  reduced from the MAST archive into ready-to-model stamps: science images,
-  noise maps, PSF kernels with uncertainty maps, hand-drawn masks and
-  hand-marked multiple-image positions, together with the pipeline that
-  produces them.
+  The lensfoundry-hst reduction pipeline (software): it reduces Hubble Space
+  Telescope archive imaging of galaxy-scale strong gravitational lenses
+  (SLACS, SWELLS, BELLS, BELLS GALLERY, SL2S and Project Dinos) from MAST into
+  ready-to-model stamps. The reduced data products (science images, noise
+  maps, PSF kernels with uncertainty maps, hand-drawn masks and hand-marked
+  multiple-image positions) are published separately in the companion data
+  record (doi:10.5281/zenodo.24052764) — most users want that record, not this
+  software snapshot. Development and documentation:
+  https://github.com/lensfoundry/lensfoundry-hst
 authors:
   - family-names: Lange
     given-names: Samuel C.
