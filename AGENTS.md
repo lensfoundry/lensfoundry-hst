@@ -101,7 +101,7 @@ uv run python scripts/<script>.py --lens <LENS> --filt <FILTER>
 Interactive: `source .venv/bin/activate`.
 
 The `lensfoundry` core package comes in through the pyproject pin (`lensfoundry @
-git+https://github.com/lensfoundry/lensfoundry@v1.0.1` — a GitHub release, not PyPI);
+git+https://github.com/lensfoundry/lensfoundry@v1.1.0` — a GitHub release, not PyPI);
 `uv sync` fetches and builds it, there is no separate install step.
 
 **The repo root is derived from `__file__`, never hard-coded.** Every script sets
@@ -4028,6 +4028,17 @@ exposure, stamp size, the band directory, position and position-set counts, PSF 
 redshifts, θ_E and the Etherington Gold flag. It answers what the layout cannot, such as
 "every SLACS F606W band whatever its category". It is tracked: regenerate it after any change
 to the roster, stamps, positions or PSFs.
+
+**The lens-level colour-index map rides in every archive of its lens (2026-12-07,
+not yet in a published version).** `stamp<S>_colour_index.fits` (+ `.png`), written beside
+the band dirs by `lensfoundry.make_colour_index` (core v1.1.0) for every multi-band lens,
+goes into the sample's `_all.zip` AND into each per-filter zip of that lens
+(`make_release_zips.LENS_PATTERNS`), so any one archive of a lens carries its colour map.
+Regenerable from the stamps, so gitignored (`data/stamps/**/*_colour_index.fits`; the PNG
+under the `*.png` rule). The current published version (v2) does not hold them: they enter
+the archives at the next full data version, with `make_zenodo_manifest.py` re-run then.
+Regenerate after any re-cut or PSF rebuild:
+`uv run python -m lensfoundry.make_colour_index [--sample S] [--lens L]`.
 
 **`make_release_zips.py` builds the Zenodo archives from it** into `release/` (gitignored): one
 zip per sample (`<sample>_all.zip`; renamed from bare `<sample>.zip` on 2026-11-26 so the

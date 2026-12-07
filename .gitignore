@@ -21,6 +21,9 @@ data/*
 data/stamps/**/stamp*_sci.fits
 data/stamps/**/stamp*_noise.fits
 data/stamps/**/psf*.fits
+# the lens-level colour-index map (lensfoundry.make_colour_index; its .png is covered below):
+# regenerable from the stamps, shipped in the Zenodo archives
+data/stamps/**/*_colour_index.fits
 data/stamps/**/*.png
 
 # ── QC renders and arc masks ───────────────────────────────────────────────────
