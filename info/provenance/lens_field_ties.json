@@ -425,6 +425,16 @@
                         "n_sources": 9,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-08",
+                        "ref": "f450W",
+                        "dE_mas": -35.3,
+                        "dN_mas": -358.7,
+                        "err_mas": 10.1,
+                        "n_sources": 7,
+                        "files": 2,
+                        "residual_after": "0 mas"
                     }
                 ]
             }

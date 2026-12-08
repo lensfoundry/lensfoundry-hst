@@ -646,6 +646,21 @@ convention (see *Drizzle correlated noise* below).
 | F814W, F555W | ACS/WFC | 0.05″ | 0.05″ (native) | default |
 | F160W | WFC3/IR | 0.1283″ | 0.06″ | 1.0 |
 
+- **WFPC2 and WFC3/IR drizzle with the `gaussian` kernel, not `square` (2026-12-08).** At
+  pixfrac 1.0 on a ~2-phase dither the square drop aliases the undersampled core into a
+  moiré at the input-pixel period (~2.1 output px on WF3, angle following the roll),
+  strongest where the light is steepest; the noise map is right — the pattern is in the
+  science image, and neither the noise map nor a smooth PSF can represent it. The gaussian
+  drop suppresses it (−26–38% pattern RMS on F606W; F450W/F814W and F160W alias the same
+  way) at a real resolution cost (injected-PSF FWHM 0.14″ → 0.20″ on WFPC2 F606W). ACS and
+  WFC3/UVIS stay `square`: they drizzle at native scale and gain nothing (their high-pass
+  cores are real structure). Re-measured corr factors on the gaussian products: WFPC2
+  F606W/F814W 1.01, F450W 1.04, F160W 1.00. Native-scale output was tested and does NOT fix
+  the aliasing (it refolds to the 1-px period), so the oversampled grids stay. Every stamp
+  was re-cut pinned to its previous centre (`--center-from` the prior stamp): 110/141
+  products grid-identical to the square-kernel stamps, the rest within 0.5 px (the
+  drizzle output lattice itself moves fractionally on a re-drizzle).
+
 - **F160W stays at 0.06″** — do not re-drizzle to 0.05″ to grid-match. PyAutoLens ingests
   each band at its native scale and fits sub-pixel inter-band offsets, so a common drizzle
   grid buys nothing; 0.05″ opens no empty pixels but worsens weight non-uniformity. **Kept
