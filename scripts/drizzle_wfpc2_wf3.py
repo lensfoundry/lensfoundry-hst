@@ -195,6 +195,16 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 # and the shift to prioritising noise-map covariance; PyAutoLens fits the PSF explicitly.
 DEFAULT_SCALE, DEFAULT_PIXFRAC = 0.05, 1.0
 
+# final_kernel 'gaussian' (2026-12-08), replacing 'square': with only 2 sub-pixel dither
+# phases per axis, the square-drop reconstruction of the undersampled WF3 core leaves a
+# signal-aliasing moire at one native pixel period (~2 output px) on every steep gradient
+# (core, arcs) -- measured on J0044+0113 and 22 other WFPC2 f606W stamps, and reproduced
+# from a smooth synthetic truth through this exact pipeline. Smaller pixfrac and coarser
+# scales make it worse; the gaussian drop is the only lever that attenuates it (pattern
+# rms -26..-38% on J0044) at the cost of ~1 input px of kernel broadening. driz_sep keeps
+# the square kernel (the empirical-PSF star measurement reads the native-scale singles).
+FINAL_KERNEL = 'gaussian'
+
 
 def dither_phase_counts(flt_files, ext=3, ref_pix=(400.0, 400.0)):
     """Number of distinct sub-pixel dither phases per axis, in WF3 pixels.
@@ -921,6 +931,7 @@ if _a.cr_method == 'lacosmic':
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
+                               final_kernel=FINAL_KERNEL,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -937,6 +948,7 @@ else:
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
+                               final_kernel=FINAL_KERNEL,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -960,6 +972,7 @@ if do_nocrrej:
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
+                               final_kernel=FINAL_KERNEL,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)

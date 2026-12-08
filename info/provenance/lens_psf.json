@@ -4743,32 +4743,23 @@
         "J0044+0113": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 4.0675,
+                "fwhm_pix": 4.36,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 27,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
-                "wing_scatter": 0.000627,
+                "wing_scatter": 0.00068,
                 "n_frames": 4,
                 "n_stars": 25,
                 "n_passes": 1,
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    3.6533,
-                    4.0674,
-                    4.4348
+                    4.0176,
+                    4.3279,
+                    4.7139
                 ],
-                "phase_err_frac": 0.02634982,
-                "instrument": "WFPC2",
-                "filter": "F606W",
-                "psf_err_frac": 0.03500236,
-                "psf_err_frac_core": 0.03200093,
-                "psf_err_frac_wing": 0.01418118,
-                "err_method": "model_vs_stars+phase",
-                "err_source": "model_vs_stars/WFPC2_F606W.fits",
-                "err_lower_bound": false,
-                "wing_err_frac": null
+                "phase_err_frac": 0.016951
             }
         },
         "J0157-0056": {
