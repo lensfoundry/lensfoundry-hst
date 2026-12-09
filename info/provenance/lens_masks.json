@@ -1739,15 +1739,9 @@
         },
         "J0044+0113": {
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "display": "S/N, radial-subtracted + as-observed",
-                "source": "drawn",
-                "n_excluded_px": 709,
-                "brush_width": 0.025,
-                "brush_radius_px": 6,
-                "bcfill": true
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 309
             }
         },
         "J0157-0056": {

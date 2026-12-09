@@ -3215,41 +3215,31 @@
         },
         "J0044+0113": {
             "f606W": {
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "broadcast_to": [
-                    {
-                        "deflector_tie_mas": null,
-                        "deflector_tie_px": null,
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0
-                    }
-                ],
-                "display": "S/N, radial-subtracted + as-observed (contaminants blanked)",
-                "display_hidden_contaminant_px": 709,
-                "display_mask_center_arcsec": null,
-                "display_side_by_side": true,
-                "display_subtract_radial": true,
-                "display_vmax_value": null,
-                "drizzle_pass": "cr",
-                "marked_filt": "f606W",
-                "marked_prefix": "stamp12",
-                "n_positions": 2,
-                "n_positions_on_contaminant": 0,
-                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
-                        -0.625,
-                        1.225
+                        -0.585,
+                        1.195
                     ],
                     [
-                        0.225,
-                        -0.125
+                        0.265,
+                        -0.155
                     ]
                 ],
-                "search_box_size": 2,
-                "snap_moved_px_max": 1.89,
-                "snap_moved_px_mean": 1.04
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            -0.585,
+                            1.195
+                        ],
+                        [
+                            0.265,
+                            -0.155
+                        ]
+                    ]
+                ],
+                "pixel_scale_arcsec": 0.08,
+                "reprojection_shift_mas": 50.0,
+                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
             }
         },
         "J0157-0056": {
