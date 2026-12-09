@@ -130,6 +130,14 @@ _p.add_argument('--pa',          type=float, default=None)
 # yet each pair is 0.2-0.4" apart on the sky (2026-10-29; scripts/measure_visit_offset.py).
 _p.add_argument('--visit',       default=None)
 _p.add_argument('--out-suffix',  default='')
+# Output-sampling overrides for variant tests (e.g. --out-suffix _g08 --kernel gaussian).
+# Default None means 'flag not passed' so the DEFAULT_SCALE / DEFAULT_PIXFRAC /
+# FINAL_KERNEL constants below win; an explicit flag always wins. The canonical product
+# is built with no flags.
+_p.add_argument('--scale',   type=float, default=None)
+_p.add_argument('--pixfrac', type=float, default=None)
+_p.add_argument('--kernel',  default=None,
+                choices=['square', 'gaussian', 'turbo', 'tophat', 'point', 'lanczos3'])
 # Bad-column fill (Bolton-style), the WFPC2 sibling of drizzle_acs_wfc.py --bcfill. WF3
 # carries genuine full-height dead columns flagged by WFPC2 c1m DQ bits 2 (calibration/mask
 # defect) + 256; neither is in the "good" set {8,1024}, so AstroDrizzle drops them and the
@@ -507,8 +515,11 @@ if min(_nx, _ny) < 2:
     sys.exit(f'{lens} {filt_key}: only {_nx} x-phase(s) / {_ny} y-phase(s) across '
              f'{len(_inputs)} exposures — cannot drizzle to {DEFAULT_SCALE}"/px '
              f'without aliasing. Skipping (no product written).')
-out_scale, out_pixfrac = DEFAULT_SCALE, DEFAULT_PIXFRAC
-print(f'=== Output grid: final_scale={out_scale}"/px, pixfrac={out_pixfrac} ===')
+out_scale   = DEFAULT_SCALE   if _a.scale   is None else _a.scale
+out_pixfrac = DEFAULT_PIXFRAC if _a.pixfrac is None else _a.pixfrac
+final_kernel = FINAL_KERNEL   if _a.kernel  is None else _a.kernel
+print(f'=== Output grid: final_scale={out_scale}"/px, pixfrac={out_pixfrac}, '
+      f'kernel={final_kernel} ===')
 
 # Skip drizzle if final products already exist
 if os.path.exists(os.path.join(output_path, 'wfpc2_wf3_cr_drw_sci.fits')):
@@ -934,7 +945,7 @@ if _a.cr_method == 'lacosmic':
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
-                               final_kernel=FINAL_KERNEL,
+                               final_kernel=final_kernel,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -951,7 +962,7 @@ else:
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
-                               final_kernel=FINAL_KERNEL,
+                               final_kernel=final_kernel,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -975,7 +986,7 @@ if do_nocrrej:
                                final_fillval=None, final_bits='8,1024',
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
-                               final_kernel=FINAL_KERNEL,
+                               final_kernel=final_kernel,
                                final_wht_type=_a.wht_type,
                                **_common_wcs,
                                num_cores=_num_cores)
