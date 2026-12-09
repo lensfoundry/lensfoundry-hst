@@ -2035,7 +2035,7 @@
                 "drizzle_pass": "cr",
                 "marked_filt": "f606W",
                 "marked_prefix": "stamp12",
-                "n_positions": 5,
+                "n_positions": 4,
                 "n_positions_on_contaminant": 0,
                 "pixel_scale_arcsec": 0.0396,
                 "positions_arcsec": [
@@ -2054,15 +2054,18 @@
                     [
                         -1.188,
                         -1.1088
-                    ],
-                    [
-                        -0.198,
-                        1.0296
                     ]
                 ],
                 "search_box_size": 2,
                 "snap_moved_px_max": 2.51,
-                "snap_moved_px_mean": 1.75
+                "snap_moved_px_mean": 1.75,
+                "note": "2026-12-09 (Sam): mark 4 ((y,x)=(-0.198,+1.030), r 1.05\", E, near the lens light) dropped: in the source plane it lands 0.5\" from the common clump; without it thE 1.67\" vs catalogue 1.60\" and the SIS+shear scatter falls from 0.68\" to 0.07\" (HST_analysis positions digest 2026-12-08).",
+                "dropped_positions_arcsec": [
+                    [
+                        -0.198,
+                        1.0296
+                    ]
+                ]
             }
         },
         "J1110+2808": {
@@ -5811,14 +5814,10 @@
                 "drizzle_pass": "cr",
                 "marked_filt": "f814W",
                 "marked_prefix": "stamp12",
-                "n_positions": 3,
+                "n_positions": 2,
                 "n_positions_on_contaminant": 0,
                 "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
-                    [
-                        0.125,
-                        1.575
-                    ],
                     [
                         0.775,
                         -1.125
@@ -5830,7 +5829,14 @@
                 ],
                 "search_box_size": 2,
                 "snap_moved_px_max": 1.73,
-                "snap_moved_px_mean": 1.43
+                "snap_moved_px_mean": 1.43,
+                "note": "2026-12-09 (Sam): mark 0 (E knot, (y,x)=(+0.125,+1.575), r 1.58\") dropped: it sits on the bright eastern knot at the lens-light edge, lens-light contaminated. The other two trace to one source point (SIS+shear scatter 0.00\") at thE 1.81\" vs catalogue 1.78\"; with it the scatter was 0.37\" (HST_analysis positions digest 2026-12-08).",
+                "dropped_positions_arcsec": [
+                    [
+                        0.125,
+                        1.575
+                    ]
+                ]
             }
         },
         "J1636+4707": {
