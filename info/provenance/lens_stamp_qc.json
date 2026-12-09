@@ -2559,18 +2559,18 @@
                 "crfill": false,
                 "dropped_frames": false,
                 "drizzle_pass": "cr",
-                "center_source": "this band",
-                "center_from": null,
-                "offset_arcsec": 0.2457,
+                "center_source": "stamp stamp12_sci.fits",
+                "center_from": "data/stamps/slacs/single_band/complex/J0044+0113/f606W/stamp12_sci.fits",
+                "offset_arcsec": 0.2131,
                 "noise_k": 1.0,
-                "corr_factor": 1.04,
+                "corr_factor": 1.01,
                 "corr_factor_source": "json",
-                "weight_uniformity": 0.2083,
+                "weight_uniformity": 0.204921,
                 "weight_uniformity_limit": 0.2,
                 "weight_uniformity_ok": false,
                 "pixfrac": 1.0,
-                "scale_ratio": 0.502119,
-                "casertano_r_analytic": 2.3919
+                "scale_ratio": 0.80339,
+                "casertano_r_analytic": 1.7
             }
         },
         "J0157-0056": {

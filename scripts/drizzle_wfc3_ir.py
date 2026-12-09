@@ -170,15 +170,16 @@ if _owner:
 # uniform low-covariance noise map is the better trade for the strong-lens modelling.
 # (Earlier pixfrac tuning preferred 0.8 on stacked FWHM; that predates ERR weighting
 # and the shift to prioritising noise-map covariance.)
-IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.06, 1.0
-
-# final_kernel 'gaussian' (2026-12-08), replacing 'square': the 0.1283" -> 0.06"
-# oversampled drizzle of the undersampled IR PSF leaves the same 2-phase signal-aliasing
-# moire found on WFPC2 (14/24 f160W stamps >2.5x sky, worst J0819+4534 11x at ~2.5 px =
-# one native pixel), and the gaussian drop attenuates it (-15..-29% pattern rms) at ~15%
-# FWHM cost. driz_sep keeps the square kernel (native-scale singles feed the
-# empirical-PSF measurement). Same change as WFPC2's (see drizzle_wfpc2_wf3.py).
-FINAL_KERNEL = 'gaussian'
+# IR_OUT_SCALE 0.08"/px with the SQUARE kernel (2026-12-09), replacing the 0.06"/gaussian
+# combination: the 0.1283" -> 0.06" oversampled drizzle of the undersampled IR PSF leaves
+# the same signal-aliasing moire as WFPC2 (14/24 f160W stamps >2.5x sky, worst J0819+4534
+# 11x). At 0.08" the input pixel is 1.60 output px, the alias folds below Nyquist and the
+# coherent pattern collapses to sky level (band peak/median 720 at 0.06" -> 10 at 0.08",
+# sky 13; measured on J0819+4534). The gaussian drop is therefore unneeded -- no kernel
+# broadening cost. HLA's WFC3/IR combined products (0.09", square, pixfrac 1) measure
+# moire-free independently. Same change as WFPC2's (see drizzle_wfpc2_wf3.py).
+IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.08, 1.0
+FINAL_KERNEL = 'square'
 
 # ── DQ bits treated as good ────────────────────────────────────────────────────
 # Only 512 (IR flat-field "blob"). Everything else flagged is rejected -- in
