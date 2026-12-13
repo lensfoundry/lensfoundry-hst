@@ -3140,6 +3140,19 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
   0.0377 (built before the calibration settled; the 0.002 det px difference is ~0.02% in
   FWHM — a rebuild would be over-engineering); PSFSCALE/PSFBLUR cards are absent on kernels
   that predate the cards, whose applied values differ from current by ≲0.3%.
+- **Correction (2026-12-12): the "all 303 products now carry psf_kernel_err.fits" claim
+  above covered only the ACS/UVIS products.** The audit's error-map check passed the
+  analytic ensemble maps, so the 156 injected-route products whose `psf_kernel_err.fits`
+  was never written — all 132 WFPC2/WF3 and all 24 WFC3/IR F160W — went unnoticed. Built
+  2026-12-12 with `scripts/make_psf_err_injected.py` restricted to the missing products
+  (`model_vs_stars+phase` where `data/psf/_model_error/<INST>_<FILT>.fits` exists — WFPC2
+  F606W/F814W, F160W — err_frac 0.008–0.027): 130 of 156. The 11 WFPC2 F450W products have
+  no model-vs-stars map and fall to the ensemble route, which needs the drizzle products
+  on disk. The same maps were built by hand for the 16 moiré-variant test bands of
+  J0044+0113, J0037-0942, J0157-0056, J1142+1001 and J0330-0020 (canonical-band
+  model_vs_stars map + the variant's own phase_std; the map is measured on the 0.05″
+  grid, so the variant maps are approximations good enough for noise-inflation tests,
+  flagged in PSFESRC).
 
 ### PSF model-error calibration (`psf_model_error.py`, `psf_model_error_injected.py`)
 
