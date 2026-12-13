@@ -1744,6 +1744,31 @@
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "bcfill": true
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 595
+            },
+            "f606W_g09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 485
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 380
+            },
+            "f606W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 595
+            },
+            "f606W_s09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 485
             }
         },
         "J0044+0113": {
@@ -1751,6 +1776,26 @@
                 "pixel_scale_arcsec": 0.08,
                 "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
                 "n_excluded_px": 309
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "150px @0.0800\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 348
+            },
+            "f606W_g09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 281
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "150px @0.0800\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 227
+            },
+            "f606W_s09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 281
             }
         },
         "J0157-0056": {
@@ -1768,6 +1813,16 @@
                 "proposal_px": 4067,
                 "n_added_px": 2982,
                 "n_erased_px": 0
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 2297
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 1539
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1871,6 +1926,16 @@
                 "n_added_px": 1919,
                 "n_erased_px": 0,
                 "bcfill": true
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 1668
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 1082
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2618,6 +2683,16 @@
                 "n_added_px": 705,
                 "n_erased_px": 0,
                 "note": "2026-10-29/30: J1142 F606W was a combined stack of two visits 0.212\" apart, now split by visit (f606W = ua1l38 2x1100s, f606W_visit2 = ua1lc8 4x400s). The 2026-09 mask (drawn on the smeared stack) was carried to both visit stamps by sky reprojection, then reviewed and redrawn by Sam on 2026-10-30."
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 1209
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_excluded_px": 783
             },
             "f606W_visit2": {
                 "prefix": "stamp12",

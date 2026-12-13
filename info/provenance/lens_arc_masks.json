@@ -682,6 +682,31 @@
                 "brush_radius_px": 4,
                 "n_positions_shown": 2,
                 "subtract_radial": true
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1120
+            },
+            "f606W_g09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 898
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 757
+            },
+            "f606W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1120
+            },
+            "f606W_s09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 898
             }
         },
         "J0044+0113": {
@@ -689,6 +714,26 @@
                 "pixel_scale_arcsec": 0.08,
                 "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
                 "n_arc_px": 1547
+            },
+            "f606W_g08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "150px @0.0800\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1667
+            },
+            "f606W_g09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1324
+            },
+            "f606W_native": {
+                "pixel_scale_arcsec": 0.0996,
+                "regridded": "150px @0.0800\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1103
+            },
+            "f606W_s09": {
+                "pixel_scale_arcsec": 0.09,
+                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
+                "n_arc_px": 1324
             }
         },
         "J0157-0056": {
