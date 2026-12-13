@@ -2625,12 +2625,13 @@
                 "display": "S/N, radial-subtracted + as-observed",
                 "bcfill": true,
                 "source": "drawn",
-                "n_arc_px": 3741,
+                "n_arc_px": 3940,
                 "polarity": "saved True=excluded (al.Mask2D); ~mask = arc region",
                 "brush_width": 0.016667,
                 "brush_radius_px": 4,
                 "n_positions_shown": 2,
-                "subtract_radial": true
+                "subtract_radial": true,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J2238-0754": {

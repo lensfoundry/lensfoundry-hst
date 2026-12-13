@@ -363,13 +363,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f160W",
-                "n_excluded_px": 18886,
+                "n_excluded_px": 19553,
                 "brush_width": 0.03,
                 "brush_radius_px": 6,
                 "proposal_from": "f160W",
                 "proposal_px": 11804,
                 "n_added_px": 10624,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f475X": {
                 "bcfill": false,
@@ -517,13 +518,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f606W",
-                "n_excluded_px": 9898,
+                "n_excluded_px": 10506,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
                 "proposal_px": 9743,
                 "n_added_px": 249,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J0232-0408": {
@@ -553,12 +555,13 @@
                 },
                 "n_added_px": 226,
                 "n_erased_px": 0,
-                "n_excluded_px": 19344,
+                "n_excluded_px": 19905,
                 "pixel_scale_arcsec": 0.05,
                 "prefix": "stamp12",
                 "proposal_from": "f475X",
                 "proposal_px": 19257,
-                "source": "edited_from_f475X"
+                "source": "edited_from_f475X",
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J0849-0412": {
@@ -629,7 +632,7 @@
                 "drizzle_pass": "cr",
                 "n_added_px": 0,
                 "n_erased_px": 113,
-                "n_excluded_px": 15684,
+                "n_excluded_px": 16332,
                 "pixel_scale_arcsec": 0.05,
                 "prefix": "stamp12",
                 "proposal_from": "f606W",
@@ -640,7 +643,8 @@
                     "dcol_px": -3,
                     "net_masked_px_change": 168
                 },
-                "source": "edited_from_f606W"
+                "source": "edited_from_f606W",
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J0959+0206": {
@@ -719,7 +723,7 @@
                 },
                 "n_added_px": 1100,
                 "n_erased_px": 0,
-                "n_excluded_px": 2491,
+                "n_excluded_px": 2709,
                 "pixel_scale_arcsec": 0.05,
                 "prefix": "stamp12",
                 "proposal_from": "f475X",
@@ -730,7 +734,8 @@
                     "dcol_px": -2,
                     "net_masked_px_change": 0
                 },
-                "source": "edited_from_f475X"
+                "source": "edited_from_f475X",
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1404+5200": {
@@ -839,7 +844,7 @@
                 },
                 "n_added_px": 0,
                 "n_erased_px": 137,
-                "n_excluded_px": 7866,
+                "n_excluded_px": 8297,
                 "note": "2026-10-14 review: the foreground knot (col 151.1, row 114.3; SL2S III spectroscopy) and the object below it are masked (knot: 93% of px within 0.15\", 83% of its flux within 0.25\"). The inner edge was trimmed off the arc (137 px erased): arc flux under the mask went from 7.7% to 3.9% (17 of 386 arc px at S/N>4). The remainder is where the knot touches the arc's outer wing, which WFPC2's PSF cannot separate. Registration vs F475X is 43+/-12 mas (field sources) -- NOT the 0.35\" briefly inferred and retracted. Figure: diagnostics/masks/J1406+5226_f606W_zoom_arc_mask.png. || RE-REGISTERED 2026-10-14: F606W was 353 mas off F475X (tied; the earlier '43+/-12 mas, no misregistration' was a measurement bug). The stamp was re-cut and this mask rolled with the data. Re-check after the tie: arc flux under the mask 0.3% (the 3.9% above was measured about the wrong centre), foreground knot 79% of its flux masked within 0.3\" at r=1.64\" from the deflector.",
                 "pixel_scale_arcsec": 0.05,
                 "prefix": "stamp12",
@@ -851,7 +856,8 @@
                     "dcol_px": 7,
                     "net_masked_px_change": 385
                 },
-                "source": "edited_from_f606W"
+                "source": "edited_from_f606W",
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J2203+0205": {
@@ -1446,13 +1452,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f475X mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f475X",
-                "n_excluded_px": 6296,
+                "n_excluded_px": 6770,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f475X",
                 "proposal_px": 4733,
                 "n_added_px": 2486,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1401+5544": {
@@ -1587,13 +1594,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f475X mask outlined)",
                 "bcfill": false,
                 "source": "drawn",
-                "n_excluded_px": 4435,
+                "n_excluded_px": 4649,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f475X",
                 "proposal_px": 2439,
                 "n_added_px": 4435,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1420+5630": {
@@ -1688,14 +1696,15 @@
                 "pixel_scale_arcsec": 0.06,
                 "display": "S/N, radial-subtracted + as-observed (f814W mask outlined)",
                 "source": "edited_from_f814W",
-                "n_excluded_px": 3074,
+                "n_excluded_px": 3369,
                 "brush_width": 0.03,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
                 "proposal_px": 2957,
                 "n_added_px": 268,
                 "n_erased_px": 0,
-                "bcfill": false
+                "bcfill": false,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -2016,13 +2025,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f606W",
-                "n_excluded_px": 9745,
+                "n_excluded_px": 10067,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
                 "proposal_px": 9001,
                 "n_added_px": 744,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J0822+2652": {
@@ -2416,14 +2426,15 @@
                 "drizzle_pass": "nocrrej",
                 "n_added_px": 18360,
                 "n_erased_px": 0,
-                "n_excluded_px": 18360,
+                "n_excluded_px": 18485,
                 "note": "2026-09-13: UNCERTAIN -- J1020+1122's masks are uncertain in general and f160W MOST of all; treat this band's boundary as provisional and refit with it varied before quoting anything sensitive to it. The mask SIZE is not the doubt (two large nearby galaxies really do contaminate the right of the frame) -- where the edge falls is. All three bands were drawn fresh, each rejecting the f814W proposal outright (n_erased_px 0), and they disagree: 67.93 arcsec2 excluded in f814W, 53.39 in f606W, 66.10 here, i.e. f606W excludes ~21% less sky than f814W for the same contaminants.",
                 "pixel_scale_arcsec": 0.06,
                 "prefix": "stamp12",
                 "proposal_from": "f814W",
                 "proposal_px": 18623,
                 "source": "drawn",
-                "bcfill": false
+                "bcfill": false,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W": {
                 "brush_radius_px": 6,
@@ -2465,14 +2476,15 @@
                 "pixel_scale_arcsec": 0.06,
                 "display": "S/N, radial-subtracted + as-observed (f814W mask outlined)",
                 "source": "edited_from_f814W",
-                "n_excluded_px": 1528,
+                "n_excluded_px": 1593,
                 "brush_width": 0.03,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
                 "proposal_px": 512,
                 "n_added_px": 1016,
                 "n_erased_px": 0,
-                "bcfill": false
+                "bcfill": false,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -2855,13 +2867,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
                 "bcfill": false,
                 "source": "accepted_from_f606W_visit2",
-                "n_excluded_px": 1003,
+                "n_excluded_px": 1126,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W_visit2",
                 "proposal_px": 1003,
                 "n_added_px": 0,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W_visit2": {
                 "prefix": "stamp12",
@@ -2870,13 +2883,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "accepted_from_f606W",
-                "n_excluded_px": 1003,
+                "n_excluded_px": 1126,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
                 "proposal_px": 1003,
                 "n_added_px": 0,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -2885,9 +2899,10 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch)",
                 "bcfill": false,
                 "source": "drawn",
-                "n_excluded_px": 378,
+                "n_excluded_px": 423,
                 "brush_width": 0.025,
-                "brush_radius_px": 6
+                "brush_radius_px": 6,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1313+4615": {
@@ -3153,14 +3168,15 @@
                 "pixel_scale_arcsec": 0.06,
                 "display": "S/N, radial-subtracted + as-observed (f814W mask outlined)",
                 "source": "edited_from_f814W",
-                "n_excluded_px": 2346,
+                "n_excluded_px": 2579,
                 "brush_width": 0.03,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
                 "proposal_px": 2504,
                 "n_added_px": 145,
                 "n_erased_px": 472,
-                "bcfill": false
+                "bcfill": false,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -3485,14 +3501,15 @@
                 "pixel_scale_arcsec": 0.06,
                 "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
                 "source": "edited_from_f606W",
-                "n_excluded_px": 1045,
+                "n_excluded_px": 1182,
                 "brush_width": 0.03,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
                 "proposal_px": 710,
                 "n_added_px": 467,
                 "n_erased_px": 0,
-                "bcfill": false
+                "bcfill": false,
+                "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -3501,13 +3518,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f606W",
-                "n_excluded_px": 1740,
+                "n_excluded_px": 1901,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
                 "proposal_px": 1032,
                 "n_added_px": 708,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1644+2625": {
@@ -3595,13 +3613,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f814W",
-                "n_excluded_px": 4143,
+                "n_excluded_px": 4471,
                 "brush_width": 0.025,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
                 "proposal_px": 3197,
                 "n_added_px": 1265,
-                "n_erased_px": 0
+                "n_erased_px": 0,
+                "regridded": "240px @0.0500\" -> 240px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -4035,13 +4054,14 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f814W",
-                "n_excluded_px": 16779,
+                "n_excluded_px": 17586,
                 "brush_width": 0.018018,
                 "brush_radius_px": 6,
                 "proposal_from": "f814W",
                 "proposal_px": 9599,
                 "n_added_px": 14551,
-                "n_erased_px": 2806
+                "n_erased_px": 2806,
+                "regridded": "333px @0.0600\" -> 333px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
             "f450W": {
                 "prefix": "stamp20",
@@ -4420,9 +4440,10 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch)",
                 "bcfill": false,
                 "source": "drawn",
-                "n_excluded_px": 25662,
+                "n_excluded_px": 26573,
                 "brush_width": 0.015,
-                "brush_radius_px": 6
+                "brush_radius_px": 6,
+                "regridded": "400px @0.0500\" -> 400px @0.0500\", conservative overlap (2026-12-08 re-tie grid shift)"
             }
         },
         "J1313+0506": {

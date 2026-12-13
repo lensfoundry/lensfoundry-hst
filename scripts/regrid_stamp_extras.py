@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lensfoundry import profile as mast_target_names  # noqa: E402
 from lensfoundry.profile import stamp_paths  # noqa: E402
 from lensfoundry import info_json, positions_io  # noqa: E402
+from lensfoundry.make_masks import grid_record  # noqa: E402
 from lensfoundry.make_positions import reproject_positions  # noqa: E402
 
 WS = mast_target_names.ws_path
@@ -80,6 +81,8 @@ def main():
     p.add_argument('--filt', required=True)
     p.add_argument('--old-stamp', required=True,
                    help='sci stamp on the OLD grid (the grid the masks/positions belong to)')
+    p.add_argument('--note', default='2026-12-09 0.08" rebuild',
+                   help='provenance note recorded in the regridded string')
     a = p.parse_args()
 
     band_dir = stamp_paths.band_dir(WS, 'stamps', a.sample, a.lens, a.filt)
@@ -118,6 +121,8 @@ def main():
         hdr['ORIGINY'] = 0.0
         hdr['ORIGINX'] = 0.0
         hdr['EXTNAME'] = 'MASK'
+        hdr.update(WCS(new_hdr).celestial.to_header())
+        hdr['MASKGRID'] = ('SCI', 'science-stamp WCS (grid regridded onto)')
         if arcs:
             hdr['MASKTYPE'] = 'ARCS'
             hdr['MASKPOL'] = old_cards.get('MASKPOL', 'True=excluded')
@@ -133,7 +138,7 @@ def main():
         update = {'pixel_scale_arcsec': round(new_scale, 6),
                   'regridded': f'{old_hdr["NAXIS1"]}px @{abs(old_hdr["CD1_1"])*3600:.4f}" '
                                f'-> {new_hdr["NAXIS1"]}px @{new_scale:.4f}", conservative '
-                               f'overlap (2026-12-09 0.08" rebuild)'}
+                               f'overlap ({a.note})'}
         if arcs:
             update['n_arc_px'] = int((new_mask != 1.0).sum())
         else:
@@ -151,17 +156,23 @@ def main():
             flat = [tuple(p) for s in new_sets for p in s]
             print(f'  {prefix}_positions.json: {len(flat)} positions in {len(sets)} set(s) '
                   f're-referenced through the WCS (centre moved {shift_mas:.1f} mas)')
-            info_json.update(os.path.join(WS, 'info', 'provenance', 'lens_positions.json'),
-                             a.sample, a.lens, a.filt, {
-                                 'positions_arcsec': [[round(y, 6), round(x, 6)]
-                                                      for (y, x) in flat],
-                                 'positions_arcsec_by_set': [[[round(y, 6), round(x, 6)]
-                                                              for (y, x) in s]
-                                                             for s in new_sets],
-                                 'pixel_scale_arcsec': round(new_scale, 6),
-                                 'reprojection_shift_mas': round(shift_mas, 2),
-                                 'rereferenced': '0.08" rebuild: old stamp -> new stamp '
-                                                 'through sky coords (2026-12-09)'})
+            # MERGE into any existing record: info_json.update replaces the whole value
+            # under the key, which destroyed the marked-band records' n_positions /
+            # broadcast_to / display metadata on the 2026-12-08/09 regrids (restored
+            # 2026-12-12).
+            prov_path = os.path.join(WS, 'info', 'provenance', 'lens_positions.json')
+            existing = info_json.load(prov_path).get(a.sample, {}).get(a.lens, {}).get(
+                a.filt, {})
+            existing.update({
+                'positions_arcsec': [[round(y, 6), round(x, 6)] for (y, x) in flat],
+                'positions_arcsec_by_set': [[[round(y, 6), round(x, 6)] for (y, x) in s]
+                                            for s in new_sets],
+                'pixel_scale_arcsec': round(new_scale, 6),
+                'grid': grid_record(new_hdr),
+                'reprojection_shift_mas': round(shift_mas, 2),
+                'rereferenced': '0.08" rebuild: old stamp -> new stamp '
+                                'through sky coords (2026-12-09)'})
+            info_json.update(prov_path, a.sample, a.lens, a.filt, existing)
         else:
             print(f'  {prefix}_positions.json: deliberately empty, left as-is')
     print('=== done ===')

@@ -989,6 +989,68 @@ noise FITS (from the weight map), and a 3-panel PNG.
     `info/provenance/lens_masks.json`, `info/provenance/lens_arc_masks.json` and
     `info/provenance/lens_dataset_subplots.json` carry the same `bcfill` key, for the same reason.
 
+### The 2026-12-12 noise-stamp grid repair (FK5/ICRS)
+
+AstroDrizzle's WFPC2 `_wht` header carries `RADESYS=FK5` while the `_sci` header is ICRS,
+and `make_stamps` used to cut the weight map with `WCS(wht_hdr)`: the tens-of-mas FK5/ICRS
+frame bias shifted the `Cutout2D` position enough to flip the noise slice by a whole pixel
+on about half the pre-2026-12-09 cuts (found via the J0044 0.08″ pilot, 2026-12-09; the
+code fix is to cut the wht with the SCIENCE WCS). A full-tree audit
+(`diagnostics/moire_2026-12-08/noise_wcs_offset_audit_2026-12-12.json`) classified every
+one of the 108 affected stamps — **all WFPC2/WF3, no ACS/UVIS/IR product is affected** —
+as bias + integer flip: 58 with a real 1-px noise-array misalignment (the noise slice
+rolled), 50 WCS-only (arrays aligned, FK5-biased noise header). All 108 (+ 8 with <0.1 px
+bias) were repaired in place by `scripts/fix_noise_stamp_grid.py`: the 58 rolled onto the
+science grid (the exposed edge row/column set to the 1e8 sentinel; a clean re-cut from the
+parent wht mosaic would refill it but is not required for correctness), all 108+8 restamped
+with the science WCS, NOISFIX/NOISROLL provenance cards added, and the 58 QC PNGs
+regenerated. Post-repair audit: worst sci/noise WCS offset over all 318 stamp pairs is
+0.00000 px, and the σ²↔SCI lag correlation peaks at (0,0) on the data-checked cases. The
+alignment claim now has a regression test: any sci/noise pair must agree to <0.01 px.
+
+### The 2026-12-08 re-tie grid shift (masks/positions regridded 2026-12-12)
+
+The 2026-12-08 batch re-cut (`--center-from` copies saved in
+`diagnostics/moire_2026-12-08/old_stamps/`, after re-tying) preserved the stamp CENTRE on
+the sky but — as `--center-from`'s own help warns — not the GRID: where the re-tie moved
+the mosaic CRVAL, the cut window landed whole pixels away on the mosaic, so the sci/noise
+content shifted while the masks (no WCS of their own, pixel-indexed) and positions stayed
+pinned to the old grid. A shift scan of all 45 saved old stamps against the current
+products found 21 bands with integer grid shifts of 1–8 px (J1719+2939 f606W the reported
+case, +3 in x; the f160W re-cuts differ beyond a roll, so a roll is never used).
+`scripts/regrid_stamp_extras.py --old-stamp <saved stamp> --note '2026-12-08 re-tie grid
+shift'` repaired all 21 in place: masks regridded by conservative WCS footprint overlap
+(active region only grows), positions re-referenced through sky coordinates (centre moves
+0–35 mas), arc masks likewise (J1636+4707 f606W), deliberately empty positions untouched,
+provenance JSONs updated, positions overlays and dataset subplots rebuilt. Verified on
+J1719: the f606W and f814W marks project to the same sky features (≲0.5 px). Lesson: after
+any `--center-from` re-cut, check CRPIX/CRVAL (not only the centre) before trusting the
+masks beside it — the analysis-side staging gate checks mask SHAPE only, which cannot
+catch a grid shift.
+
+**Follow-up (2026-12-12): the gate blind spot is closed on the reduction side.** New
+contaminant and arc masks carry the science stamp's celestial WCS in their own header
+(`MASKGRID='SCI'`; core `make_masks.stamp_grid_cards` / `write_mask_fits`, and
+`make_arc_masks.write_arc_mask`), and new positions records in
+`info/provenance/lens_positions.json` carry a `grid` record (shape, pixel scale, CRPIX,
+CRVAL, stamp-centre RA/Dec; core `make_masks.grid_record`). All 385 existing mask FITS were
+backfilled with their stamp's WCS and all 194 positions records with `grid` by
+`scripts/backfill_grid_provenance.py` (idempotent; refuses a mask whose shape does not
+match its stamp — that is the regrid case, not a WCS-stamp case). Verified: every mask's
+WCS reproduces its science stamp's to 0.000000 px at the corners. A staging gate can now
+compare the mask's WCS against the science stamp's, and the positions' `grid` against the
+current stamp, instead of trusting shape alone. **Same day, second gap closed:** the bands
+that only ever received the positions BROADCAST had no grid of their own (76 such bands);
+`broadcast_to` entries now carry `grid` too (`make_positions.process_lens` for new marks;
+backfilled for all 292 existing entries), so every positions file on disk resolves to a
+verified grid. The backfill surfaced a provenance bug in `regrid_stamp_extras.py`:
+`info_json.update` replaces the whole record under a key, so regridding a lens's MARKED
+band had destroyed that record's `n_positions`/`broadcast_to`/display metadata (4 lenses:
+J0819+4534, J1251-0208, J1306+0600, J1636+4707) — the script now merges, and the four
+records were restored from git with their re-referenced positions kept. J2141-0001's f450W
+positions (broadcast 2026-11-16, lens deliberately empty) were never in `broadcast_to` at
+all; the entry was added.
+
 ## The GUI stack lives in the `lensfoundry` core (since 2026-12-01)
 
 make_masks, make_arc_masks, make_positions, choose_best_band, choose_primary_band,
