@@ -822,6 +822,20 @@ Consequences:
 
 Prefer native-scale F814W where a clean per-pixel noise model matters most.
 
+### The noise-ACF kernel product (`lensfoundry.make_noise_acf`, 2026-12-12)
+
+`stamp<S>_noise_acf.fits` ships the *shape* of the correlation the scalar factor
+summarises: the sigma-normalised blank-sky 2D ACF, floor-subtracted, K(0) = 1, out to
+lags covering the resampling lattice, with the raw C(0), subtracted floor and the
+R_sub-at-drop-window cross-check in the header. The default `--source mosaic` measures
+on the stamp's own mosaic region (±30″, r > 6″, 3σ source mask — the same sky as the
+corr factors, so it needs the drizzled mosaics on the external disk). `--source stamp`
+(isophote-subtracted, adaptive-radius scan) is the no-disk fallback and is contaminated
+on 12″ stamps of bright deflectors (J0044+0113's asymmetric outer halo inflates its
+kernels 2–3× at lags 1–4; J0037-0942 and J1142+1001 mildly), so the stamp source fails
+loudly when no clean annulus survives. The product is regenerable and gitignored
+(`data/stamps/**/stamp*_noise_acf.fits`).
+
 ## Bad-column fill (`--bcfill`) and cosmic-ray fill (`--crfill`) — branch-only variants
 
 **Neither is the modelling input. `main` carries the standard drizzle for every band; the
