@@ -14,6 +14,7 @@ is NOT linear in the factor and is skipped with a message; re-cut it with lensfo
 import argparse
 import glob
 import os
+import re
 import sys
 
 import numpy as np
@@ -33,10 +34,18 @@ def main():
     p.add_argument('--apply', action='store_true', help='write (default: dry run)')
     a = p.parse_args()
     root = stamp_paths.stamps_root(WS)
+    # Canonical products only. Scale/kernel TEST arms carry their own measured
+    # --corr-factor (NOISECRS=cli); resolving them through the JSON would reset them to
+    # the instrument default (2026-12-15: the WFPC2 native campaign's rescale did exactly
+    # that to the f160W_s08/f160W_native test stacks). Split-visit _visit2 bands are
+    # canonical and still processed via their base filter's factor.
+    test_suffix = re.compile(r'_(g08|g09|s08|s09|native)$')
     n_change = n_skip = 0
     for sample in a.sample:
         for nf in sorted(glob.glob(os.path.join(stamp_paths.lens_glob(root, sample), '*', 'stamp*_noise.fits'))):
             lens, filt = nf.split(os.sep)[-3:-1]
+            if test_suffix.search(filt):
+                continue
             sci_hdr = fits.getheader(nf.replace('_noise.fits', '_sci.fits'))
             with fits.open(nf, mode='update' if a.apply else 'readonly') as h:
                 hdr = h[0].header
