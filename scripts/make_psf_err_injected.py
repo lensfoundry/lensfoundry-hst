@@ -64,15 +64,17 @@ PSF_JSON = os.path.join(ws_path, 'info', 'provenance', 'lens_psf.json')
 
 
 # ── Target selection ────────────────────────────────────────────────────────────
-def injected_products(samples=None, filts=None):
+def injected_products(samples=None, filts=None, lenses=None):
     """(sample, lens, filt, entry) for every product whose canonical kernel is injected, a
     hybrid of one, or the analytically broadened fallback."""
     data = info_json.load(PSF_JSON)
     out = []
-    for sample, lenses in data.items():
+    for sample, per_lens in data.items():
         if samples and sample not in samples:
             continue
-        for lens, per_filt in (lenses or {}).items():
+        for lens, per_filt in (per_lens or {}).items():
+            if lenses and lens not in lenses:
+                continue
             for filt, entry in (per_filt or {}).items():
                 if not entry or not str(entry.get('method', '')).startswith(('inject', 'hybrid', 'broadened')):
                     continue
@@ -284,6 +286,7 @@ def write_maps(psf_dir, stamps_dir, err_full, trim_half, meta, dry_run):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--sample', action='append', help='restrict to this sample (repeatable)')
+    p.add_argument('--lens', action='append', help='restrict to this lens (repeatable)')
     p.add_argument('--filt', action='append', help='restrict to this filter (repeatable)')
     p.add_argument('--dry-run', action='store_true',
                    help='report what would be written, touch nothing')
@@ -294,7 +297,7 @@ def main():
     if not calibs:
         print('  (none available -- STDPSF-tier products will be skipped)')
 
-    targets = injected_products(a.sample, a.filt)
+    targets = injected_products(a.sample, a.filt, a.lens)
     print(f'\n{len(targets)} injected product(s)\n')
     print(f'{"sample":12s}{"lens":12s}{"filt":10s}{"source":12s}{"err_frac":>10s}'
           f'{"core":>9s}{"wing":>9s}{"trim":>6s}')

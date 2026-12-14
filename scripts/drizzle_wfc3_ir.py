@@ -69,6 +69,15 @@ _p.add_argument('--_subprocess', action='store_true', default=False, help=argpar
 # default 'EXP' is only an effective-exposure-time map (uncalibrated, missing
 # source shot noise). See DrizzlePac Handbook pp.103,139 and Bayer et al. 2023.
 _p.add_argument('--wht-type',    default='ERR', choices=['ERR', 'IVM', 'EXP'])
+# Output-sampling overrides for variant tests (e.g. --out-suffix _s08 --scale 0.08
+# --kernel square). Default None means 'flag not passed' so the IR_OUT_SCALE /
+# IR_OUT_PIXFRAC / FINAL_KERNEL constants below win; an explicit flag always wins.
+# The canonical product is built with no flags.
+_p.add_argument('--out-suffix',  default='')
+_p.add_argument('--scale',   type=float, default=None)
+_p.add_argument('--pixfrac', type=float, default=None)
+_p.add_argument('--kernel',  default=None,
+                choices=['square', 'gaussian', 'turbo', 'tophat', 'point', 'lanczos3'])
 _p.add_argument('--cr-method',   default='drizcr', choices=['lacosmic', 'drizcr'],
                 help="How the --cr pass rejects cosmic rays. Neither is recommended for "
                      "WFC3/IR -- see the note above run_lacosmic(). 'drizcr' (default) is "
@@ -110,8 +119,8 @@ if _cr_ovr:
     print(f'=== LACosmic params for {lens} {filt}: sigclip={_a.lacosmic_sigclip} '
           f'objlim={_a.lacosmic_objlim} (info/overrides/lens_cr_params.json) ===')
 data_path   = os.path.join(ws_path, 'data', 'calibrated', stamp_paths.lens_rel(sample, lens), filt)
-output_path = os.path.join(ws_path, 'data', 'drizzled', stamp_paths.lens_rel(sample, lens), filt)
-work_path   = os.path.join(ws_path, 'data', 'drizzle_files', stamp_paths.lens_rel(sample, lens), filt)
+output_path = os.path.join(ws_path, 'data', 'drizzled', stamp_paths.lens_rel(sample, lens), filt + _a.out_suffix)
+work_path   = os.path.join(ws_path, 'data', 'drizzle_files', stamp_paths.lens_rel(sample, lens), filt + _a.out_suffix)
 ref_path    = os.path.join(ws_path, 'data', 'reference_files')
 
 # ── Common output WCS across filters (orientation + centre) ────────────────────
@@ -136,15 +145,16 @@ except (KeyError, ImportError):
 
 
 # ── Info JSON paths ────────────────────────────────────────────────────────────
-filt_key             = filt
+filt_key             = filt                  # the MAST filter name, used for querying
+product_key          = filt + _a.out_suffix  # the product directory / tracking-JSON key
 json_path            = os.path.join(ws_path, 'info', 'provenance', 'lens_products.json')
 exptime_json_path    = os.path.join(ws_path, 'info', 'provenance', 'lens_exptime.json')
 instrument_json_path = os.path.join(ws_path, 'info', 'provenance', 'lens_instrument.json')
 
 # One filter key holds one instrument's product per lens (info_json.band_owner_conflict).
-_owner = info_json.band_owner_conflict(instrument_json_path, sample, lens, filt_key, 'WFC3/IR')
+_owner = info_json.band_owner_conflict(instrument_json_path, sample, lens, product_key, 'WFC3/IR')
 if _owner:
-    print(f'=== NO DATA: {lens} {filt_key} is already a {_owner} product (one instrument per '
+    print(f'=== NO DATA: {lens} {product_key} is already a {_owner} product (one instrument per '
           f'filter key); not touched ===')
     sys.exit(0)
 
@@ -170,16 +180,22 @@ if _owner:
 # uniform low-covariance noise map is the better trade for the strong-lens modelling.
 # (Earlier pixfrac tuning preferred 0.8 on stacked FWHM; that predates ERR weighting
 # and the shift to prioritising noise-map covariance.)
-# IR_OUT_SCALE 0.08"/px with the SQUARE kernel (2026-12-09), replacing the 0.06"/gaussian
-# combination: the 0.1283" -> 0.06" oversampled drizzle of the undersampled IR PSF leaves
-# the same signal-aliasing moire as WFPC2 (14/24 f160W stamps >2.5x sky, worst J0819+4534
-# 11x). At 0.08" the input pixel is 1.60 output px, the alias folds below Nyquist and the
-# coherent pattern collapses to sky level (band peak/median 720 at 0.06" -> 10 at 0.08",
-# sky 13; measured on J0819+4534). The gaussian drop is therefore unneeded -- no kernel
-# broadening cost. HLA's WFC3/IR combined products (0.09", square, pixfrac 1) measure
-# moire-free independently. Same change as WFPC2's (see drizzle_wfpc2_wf3.py).
-IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.08, 1.0
-FINAL_KERNEL = 'square'
+# Canonical F160W stays 0.06"/px with the gaussian kernel pending the 2026-12 output-scale
+# fits: the 0.1283" -> 0.06" oversampled drizzle leaves a signal-aliasing moire on steep
+# cores (14/24 f160W stamps >2.5x sky, worst J0819+4534 11x), and the candidate fixes are
+# being compared as variant bands before the canonical product moves. Build them with the
+# overrides above: --scale 0.08 --kernel square --out-suffix _s08 (the leading candidate:
+# input pixel 1.60 output px, alias folded below Nyquist, band peak/median 720 at 0.06" ->
+# 10 at 0.08" vs sky 13 on J0819+4534) and --scale 0.1283 --kernel square --out-suffix
+# _native. pixfrac stays 1.0 everywhere (smaller was strictly worse).
+IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.06, 1.0
+FINAL_KERNEL = 'gaussian'
+
+out_scale   = IR_OUT_SCALE   if _a.scale   is None else _a.scale
+out_pixfrac = IR_OUT_PIXFRAC if _a.pixfrac is None else _a.pixfrac
+final_kernel = FINAL_KERNEL  if _a.kernel  is None else _a.kernel
+print(f'=== Output grid: final_scale={out_scale}"/px, pixfrac={out_pixfrac}, '
+      f'kernel={final_kernel} ===')
 
 # ── DQ bits treated as good ────────────────────────────────────────────────────
 # Only 512 (IR flat-field "blob"). Everything else flagged is rejected -- in
@@ -396,9 +412,9 @@ if _is_subprocess:
                                median=False, blot=False, driz_cr=False,
                                resetbits=CR_BIT,
                                final_fillval=None, final_bits=_DQ_GOOD,
-                               final_wcs=True, final_scale=IR_OUT_SCALE,
-                               final_pixfrac=IR_OUT_PIXFRAC,
-                               final_kernel=FINAL_KERNEL,
+                               final_wcs=True, final_scale=out_scale,
+                               final_pixfrac=out_pixfrac,
+                               final_kernel=final_kernel,
                                final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -475,8 +491,8 @@ else:
         print(f'  MAST query failed: {e}')
 
 if not glob.glob(os.path.join(data_path, '*flt.fits')):
-    info_json.update(exptime_json_path,    sample, lens, filt_key, None)
-    info_json.update(instrument_json_path, sample, lens, filt_key, None)
+    info_json.update(exptime_json_path,    sample, lens, product_key, None)
+    info_json.update(instrument_json_path, sample, lens, product_key, None)
     if _mast_empty:
         # Ordinary outcome, not a failure: exit 0 so a batch runner sweeping the whole
         # sample records "no data" and moves on instead of counting it as an error.
@@ -492,7 +508,7 @@ if not glob.glob(os.path.join(data_path, '*flt.fits')):
 with fits.open(sorted(glob.glob(os.path.join(data_path, '*flt.fits')))[0]) as _h:
     _instrume = _h[0].header['INSTRUME'].strip()
     _detector = _h[0].header.get('DETECTOR', 'IR').strip()
-info_json.update(instrument_json_path, sample, lens, filt_key, f'{_instrume}/{_detector}')
+info_json.update(instrument_json_path, sample, lens, product_key, f'{_instrume}/{_detector}')
 
 # ── Provenance ────────────────────────────────────────────────────────────────
 # Record the frames that actually reach the drizzle, not everything the download left
@@ -511,8 +527,8 @@ _obs_ids = sorted(rootname for rootname, exp in _frames if exp > MIN_EXPTIME)
 _total_exptime = sum(exp for _, exp in _frames if exp > MIN_EXPTIME)
 
 if _total_exptime < BLOCK_EXPTIME:
-    info_json.update(exptime_json_path,    sample, lens, filt_key, None)
-    info_json.update(instrument_json_path, sample, lens, filt_key, None)
+    info_json.update(exptime_json_path,    sample, lens, product_key, None)
+    info_json.update(instrument_json_path, sample, lens, product_key, None)
     print(f'=== BLOCKED (exptime): {lens} {filt_key} total exptime {_total_exptime:.1f}s '
           f'< {BLOCK_EXPTIME:.0f}s minimum (recorded as null) ===')
     sys.exit(0)
@@ -520,7 +536,7 @@ if _total_exptime < WARN_EXPTIME:
     print(f'  EXPTIME WARNING: {lens} {filt_key} total exptime {_total_exptime:.1f}s '
           f'< {WARN_EXPTIME:.0f}s (proceeding)')
 
-info_json.update(json_path, sample, lens, filt_key, _obs_ids)
+info_json.update(json_path, sample, lens, product_key, _obs_ids)
 
 # Skip drizzle if final products already exist
 _skip_sentinel = 'wfc3_ir_flt_cr_drz_sci.fits' if do_cr else 'wfc3_ir_flt_nocrrej_drz_sci.fits'
@@ -683,9 +699,9 @@ if do_cr:
                                driz_sep_bits=_DQ_GOOD, driz_sep_fillval=-1,
                                **_cr_kw,
                                final_fillval=None, final_bits=_DQ_GOOD,
-                               final_wcs=True, final_scale=IR_OUT_SCALE,
-                               final_pixfrac=IR_OUT_PIXFRAC,
-                               final_kernel=FINAL_KERNEL,
+                               final_wcs=True, final_scale=out_scale,
+                               final_pixfrac=out_pixfrac,
+                               final_kernel=final_kernel,
                                final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -722,9 +738,9 @@ else:
                                median=False, blot=False, driz_cr=False,
                                resetbits=CR_BIT,
                                final_fillval=None, final_bits=_DQ_GOOD,
-                               final_wcs=True, final_scale=IR_OUT_SCALE,
-                               final_pixfrac=IR_OUT_PIXFRAC,
-                               final_kernel=FINAL_KERNEL,
+                               final_wcs=True, final_scale=out_scale,
+                               final_pixfrac=out_pixfrac,
+                               final_kernel=final_kernel,
                                final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
@@ -741,7 +757,7 @@ exptime = fits.getheader('wfc3_ir_flt_nocrrej_drz_sci.fits')['EXPTIME']
 print(f'  No CR rejection: {exptime:.1f} s')
 if do_cr:
     print(f'  CR rejected: {fits.getheader("wfc3_ir_flt_cr_drz_sci.fits")["EXPTIME"]:.1f} s')
-info_json.update(exptime_json_path, sample, lens, filt_key, exptime)
+info_json.update(exptime_json_path, sample, lens, product_key, exptime)
 
 # ── Copy final sci/wht to output_path ────────────────────────────────────────
 print('\n=== Copying final products to output directory ===')

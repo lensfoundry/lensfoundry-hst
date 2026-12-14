@@ -201,19 +201,19 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 # not the dither-matched scale, so it is rejected. Matches the WFC3/IR F160W choice
 # (0.06"/1.0). The old pixfrac-0.8 tuning (stacked FWHM on J0029) predates ERR weighting
 # and the shift to prioritising noise-map covariance; PyAutoLens fits the PSF explicitly.
-# Output scale 0.08"/px with pixfrac 1.0 and the SQUARE kernel (2026-12-09), replacing the
-# short-lived 0.05"/gaussian combination. The driver is the signal-aliasing moire: at 0.05"
-# the square drop leaves a coherent beat at one native-pixel period (~2 output px) on every
-# steep gradient (J0044+0113 worst; measured on real frames, reproduced from a smooth
-# synthetic truth through this exact pipeline). At 0.08" the input pixel is 1.245 output px,
-# the alias folds below Nyquist and the coherent pattern collapses (band peak/median 3181 at
-# 0.05" square -> 20 at 0.08" square, vs a sky level of 6.5; the residual ~5-px component is
-# real galaxy structure, absent in the synthetic). Smaller pixfrac was strictly worse, and
-# the gaussian kernel is unneeded at this scale -- the PSF keeps the square-drop width
-# (~0.14" FWHM, not the gaussian's ~0.20"). Matches the archive precedent: HLA combined
-# products (square, pixfrac 1, <=1.4x oversampled) measure moire-free. See
-# drizzle_wfc3_ir.py for the matching WFC3/IR change.
-DEFAULT_SCALE, DEFAULT_PIXFRAC = 0.08, 1.0
+# Output scale NATIVE 0.0996"/px with pixfrac 1.0 and the SQUARE kernel (2026-12-15,
+# the production decision after the 2026-12-08..14 moire/scale campaign). The driver is
+# the fit, not the raw pattern metric: every oversampled grid (0.05"/0.08"/0.09", square
+# or gaussian) leaves a non-integer-period resampling checkerboard in steep cores that a
+# pixelized source-plane fit can mistake for signal (J0044+0113 fell into a high-shear
+# mode on every resampled stack; J0157-0056 moved off its ACS reference). On the native
+# grid the same undersampling sits at the input-pixel period, where the forward model
+# (evaluated on the same pixels, convolved with a PSF on the same grid) represents it as
+# ordinary sampling. Native was never worse in the five-lens matched-model tests and was
+# the only stack that kept J0044 out of the wrong mode. pixfrac 1.0 stays: smaller drops
+# were strictly worse on every axis. See drizzle_wfc3_ir.py for the separate, still-open
+# WFC3/IR scale question.
+DEFAULT_SCALE, DEFAULT_PIXFRAC = 0.0996, 1.0
 FINAL_KERNEL = 'square'
 
 

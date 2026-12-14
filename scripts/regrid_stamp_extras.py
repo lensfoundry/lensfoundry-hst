@@ -24,6 +24,7 @@ Example:
         --old-stamp <path-to-old-grid stamp sci.fits>
 """
 import argparse
+import json
 import os
 import sys
 
@@ -147,6 +148,10 @@ def main():
 
     # ---- positions ----
     pos_path = os.path.join(band_dir, f'{prefix}_positions.json')
+    prov_path = os.path.join(WS, 'info', 'provenance', 'lens_positions.json')
+    data = info_json.load(prov_path)
+    lens_recs = data.setdefault(a.sample, {}).setdefault(a.lens, {})
+    grid = grid_record(new_hdr)
     if os.path.exists(pos_path):
         sets = positions_io.read_sets(pos_path)
         if any(len(s) for s in sets):
@@ -156,25 +161,29 @@ def main():
             flat = [tuple(p) for s in new_sets for p in s]
             print(f'  {prefix}_positions.json: {len(flat)} positions in {len(sets)} set(s) '
                   f're-referenced through the WCS (centre moved {shift_mas:.1f} mas)')
-            # MERGE into any existing record: info_json.update replaces the whole value
-            # under the key, which destroyed the marked-band records' n_positions /
-            # broadcast_to / display metadata on the 2026-12-08/09 regrids (restored
-            # 2026-12-12).
-            prov_path = os.path.join(WS, 'info', 'provenance', 'lens_positions.json')
-            existing = info_json.load(prov_path).get(a.sample, {}).get(a.lens, {}).get(
-                a.filt, {})
+            existing = lens_recs.get(a.filt, {})
             existing.update({
                 'positions_arcsec': [[round(y, 6), round(x, 6)] for (y, x) in flat],
                 'positions_arcsec_by_set': [[[round(y, 6), round(x, 6)] for (y, x) in s]
-                                            for s in new_sets],
-                'pixel_scale_arcsec': round(new_scale, 6),
-                'grid': grid_record(new_hdr),
-                'reprojection_shift_mas': round(shift_mas, 2),
-                'rereferenced': '0.08" rebuild: old stamp -> new stamp '
-                                'through sky coords (2026-12-09)'})
-            info_json.update(prov_path, a.sample, a.lens, a.filt, existing)
+                                            for s in new_sets]})
+            lens_recs[a.filt] = existing
         else:
-            print(f'  {prefix}_positions.json: deliberately empty, left as-is')
+            print(f'  {prefix}_positions.json: deliberately empty; grid provenance refreshed')
+            lens_recs.setdefault(a.filt, {})
+    # Always refresh the grid of the band's own record AND of every broadcast_to entry
+    # pointing at this band -- including deliberately empty files, whose coordinates need
+    # no reprojection but whose grid the staging gate checks (2026-12-15 native campaign).
+    lens_recs.setdefault(a.filt, {}).update({
+        'pixel_scale_arcsec': round(new_scale, 6),
+        'grid': grid,
+        'reprojection_shift_mas': round(shift_mas, 2),
+        'rereferenced': f'{a.note}: old stamp -> new stamp through sky coords'})
+    for rec in lens_recs.values():
+        for b in rec.get('broadcast_to', []):
+            if b.get('filt') == a.filt:
+                b['grid'] = grid
+    with open(prov_path, 'w') as f:
+        json.dump(data, f, indent=4, sort_keys=True)
     print('=== done ===')
 
 

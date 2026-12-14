@@ -342,9 +342,9 @@ to answer, and any AGENTS.md note that cites it names the full path.
 
 | Script | Input | MAST product | Ref env | Pixel scale | Suffix |
 |---|---|---|---|---|---|
-| `drizzle_wfpc2_wf3.py` | `u*flt.fits` | FLT / CALWFPC2 | `uref` | 0.0996″ → 0.05″ | `_drw_` |
+| `drizzle_wfpc2_wf3.py` | `u*flt.fits` | FLT / CALWFPC2 | `uref` | 0.0996″ (native) | `_drw_` |
 | `drizzle_acs_wfc.py`  | `*flc.fits`  | FLC / CALACS   | `jref` | 0.05″ | `_drc_` |
-| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ → 0.06″ | `_drz_` |
+| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ → 0.06″ (canonical; scale variants under test) | `_drz_` |
 | `drizzle_wfc3_uvis.py` | `*flc.fits` | FLC / CALWF3   | `iref` | 0.0396″ (native) | `_drc_` |
 | `drizzle_nic2.py`     | `*cal.fits`  | CAL / CALNIC   | `nref` | 0.0756″ | `_drz_` |
 
@@ -642,24 +642,27 @@ convention (see *Drizzle correlated noise* below).
 
 | Band | Instrument | Native | Output | pixfrac |
 |---|---|---|---|---|
-| F606W | WFPC2/WF3 | 0.0996″ | 0.05″ | 1.0 |
+| F450W, F606W, F814W | WFPC2/WF3 | 0.0996″ | 0.0996″ (native) | 1.0 |
 | F814W, F555W | ACS/WFC | 0.05″ | 0.05″ (native) | default |
-| F160W | WFC3/IR | 0.1283″ | 0.06″ | 1.0 |
+| F160W | WFC3/IR | 0.1283″ | 0.06″ (canonical; 0.08″/native variants under fit test) | 1.0 |
 
-- **WFPC2 and WFC3/IR drizzle with the `gaussian` kernel, not `square` (2026-12-08).** At
-  pixfrac 1.0 on a ~2-phase dither the square drop aliases the undersampled core into a
-  moiré at the input-pixel period (~2.1 output px on WF3, angle following the roll),
-  strongest where the light is steepest; the noise map is right — the pattern is in the
-  science image, and neither the noise map nor a smooth PSF can represent it. The gaussian
-  drop suppresses it (−26–38% pattern RMS on F606W; F450W/F814W and F160W alias the same
-  way) at a real resolution cost (injected-PSF FWHM 0.14″ → 0.20″ on WFPC2 F606W). ACS and
-  WFC3/UVIS stay `square`: they drizzle at native scale and gain nothing (their high-pass
-  cores are real structure). Re-measured corr factors on the gaussian products: WFPC2
-  F606W/F814W 1.01, F450W 1.04, F160W 1.00. Native-scale output was tested and does NOT fix
-  the aliasing (it refolds to the 1-px period), so the oversampled grids stay. Every stamp
-  was re-cut pinned to its previous centre (`--center-from` the prior stamp): 110/141
-  products grid-identical to the square-kernel stamps, the rest within 0.5 px (the
-  drizzle output lattice itself moves fractionally on a re-drizzle).
+- **WFPC2 drizzles at NATIVE scale, square kernel, pixfrac 1.0 (production decision
+  2026-12-15).** The 2026-12-08 gaussian-kernel rebuild and the 2026-12-09 0.08″ option
+  were superseded by the matched-model fits: every oversampled grid (0.05″/0.08″/0.09″,
+  square or gaussian) leaves a non-integer-period resampling checkerboard in steep cores
+  that a pixelized source-plane fit can buy χ² against (J0044+0113 turned to a high-shear
+  mode on every resampled stack; J0157-0056 moved off its ACS reference). On the native
+  grid the same undersampling sits at the input-pixel period, where the forward model —
+  evaluated on the same pixels and convolved with a PSF on the same grid — represents it
+  as ordinary sampling. Native was never worse in the five-lens tests and was the only
+  stack that kept J0044 out of the wrong mode. The raw pattern metric ranks native worst
+  because it does not credit that a 1-px-period alias is absorbable by the model; the
+  fits are the verdict. ACS and WFC3/UVIS stay `square` at native scale. WFC3/IR stays
+  on the canonical 0.06″ gaussian product while its own 0.08″-square vs native-square
+  variants are fit-tested (J0819+4534, J1430+4105, J0903+4116, J0728+3835); the 0.06″
+  oversampled F160W has the same moiré class as WFPC2 had. Stamps are re-cut pinned to
+  the previous centre (`--center-from` the saved pre-native stamp) and masks/positions
+  are regridded through the WCS (`scripts/regrid_stamp_extras.py`), never re-found.
 
 - **F160W stays at 0.06″** — do not re-drizzle to 0.05″ to grid-match. PyAutoLens ingests
   each band at its native scale and fits sub-pixel inter-band offsets, so a common drizzle

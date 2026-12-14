@@ -11,9 +11,11 @@ info/provenance/lens_positions.json. This script backfills both onto the existin
 - every data/stamps/**/stamp*_mask.fits and stamp*_mask_arcs.fits gets the celestial WCS of
   the science stamp beside it (shape-checked; a mismatch is REFUSED, not stamped);
 - every record in info/provenance/lens_positions.json gets 'grid' from the marked band's
-  science stamp.
+  science stamp, and every broadcast_to entry gets the grid of ITS OWN band's stamp.
+  Existing grids are verified against the current stamp and refreshed when they disagree
+  (a re-cut can move the grid under an already-backfilled record).
 
-Idempotent: files/records that already carry the grid are verified and skipped.
+Idempotent: files/records already carrying the CURRENT grid are verified and skipped.
 
     python scripts/backfill_grid_provenance.py            # apply
     python scripts/backfill_grid_provenance.py --dry-run  # report only
@@ -98,28 +100,30 @@ def backfill_positions(dry_run):
     for sample, lenses in data.items():
         for lens, records in lenses.items():
             for marked_filt, rec in records.items():
-                if 'grid' in rec:
-                    n_ok += 1
-                else:
-                    grid = band_grid(sample, lens, marked_filt)
-                    if grid is None:
+                grid = band_grid(sample, lens, marked_filt)
+                if grid is None:
+                    if 'grid' not in rec:
                         print(f'  NOTE {sample}/{lens}/{marked_filt}: no sci stamp -- '
                               f'grid not backfilled')
                         n_missing += 1
                     else:
-                        rec['grid'] = grid
-                        n_added += 1
+                        n_ok += 1
+                elif rec.get('grid') == grid:
+                    n_ok += 1
+                else:
+                    rec['grid'] = grid
+                    n_added += 1
                 # The bands this record was broadcast to have no grid of their own
                 # otherwise (the 2026-12-12 gate gap: 76 bands).
                 for b in rec.get('broadcast_to', []):
-                    if 'grid' in b:
-                        continue
                     grid = band_grid(sample, lens, b['filt'])
                     if grid is None:
-                        print(f'  NOTE {sample}/{lens}/{marked_filt} broadcast '
-                              f'{b["filt"]}: no sci stamp -- grid not backfilled')
-                        n_missing += 1
-                    else:
+                        if 'grid' not in b:
+                            print(f'  NOTE {sample}/{lens}/{marked_filt} broadcast '
+                                  f'{b["filt"]}: no sci stamp -- grid not backfilled')
+                            n_missing += 1
+                        continue
+                    if b.get('grid') != grid:
                         b['grid'] = grid
                         n_added += 1
     if n_added and not dry_run:
