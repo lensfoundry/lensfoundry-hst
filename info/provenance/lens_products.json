@@ -953,7 +953,21 @@
                 "ia1l75pvq",
                 "ia1l75pxq"
             ],
+            "f160W_native": [
+                "ia1l75psq",
+                "ia1l75ptq",
+                "ia1l75pvq",
+                "ia1l75pxq"
+            ],
+            "f160W_s08": [
+                "ia1l75psq",
+                "ia1l75ptq",
+                "ia1l75pvq",
+                "ia1l75pxq"
+            ],
             "f606W": [
+                "ua1l2101m",
+                "ua1l2102m",
                 "ua1lt101m",
                 "ua1lt102m",
                 "ua1lt103m",
@@ -1007,6 +1021,18 @@
                 "ia1l55a9q",
                 "ia1l55abq"
             ],
+            "f160W_native": [
+                "ia1l55a7q",
+                "ia1l55a8q",
+                "ia1l55a9q",
+                "ia1l55abq"
+            ],
+            "f160W_s08": [
+                "ia1l55a7q",
+                "ia1l55a8q",
+                "ia1l55a9q",
+                "ia1l55abq"
+            ],
             "f606W": [
                 "ua1l0101m",
                 "ua1l0102m",
@@ -1040,6 +1066,18 @@
         },
         "J0903+4116": {
             "f160W": [
+                "ia1l79weq",
+                "ia1l79wfq",
+                "ia1l79wgq",
+                "ia1l79wiq"
+            ],
+            "f160W_native": [
+                "ia1l79weq",
+                "ia1l79wfq",
+                "ia1l79wgq",
+                "ia1l79wiq"
+            ],
+            "f160W_s08": [
                 "ia1l79weq",
                 "ia1l79wfq",
                 "ia1l79wgq",
@@ -1545,6 +1583,18 @@
         },
         "J1430+4105": {
             "f160W": [
+                "ia1l99c3q",
+                "ia1l99c5q",
+                "ia1l99c6q",
+                "ia1l99cbq"
+            ],
+            "f160W_native": [
+                "ia1l99c3q",
+                "ia1l99c5q",
+                "ia1l99c6q",
+                "ia1l99cbq"
+            ],
+            "f160W_s08": [
                 "ia1l99c3q",
                 "ia1l99c5q",
                 "ia1l99c6q",

@@ -441,6 +441,8 @@
         },
         "J0728+3835": {
             "f160W": "WFC3/IR",
+            "f160W_native": "WFC3/IR",
+            "f160W_s08": "WFC3/IR",
             "f555W": null,
             "f606W": "WFPC2/WF3",
             "f814W": "ACS/WFC"
@@ -459,6 +461,8 @@
         },
         "J0819+4534": {
             "f160W": "WFC3/IR",
+            "f160W_native": "WFC3/IR",
+            "f160W_s08": "WFC3/IR",
             "f606W": "WFPC2/WF3"
         },
         "J0822+2652": {
@@ -470,6 +474,8 @@
         },
         "J0903+4116": {
             "f160W": "WFC3/IR",
+            "f160W_native": "WFC3/IR",
+            "f160W_s08": "WFC3/IR",
             "f555W": null,
             "f606W": "WFPC2/WF3",
             "f814W": "ACS/WFC"
@@ -671,6 +677,8 @@
         },
         "J1430+4105": {
             "f160W": "WFC3/IR",
+            "f160W_native": "WFC3/IR",
+            "f160W_s08": "WFC3/IR",
             "f555W": null,
             "f606W": "WFPC2/WF3",
             "f814W": "ACS/WFC"
