@@ -907,18 +907,6 @@
                 "ia1ls3b3q",
                 "ia1ls3b5q"
             ],
-            "f160W_native": [
-                "ia1ls3b1q",
-                "ia1ls3b2q",
-                "ia1ls3b3q",
-                "ia1ls3b5q"
-            ],
-            "f160W_s08": [
-                "ia1ls3b1q",
-                "ia1ls3b2q",
-                "ia1ls3b3q",
-                "ia1ls3b5q"
-            ],
             "f606W": [
                 "ua1l1901m",
                 "ua1l1902m",
@@ -960,18 +948,6 @@
         },
         "J0728+3835": {
             "f160W": [
-                "ia1l75psq",
-                "ia1l75ptq",
-                "ia1l75pvq",
-                "ia1l75pxq"
-            ],
-            "f160W_native": [
-                "ia1l75psq",
-                "ia1l75ptq",
-                "ia1l75pvq",
-                "ia1l75pxq"
-            ],
-            "f160W_s08": [
                 "ia1l75psq",
                 "ia1l75ptq",
                 "ia1l75pvq",
@@ -1033,18 +1009,6 @@
                 "ia1l55a9q",
                 "ia1l55abq"
             ],
-            "f160W_native": [
-                "ia1l55a7q",
-                "ia1l55a8q",
-                "ia1l55a9q",
-                "ia1l55abq"
-            ],
-            "f160W_s08": [
-                "ia1l55a7q",
-                "ia1l55a8q",
-                "ia1l55a9q",
-                "ia1l55abq"
-            ],
             "f606W": [
                 "ua1l0101m",
                 "ua1l0102m",
@@ -1054,18 +1018,6 @@
         },
         "J0822+2652": {
             "f160W": [
-                "ia1l77o7q",
-                "ia1l77o8q",
-                "ia1l77o9q",
-                "ia1l77ocq"
-            ],
-            "f160W_native": [
-                "ia1l77o7q",
-                "ia1l77o8q",
-                "ia1l77o9q",
-                "ia1l77ocq"
-            ],
-            "f160W_s08": [
                 "ia1l77o7q",
                 "ia1l77o8q",
                 "ia1l77o9q",
@@ -1090,18 +1042,6 @@
         },
         "J0903+4116": {
             "f160W": [
-                "ia1l79weq",
-                "ia1l79wfq",
-                "ia1l79wgq",
-                "ia1l79wiq"
-            ],
-            "f160W_native": [
-                "ia1l79weq",
-                "ia1l79wfq",
-                "ia1l79wgq",
-                "ia1l79wiq"
-            ],
-            "f160W_s08": [
                 "ia1l79weq",
                 "ia1l79wfq",
                 "ia1l79wgq",
@@ -1255,18 +1195,6 @@
                 "ia1l86w3q",
                 "ia1l86w5q"
             ],
-            "f160W_native": [
-                "ia1l86w1q",
-                "ia1l86w2q",
-                "ia1l86w3q",
-                "ia1l86w5q"
-            ],
-            "f160W_s08": [
-                "ia1l86w1q",
-                "ia1l86w2q",
-                "ia1l86w3q",
-                "ia1l86w5q"
-            ],
             "f606W": [
                 "ua1l3201m",
                 "ua1l3202m",
@@ -1282,18 +1210,6 @@
         },
         "J1023+4230": {
             "f160W": [
-                "ia1l87o2q",
-                "ia1l87o3q",
-                "ia1l87o4q",
-                "ia1l87olq"
-            ],
-            "f160W_native": [
-                "ia1l87o2q",
-                "ia1l87o3q",
-                "ia1l87o4q",
-                "ia1l87olq"
-            ],
-            "f160W_s08": [
                 "ia1l87o2q",
                 "ia1l87o3q",
                 "ia1l87o4q",
@@ -1631,18 +1547,6 @@
         },
         "J1430+4105": {
             "f160W": [
-                "ia1l99c3q",
-                "ia1l99c5q",
-                "ia1l99c6q",
-                "ia1l99cbq"
-            ],
-            "f160W_native": [
-                "ia1l99c3q",
-                "ia1l99c5q",
-                "ia1l99c6q",
-                "ia1l99cbq"
-            ],
-            "f160W_s08": [
                 "ia1l99c3q",
                 "ia1l99c5q",
                 "ia1l99c6q",
