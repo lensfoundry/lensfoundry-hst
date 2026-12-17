@@ -1644,6 +1644,16 @@
                 "n_erased_px": 955,
                 "bcfill": false
             },
+            "f160W_native": {
+                "pixel_scale_arcsec": 0.1283,
+                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 884
+            },
+            "f160W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "200px @0.0600\" -> 150px @0.0800\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 2144
+            },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
@@ -1844,6 +1854,16 @@
                 "n_added_px": 102,
                 "n_erased_px": 315,
                 "bcfill": false
+            },
+            "f160W_native": {
+                "pixel_scale_arcsec": 0.1283,
+                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 434
+            },
+            "f160W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "200px @0.0600\" -> 150px @0.0800\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 1028
             },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
@@ -2163,6 +2183,16 @@
                 "bcfill": false,
                 "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
             },
+            "f160W_native": {
+                "pixel_scale_arcsec": 0.1283,
+                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 4241
+            },
+            "f160W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "200px @0.0600\" -> 150px @0.0800\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 10622
+            },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
@@ -2201,6 +2231,16 @@
                 "n_erased_px": 0,
                 "bcfill": false,
                 "regridded": "200px @0.0600\" -> 200px @0.0600\", conservative overlap (2026-12-08 re-tie grid shift)"
+            },
+            "f160W_native": {
+                "pixel_scale_arcsec": 0.1283,
+                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 407
+            },
+            "f160W_s08": {
+                "pixel_scale_arcsec": 0.08,
+                "regridded": "200px @0.0600\" -> 150px @0.0800\", conservative overlap (2026-12-15 F160W scale variant)",
+                "n_excluded_px": 970
             },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
