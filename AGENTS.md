@@ -836,7 +836,11 @@ corr factors, so it needs the drizzled mosaics on the external disk). `--source 
 (isophote-subtracted, adaptive-radius scan) is the no-disk fallback and is contaminated
 on 12″ stamps of bright deflectors (J0044+0113's asymmetric outer halo inflates its
 kernels 2–3× at lags 1–4; J0037-0942 and J1142+1001 mildly), so the stamp source fails
-loudly when no clean annulus survives. The product is regenerable and gitignored
+loudly when no clean annulus survives. The header's ACFWSG card (2026-12-17) is
+sqrt(ACFC0) / NOISECOR: the per-pixel sigma of the whitened map is noise_map × ACFWSG
+(the ACF is measured against the pre-NOISECOR noise, so NOISECOR is divided back out
+before the C(0) gain applies); pre-existing kernels were backfilled header-only with
+`scripts/backfill_acfwsg.py`. The product is regenerable and gitignored
 (`data/stamps/**/stamp*_noise_acf.fits`).
 
 ## Bad-column fill (`--bcfill`) and cosmic-ray fill (`--crfill`) — branch-only variants
