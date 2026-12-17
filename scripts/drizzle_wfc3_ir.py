@@ -161,13 +161,11 @@ if _owner:
 # ── Output sampling ────────────────────────────────────────────────────────────
 # WFC3/IR native is 0.1283"/px. The WFC3-IR-DITHER-BOX-MIN pattern gives 4 distinct
 # sub-pixel phases on both axes, so the data support a sub-native grid; drizzling at
-# native throws that sampling away. 0.06"/px is just under half-native and is the
-# standard WFC3/IR choice (CANDELS, 3D-HST). F160W stays on 0.06" while F606W/F814W
-# are on 0.05" -- do NOT re-drizzle to 0.05" to grid-match: PyAutoLens ingests each
-# band at its native scale and pixel-matches at the modelling stage (verified in the
-# pyauto multi-wavelength API, which even fits sub-pixel inter-band grid offsets), and
-# 0.05" only worsens the weight non-uniformity (8-19% under-covered across the 13
-# lenses; J1430/J1029/J0841 worst) with no resolution gain.
+# native throws that sampling away, but the 2026-12 scale tests (see below) showed every
+# oversampled grid leaves a resampling artefact on steep cores, so native won. F160W
+# never grid-matches the optical bands (0.05") -- PyAutoLens ingests each band at its
+# own scale and pixel-matches at the modelling stage (verified in the pyauto
+# multi-wavelength API, which even fits sub-pixel inter-band grid offsets).
 #
 # pixfrac 1.0 (not 0.8): with the noise now on calibrated ERR weight maps, the goal is
 # a *uniform, low-correlation* noise map for the likelihood, not the sharpest PSF.
@@ -180,16 +178,17 @@ if _owner:
 # uniform low-covariance noise map is the better trade for the strong-lens modelling.
 # (Earlier pixfrac tuning preferred 0.8 on stacked FWHM; that predates ERR weighting
 # and the shift to prioritising noise-map covariance.)
-# Canonical F160W stays 0.06"/px with the gaussian kernel pending the 2026-12 output-scale
-# fits: the 0.1283" -> 0.06" oversampled drizzle leaves a signal-aliasing moire on steep
-# cores (14/24 f160W stamps >2.5x sky, worst J0819+4534 11x), and the candidate fixes are
-# being compared as variant bands before the canonical product moves. Build them with the
-# overrides above: --scale 0.08 --kernel square --out-suffix _s08 (the leading candidate:
-# input pixel 1.60 output px, alias folded below Nyquist, band peak/median 720 at 0.06" ->
-# 10 at 0.08" vs sky 13 on J0819+4534) and --scale 0.1283 --kernel square --out-suffix
-# _native. pixfrac stays 1.0 everywhere (smaller was strictly worse).
-IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.06, 1.0
-FINAL_KERNEL = 'gaussian'
+# Canonical F160W moved to the native 0.1283"/px grid with the square kernel on
+# 2026-12-18, the same production decision as WFPC2 (2026-12-15): the 2026-12
+# output-scale fits (canonical 0.06"/gaussian vs 0.08" vs native, square and gaussian)
+# found no oversampled grid beating native -- every resampled grid folds the undersampled
+# core signal into a pixel-scale artefact, and on the native grid the undersampling is
+# ordinary input-pixel sampling the forward model represents. The scale variants were
+# built with the overrides above (--scale 0.08 --kernel square --out-suffix _s08;
+# --scale 0.1283 --kernel square --out-suffix _native) and are superseded by the
+# canonical native product. pixfrac stays 1.0 everywhere (smaller was strictly worse).
+IR_OUT_SCALE, IR_OUT_PIXFRAC = 0.1283, 1.0
+FINAL_KERNEL = 'square'
 
 out_scale   = IR_OUT_SCALE   if _a.scale   is None else _a.scale
 out_pixfrac = IR_OUT_PIXFRAC if _a.pixfrac is None else _a.pixfrac
