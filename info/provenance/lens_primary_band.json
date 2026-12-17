@@ -2831,6 +2831,18 @@
             },
             "theta_e": 1.5843
         },
+        "J1319+1504": {
+            "best_band_arc_snr": null,
+            "best_band_visual": "f606W",
+            "measurable": false,
+            "min_arc_snr": 15.0,
+            "primary_band": "f606W",
+            "primary_band_source": "visual",
+            "r0": 5.0,
+            "reviewed": false,
+            "scores": {},
+            "theta_e": null
+        },
         "J1330-0148": {
             "best_band_arc_snr": "f606W",
             "best_band_visual": null,

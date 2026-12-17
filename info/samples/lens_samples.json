@@ -912,8 +912,8 @@
             },
             "J1319+1504": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W_visit2",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-17); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "the red satellite is the lensed source (tangentially sheared; near edge SIS-mirrors onto the counter-arc); marked 2026-11-25",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target; Auger: needs special subtraction for nearby galaxies in the field. Auger morph E/S0. In slacs_multi 2026-10-29/30, moved to slacs_sparse 2026-10-30: its nearby objects are minor (a compact satellite at 1.77\" with 1.0% of the deflector light, about as red as the deflector; a bluer stream and knot at 4.7-6.7\", each <= 1.7%), so an external-shear term covers them (SIS-scaled shear ~0.03 and ~0.01). Auger's remark is about light subtraction, and Auger does not flag it E*."
