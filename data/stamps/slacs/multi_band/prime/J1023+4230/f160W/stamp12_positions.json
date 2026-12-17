@@ -1,24 +1,45 @@
 {
-    "type": "instance",
-    "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
-    "arguments": {
-        "values": {
-            "type": "ndarray",
-            "array": [
-                [
-                    -0.39165685782905135,
-                    1.804196548068258
-                ],
-                [
-                    -1.0916567519145135,
-                    -1.1458034771528292
-                ],
-                [
-                    1.1583431941822624,
-                    0.3541966037148197
-                ]
-            ],
-            "dtype": "float64"
+    "type": "list",
+    "values": [
+        {
+            "type": "instance",
+            "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
+            "arguments": {
+                "values": {
+                    "type": "ndarray",
+                    "array": [
+                        [
+                            -1.1297772965306754,
+                            -1.103889122258894
+                        ],
+                        [
+                            1.1702227034339197,
+                            0.19611087771034771
+                        ]
+                    ],
+                    "dtype": "float64"
+                }
+            }
+        },
+        {
+            "type": "instance",
+            "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
+            "arguments": {
+                "values": {
+                    "type": "ndarray",
+                    "array": [
+                        [
+                            -0.3797772965418009,
+                            1.7961108777417425
+                        ],
+                        [
+                            0.4202227034955103,
+                            -0.8538891223265718
+                        ]
+                    ],
+                    "dtype": "float64"
+                }
+            }
         }
-    }
+    ]
 }
