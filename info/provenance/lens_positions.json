@@ -5039,7 +5039,31 @@
                         1.575
                     ]
                 ],
-                "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px; J1318: Sam's own position near image 2 kept exactly"
+                "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px; J1318: Sam's own position near image 2 kept exactly",
+                "n_sets": 2,
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            -1.425,
+                            0.075
+                        ],
+                        [
+                            0.375,
+                            2.025
+                        ]
+                    ],
+                    [
+                        [
+                            0.425,
+                            -1.375
+                        ],
+                        [
+                            1.475,
+                            1.575
+                        ]
+                    ]
+                ],
+                "note": "2026-12-17: the four marks split into two position sets, one per source clump: set 1 = bottom + right, set 2 = left + upper-right. Under the no-marks EPLS fit (HST_analysis census, 2026-12-16) each pair traces to 0.10-0.13\" while all four as one set spread 0.63\"."
             }
         },
         "J1319+1504": {
