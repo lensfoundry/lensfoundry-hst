@@ -4460,63 +4460,180 @@
         },
         "J1153+4612": {
             "f814W": {
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "broadcast_to": [
-                    {
-                        "deflector_tie_mas": 24.5,
-                        "deflector_tie_px": 0.409,
-                        "filt": "f160W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 48.92
-                    },
-                    {
-                        "deflector_tie_mas": 2.8,
-                        "deflector_tie_px": 0.055,
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 36.0
-                    },
-                    {
-                        "deflector_tie_mas": null,
-                        "deflector_tie_px": null,
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0
-                    }
-                ],
-                "display": "S/N, radial-subtracted + as-observed (contaminants blanked)",
-                "display_hidden_contaminant_px": 2426,
-                "display_mask_center_arcsec": null,
-                "display_side_by_side": true,
-                "display_subtract_radial": true,
-                "display_vmax_value": null,
-                "drizzle_pass": "cr",
-                "marked_filt": "f814W",
-                "marked_prefix": "stamp12",
                 "n_positions": 4,
-                "n_positions_on_contaminant": 0,
-                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
-                        0.075,
+                        -0.025,
                         -0.875
-                    ],
-                    [
-                        0.975,
-                        0.875
                     ],
                     [
                         -0.625,
                         -0.475
                     ],
                     [
-                        0.025,
-                        1.225
+                        1.275,
+                        0.125
+                    ],
+                    [
+                        0.625,
+                        1.075
                     ]
                 ],
-                "search_box_size": 2,
-                "snap_moved_px_max": 2.05,
-                "snap_moved_px_mean": 1.78
+                "n_sets": 2,
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            -0.025,
+                            -0.875
+                        ],
+                        [
+                            -0.625,
+                            -0.475
+                        ]
+                    ],
+                    [
+                        [
+                            1.275,
+                            0.125
+                        ],
+                        [
+                            0.625,
+                            1.075
+                        ]
+                    ]
+                ],
+                "marked_filt": "f814W",
+                "clicked_filts": [
+                    "f814W",
+                    "f814W",
+                    "f814W",
+                    "f814W"
+                ],
+                "display_bands": [
+                    "f606W",
+                    "f814W",
+                    "f160W"
+                ],
+                "marked_prefix": "stamp12",
+                "drizzle_pass": "cr",
+                "pixel_scale_arcsec": 0.05,
+                "grid": {
+                    "shape": [
+                        240,
+                        240
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "crpix": [
+                        120.5354,
+                        121.2826
+                    ],
+                    "crval": [
+                        178.29495833,
+                        46.20147222
+                    ],
+                    "centre_radec": [
+                        178.29495904,
+                        46.20146135
+                    ]
+                },
+                "snap_radius_px": 1,
+                "snap_moved_px_max": 1.43,
+                "snap_moved_px_mean": 0.83,
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_mask_center_arcsec": null,
+                "display_vmax_value": null,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_side_by_side": true,
+                "display_hidden_contaminant_px": 2426,
+                "n_positions_on_contaminant": 0,
+                "broadcast_to": [
+                    {
+                        "filt": "f160W",
+                        "prefix": "stamp12",
+                        "grid": {
+                            "shape": [
+                                200,
+                                200
+                            ],
+                            "pixel_scale_arcsec": 0.06,
+                            "crpix": [
+                                100.7295,
+                                101.9426
+                            ],
+                            "crval": [
+                                178.29495833,
+                                46.20147222
+                            ],
+                            "centre_radec": [
+                                178.29496386,
+                                46.20144818
+                            ]
+                        },
+                        "reprojection_shift_mas": 48.92,
+                        "band_tie_mas": 24.37065903562848,
+                        "band_tie_px": 0.406,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0
+                    },
+                    {
+                        "filt": "f606W",
+                        "prefix": "stamp12",
+                        "grid": {
+                            "shape": [
+                                240,
+                                240
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "crpix": [
+                                115.4944,
+                                124.5466
+                            ],
+                            "crval": [
+                                178.29506238,
+                                46.20150777
+                            ],
+                            "centre_radec": [
+                                178.29496193,
+                                46.20145157
+                            ]
+                        },
+                        "reprojection_shift_mas": 35.95,
+                        "band_tie_mas": 2.813720696476384,
+                        "band_tie_px": 0.056,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0
+                    },
+                    {
+                        "filt": "f814W",
+                        "prefix": "stamp12",
+                        "grid": {
+                            "shape": [
+                                240,
+                                240
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "crpix": [
+                                120.5354,
+                                121.2826
+                            ],
+                            "crval": [
+                                178.29495833,
+                                46.20147222
+                            ],
+                            "centre_radec": [
+                                178.29495904,
+                                46.20146135
+                            ]
+                        },
+                        "reprojection_shift_mas": 0.0,
+                        "band_tie_mas": null,
+                        "band_tie_px": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null
+                    }
+                ]
             }
         },
         "J1204+0358": {

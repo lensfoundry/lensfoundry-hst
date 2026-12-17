@@ -843,7 +843,8 @@
             },
             "J1153+4612": {
                 "band_mode": "multi_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "asymmetric diffuse light (2026-12-17): a lopsided lens-coloured envelope beyond 2\" plus bluer, possibly lensed light at r ~1.7\"; two source components marked as two position sets"
             },
             "J1204+0358": {
                 "band_mode": "single_band",
