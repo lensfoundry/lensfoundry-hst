@@ -3237,6 +3237,42 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
   grid, so the variant maps are approximations good enough for noise-inflation tests,
   flagged in PSFESRC).
 
+### Star selection on non-canonical grids (the 2026-12-18 gate rescale)
+
+The `_INSTR` table's pixel-dimensioned star-selection values (the `DAOStarFinder`
+kernel `fwhm`, the shape gate `psf_fwhm`) are tuned at each instrument's canonical
+output scale (WFC3/IR 0.06″, ACS/WFC and the retired WFPC2 0.05″, WFC3/UVIS native).
+The drizzle-route `prepare_field` never told `resolve_params` the mosaic's actual
+scale, so on any other grid the gate mis-selected: on J0819+4534 `f160W_native`
+(0.1283″) it rejected every real star (1.2–1.6 px, below the 0.75 × 3.55 px floor)
+and selected 25 compact galaxies at 2.7–3.7 px. Fixed in the core (2026-12-18):
+`resolve_params` rescales `fwhm`/`psf_fwhm` by the reference-to-actual scale ratio
+(`_INSTR_SCALE`) when no per-filter gate table applies — a no-op on the canonical
+grids, and the mechanism that adapts the gate to the native WFPC2 products (4.5 →
+2.26 px) and the F160W variants. Same day, `scripts/psf_models.py`'s `_base_filter`
+gained the scale/kernel variant suffixes (`_native`, `_s08`, `_g08`, …) beside
+`_visit2`, so the model resolution and the blur/width calibration resolve a variant
+band to its base filter (the variant PSF builds had carried this as a monkeypatch in
+their diagnostics driver).
+
+**Star-checking a variant band needs the variant's drizzle config**: the core's
+`make_psf_inject._DRIZ['WFC3/IR']` knows only the canonical 0.06″/gaussian product, so
+`psf_star_check` on `f160W_s08`/`f160W_native` would drizzle the twins onto the wrong
+grid. The driver `diagnostics/f160w_scale_tests/starcheck_variant.py` reads the
+variant mosaic's own `D001KERN/D001PIXF/D001SCAL` cards, patches `_DRIZ` for the
+process, and runs the standard check. First verdicts (J0819+4534): real/twin FWHM
+median **0.974** at native (6 stars, 5 clean at 0.96–1.00; the sixth's twin fit
+failed on a phase-split core — at 1.9 px FWHM the phase scatter is 2× canonical,
+already recorded as `PSFPHERR` 0.0187 vs 0.0091) and **0.997** at 0.08″ (14 stars).
+The injected-PSF route transfers to both grids unchanged.
+
+**Known issue, not yet fixed (2026-12-18):** `psf_star_check`'s error array is the
+raw drizzle weight map without the WFC3/IR `K = EXPTIME` correction (the
+`weight_to_sigma_scale` units fix make_stamps applies), so on F160W the recorded
+`peak_snr`/`chi2_per_px` are ~600× inflated and the S/N-gated calibration pools admit
+every star. The FWHM ratios (the check's actual verdict) are unaffected; ACS/WFPC2
+records are correct.
+
 ### PSF model-error calibration (`psf_model_error.py`, `psf_model_error_injected.py`)
 
 ```bash
