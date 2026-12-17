@@ -20,6 +20,7 @@ data/*
 !data/stamps/
 data/stamps/**/stamp*_sci.fits
 data/stamps/**/stamp*_noise.fits
+data/stamps/**/stamp*_noise_acf.fits
 data/stamps/**/psf*.fits
 # the lens-level colour-index map (lensfoundry.make_colour_index; its .png is covered below):
 # regenerable from the stamps, shipped in the Zenodo archives
