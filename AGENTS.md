@@ -344,7 +344,7 @@ to answer, and any AGENTS.md note that cites it names the full path.
 |---|---|---|---|---|---|
 | `drizzle_wfpc2_wf3.py` | `u*flt.fits` | FLT / CALWFPC2 | `uref` | 0.0996″ (native) | `_drw_` |
 | `drizzle_acs_wfc.py`  | `*flc.fits`  | FLC / CALACS   | `jref` | 0.05″ | `_drc_` |
-| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ → 0.06″ (canonical; scale variants under test) | `_drz_` |
+| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ (native) | `_drz_` |
 | `drizzle_wfc3_uvis.py` | `*flc.fits` | FLC / CALWF3   | `iref` | 0.0396″ (native) | `_drc_` |
 | `drizzle_nic2.py`     | `*cal.fits`  | CAL / CALNIC   | `nref` | 0.0756″ | `_drz_` |
 
@@ -644,7 +644,7 @@ convention (see *Drizzle correlated noise* below).
 |---|---|---|---|---|
 | F450W, F606W, F814W | WFPC2/WF3 | 0.0996″ | 0.0996″ (native) | 1.0 |
 | F814W, F555W | ACS/WFC | 0.05″ | 0.05″ (native) | default |
-| F160W | WFC3/IR | 0.1283″ | 0.06″ (canonical; 0.08″/native variants under fit test) | 1.0 |
+| F160W | WFC3/IR | 0.1283″ | 0.1283″ (native) | 1.0 |
 
 - **WFPC2 drizzles at NATIVE scale, square kernel, pixfrac 1.0 (production decision
   2026-12-15).** The 2026-12-08 gaussian-kernel rebuild and the 2026-12-09 0.08″ option
@@ -657,17 +657,28 @@ convention (see *Drizzle correlated noise* below).
   as ordinary sampling. Native was never worse in the five-lens tests and was the only
   stack that kept J0044 out of the wrong mode. The raw pattern metric ranks native worst
   because it does not credit that a 1-px-period alias is absorbable by the model; the
-  fits are the verdict. ACS and WFC3/UVIS stay `square` at native scale. WFC3/IR stays
-  on the canonical 0.06″ gaussian product while its own 0.08″-square vs native-square
-  variants are fit-tested (J0819+4534, J1430+4105, J0903+4116, J0728+3835); the 0.06″
-  oversampled F160W has the same moiré class as WFPC2 had. Stamps are re-cut pinned to
-  the previous centre (`--center-from` the saved pre-native stamp) and masks/positions
-  are regridded through the WCS (`scripts/regrid_stamp_extras.py`), never re-found.
+  fits are the verdict. ACS and WFC3/UVIS stay `square` at native scale. **WFC3/IR
+  followed on 2026-12-18: F160W drizzles at NATIVE 0.1283″, square kernel, pixfrac
+  1.0.** Its own variant fits (canonical 0.06″/gaussian vs 0.08″ vs native, square and
+  gaussian; J0728+3835, J0819+4534, J0903+4116, J1023+4230) found no oversampled grid
+  beating native — the 0.06″ oversampled F160W had the same moiré class as WFPC2 had —
+  and native matched the ACS references at least as well as every resampled stack. All
+  24 F160W bands were re-drizzled from the calibrated frames (the one WFC3/IR tie,
+  J0217-0513 f160W→f475X, re-derived and re-applied), stamps re-cut, masks/positions
+  regridded, injected PSFs + err maps + noise-ACF kernels rebuilt at the native grid
+  (kernel FWHM ~1.90 px), and the noise-correction factor re-measured: WFC3/IR f160W
+  1.10 (n=24, range 1.035–1.295; was the instrument-wide default 1.0). The
+  pre-campaign 0.06″ products are backed up on the external disk. Stamps are re-cut
+  pinned to the previous centre (`--center-from` the saved pre-native stamp) and
+  masks/positions are regridded through the WCS (`scripts/regrid_stamp_extras.py`),
+  never re-found.
 
-- **F160W stays at 0.06″** — do not re-drizzle to 0.05″ to grid-match. PyAutoLens ingests
-  each band at its native scale and fits sub-pixel inter-band offsets, so a common drizzle
-  grid buys nothing; 0.05″ opens no empty pixels but worsens weight non-uniformity. **Kept
-  at 0.06″ / pixfrac 1.0, settled 2026-07-26 after a scale/pixfrac scan.**
+- **F160W never grid-matches the optical bands** — it was at 0.06″ while F606W/F814W are
+  on 0.05″, and now sits at its native 0.1283″ (the 2026-12-18 decision above). Do not
+  re-drizzle to 0.05″ to grid-match: PyAutoLens ingests each band at its own scale and
+  fits sub-pixel inter-band offsets, so a common drizzle grid buys nothing; 0.05″ opens
+  no empty pixels but worsens weight non-uniformity. (The no-grid-match rule was settled
+  2026-07-26 after a scale/pixfrac scan; the scale itself moved to native on 2026-12-18.)
 - **F160W and F606W use pixfrac 1.0, not 0.8.** With ERR-based noise the goal is a uniform,
   low-correlation noise map for the likelihood, not the sharpest PSF (which PyAutoLens fits
   explicitly). pixfrac 1.0 drops adjacent-pixel noise correlation markedly at a small PSF
@@ -1576,10 +1587,11 @@ the very pixels being judged.
 Both routes share the same transfer, a rigorous **per-pixel WCS reprojection**
 (`reproject_mask_bool`, nearest-neighbour via `scipy.ndimage.map_coordinates`, source
 sci-header WCS → target sci-header WCS), **not** an array-index copy — only the 0.05″ optical
-bands share a grid (to <1px); **f160W is a genuinely different grid** (0.06″/px, 200px vs
-240px for a 12″ stamp — a common sky point is ~20px away by index), and only reprojection
-places the mask correctly there (verified: a test box regrids 0.05″→0.06″ area-preserving,
-centroid within 0.048″ ≈ sub-pixel). Per band, the mask is written into that band's one stamp
+bands share a grid (to <1px); **f160W is a genuinely different grid** (0.1283″/px, 94px vs
+240px for a 12″ stamp — a common sky point is ~60px away by index), and only reprojection
+places the mask correctly there (verified at the old 0.06″ grid: a test box regrids
+0.05″→0.06″ area-preserving, centroid within 0.048″ ≈ sub-pixel). Per band, the mask is
+written into that band's one stamp
 dir, beside the sci it was drawn on, and a lens is skipped if the *draw band* already has a
 mask there.
 
@@ -2442,7 +2454,9 @@ Used for WFPC2/WFC3, and for ACS only when the focus-diverse retrieval fails.
 - **WFPC2 grids are per-chip** (3×3 fiducials × 4 chips) — select WF3 with `detector_id=3`;
   ACS/WFC has two chips (`detector_id=1`); WFC3/IR is single-detector.
 - The STDPSF is defined on the **detector native scale**, so it is resampled to the drizzled
-  output scale (WFC3/IR 0.1283″→0.06″); skipping this makes the model the wrong size.
+  output scale whenever that differs (WFC3/IR drizzles at native 0.1283″ since 2026-12-18,
+  so no resample there now; pre-native it was 0.1283″→0.06″); skipping this makes the model
+  the wrong size.
 - It is the **detector-frame** ePSF and omits AstroDrizzle broadening (Anderson 2016), so it
   runs slightly sharp — the **empirical ePSF is the true drizzled PSF and always preferred**
   when enough stars exist. It is **rotated to North-up** like the other model tiers (see
@@ -3240,8 +3254,10 @@ unchanged beyond 3 px). Three genuine defects found and fixed:
 ### Star selection on non-canonical grids (the 2026-12-18 gate rescale)
 
 The `_INSTR` table's pixel-dimensioned star-selection values (the `DAOStarFinder`
-kernel `fwhm`, the shape gate `psf_fwhm`) are tuned at each instrument's canonical
-output scale (WFC3/IR 0.06″, ACS/WFC and the retired WFPC2 0.05″, WFC3/UVIS native).
+kernel `fwhm`, the shape gate `psf_fwhm`) are tuned at each instrument's reference
+output scale (WFC3/IR 0.06″ — the pre-native canonical, kept as the `_INSTR_SCALE`
+reference after the 2026-12-18 native move — ACS/WFC and the retired WFPC2 0.05″,
+WFC3/UVIS native).
 The drizzle-route `prepare_field` never told `resolve_params` the mosaic's actual
 scale, so on any other grid the gate mis-selected: on J0819+4534 `f160W_native`
 (0.1283″) it rejected every real star (1.2–1.6 px, below the 0.75 × 3.55 px floor)
@@ -3255,12 +3271,13 @@ gained the scale/kernel variant suffixes (`_native`, `_s08`, `_g08`, …) beside
 band to its base filter (the variant PSF builds had carried this as a monkeypatch in
 their diagnostics driver).
 
-**Star-checking a variant band needs the variant's drizzle config**: the core's
-`make_psf_inject._DRIZ['WFC3/IR']` knows only the canonical 0.06″/gaussian product, so
-`psf_star_check` on `f160W_s08`/`f160W_native` would drizzle the twins onto the wrong
-grid. The driver `diagnostics/f160w_scale_tests/starcheck_variant.py` reads the
-variant mosaic's own `D001KERN/D001PIXF/D001SCAL` cards, patches `_DRIZ` for the
-process, and runs the standard check. First verdicts (J0819+4534): real/twin FWHM
+**Star-checking a non-canonical variant band needs the variant's drizzle config**: the
+core's `make_psf_inject._DRIZ['WFC3/IR']` knows only the canonical product (native
+0.1283″/square since 2026-12-18; 0.06″/gaussian before), so `psf_star_check` on a
+suffixed variant like `f160W_s08` would drizzle the twins onto the wrong grid. The
+driver `diagnostics/f160w_scale_tests/starcheck_variant.py` reads the variant mosaic's
+own `D001KERN/D001PIXF/D001SCAL` cards, patches `_DRIZ` for the process, and runs the
+standard check. First verdicts (J0819+4534): real/twin FWHM
 median **0.974** at native (6 stars, 5 clean at 0.96–1.00; the sixth's twin fit
 failed on a phase-split core — at 1.9 px FWHM the phase scatter is 2× canonical,
 already recorded as `PSFPHERR` 0.0187 vs 0.0091) and **0.997** at 0.08″ (14 stars).
