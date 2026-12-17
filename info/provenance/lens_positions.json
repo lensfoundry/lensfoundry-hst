@@ -9949,6 +9949,52 @@
                     ]
                 ],
                 "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px"
+            },
+            "f160W": {
+                "grid": {
+                    "shape": [
+                        200,
+                        200
+                    ],
+                    "pixel_scale_arcsec": 0.06,
+                    "crpix": [
+                        101.0836,
+                        100.2362
+                    ],
+                    "crval": [
+                        125.67633333,
+                        26.87875
+                    ],
+                    "centre_radec": [
+                        125.67634424,
+                        26.8787544
+                    ]
+                },
+                "pixel_scale_arcsec": 0.06,
+                "positions_arcsec": [
+                    [
+                        -0.22559,
+                        1.71707
+                    ],
+                    [
+                        0.02441,
+                        -0.53293
+                    ]
+                ],
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            -0.22559,
+                            1.71707
+                        ],
+                        [
+                            0.02441,
+                            -0.53293
+                        ]
+                    ]
+                ],
+                "broadcast_from": "f814W",
+                "backfilled": "2026-12-17: record reconstructed from the on-disk positions file and stamp grid; marks were broadcast from f814W at marking time (found missing during the F160W scale-test build)"
             }
         },
         "J0903+4116": {
