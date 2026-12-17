@@ -3788,13 +3788,17 @@
             "f606W": {
                 "prefix": "stamp12",
                 "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch)",
+                "pixel_scale_arcsec": 0.0996,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "drawn",
-                "n_excluded_px": 3587,
-                "brush_width": 0.025,
-                "brush_radius_px": 6
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1444,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1101,
+                "n_added_px": 459,
+                "n_erased_px": 0
             }
         }
     },

@@ -6400,10 +6400,14 @@
                 "drizzle_pass": "cr",
                 "marked_filt": "f606W",
                 "marked_prefix": "stamp12",
-                "n_positions": 2,
+                "n_positions": 0,
                 "n_positions_on_contaminant": 0,
                 "pixel_scale_arcsec": 0.05,
-                "positions_arcsec": [
+                "positions_arcsec": [],
+                "search_box_size": 2,
+                "snap_moved_px_max": 1.1,
+                "snap_moved_px_mean": 0.82,
+                "dropped_positions_arcsec": [
                     [
                         -1.025,
                         -1.275
@@ -6413,9 +6417,7 @@
                         1.375
                     ]
                 ],
-                "search_box_size": 2,
-                "snap_moved_px_max": 1.1,
-                "snap_moved_px_mean": 0.82
+                "deliberately_empty": "deliberately left without image positions (2026-12-17); the two marks were images of two different source clumps under every fitted model, their counter-images (one demagnified at the centre, one in the core residual) cannot be marked, and the arc is not measurable (arc S/N -2); empty Grid2DIrregular written so the lens is not re-offered"
             }
         }
     },

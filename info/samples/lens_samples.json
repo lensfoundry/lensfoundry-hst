@@ -1116,8 +1116,8 @@
             },
             "J2347-0005": {
                 "band_mode": "single_band",
-                "category": "complex",
-                "category_reason": "complex source structure",
+                "category": "limited",
+                "category_reason": "positions deliberately empty (2026-12-17): no measurable arc; the residual ring of knots may be lens-galaxy structure; complex source structure",
                 "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E."
             }
         }
