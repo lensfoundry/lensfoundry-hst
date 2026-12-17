@@ -115,13 +115,16 @@ _GRID_CACHE = {}
 # angle so rotation, parity (detector-to-sky handedness) and scale are all handled at once.
 
 def _base_filter(filt):
-    """Strip a split-visit suffix (f606W_visit2 -> f606W) for filter-library lookups.
+    """Strip a product-directory suffix (f606W_visit2 -> f606W, f160W_native -> f160W)
+    for filter-library lookups.
 
-    Multi-visit lenses (J0728, J0822) are keyed per visit at the product-directory
-    level, but the optics are identical across visits, so the model PSF is the base
-    filter's. Without this the STDPSF path KeyErrors on the raw directory name.
+    Multi-visit lenses (J0728, J0822) are keyed per visit, and scale/kernel test
+    variants per reduction (f160W_s08, f160W_native, f606W_g08, ...), at the
+    product-directory level, but the optics are identical across them, so the model
+    PSF is the base filter's. Without this the STDPSF path KeyErrors on the raw
+    directory name.
     """
-    return re.sub(r'_visit\d+$', '', filt)
+    return re.sub(r'(_visit\d+|_g08|_g09|_s08|_s09|_native)$', '', filt)
 
 def _resolve_filter(inst_key, filt):
     """Exact STDPSF filter if published, else the nearest by pivot wavelength."""
