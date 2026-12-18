@@ -4623,106 +4623,6 @@
                 "err_source": "model_vs_stars/WFPC2_F606W.fits",
                 "err_lower_bound": false,
                 "wing_err_frac": null
-            },
-            "f606W_g08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.7185,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 9e-05,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.549,
-                    2.7263,
-                    2.9076
-                ],
-                "phase_err_frac": 0.016002
-            },
-            "f606W_g09": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.3949,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 6e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.2531,
-                    2.3966,
-                    2.5392
-                ],
-                "phase_err_frac": 0.017842
-            },
-            "f606W_native": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1328,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 1e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    1.0266,
-                    2.135,
-                    2.3061
-                ],
-                "phase_err_frac": 0.021153
-            },
-            "f606W_s08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.6241,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 8.8e-05,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.4298,
-                    2.6283,
-                    2.8235
-                ],
-                "phase_err_frac": 0.018324
-            },
-            "f606W_s09": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.3487,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 5e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.1921,
-                    2.3361,
-                    2.5272
-                ],
-                "phase_err_frac": 0.019582
             }
         },
         "J0044+0113": {
@@ -4754,86 +4654,6 @@
                 "err_source": "model_vs_stars/WFPC2_F606W.fits",
                 "err_lower_bound": false,
                 "wing_err_frac": null
-            },
-            "f606W_g08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.7229,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 0.000108,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.4704,
-                    2.7007,
-                    2.9097
-                ],
-                "phase_err_frac": 0.030687
-            },
-            "f606W_g09": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.4195,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 7e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.1332,
-                    2.4022,
-                    2.5983
-                ],
-                "phase_err_frac": 0.032426
-            },
-            "f606W_native": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1262,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 1e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    1.8394,
-                    2.1526,
-                    2.3563
-                ],
-                "phase_err_frac": 0.042037
-            },
-            "f606W_s09": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.367,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 6e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.0204,
-                    2.3665,
-                    2.5654
-                ],
-                "phase_err_frac": 0.034824
             }
         },
         "J0157-0056": {
@@ -4865,46 +4685,6 @@
                 "err_source": "model_vs_stars/WFPC2_F606W.fits",
                 "err_lower_bound": false,
                 "wing_err_frac": null
-            },
-            "f606W_g08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.7008,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 0.000114,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.3476,
-                    2.7157,
-                    2.8888
-                ],
-                "phase_err_frac": 0.034448
-            },
-            "f606W_native": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1183,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 1e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    1.8212,
-                    2.1187,
-                    2.3383
-                ],
-                "phase_err_frac": 0.037797
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -5223,46 +5003,6 @@
                 "err_source": "model_vs_stars/WFPC2_F606W.fits",
                 "err_lower_bound": false,
                 "wing_err_frac": null
-            },
-            "f606W_g08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.7318,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 0.000102,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.5221,
-                    2.7027,
-                    2.8993
-                ],
-                "phase_err_frac": 0.026182
-            },
-            "f606W_native": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1216,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 1e-06,
-                "n_frames": 4,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    1.9762,
-                    2.0963,
-                    2.3048
-                ],
-                "phase_err_frac": 0.029589
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -7308,46 +7048,6 @@
                 "err_source": "model_vs_stars/WFPC2_F606W.fits",
                 "err_lower_bound": false,
                 "wing_err_frac": null
-            },
-            "f606W_g08": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.7464,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 17,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 0.000112,
-                "n_frames": 2,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    2.3361,
-                    2.7793,
-                    2.9492
-                ],
-                "phase_err_frac": 0.037719
-            },
-            "f606W_native": {
-                "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1408,
-                "kernel_size": 35,
-                "trimmed_kernel_size": 15,
-                "trim_threshold": 0.001,
-                "pedestal_frac": 0.0,
-                "wing_scatter": 1e-06,
-                "n_frames": 2,
-                "n_stars": 25,
-                "n_passes": 1,
-                "blur_sigma_det_px": 0.0,
-                "width_scale": 0.9448,
-                "star_fwhm_pix": [
-                    1.0623,
-                    2.2119,
-                    2.3942
-                ],
-                "phase_err_frac": 0.051509
             },
             "f606W_visit2": {
                 "method": "inject_wfpc2_psfdb",

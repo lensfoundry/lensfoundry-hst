@@ -1492,31 +1492,6 @@
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
                 "n_excluded_px": 380
-            },
-            "f606W_g08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 595
-            },
-            "f606W_g09": {
-                "pixel_scale_arcsec": 0.09,
-                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 485
-            },
-            "f606W_native": {
-                "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 380
-            },
-            "f606W_s08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 595
-            },
-            "f606W_s09": {
-                "pixel_scale_arcsec": 0.09,
-                "regridded": "240px @0.0500\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 485
             }
         },
         "J0044+0113": {
@@ -1524,42 +1499,12 @@
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "150px @0.0800\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
                 "n_excluded_px": 227
-            },
-            "f606W_g08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "150px @0.0800\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 348
-            },
-            "f606W_g09": {
-                "pixel_scale_arcsec": 0.09,
-                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 281
-            },
-            "f606W_native": {
-                "pixel_scale_arcsec": 0.0996,
-                "regridded": "150px @0.0800\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 227
-            },
-            "f606W_s09": {
-                "pixel_scale_arcsec": 0.09,
-                "regridded": "150px @0.0800\" -> 133px @0.0900\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 281
             }
         },
         "J0157-0056": {
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1539
-            },
-            "f606W_g08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 2297
-            },
-            "f606W_native": {
-                "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
                 "n_excluded_px": 1539
             },
             "f814W": {
@@ -1633,16 +1578,6 @@
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1082
-            },
-            "f606W_g08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 1668
-            },
-            "f606W_native": {
-                "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
                 "n_excluded_px": 1082
             },
             "f814W": {
@@ -2088,16 +2023,6 @@
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 783
-            },
-            "f606W_g08": {
-                "pixel_scale_arcsec": 0.08,
-                "regridded": "240px @0.0500\" -> 150px @0.0800\", conservative overlap (2026-12-09 0.08\" rebuild)",
-                "n_excluded_px": 1209
-            },
-            "f606W_native": {
-                "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-09 0.08\" rebuild)",
                 "n_excluded_px": 783
             },
             "f606W_visit2": {
