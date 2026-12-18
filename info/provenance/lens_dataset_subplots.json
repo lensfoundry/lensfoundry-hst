@@ -2307,8 +2307,9 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.021319,
+                "frac_masked": 0.032101,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/complex/J1416+5136/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -2317,8 +2318,9 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.021528,
+                "frac_masked": 0.029583,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/complex/J1416+5136/f814W/stamp12_dataset.png"
             }
         },
