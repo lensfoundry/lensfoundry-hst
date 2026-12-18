@@ -1,28 +1,45 @@
 {
-    "type": "instance",
-    "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
-    "arguments": {
-        "values": {
-            "type": "ndarray",
-            "array": [
-                [
-                    0.43961392396308746,
-                    -1.396436241367228
-                ],
-                [
-                    -1.4103861072203732,
-                    0.053563718881077235
-                ],
-                [
-                    0.3896138508366935,
-                    2.003563757643129
-                ],
-                [
-                    1.4896138605520248,
-                    1.553563781305058
-                ]
-            ],
-            "dtype": "float64"
+    "type": "list",
+    "values": [
+        {
+            "type": "instance",
+            "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
+            "arguments": {
+                "values": {
+                    "type": "ndarray",
+                    "array": [
+                        [
+                            -1.4103861072203732,
+                            0.053563718881077235
+                        ],
+                        [
+                            0.3896138508366935,
+                            2.003563757643129
+                        ]
+                    ],
+                    "dtype": "float64"
+                }
+            }
+        },
+        {
+            "type": "instance",
+            "class_path": "autoarray.structures.grids.irregular_2d.Grid2DIrregular",
+            "arguments": {
+                "values": {
+                    "type": "ndarray",
+                    "array": [
+                        [
+                            0.43961392396308746,
+                            -1.396436241367228
+                        ],
+                        [
+                            1.4896138605520248,
+                            1.553563781305058
+                        ]
+                    ],
+                    "dtype": "float64"
+                }
+            }
         }
-    }
+    ]
 }

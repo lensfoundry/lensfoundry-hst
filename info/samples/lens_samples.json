@@ -387,7 +387,7 @@
     },
     "gallery": {
         "coords": "info/coords/gallery_coords.py",
-        "description": "BELLS GALLERY (HST proposals 14189, 16734), WFC3/UVIS multi-band (F438W, F606W, F814W; the F225W/F275W products were found unusable for lens science and deleted 2026-09-29). Restricted to Shu et al. 2016 Table 1 classification E-S-A (early-type, single lens, clear multiple imaging) — L-S-X, E-M-A, E-S-X, and E-S-M systems excluded. mast_target holds each lens's full SDSS coordinate designation, the MAST target name for this sample (see 'Non-standard MAST target names' in AGENTS.md). Reduced with drizzle_wfc3_uvis.py.",
+        "description": "BELLS GALLERY (HST proposals 14189, 16734), WFC3/UVIS multi-band (F438W, F606W, F814W; the F225W/F275W products were found unusable for lens science and deleted 2026-09-29). Restricted to Shu et al. 2016 Table 1 classification E-S-A (early-type, single lens, clear multiple imaging) \u2014 L-S-X, E-M-A, E-S-X, and E-S-M systems excluded. mast_target holds each lens's full SDSS coordinate designation, the MAST target name for this sample (see 'Non-standard MAST target names' in AGENTS.md). Reduced with drizzle_wfc3_uvis.py.",
         "lenses": {
             "J0029+2544": {
                 "band_mode": "multi_band",
@@ -837,7 +837,8 @@
             },
             "J1153+4612": {
                 "band_mode": "multi_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "asymmetric diffuse light (2026-12-17): a lopsided lens-coloured envelope beyond 2\" plus bluer, possibly lensed light at r ~1.7\"; two source components marked as two position sets"
             },
             "J1204+0358": {
                 "band_mode": "single_band",
@@ -1110,8 +1111,8 @@
             },
             "J2347-0005": {
                 "band_mode": "single_band",
-                "category": "complex",
-                "category_reason": "complex source structure",
+                "category": "limited",
+                "category_reason": "positions deliberately empty (2026-12-17): no measurable arc; the residual ring of knots may be lens-galaxy structure; complex source structure",
                 "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E."
             }
         }
