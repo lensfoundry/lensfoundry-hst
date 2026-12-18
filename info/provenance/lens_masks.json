@@ -357,9 +357,19 @@
         },
         "J0217-0513": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 4693
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 4966,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 4693,
+                "n_added_px": 587,
+                "n_erased_px": 155
             },
             "f475X": {
                 "bcfill": false,
@@ -501,9 +511,19 @@
                 "source": "drawn"
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2912
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3256,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2912,
+                "n_added_px": 643,
+                "n_erased_px": 0
             }
         },
         "J0232-0408": {
@@ -519,9 +539,19 @@
                 "brush_radius_px": 6
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5260
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 5814,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 5260,
+                "n_added_px": 1323,
+                "n_erased_px": 164
             }
         },
         "J0849-0412": {
@@ -585,9 +615,19 @@
                 "source": "drawn"
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4414
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 4891,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 4414,
+                "n_added_px": 1448,
+                "n_erased_px": 276
             }
         },
         "J0959+0206": {
@@ -603,9 +643,19 @@
                 "brush_radius_px": 6
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1217
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1882,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1217,
+                "n_added_px": 961,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -642,9 +692,19 @@
                 "source": "drawn"
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 793
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3234,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 793,
+                "n_added_px": 2932,
+                "n_erased_px": 0
             }
         },
         "J1404+5200": {
@@ -694,9 +754,19 @@
                 "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1580
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3048,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1580,
+                "n_added_px": 1919,
+                "n_erased_px": 0
             }
         },
         "J1406+5226": {
@@ -716,9 +786,19 @@
                 "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2307
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "drawn",
+                "n_excluded_px": 3433,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2307,
+                "n_added_px": 3433,
+                "n_erased_px": 0
             }
         },
         "J2203+0205": {
@@ -1211,37 +1291,87 @@
         },
         "J0225-0454": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 314
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 444,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 314,
+                "n_added_px": 219,
+                "n_erased_px": 0
             }
         },
         "J0226-0406": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 942
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1796,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 942,
+                "n_added_px": 1160,
+                "n_erased_px": 0
             }
         },
         "J0849-0251": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1288
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2334,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1288,
+                "n_added_px": 1832,
+                "n_erased_px": 193
             }
         },
         "J0858-0143": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 558
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1232,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 558,
+                "n_added_px": 1079,
+                "n_erased_px": 0
             }
         },
         "J0901-0259": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 3287
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 4323,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 3287,
+                "n_added_px": 1157,
+                "n_erased_px": 0
             }
         },
         "J1358+5459": {
@@ -1272,9 +1402,19 @@
                 "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1938
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2012,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1938,
+                "n_added_px": 112,
+                "n_erased_px": 113
             }
         },
         "J1401+5544": {
@@ -1307,9 +1447,19 @@
         },
         "J1401+5557": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1932
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3422,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1932,
+                "n_added_px": 2434,
+                "n_erased_px": 0
             }
         },
         "J1402+5505": {
@@ -1397,9 +1547,19 @@
                 "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1273
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1625,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1273,
+                "n_added_px": 379,
+                "n_erased_px": 0
             }
         },
         "J1420+5630": {
@@ -1432,25 +1592,55 @@
         },
         "J1427+5516": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1099
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1586,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1099,
+                "n_added_px": 745,
+                "n_erased_px": 0
             }
         },
         "J2213-0009": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1334
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1498,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1334,
+                "n_added_px": 254,
+                "n_erased_px": 0
             }
         }
     },
     "slacs": {
         "J0008-0004": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1387
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2686,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1387,
+                "n_added_px": 1695,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1466,14 +1656,34 @@
         },
         "J0029-0055": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 898
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 921,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 898,
+                "n_added_px": 81,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1280
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1460,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1280,
+                "n_added_px": 303,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1489,23 +1699,53 @@
         },
         "J0037-0942": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 380
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 671,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 380,
+                "n_added_px": 291,
+                "n_erased_px": 0
             }
         },
         "J0044+0113": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "150px @0.0800\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 227
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 319,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 227,
+                "n_added_px": 92,
+                "n_erased_px": 0
             }
         },
         "J0157-0056": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1539
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1820,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1539,
+                "n_added_px": 426,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1553,14 +1793,34 @@
         },
         "J0252+0039": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 884
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 1097,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 884,
+                "n_added_px": 504,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1487
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1570,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1487,
+                "n_added_px": 223,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1576,9 +1836,19 @@
         },
         "J0330-0020": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1082
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1095,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1082,
+                "n_added_px": 13,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1594,14 +1864,34 @@
         },
         "J0728+3835": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 232
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 253,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 232,
+                "n_added_px": 101,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 178
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 221,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 178,
+                "n_added_px": 112,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1645,14 +1935,34 @@
         },
         "J0808+4706": {
             "f160W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "500px @0.0600\" -> 234px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 28933
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 29634,
+                "brush_width": 0.025641,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 28933,
+                "n_added_px": 729,
+                "n_erased_px": 50
             },
             "f606W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "600px @0.0500\" -> 301px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 41420
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 41789,
+                "brush_width": 0.019934,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 41420,
+                "n_added_px": 369,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp30",
@@ -1672,31 +1982,81 @@
         },
         "J0819+4534": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 1753
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 2096,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 1753,
+                "n_added_px": 970,
+                "n_erased_px": 29
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "120px @0.0996\" -> 120px @0.0996\", conservative overlap (2026-12-18 f606W->f160W tie (was untied GSC240))",
-                "n_excluded_px": 2852
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3435,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2852,
+                "n_added_px": 1530,
+                "n_erased_px": 44
             }
         },
         "J0822+2652": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 434
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 522,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 434,
+                "n_added_px": 185,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 685
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 830,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 685,
+                "n_added_px": 363,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 782
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 1128,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 782,
+                "n_added_px": 772,
+                "n_erased_px": 196
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1712,14 +2072,34 @@
         },
         "J0903+4116": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 2661
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 3283,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 2661,
+                "n_added_px": 1808,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2916
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 4894,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2916,
+                "n_added_px": 4050,
+                "n_erased_px": 111
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1763,21 +2143,51 @@
         },
         "J0935-0003": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2420
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3061,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2420,
+                "n_added_px": 1460,
+                "n_erased_px": 0
             }
         },
         "J0936+0913": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 372
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "drawn",
+                "n_excluded_px": 442,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 372,
+                "n_added_px": 442,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 702
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "drawn",
+                "n_excluded_px": 1164,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 702,
+                "n_added_px": 1164,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1793,14 +2203,34 @@
         },
         "J0946+1006": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 880
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "drawn",
+                "n_excluded_px": 1461,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 880,
+                "n_added_px": 1461,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1339
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2397,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1339,
+                "n_added_px": 1894,
+                "n_erased_px": 100
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1876,14 +2306,34 @@
         },
         "J0959+4416": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 665
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 659,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 665,
+                "n_added_px": 215,
+                "n_erased_px": 327
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1034
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 859,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1034,
+                "n_added_px": 0,
+                "n_erased_px": 448
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -1903,14 +2353,34 @@
         },
         "J1016+3859": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 1497
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 1697,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 1497,
+                "n_added_px": 498,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2310
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2436,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2310,
+                "n_added_px": 243,
+                "n_erased_px": 111
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -1930,14 +2400,34 @@
         },
         "J1020+1122": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 4241
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 4301,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 4241,
+                "n_added_px": 144,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5489
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 5638,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 5489,
+                "n_added_px": 438,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1958,14 +2448,34 @@
         },
         "J1023+4230": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 407
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "drawn",
+                "n_excluded_px": 727,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 407,
+                "n_added_px": 727,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 679
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 848,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 679,
+                "n_added_px": 542,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -1981,54 +2491,134 @@
         },
         "J1029+6115": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2506
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2136,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2506,
+                "n_added_px": 50,
+                "n_erased_px": 725
             }
         },
         "J1100+5329": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2709
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2723,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2709,
+                "n_added_px": 17,
+                "n_erased_px": 0
             }
         },
         "J1106+5228": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 176
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 201,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 176,
+                "n_added_px": 105,
+                "n_erased_px": 0
             }
         },
         "J1112+0826": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1222
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1390,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1222,
+                "n_added_px": 495,
+                "n_erased_px": 0
             }
         },
         "J1134+6027": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 1470
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 1556,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 1470,
+                "n_added_px": 332,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2454
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2358,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2454,
+                "n_added_px": 140,
+                "n_erased_px": 210
             }
         },
         "J1142+1001": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 783
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1253,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 783,
+                "n_added_px": 1070,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 929
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 1477,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 929,
+                "n_added_px": 769,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2072,14 +2662,34 @@
         },
         "J1153+4612": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 463
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 633,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 463,
+                "n_added_px": 397,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 735
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 878,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 735,
+                "n_added_px": 444,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -2095,9 +2705,19 @@
         },
         "J1204+0358": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1477
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2212,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1477,
+                "n_added_px": 999,
+                "n_erased_px": 0
             }
         },
         "J1205+4910": {
@@ -2130,9 +2750,19 @@
         },
         "J1213+6708": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 335
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 371,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 335,
+                "n_added_px": 72,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2148,9 +2778,19 @@
         },
         "J1218+0830": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 559
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 608,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 559,
+                "n_added_px": 145,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2194,84 +2834,224 @@
         },
         "J1250-0135": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 929
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 935,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 929,
+                "n_added_px": 115,
+                "n_erased_px": 0
             }
         },
         "J1306+0600": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 349
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 555,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 349,
+                "n_added_px": 553,
+                "n_erased_px": 199
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 345
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 385,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 345,
+                "n_added_px": 231,
+                "n_erased_px": 318
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 133
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 628,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 133,
+                "n_added_px": 628,
+                "n_erased_px": 0
             }
         },
         "J1313+4615": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 757
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1798,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 757,
+                "n_added_px": 1779,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 749
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 1209,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 749,
+                "n_added_px": 1151,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 222
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 973,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 222,
+                "n_added_px": 973,
+                "n_erased_px": 0
             }
         },
         "J1318-0313": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1176
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1351,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1176,
+                "n_added_px": 435,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1174
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 1365,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 1174,
+                "n_added_px": 569,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1321
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 1629,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 1321,
+                "n_added_px": 622,
+                "n_erased_px": 0
             }
         },
         "J1319+1504": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1231
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1346,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1231,
+                "n_added_px": 298,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1231
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 1536,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 1231,
+                "n_added_px": 516,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1366
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 1628,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 1366,
+                "n_added_px": 557,
+                "n_erased_px": 0
             }
         },
         "J1330-0148": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 680
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 725,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 680,
+                "n_added_px": 117,
+                "n_erased_px": 0
             }
         },
         "J1402+6321": {
@@ -2304,16 +3084,36 @@
         },
         "J1403+0006": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 324
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 541,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 324,
+                "n_added_px": 251,
+                "n_erased_px": 0
             }
         },
         "J1416+5136": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 365
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 462,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 365,
+                "n_added_px": 176,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -2361,14 +3161,34 @@
         },
         "J1430+4105": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 682
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 727,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 682,
+                "n_added_px": 167,
+                "n_erased_px": 80
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1248
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1510,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1248,
+                "n_added_px": 666,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2384,9 +3204,19 @@
         },
         "J1432+6317": {
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4158
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 4341,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 4158,
+                "n_added_px": 462,
+                "n_erased_px": 112
             },
             "f814W": {
                 "prefix": "stamp20",
@@ -2406,33 +3236,83 @@
         },
         "J1436+3640": {
             "f160W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "500px @0.0600\" -> 234px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 12642
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 13219,
+                "brush_width": 0.025641,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 12642,
+                "n_added_px": 845,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "600px @0.0500\" -> 301px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 18472
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 19756,
+                "brush_width": 0.019934,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 18472,
+                "n_added_px": 1782,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp30",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "600px @0.0500\" -> 301px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 18401
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 18758,
+                "brush_width": 0.019934,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 18401,
+                "n_added_px": 425,
+                "n_erased_px": 0
             }
         },
         "J1436-0000": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 762
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1636,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 762,
+                "n_added_px": 1331,
+                "n_erased_px": 0
             }
         },
         "J1443+0304": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 3678
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3775,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 3678,
+                "n_added_px": 201,
+                "n_erased_px": 0
             }
         },
         "J1451-0239": {
@@ -2470,9 +3350,19 @@
         },
         "J1525+3327": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1454
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1586,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1454,
+                "n_added_px": 400,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2488,35 +3378,85 @@
         },
         "J1531-0105": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 136
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 183,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 136,
+                "n_added_px": 116,
+                "n_erased_px": 0
             }
         },
         "J1538+5817": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 147
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 207,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 147,
+                "n_added_px": 98,
+                "n_erased_px": 0
             }
         },
         "J1614+4522": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 253
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 368,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 253,
+                "n_added_px": 275,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 298
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 596,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 298,
+                "n_added_px": 471,
+                "n_erased_px": 0
             }
         },
         "J1621+3931": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 890
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 955,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 890,
+                "n_added_px": 164,
+                "n_erased_px": 0
             }
         },
         "J1627-0053": {
@@ -2577,57 +3517,147 @@
         },
         "J1636+4707": {
             "f160W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "200px @0.0600\" -> 94px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 317
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 397,
+                "brush_width": 0.06383,
+                "brush_radius_px": 5,
+                "proposal_from": "f160W",
+                "proposal_px": 317,
+                "n_added_px": 124,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 553
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 716,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 553,
+                "n_added_px": 287,
+                "n_erased_px": 0
             }
         },
         "J1644+2625": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2175
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2233,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2175,
+                "n_added_px": 58,
+                "n_erased_px": 0
             },
             "f606W_visit2": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2188
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W_visit2",
+                "n_excluded_px": 2275,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W_visit2",
+                "proposal_px": 2188,
+                "n_added_px": 144,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1578
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 1825,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 1578,
+                "n_added_px": 247,
+                "n_erased_px": 0
             }
         },
         "J1709+2324": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2896
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 3318,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2896,
+                "n_added_px": 494,
+                "n_erased_px": 0
             }
         },
         "J1718+6424": {
             "f606W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "600px @0.0500\" -> 301px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5992
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 7612,
+                "brush_width": 0.019934,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 5992,
+                "n_added_px": 1828,
+                "n_erased_px": 0
             }
         },
         "J1719+2939": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1263
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1534,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1263,
+                "n_added_px": 582,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 993
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 1358,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 993,
+                "n_added_px": 665,
+                "n_erased_px": 0
             }
         },
         "J2238-0754": {
@@ -2688,9 +3718,19 @@
         },
         "J2302-0840": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 327
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 700,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 327,
+                "n_added_px": 560,
+                "n_erased_px": 0
             }
         },
         "J2303+1422": {
@@ -2723,16 +3763,36 @@
         },
         "J2321-0939": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 374
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 398,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 374,
+                "n_added_px": 29,
+                "n_erased_px": 0
             }
         },
         "J2341+0000": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1530
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1541,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1530,
+                "n_added_px": 28,
+                "n_erased_px": 0
             },
             "f814W": {
                 "brush_radius_px": 6,
@@ -2748,35 +3808,85 @@
         },
         "J2343-0030": {
             "f606W": {
+                "prefix": "stamp30",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "600px @0.0500\" -> 301px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 15104
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 15607,
+                "brush_width": 0.019934,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 15104,
+                "n_added_px": 503,
+                "n_erased_px": 0
             }
         },
         "J2347-0005": {
             "f606W": {
+                "prefix": "stamp12",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1101
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1179,
+                "brush_width": 0.05,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1101,
+                "n_added_px": 168,
+                "n_erased_px": 0
             }
         }
     },
     "swells": {
         "J0820+4847": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 9669
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 11543,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 9669,
+                "n_added_px": 2315,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 7641
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 8512,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 7641,
+                "n_added_px": 871,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 8144
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 9187,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 8144,
+                "n_added_px": 1223,
+                "n_erased_px": 0
             }
         },
         "J0822+1828": {
@@ -2809,19 +3919,49 @@
         },
         "J0841+3824": {
             "f160W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "333px @0.0600\" -> 156px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 773
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 849,
+                "brush_width": 0.038462,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 773,
+                "n_added_px": 76,
+                "n_erased_px": 0
             },
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1607
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 1633,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 1607,
+                "n_added_px": 111,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 931
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1066,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 931,
+                "n_added_px": 135,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp20",
@@ -2897,9 +4037,19 @@
         },
         "J0955+0101": {
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 6998
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 7027,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 6998,
+                "n_added_px": 102,
+                "n_erased_px": 0
             }
         },
         "J1021+2028": {
@@ -2932,19 +4082,49 @@
         },
         "J1029+0420": {
             "f160W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "333px @0.0600\" -> 156px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 4271
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 4342,
+                "brush_width": 0.038462,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 4271,
+                "n_added_px": 71,
+                "n_erased_px": 0
             },
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 3850
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 3887,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 3850,
+                "n_added_px": 226,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4325
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 4350,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 4325,
+                "n_added_px": 112,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp20",
@@ -2960,19 +4140,49 @@
         },
         "J1032+5322": {
             "f160W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "333px @0.0600\" -> 156px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 1910
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 2066,
+                "brush_width": 0.038462,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 1910,
+                "n_added_px": 241,
+                "n_erased_px": 0
             },
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2594
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 2565,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 2594,
+                "n_added_px": 0,
+                "n_erased_px": 84
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2841
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 2890,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 2841,
+                "n_added_px": 116,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp20",
@@ -2988,31 +4198,81 @@
         },
         "J1037+3517": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5897
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 6165,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 5897,
+                "n_added_px": 268,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5352
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 5404,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 5352,
+                "n_added_px": 52,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5630
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 5756,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 5630,
+                "n_added_px": 244,
+                "n_erased_px": 0
             }
         },
         "J1103+5322": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 7148
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 7799,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 7148,
+                "n_added_px": 836,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5423
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 5498,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 5423,
+                "n_added_px": 115,
+                "n_erased_px": 0
             },
             "f814W": {
                 "prefix": "stamp20",
@@ -3056,19 +4316,49 @@
         },
         "J1117+4704": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 8106
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 8333,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 8106,
+                "n_added_px": 227,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 9055
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 9343,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 9055,
+                "n_added_px": 288,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 8896
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 9190,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 8896,
+                "n_added_px": 382,
+                "n_erased_px": 0
             }
         },
         "J1135+3720": {
@@ -3108,72 +4398,192 @@
         },
         "J1203+2535": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 5860
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W",
+                "n_excluded_px": 6468,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 5860,
+                "n_added_px": 643,
+                "n_erased_px": 0
             },
             "f450W_visit2": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 11607
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W_visit2 mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f450W_visit2",
+                "n_excluded_px": 13586,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W_visit2",
+                "proposal_px": 11607,
+                "n_added_px": 3180,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 10406
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 10545,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 10406,
+                "n_added_px": 342,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 9898
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f814W",
+                "n_excluded_px": 10831,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 9898,
+                "n_added_px": 1253,
+                "n_erased_px": 0
             }
         },
         "J1251-0208": {
             "f160W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "nocrrej",
                 "pixel_scale_arcsec": 0.1283,
-                "regridded": "333px @0.0600\" -> 156px @0.1283\", conservative overlap (2026-12-18 WFC3/IR native production)",
-                "n_excluded_px": 5002
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f160W",
+                "n_excluded_px": 5204,
+                "brush_width": 0.038462,
+                "brush_radius_px": 6,
+                "proposal_from": "f160W",
+                "proposal_px": 5002,
+                "n_added_px": 202,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "201px @0.0996\" -> 201px @0.0996\", conservative overlap (2026-12-18 f606W->f160W tie (was untied GSC240))",
-                "n_excluded_px": 7685
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 7708,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 7685,
+                "n_added_px": 116,
+                "n_erased_px": 0
             }
         },
         "J1313+0506": {
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4015
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f606W",
+                "n_excluded_px": 4015,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 4015,
+                "n_added_px": 0,
+                "n_erased_px": 0
             }
         },
         "J1331+3638": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 6184
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f450W",
+                "n_excluded_px": 6184,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 6184,
+                "n_added_px": 0,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4778
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f606W",
+                "n_excluded_px": 4778,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 4778,
+                "n_added_px": 0,
+                "n_erased_px": 0
             },
             "f814W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4684
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f814W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f814W",
+                "n_excluded_px": 4684,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f814W",
+                "proposal_px": 4684,
+                "n_added_px": 0,
+                "n_erased_px": 0
             }
         },
         "J2141-0001": {
             "f450W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 4110
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "bcfill": false,
+                "source": "accepted_from_f450W",
+                "n_excluded_px": 4110,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f450W",
+                "proposal_px": 4110,
+                "n_added_px": 0,
+                "n_erased_px": 0
             },
             "f606W": {
+                "prefix": "stamp20",
+                "drizzle_pass": "cr",
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 1902
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "bcfill": false,
+                "source": "edited_from_f606W",
+                "n_excluded_px": 1916,
+                "brush_width": 0.029851,
+                "brush_radius_px": 6,
+                "proposal_from": "f606W",
+                "proposal_px": 1902,
+                "n_added_px": 14,
+                "n_erased_px": 0
             }
         }
     }
