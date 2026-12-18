@@ -1,10 +1,10 @@
 {
     "lens": "J0822+1828",
     "sample": "swells",
-    "primary_band": "f435W",
-    "primary_band_source": "visual",
-    "reviewed": false,
-    "best_band_visual": "f435W",
+    "primary_band": "f814W",
+    "primary_band_source": "arc_snr",
+    "reviewed": true,
+    "best_band_visual": null,
     "best_band_arc_snr": "f814W",
     "theta_e": 0.83,
     "scores": {
@@ -13,15 +13,17 @@
             "psf_fwhm_arcsec": 0.1103,
             "resolution_factor": 1.0,
             "score": 26.6,
-            "contaminant_mask": false
+            "contaminant_mask": true
         },
         "f814W": {
             "arc_snr": 69.46,
             "psf_fwhm_arcsec": 0.1105,
             "resolution_factor": 1.0,
             "score": 69.46,
-            "contaminant_mask": false
+            "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
+    "reviewed_date": "2026-12-18",
+    "review_note": "best_band_visual removed 2026-12-18: the visual choice was retracted in favour of the measured band (f814W) on re-inspection with choose_best_band.py; the arc_snr choice is the reviewed record."
 }

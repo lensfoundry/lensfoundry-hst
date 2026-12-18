@@ -9,10 +9,10 @@
     "theta_e": 1.3271,
     "scores": {
         "f555W": {
-            "arc_snr": 94.05,
+            "arc_snr": 94.64,
             "psf_fwhm_arcsec": 0.108,
             "resolution_factor": 1.0,
-            "score": 94.05,
+            "score": 94.64,
             "contaminant_mask": true
         },
         "f814W": {
@@ -23,7 +23,5 @@
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-11-12",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

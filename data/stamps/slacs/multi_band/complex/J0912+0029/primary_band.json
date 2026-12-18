@@ -1,10 +1,10 @@
 {
     "lens": "J0912+0029",
     "sample": "slacs",
-    "primary_band": "f814W",
-    "primary_band_source": "arc_snr",
-    "reviewed": true,
-    "best_band_visual": null,
+    "primary_band": "f555W",
+    "primary_band_source": "visual",
+    "reviewed": false,
+    "best_band_visual": "f555W",
     "best_band_arc_snr": "f814W",
     "theta_e": 1.6274,
     "scores": {
@@ -23,7 +23,5 @@
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-11-12",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

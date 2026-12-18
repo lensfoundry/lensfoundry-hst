@@ -3,18 +3,18 @@
     "sample": "slacs",
     "primary_band": "f606W",
     "primary_band_source": "arc_snr",
+    "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": "f606W",
     "theta_e": 0.8117,
     "scores": {
         "f606W": {
-            "arc_snr": 61.12,
-            "psf_fwhm_arcsec": 0.2174,
-            "resolution_factor": 0.747,
-            "score": 45.65,
+            "arc_snr": 42.69,
+            "psf_fwhm_arcsec": 0.2093,
+            "resolution_factor": 0.776,
+            "score": 33.12,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye)",
-    "reviewed": false
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

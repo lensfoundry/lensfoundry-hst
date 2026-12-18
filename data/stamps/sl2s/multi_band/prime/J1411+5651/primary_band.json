@@ -10,20 +10,18 @@
     "scores": {
         "f475X": {
             "arc_snr": 76.32,
-            "psf_fwhm_arcsec": 0.086,
+            "psf_fwhm_arcsec": 0.0861,
             "resolution_factor": 1.0,
             "score": 76.32,
             "contaminant_mask": true
         },
         "f600LP": {
             "arc_snr": 56.29,
-            "psf_fwhm_arcsec": 0.0763,
+            "psf_fwhm_arcsec": 0.0813,
             "resolution_factor": 1.0,
             "score": 56.29,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-11-14",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

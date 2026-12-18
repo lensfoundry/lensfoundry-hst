@@ -9,24 +9,24 @@
     "theta_e": 1.3699,
     "scores": {
         "f606W": {
-            "arc_snr": -4.72,
-            "psf_fwhm_arcsec": 0.218,
+            "arc_snr": -4.39,
+            "psf_fwhm_arcsec": 0.2079,
             "resolution_factor": 1.0,
-            "score": -4.72,
+            "score": -4.39,
             "contaminant_mask": true
         },
         "f606W_visit2": {
-            "arc_snr": -8.74,
-            "psf_fwhm_arcsec": 0.2181,
+            "arc_snr": -10.99,
+            "psf_fwhm_arcsec": 0.2123,
             "resolution_factor": 1.0,
-            "score": -8.74,
+            "score": -10.99,
             "contaminant_mask": true
         },
         "f814W": {
-            "arc_snr": -8.82,
-            "psf_fwhm_arcsec": 0.2352,
+            "arc_snr": -3.67,
+            "psf_fwhm_arcsec": 0.2091,
             "resolution_factor": 1.0,
-            "score": -8.82,
+            "score": -3.67,
             "contaminant_mask": true
         }
     },

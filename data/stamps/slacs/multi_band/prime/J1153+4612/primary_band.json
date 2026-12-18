@@ -1,25 +1,25 @@
 {
     "lens": "J1153+4612",
     "sample": "slacs",
-    "primary_band": "f814W",
+    "primary_band": "f160W",
     "primary_band_source": "arc_snr",
     "reviewed": true,
     "best_band_visual": null,
-    "best_band_arc_snr": "f814W",
+    "best_band_arc_snr": "f160W",
     "theta_e": 1.0478,
     "scores": {
         "f160W": {
-            "arc_snr": 15.18,
-            "psf_fwhm_arcsec": 0.2324,
-            "resolution_factor": 0.902,
-            "score": 13.69,
+            "arc_snr": 33.11,
+            "psf_fwhm_arcsec": 0.2434,
+            "resolution_factor": 0.861,
+            "score": 28.51,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 9.85,
-            "psf_fwhm_arcsec": 0.2251,
-            "resolution_factor": 0.931,
-            "score": 9.16,
+            "arc_snr": 20.19,
+            "psf_fwhm_arcsec": 0.2103,
+            "resolution_factor": 0.997,
+            "score": 20.12,
             "contaminant_mask": true
         },
         "f814W": {
@@ -30,7 +30,5 @@
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-11-12",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

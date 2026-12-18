@@ -165,7 +165,7 @@
                 },
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "double source plane (Tu+2009)",
                 "mast_target": "SL2SJ021737-051329",
@@ -214,7 +214,7 @@
             "J0226-0420": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f475X",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "lens-source blending",
                 "mast_target": "SL2SJ022610-042011",
@@ -283,7 +283,7 @@
                 },
                 "band_mode": "multi_band",
                 "best_band_visual": "f475X",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "prime",
                 "mast_target": "SL2SJ095921+020638",
                 "note": "Sonnenfeld+2013 Table 6 grade A, HST=Y. Project Dinos II lens (Sheu+2025, GO-17130 F475X). Archive ACS F814W (GO-9822) via archive_proposals. Its archive ACS F606W (GO-17802) is NOT used: WFPC2 F606W was chosen (2026-10-04), since both would share the f606W band key. WFC3/IR F160W (GO-14114) was DROPPED 2026-10-14: the 8-pointing COSMOS mosaic has unfitted per-frame WCSs that disagree by up to 2.3\", the two frames covering the lens are 2.1\" apart (two offset copies of the lens in the stamp), and the lens sits on a detector edge -- so f160W is no longer in archive_proposals.",
@@ -391,15 +391,11 @@
         "lenses": {
             "J0029+2544": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "prime",
                 "mast_target": "SDSSJ002927.38+254401.7"
             },
             "J0201+3228": {
                 "band_mode": "single_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "prime",
                 "mast_target": "SDSSJ020121.39+322829.6"
             },
@@ -411,15 +407,11 @@
             },
             "J0742+3341": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "prime",
                 "mast_target": "SDSSJ074249.68+334148.9"
             },
             "J0755+3445": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "multi_galaxy",
                 "category_reason": "companion galaxy; needs shear 0.24 (Shu+2016) (Sam, 2026-11-02)",
                 "mast_target": "SDSSJ075523.52+344539.5",
@@ -438,8 +430,6 @@
             },
             "J0918+5104": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "complex",
                 "category_reason": "cusp quad; galaxy-model-limited (~10 sigma dipole); diffuse patch open",
                 "mast_target": "SDSSJ091859.21+510452.5"
@@ -486,8 +476,6 @@
             },
             "J2342-0120": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-10); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "complex",
                 "category_reason": "mask pulled back: contaminant vs source light",
                 "mast_target": "SDSSJ234248.68-012032.5"
@@ -628,7 +616,7 @@
             "J0008-0004": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "by-eye difficult morphology (Sam, 2026-10-29)",
                 "etherington_gold": true
@@ -655,7 +643,7 @@
             "J0157-0056": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "double marked 2026-11-25; extended red source; trace-back unifies at 7.7 mas (q 0.8, shear 0.10)",
                 "etherington_gold": true
@@ -663,7 +651,7 @@
             "J0216-0813": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "prime",
                 "etherington_gold": true,
                 "mast_target": "GAL-0668-52162-428"
@@ -671,14 +659,14 @@
             "J0252+0039": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
             "J0330-0020": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "prime",
                 "etherington_gold": true
             },
@@ -690,7 +678,7 @@
             "J0728+3835": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
@@ -703,7 +691,7 @@
             "J0808+4706": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "multi_galaxy",
                 "category_reason": "Bolton E-M-A* (companion)",
                 "note": "Bolton et al. 2008 Table 4 E-M-A*; Table 6: nearby companion prevents simple SIE modeling. stamp_center = light-weighted centroid (0.5\" apertures, f814W) of the member galaxies: 08:08:58.793 +47:06:38.734 (flux 1.00); 08:08:58.720 +47:06:40.507 (flux 0.41).",
@@ -717,19 +705,21 @@
                 "band_mode": "multi_band",
                 "category": "complex",
                 "category_reason": "complex (Sam)",
-                "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E."
+                "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E.",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W."
             },
             "J0822+2652": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
             "J0903+4116": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
@@ -738,7 +728,9 @@
                 "category": "complex",
                 "category_reason": "3 source knots marked 2026-11-25; face-on spiral deflector (arm/arc degeneracy)",
                 "etherington_gold": true,
-                "mast_target": "GAL-0472-51955-429"
+                "mast_target": "GAL-0472-51955-429",
+                "best_band_visual": "f555W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W."
             },
             "J0935-0003": {
                 "band_mode": "single_band",
@@ -754,7 +746,7 @@
             "J0946+1006": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
@@ -768,7 +760,7 @@
             "J0959+0410": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "difficult morphology: knotty ring-region structure with residuals to +-15 sigma, deflector not a smooth elliptical; arc S/N not measurable (Sam, 2026-11-12)",
                 "etherington_gold": true,
@@ -776,15 +768,15 @@
             },
             "J0959+4416": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual": "f814W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "limited",
                 "category_reason": "positions deliberately empty"
             },
             "J1016+3859": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual": "f814W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "limited",
                 "category_reason": "positions deliberately empty",
                 "force_copy": true
@@ -792,7 +784,7 @@
             "J1020+1122": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "two large galaxies on one side; mask boundary uncertain in every band",
                 "etherington_gold": true
@@ -825,7 +817,9 @@
             "J1134+6027": {
                 "band_mode": "multi_band",
                 "category": "limited",
-                "category_reason": "positions deliberately empty"
+                "category_reason": "positions deliberately empty",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W."
             },
             "J1142+1001": {
                 "band_mode": "multi_band",
@@ -836,7 +830,7 @@
             "J1143-0144": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f555W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f814W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "double marked 2026-11-25 (f555W; 0.46/1.39 thE, 180 deg apart)",
                 "etherington_gold": true
@@ -858,7 +852,7 @@
             "J1213+6708": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "double marked 2026-11-25 (the 1.30-thE arc + counter-candidate)",
                 "etherington_gold": true
@@ -866,7 +860,7 @@
             "J1218+0830": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f606W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "complex",
                 "category_reason": "by-eye difficult morphology (Sam, 2026-10-29)",
                 "etherington_gold": true
@@ -874,7 +868,7 @@
             "J1250+0523": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f555W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f814W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "prime",
                 "etherington_gold": true,
                 "mast_target": "GAL-0847-52426-549"
@@ -892,15 +886,15 @@
             },
             "J1306+0600": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f606W_visit2.",
                 "category": "prime",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E."
             },
             "J1313+4615": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "prime",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E."
             },
@@ -912,7 +906,7 @@
             "J1319+1504": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f606W_visit2",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "the red satellite is the lensed source (tangentially sheared; near edge SIS-mirrors onto the counter-arc); marked 2026-11-25",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target; Auger: needs special subtraction for nearby galaxies in the field. Auger morph E/S0. In slacs_multi 2026-10-29/30, moved to slacs_sparse 2026-10-30: its nearby objects are minor (a compact satellite at 1.77\" with 1.0% of the deflector light, about as red as the deflector; a bluer stream and knot at 4.7-6.7\", each <= 1.7%), so an external-shear term covers them (SIS-scaled shear ~0.03 and ~0.01). Auger's remark is about light subtraction, and Auger does not flag it E*."
@@ -938,7 +932,7 @@
             "J1416+5136": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "3 knots of a clumpy extended source marked 2026-11-25; two bright objects at 1.6-1.9 thE still open"
             },
@@ -952,14 +946,14 @@
             "J1430+4105": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "prime",
                 "etherington_gold": true
             },
             "J1432+6317": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "late-type spiral deflector (Bolton L; by-eye list)",
                 "etherington_gold": true,
@@ -969,7 +963,7 @@
             "J1436+3640": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "multi_galaxy",
                 "category_reason": "Auger E* (close companions)",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target; Auger morph E* (at least one close companion galaxy) and needs special subtraction for nearby galaxies. stamp_center = light-weighted centroid (0.5\" apertures, f606W) of the member galaxies: 14:36:05.857 +36:40:46.134 (flux 1.00); 14:36:05.617 +36:40:47.445 (flux 0.85); 14:36:05.630 +36:40:46.335 (flux 0.53). stamp_size 30 (2026-10-30): its group light is still 1.5% of the centre at r = 10\", the edge of a 20\" stamp (0.27% at 15\").",
@@ -991,7 +985,7 @@
             "J1451-0239": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f555W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was f814W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "f555W mask provisional; mask pulled back off image A",
                 "etherington_gold": true
@@ -999,7 +993,7 @@
             "J1525+3327": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "prime",
                 "etherington_gold": true
             },
@@ -1040,8 +1034,8 @@
             },
             "J1644+2625": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "complex (Sam)",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E."
@@ -1077,7 +1071,7 @@
             "J2300+0022": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-12); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "3 knots marked 2026-11-25",
                 "etherington_gold": true,
@@ -1134,8 +1128,6 @@
             },
             "J0822+1828": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f435W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "mast_target": "J0822+1828",
@@ -1143,8 +1135,8 @@
             },
             "J0841+3824": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f450W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-16); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual": "f814W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "spiral disk deflector (difficult morphology); was limited for deliberately empty positions until Sam marked 2 positions on f450W (2026-11-17); moved to complex 2026-11-24 (Sam)",
                 "etherington_gold": true
@@ -1152,7 +1144,7 @@
             "J0915+4211": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f435W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "mast_target": "J0915+4211",
@@ -1172,8 +1164,6 @@
             },
             "J1021+2028": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f435W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "mast_target": "J1021+2028",
@@ -1182,15 +1172,15 @@
             "J1029+0420": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-16); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "by-eye difficult morphology (Sam)",
                 "etherington_gold": true
             },
             "J1032+5322": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f450W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-16); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual": "f814W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "by-eye difficult morphology (Sam)",
                 "etherington_gold": true,
@@ -1199,7 +1189,7 @@
             "J1037+3517": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "multi_galaxy",
                 "category_reason": "two red nuclei inside the ring (merger; SWELLS I: \"2nd (compact red) lens galaxy at 1.1 arcsec to N\"; Brewer+2012 excluded it from modelling); the blue arc wraps both nuclei, so the model needs a second mass. Kept at 20\" stamps (1.1\" separation; a 30\" group frame buys nothing)",
                 "note": "SWELLS grade A (Treu+2011). GO-11978 WFPC2. No Brewer+2012 lens model (no theta_E)."
@@ -1212,8 +1202,6 @@
             },
             "J1111+2234": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f435W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "mast_target": "J1111+2234",
@@ -1234,12 +1222,12 @@
                 "mast_target": "J1135+3720",
                 "note": "SWELLS grade A (Treu+2011). GO-12292 ACS F435W/F814W snapshot.",
                 "best_band_visual": "f814W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-24); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure)."
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure)."
             },
             "J1203+2535": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f450W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f606W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "note": "SWELLS grade A (Treu+2011). GO-11978 WFPC2; F450W completed by a -COPY repeat visit."
@@ -1247,7 +1235,7 @@
             "J1251-0208": {
                 "band_mode": "multi_band",
                 "best_band_visual": "f606W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f160W.",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "spiral deflector, two-armed structure left unmasked"
             },
@@ -1259,8 +1247,6 @@
             },
             "J1331+3638": {
                 "band_mode": "multi_band",
-                "best_band_visual": "f450W",
-                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-11-14); the best arc-S/N band (choose_primary_band.py) was f814W.",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
                 "mast_target": "SDSSJ1331+3628",

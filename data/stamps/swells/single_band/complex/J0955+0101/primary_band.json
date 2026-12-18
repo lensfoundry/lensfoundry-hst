@@ -3,18 +3,18 @@
     "sample": "swells",
     "primary_band": "f606W",
     "primary_band_source": "arc_snr",
+    "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": "f606W",
     "theta_e": 0.9052,
     "scores": {
         "f606W": {
-            "arc_snr": 104.43,
-            "psf_fwhm_arcsec": 0.2173,
-            "resolution_factor": 0.833,
-            "score": 87.01,
-            "contaminant_mask": false
+            "arc_snr": 42.08,
+            "psf_fwhm_arcsec": 0.2129,
+            "resolution_factor": 0.85,
+            "score": 35.78,
+            "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye)",
-    "reviewed": false
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

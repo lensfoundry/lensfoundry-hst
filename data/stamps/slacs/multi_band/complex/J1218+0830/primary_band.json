@@ -5,14 +5,14 @@
     "primary_band_source": "visual",
     "reviewed": false,
     "best_band_visual": "f814W",
-    "best_band_arc_snr": "f606W",
+    "best_band_arc_snr": "f814W",
     "theta_e": 1.4502,
     "scores": {
         "f606W": {
-            "arc_snr": 20.4,
-            "psf_fwhm_arcsec": 0.2203,
+            "arc_snr": 14.79,
+            "psf_fwhm_arcsec": 0.2112,
             "resolution_factor": 1.0,
-            "score": 20.4,
+            "score": 14.79,
             "contaminant_mask": true
         },
         "f814W": {

@@ -3,6 +3,7 @@
     "sample": "dinos",
     "primary_band": "f475X",
     "primary_band_source": "arc_snr",
+    "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": "f475X",
     "theta_e": 0.956,
@@ -15,6 +16,5 @@
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye)",
-    "reviewed": false
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

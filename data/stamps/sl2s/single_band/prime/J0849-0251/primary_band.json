@@ -3,18 +3,18 @@
     "sample": "sl2s",
     "primary_band": null,
     "primary_band_source": null,
+    "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
     "theta_e": 1.16,
     "scores": {
         "f606W": {
-            "arc_snr": 4.32,
-            "psf_fwhm_arcsec": 0.2169,
+            "arc_snr": 4.11,
+            "psf_fwhm_arcsec": 0.2101,
             "resolution_factor": 1.0,
-            "score": 4.32,
+            "score": 4.11,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye)",
-    "reviewed": false
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

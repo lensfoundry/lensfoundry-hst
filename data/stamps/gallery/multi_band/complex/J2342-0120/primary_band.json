@@ -2,9 +2,9 @@
     "lens": "J2342-0120",
     "sample": "gallery",
     "primary_band": "f606W",
-    "primary_band_source": "visual",
+    "primary_band_source": "arc_snr",
     "reviewed": true,
-    "best_band_visual": "f606W",
+    "best_band_visual": null,
     "best_band_arc_snr": "f606W",
     "theta_e": 1.11,
     "scores": {
@@ -31,6 +31,6 @@
         }
     },
     "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-11-12",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "reviewed_date": "2026-12-18",
+    "review_note": "best_band_visual removed 2026-12-18: it equalled the measured band (f606W) and had been written by the 2026-11-10 port-day GUI, which recorded every pick as visual; the arc_snr choice is the reviewed record again."
 }

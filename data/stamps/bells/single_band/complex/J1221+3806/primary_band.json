@@ -3,18 +3,18 @@
     "sample": "bells",
     "primary_band": "f814W",
     "primary_band_source": "arc_snr",
+    "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": "f814W",
     "theta_e": 0.699,
     "scores": {
         "f814W": {
             "arc_snr": 23.51,
-            "psf_fwhm_arcsec": 0.1063,
+            "psf_fwhm_arcsec": 0.1066,
             "resolution_factor": 1.0,
             "score": 23.51,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye)",
-    "reviewed": false
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }
