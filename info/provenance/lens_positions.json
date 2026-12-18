@@ -16498,43 +16498,122 @@
         },
         "J2347-0005": {
             "f606W": {
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "broadcast_to": [
-                    {
-                        "deflector_tie_mas": null,
-                        "deflector_tie_px": null,
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0
-                    }
-                ],
-                "display": "S/N, radial-subtracted + as-observed (contaminants blanked)",
-                "display_hidden_contaminant_px": 3587,
-                "display_mask_center_arcsec": null,
-                "display_side_by_side": true,
-                "display_subtract_radial": true,
-                "display_vmax_value": null,
-                "drizzle_pass": "cr",
-                "marked_filt": "f606W",
-                "marked_prefix": "stamp12",
-                "n_positions": 0,
-                "n_positions_on_contaminant": 0,
-                "pixel_scale_arcsec": 0.05,
-                "positions_arcsec": [],
-                "search_box_size": 2,
-                "snap_moved_px_max": 1.1,
-                "snap_moved_px_mean": 0.82,
-                "dropped_positions_arcsec": [
+                "n_positions": 4,
+                "positions_arcsec": [
                     [
-                        -1.025,
-                        -1.275
+                        0.3486,
+                        0.249
                     ],
                     [
-                        0.175,
-                        1.375
+                        -1.0458,
+                        -1.3446
+                    ],
+                    [
+                        -0.5478,
+                        -0.3486
+                    ],
+                    [
+                        0.1494,
+                        1.3446
                     ]
                 ],
-                "deliberately_empty": "deliberately left without image positions (2026-12-17); the two marks were images of two different source clumps under every fitted model, their counter-images (one demagnified at the centre, one in the core residual) cannot be marked, and the arc is not measurable (arc S/N -2); empty Grid2DIrregular written so the lens is not re-offered"
+                "n_sets": 2,
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            0.3486,
+                            0.249
+                        ],
+                        [
+                            -1.0458,
+                            -1.3446
+                        ]
+                    ],
+                    [
+                        [
+                            -0.5478,
+                            -0.3486
+                        ],
+                        [
+                            0.1494,
+                            1.3446
+                        ]
+                    ]
+                ],
+                "marked_filt": "f606W",
+                "clicked_filts": [
+                    "f606W",
+                    "f606W",
+                    "f606W",
+                    "f606W"
+                ],
+                "display_bands": [
+                    "f606W"
+                ],
+                "marked_prefix": "stamp12",
+                "drizzle_pass": "cr",
+                "pixel_scale_arcsec": 0.0996,
+                "grid": {
+                    "shape": [
+                        120,
+                        120
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "crpix": [
+                        60.9678,
+                        60.9659
+                    ],
+                    "crval": [
+                        356.867,
+                        -0.08925
+                    ],
+                    "centre_radec": [
+                        356.86701294,
+                        -0.08926289
+                    ]
+                },
+                "snap_radius_px": 1,
+                "snap_moved_px_max": 1.25,
+                "snap_moved_px_mean": 0.68,
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_mask_center_arcsec": null,
+                "display_vmax_value": null,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_side_by_side": true,
+                "display_hidden_contaminant_px": 1179,
+                "n_positions_on_contaminant": 0,
+                "broadcast_to": [
+                    {
+                        "filt": "f606W",
+                        "prefix": "stamp12",
+                        "grid": {
+                            "shape": [
+                                120,
+                                120
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "crpix": [
+                                60.9678,
+                                60.9659
+                            ],
+                            "crval": [
+                                356.867,
+                                -0.08925
+                            ],
+                            "centre_radec": [
+                                356.86701294,
+                                -0.08926289
+                            ]
+                        },
+                        "reprojection_shift_mas": 0.0,
+                        "band_tie_mas": null,
+                        "band_tie_px": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null
+                    }
+                ]
             }
         }
     },
