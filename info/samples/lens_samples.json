@@ -703,8 +703,8 @@
             },
             "J0819+4534": {
                 "band_mode": "multi_band",
-                "category": "complex",
-                "category_reason": "complex (Sam)",
+                "category": "limited",
+                "category_reason": "positions deliberately empty (2026-12-19)",
                 "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E.",
                 "best_band_visual": "f606W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W."
@@ -914,8 +914,8 @@
             },
             "J1330-0148": {
                 "band_mode": "single_band",
-                "category": "complex",
-                "category_reason": "lens-source blending",
+                "category": "limited",
+                "category_reason": "positions deliberately empty (2026-12-19): lens-source blending; possible CR-eaten feature near the position-0 mark \u2014 frame-level check pending",
                 "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph S0."
             },
             "J1402+6321": {
