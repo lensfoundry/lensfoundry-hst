@@ -1489,9 +1489,10 @@
                 "drizzle_pass": "nocrrej",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.06,
-                "frac_masked": 0.511248,
+                "pixel_scale_arcsec": 0.1283,
+                "frac_masked": 0.528399,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/multi_galaxy/J0808+4706/f160W/stamp30_dataset.png"
             },
             "f606W": {
@@ -1499,9 +1500,10 @@
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.443333,
+                "pixel_scale_arcsec": 0.0996,
+                "frac_masked": 0.457169,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/multi_galaxy/J0808+4706/f606W/stamp30_dataset.png"
             },
             "f814W": {
@@ -1512,6 +1514,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.452347,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/multi_galaxy/J0808+4706/f814W/stamp30_dataset.png"
             }
         },

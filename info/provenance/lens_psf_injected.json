@@ -1951,7 +1951,7 @@
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1348,
+                "fwhm_pix": 2.1347,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -1967,7 +1967,7 @@
                     2.1196,
                     2.281
                 ],
-                "phase_err_frac": 0.022746
+                "phase_err_frac": 0.022747
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
