@@ -8858,16 +8858,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                124.88307417,
-                                45.57910554
+                                124.88306366,
+                                45.57909898
                             ],
                             "crpix": [
-                                61.3223,
-                                60.7012
+                                64.3223,
+                                54.7012
                             ],
                             "crval": [
-                                124.88304167,
-                                45.57911111
+                                124.88291257,
+                                45.57893855
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -8880,16 +8880,16 @@
                 ],
                 "grid": {
                     "centre_radec": [
-                        124.88307417,
-                        45.57910554
+                        124.88306366,
+                        45.57909898
                     ],
                     "crpix": [
-                        61.3223,
-                        60.7012
+                        64.3223,
+                        54.7012
                     ],
                     "crval": [
-                        124.88304167,
-                        45.57911111
+                        124.88291257,
+                        45.57893855
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -8903,28 +8903,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        1.216611,
-                        0.323638
+                        1.192996,
+                        0.297155
                     ],
                     [
-                        -0.383388,
-                        -0.176365
+                        -0.407004,
+                        -0.202845
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            1.216611,
-                            0.323638
+                            1.192996,
+                            0.297155
                         ],
                         [
-                            -0.383388,
-                            -0.176365
+                            -0.407004,
+                            -0.202845
                         ]
                     ]
                 ],
-                "reprojection_shift_mas": 35.37,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)",
+                "reprojection_shift_mas": 35.48,
+                "rereferenced": "2026-12-18 f606W->f160W tie (was untied GSC240): old stamp -> new stamp through sky coords",
                 "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px"
             }
         },
@@ -20499,16 +20499,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                192.89878559,
-                                -2.13479354
+                                192.89878398,
+                                -2.13479773
                             ],
                             "crpix": [
-                                100.7806,
-                                101.5697
+                                102.7806,
+                                97.5697
                             ],
                             "crval": [
-                                192.89879167,
-                                -2.13477778
+                                192.89873469,
+                                -2.13489264
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -20529,16 +20529,16 @@
                 "drizzle_pass": "cr",
                 "grid": {
                     "centre_radec": [
-                        192.89878559,
-                        -2.13479354
+                        192.89878398,
+                        -2.13479773
                     ],
                     "crpix": [
-                        100.7806,
-                        101.5697
+                        102.7806,
+                        97.5697
                     ],
                     "crval": [
-                        192.89879167,
-                        -2.13477778
+                        192.89873469,
+                        -2.13489264
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -20553,36 +20553,36 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        -1.199466,
-                        -0.080566
+                        -1.214556,
+                        -0.086353
                     ],
                     [
-                        0.400534,
-                        0.169434
+                        0.385444,
+                        0.163647
                     ],
                     [
-                        0.400534,
-                        0.169434
+                        0.385444,
+                        0.163647
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -1.199466,
-                            -0.080566
+                            -1.214556,
+                            -0.086353
                         ],
                         [
-                            0.400534,
-                            0.169434
+                            0.385444,
+                            0.163647
                         ],
                         [
-                            0.400534,
-                            0.169434
+                            0.385444,
+                            0.163647
                         ]
                     ]
                 ],
-                "reprojection_shift_mas": 14.14,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)",
+                "reprojection_shift_mas": 16.16,
+                "rereferenced": "2026-12-18 f606W->f160W tie (was untied GSC240): old stamp -> new stamp through sky coords",
                 "search_box_size": 2,
                 "snap_moved_px_max": 1.67,
                 "snap_moved_px_mean": 1.54

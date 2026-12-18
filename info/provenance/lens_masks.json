@@ -1678,8 +1678,8 @@
             },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 2682
+                "regridded": "120px @0.0996\" -> 120px @0.0996\", conservative overlap (2026-12-18 f606W->f160W tie (was untied GSC240))",
+                "n_excluded_px": 2852
             }
         },
         "J0822+2652": {
@@ -3136,8 +3136,8 @@
             },
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
-                "regridded": "400px @0.0500\" -> 201px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_excluded_px": 7221
+                "regridded": "201px @0.0996\" -> 201px @0.0996\", conservative overlap (2026-12-18 f606W->f160W tie (was untied GSC240))",
+                "n_excluded_px": 7685
             }
         },
         "J1313+0506": {

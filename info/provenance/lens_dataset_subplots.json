@@ -1524,8 +1524,8 @@
                 "drizzle_pass": "nocrrej",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.06,
-                "frac_masked": 0.18005,
+                "pixel_scale_arcsec": 0.1283,
+                "frac_masked": 0.198393,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/complex/J0819+4534/f160W/stamp12_dataset.png"
@@ -1535,8 +1535,8 @@
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.174774,
+                "pixel_scale_arcsec": 0.0996,
+                "frac_masked": 0.198056,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/slacs/multi_band/complex/J0819+4534/f606W/stamp12_dataset.png"
@@ -3332,8 +3332,8 @@
                 "drizzle_pass": "nocrrej",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.06,
-                "frac_masked": 0.183201,
+                "pixel_scale_arcsec": 0.1283,
+                "frac_masked": 0.205539,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1251-0208/f160W/stamp20_dataset.png"
@@ -3343,8 +3343,8 @@
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
-                "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.166081,
+                "pixel_scale_arcsec": 0.0996,
+                "frac_masked": 0.190218,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1251-0208/f606W/stamp20_dataset.png"

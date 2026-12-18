@@ -491,6 +491,17 @@ uv run python scripts/align_wfpc2_to_acs.py --lens J0252+0039   # or --all
 
 **Run order: ACS + WFPC2 drizzles → `align_wfpc2_to_acs.py` → `lensfoundry.make_stamps`.**
 
+**Untied WFPC2 mosaics: only a problem with a cross-instrument reference (2026-12-18
+sweep).** 60 WFPC2 products carried no tie (no `GSC240FX`), but 58 are on WFPC2-only
+lenses, where every band shares the one visit's GSC240 WCS and registration is
+unaffected — absolute astrometry is harmless there. The two exceptions, lenses with a
+GAIA-grade band from another instrument but no ACS F814W for the default ref, were
+tied to F160W the same day: **slacs J0819+4534 f606W** (0.701″ correction, residual
+0.006″) and **swells J1251-0208 f606W** (0.462″, residual 0.026″), each then re-cut
+`--center-from` and regridded (`scripts/regrid_stamp_extras.py`). The rule: a WFPC2
+band on a lens with ACS/WFC3-IR products must carry a tie; check `GSC240FX` after
+any re-drizzle of such a lens.
+
 **`--target`/`--ref`: the mis-fit band is not always F606W.** A GAIA-grade solution is a
 property of the *delivered WCS*, not the instrument, and can fail on ACS/WFC3-IR too.
 J1016+3859 (non-Gold SLACS) came down with a bare `-GSC240` fit on its ACS F814W (the
