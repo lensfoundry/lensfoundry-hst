@@ -1112,6 +1112,13 @@ profile as mast_target_names`; `profile.use()` / `LENSFOUNDRY_PROFILE` / cwd aut
 pick the satellite up); the filter tables are carried jointly; the stamp layout and
 variants stay this repo's own `stamp_paths.py`.
 
+**2026-12-19: the core is de-pyauto'd.** The Scribbler, the display helpers, the
+positions JSON I/O and the dataset-subplot renderer are vendored into the core as
+`lensfoundry.gui` (Scribbler behaviour includes the thin contour outlines and the
+erase-wins overlap rule, which were not in any autolens release); `autolens` is gone
+from the core's and this repo's `pyproject.toml`. The historical notes below about
+`al.Scribbler` / `aplt` describe the pre-vendoring wiring.
+
 Behaviour contracts that hold for the shared files:
 - `mast_target_names.resolve_sample(parser, args, ...)` is the argparse-integrated form
   (typo suggestions, multi-lens `--lens`); the old `resolve_sample(sample, lens)` is gone.
