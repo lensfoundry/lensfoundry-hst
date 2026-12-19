@@ -2357,7 +2357,7 @@
                 "frac_masked": 0.050347,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/single_band/complex/J1330-0148/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/single_band/limited/J1330-0148/f606W/stamp12_dataset.png"
             }
         },
         "J1402+6321": {

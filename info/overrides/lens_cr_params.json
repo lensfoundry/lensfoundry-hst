@@ -27,6 +27,13 @@
                 "lacosmic_objlim": 12.0,
                 "lacosmic_relax_radius": 2.5
             }
+        },
+        "J1330-0148": {
+            "f606W": {
+                "lacosmic_sigclip": 10.0,
+                "lacosmic_objlim": 12.0,
+                "lacosmic_relax_radius": 2.0
+            }
         }
     },
     "dinos": {

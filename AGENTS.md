@@ -618,20 +618,28 @@ header). Mask written to DQ bit 4096 with `resetbits=0`.
 this JSON (`{sample:{lens:{filt:{"lacosmic_sigclip":…,"lacosmic_objlim":…}}}}`) else the
 hardcoded `4.5`/`5.0`; an explicit CLI flag always wins (precedence: default < JSON < CLI,
 same as `info/overrides/psf_stars.json`). This **persists** a lens that needed non-default CR tuning so
-a blind re-drizzle keeps it instead of reverting to the default. Currently six entries:
+a blind re-drizzle keeps it instead of reverting to the default. Currently seven entries:
 **J1420+6019 f814W** (the original case), **J1538+5817 f606W** and **J2302-0840 f606W**
 (all three `sigclip 10 / objlim 12` within `lacosmic_relax_radius` of the lens), and —
 **added 2026-11-16 after J0841+3824's arc knots were found eaten into zero-weight holes**
 — **swells J0841+3824 f606W** (within 3.0″) and **dinos J0959+0206 f606W** (within 2.5″);
 both re-drizzled and verified clean (see *Masks* → J0841+3824 for the full story and the
-tied-stamp/frame-WCS measurement trap), and **slacs J0808+4706 f606W** (within 2.5″, added
+tied-stamp/frame-WCS measurement trap), **slacs J0808+4706 f606W** (within 2.5″, added
 2026-12-18): the bright southern arc knot was DQ-4096-flagged at its core in all 4 frames,
 eating the knot in both the superseded 0.05″ product (noise 7.3× sky at the knot) and the
 native re-drizzle (4.6×, S/N 12 with a central dimple). Re-drizzled with the relax, re-tied
 (0.036″) and re-cut on the identical grid: knot restored to a clean compact peak (S/N 34,
 noise 2.0× sky = its Poisson level), no residual >8σ pixels in the relax zone, patch-median
 corr factor 1.19 within 0.10 of the band value so no override. Figure:
-`diagnostics/cr_defects/J0808+4706_f606W_relax_fix_2026-12-18.png`. A run whose lens/filt has an entry prints `=== LACosmic params for …
+`diagnostics/cr_defects/J0808+4706_f606W_relax_fix_2026-12-18.png`. And **slacs
+J1330-0148 f606W** (within 2.0″, added 2026-12-19): LACosmic flagged the same sky position
+~1″ south of the old position-0 mark in all 4 WF3 frames (8/12/13/14 px, coincident to
+0.02–0.3″) over a consistent ~100-DN bump, down-weighting it in both the 0.05″ and native
+drizzles (weight 61k vs ~700k nearby; a high-noise blob in the stamp noise map). Re-drizzled
+with the relax and re-cut on the identical grid: weight restored (224k), blob noise back to
+its Poisson level (2.1× sky), pos0's genuine CR in ua1l0303m still properly rejected.
+Figures: `diagnostics/J1330-0148_f606W_relax_fix_2026-12-19.png`,
+`diagnostics/J1330-0148_blob_frames_CR_2026-12-19.png`. A run whose lens/filt has an entry prints `=== LACosmic params for …
 (info/overrides/lens_cr_params.json) ===`. Read-only; nothing writes it — edit by hand.
 
 `driz_cr` compares each frame to a blotted median; on a steep, undersampled PSF core that
