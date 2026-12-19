@@ -877,7 +877,16 @@ loudly when no clean annulus survives. The header's ACFWSG card (2026-12-17) is
 sqrt(ACFC0) / NOISECOR: the per-pixel sigma of the whitened map is noise_map × ACFWSG
 (the ACF is measured against the pre-NOISECOR noise, so NOISECOR is divided back out
 before the C(0) gain applies); pre-existing kernels were backfilled header-only with
-`scripts/backfill_acfwsg.py`. The product is regenerable and gitignored
+`scripts/backfill_acfwsg.py`. Since 2026-12-19 both files also ship the usage in their
+headers (a modelling-side request after it counted the correlation twice for three
+days): the kernel carries a COMMENT block warning that the noise map already includes
+NOISECOR — use EITHER the map alone (white likelihood) OR the kernel with the
+per-pixel sigma map × ACFWSG, never the kernel with the map as shipped — and the noise
+map carries ACFWSG plus a COMMENT that it is the effective sigma for extended
+residuals in a white likelihood (a fit to the noise level gives ~ACFWSG² χ² per pixel,
+not 1). `scripts/rescale_noise_factor.py` recomputes ACFWSG from the kernel's ACFC0 in
+both headers on every rescale, so the files cannot drift apart; the backfill was
+re-run over all 303 kernels/maps (header-only). The product is regenerable and gitignored
 (`data/stamps/**/stamp*_noise_acf.fits`).
 
 ## Bad-column fill (`--bcfill`) and cosmic-ray fill (`--crfill`) — branch-only variants
@@ -2958,6 +2967,21 @@ model term of the error map (`err_method` `model_vs_stars[+phase][+wing]`; the h
 term is the ePSF's star-resample map weighted by 1 − w). Measured 2026-11-03 before the
 calibration existed: ACS focus-diverse 1.007, STDPSF F814W 0.994, F160W STDPSF 1.067 (real/twin
 FWHM), so F160W is the band that needed it — its result is in the calibration JSON.
+
+**J1420+6019 f814W's error map checked against its core (2026-12-19)** — a modelling-side
+query: its fit's core residual reads 6–14× below the folded map (`convolve(I², σ_K²)`),
+raising "is the map overestimated (few/faint bootstrap stars)?". Verdict: **no, and the
+lens is not anomalous**. The map is not a bootstrap; its core peak (4.5% of kernel peak)
+is the quadrature of two real measurements — the sub-pixel phase scatter of the injection
+grid (3.5%) and the pooled model_vs_stars map (2.9%), wing 0.6% — and J1420's
+`psf_err_frac` 0.0146 sits mid-range for ACS F814W (0.011–0.015). The position- and
+phase-matched twin star check (10 stars) shows real/twin width ratios 1.003–1.043
+(median 1.013) — a true core mismatch of ~2–3% of peak, so the map is only mildly
+conservative (~1.7× in sigma). The much larger map-vs-fit gap is the lens-light model
+absorbing the smooth (Sérsic-degenerate) component of the PSF mismatch — expected, and
+the reason the PSF-error-folded noise (`PSFERRAP`) stays out of the standard products.
+The `empirical_check` stack reading ~10% narrower than the kernel (1.95 vs 2.16 px FWHM,
+band-wide) is the documented ERR-weight ePSF-core artefact, not a kernel error.
 
 **The rebuild (run manually; nothing below was run through the agent except the three smoke bands and the
 F160W calibration).** In this order, per sample where noted:
