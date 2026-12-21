@@ -882,7 +882,7 @@ else:
 # median of the stack. On a steep, undersampled PSF core that reference reads low, so the
 # core residual can be flagged as a cosmic ray and dropped from the final drizzle. But that
 # failure is CONDITIONAL ON DITHER QUALITY, not intrinsic to driz_cr -- re-measured on
-# J0330-0020, 2026-08-10 (see memory: drizcr_erosion_is_alignment_conditional):
+# J0330-0020, 2026-08-10 (see AGENTS.md *Cosmic-ray rejection: LACosmic*):
 #   - With the delivered MAST alignment (real ~7.5x4.6 px ACS-WFC-DITHER-BOX dither
 #     preserved), driz_cr keeps the 1" core to 0.998 of the no-CR pass -- FLAT at 0.998
 #     across driz_cr_snr 3.5->12, driz_cr_scale 1.2/0.7->3.0/2.0, and combine minmed AND

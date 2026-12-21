@@ -21,7 +21,7 @@
             "J0801+4727": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J0830+5116": {
                 "band_mode": "single_band",
@@ -64,12 +64,12 @@
             "J1541+1812": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J1545+2748": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J1601+2138": {
                 "band_mode": "single_band",
@@ -88,17 +88,17 @@
             "J1637+1439": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J2122+0409": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J2125+0411": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J2303+0037": {
                 "band_mode": "single_band",
@@ -413,9 +413,9 @@
             "J0755+3445": {
                 "band_mode": "multi_band",
                 "category": "multi_galaxy",
-                "category_reason": "companion galaxy; needs shear 0.24 (Shu+2016) (Sam, 2026-11-02)",
+                "category_reason": "companion galaxy; needs shear 0.24 (Shu+2016)",
                 "mast_target": "SDSSJ075523.52+344539.5",
-                "note": "multi_galaxy (Sam, 2026-11-02): an extended galaxy 5.8\" away (07:55:23.294 +34:45:34.39, r_half 0.6\", ~2.9x the deflector light within 1.5\" in F814W) is the companion behind Shu+2016's shear of 0.24. stamp_center = light-weighted centroid (0.5\" apertures, F814W) of the members with >= 25% of the brightest: that galaxy (flux 1.00), the deflector 07:55:23.513 +34:45:39.46 (0.44) and an object 8.7\" N (07:55:23.095 +34:45:46.39, 0.28); 3.0\" from the deflector. stamp_size 30, as the SLACS multi_galaxy lenses.",
+                "note": "multi_galaxy: an extended galaxy 5.8\" away (07:55:23.294 +34:45:34.39, r_half 0.6\", ~2.9x the deflector light within 1.5\" in F814W) is the companion behind Shu+2016's shear of 0.24. stamp_center = light-weighted centroid (0.5\" apertures, F814W) of the members with >= 25% of the brightest: that galaxy (flux 1.00), the deflector 07:55:23.513 +34:45:39.46 (0.44) and an object 8.7\" N (07:55:23.095 +34:45:46.39, 0.28); 3.0\" from the deflector. stamp_size 30, as the SLACS multi_galaxy lenses.",
                 "stamp_center": [
                     "07:55:23.318",
                     "+34:45:37.639"
@@ -618,7 +618,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam, 2026-10-29)",
+                "category_reason": "by-eye difficult morphology",
                 "etherington_gold": true
             },
             "J0029-0055": {
@@ -753,7 +753,7 @@
             "J0956+5100": {
                 "band_mode": "multi_band",
                 "category": "complex",
-                "category_reason": "difficult morphology: multi-knot deflector, and a bright deflector-coloured interloper at ~0.7 theta_E masked in f814W (f555W mask predates that addition) (Sam, 2026-11-12)",
+                "category_reason": "difficult morphology: multi-knot deflector, and a bright deflector-coloured interloper at ~0.7 theta_E masked in f814W (f555W mask predates that addition)",
                 "etherington_gold": true,
                 "mast_target": "GAL-0902-52409-068"
             },
@@ -762,7 +762,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
-                "category_reason": "difficult morphology: knotty ring-region structure with residuals to +-15 sigma, deflector not a smooth elliptical; arc S/N not measurable (Sam, 2026-11-12)",
+                "category_reason": "difficult morphology: knotty ring-region structure with residuals to +-15 sigma, deflector not a smooth elliptical; arc S/N not measurable",
                 "etherington_gold": true,
                 "mast_target": "GAL-0572-52289-495"
             },
@@ -825,7 +825,7 @@
             "J1142+1001": {
                 "band_mode": "multi_band",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam); positions now marked",
+                "category_reason": "by-eye difficult morphology; positions now marked",
                 "etherington_gold": true
             },
             "J1143-0144": {
@@ -864,7 +864,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f606W.",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam, 2026-10-29)",
+                "category_reason": "by-eye difficult morphology",
                 "etherington_gold": true
             },
             "J1250+0523": {
@@ -942,7 +942,7 @@
             "J1420+6019": {
                 "band_mode": "multi_band",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam); LACosmic tuned to keep an arc knot",
+                "category_reason": "by-eye difficult morphology; LACosmic tuned to keep an arc knot",
                 "etherington_gold": true,
                 "mast_target": "GAL-0788-52338-605"
             },
@@ -1043,7 +1043,7 @@
                 "best_band_visual": "f606W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
-                "category_reason": "complex (Sam)",
+                "category_reason": "complex",
                 "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E."
             },
             "J1709+2324": {
@@ -1145,7 +1145,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
-                "category_reason": "spiral disk deflector (difficult morphology); was limited for deliberately empty positions until Sam marked 2 positions on f450W (2026-11-17); moved to complex 2026-11-24 (Sam)",
+                "category_reason": "spiral disk deflector (difficult morphology); was limited for deliberately empty positions until 2 positions were marked on f450W (2026-11-17); moved to complex 2026-11-24",
                 "etherington_gold": true,
                 "note": "stamp_size 30 (2026-12-21): the disk deflector's outer arms overflow the 20\" sample standard -- the arm glow sits at r~7-10\" and the envelope reaches background at r~17-18\", and an unmasked object at r~12-14\" clipped the NW corner of the 20\" set; 30\" contains the arms and the corner object with edge wings ~1-2 sigma/px (36\" would be needed for the edge to reach pure background). Centre preserved from the 20\" set.",
                 "stamp_size": 30
@@ -1169,7 +1169,7 @@
             "J0955+0101": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)"
+                "category_reason": "complex"
             },
             "J1021+2028": {
                 "band_mode": "multi_band",
@@ -1183,7 +1183,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam)",
+                "category_reason": "by-eye difficult morphology",
                 "etherington_gold": true
             },
             "J1032+5322": {
@@ -1191,7 +1191,7 @@
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
-                "category_reason": "by-eye difficult morphology (Sam)",
+                "category_reason": "by-eye difficult morphology",
                 "etherington_gold": true,
                 "force_copy": true
             },
@@ -1206,7 +1206,7 @@
             "J1103+5322": {
                 "band_mode": "multi_band",
                 "category": "complex",
-                "category_reason": "complex (Sam)",
+                "category_reason": "complex",
                 "note": "Bolton 2008 U-S-A; SWELLS grade A. Auger morph S0/SA."
             },
             "J1111+2234": {

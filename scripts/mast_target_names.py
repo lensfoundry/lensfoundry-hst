@@ -425,7 +425,7 @@ def redshift_kind_of(kind_text):
 def redshift_kinds(lens, sample=None):
     """(kind_lens, kind_source): 'spectroscopic', 'photometric', or None (no redshift).
 
-    Only a SPECTROSCOPIC redshift is a confirmed redshift (the 2026-11-06 audit; Sam's rule).
+    Only a SPECTROSCOPIC redshift is a confirmed redshift (the 2026-11-06 audit rule).
     A photometric one may be shown, but always labelled as photometric. A redshift without a
     recognisable kind is an error, not silently 'confirmed'."""
     zl, zs, kl, ks = redshifts(lens, sample)
