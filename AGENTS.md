@@ -3358,6 +3358,14 @@ the description mirrors the whole file, so a user landing on any version sees th
 history in one place. Older versions' descriptions get the same backfill as free
 metadata-only edits; batch these like any description update.
 
+**`software_changelog.md` is the software-side history (2026-12-22).** Tracked at the
+repo root next to `WHATSNEW.md`, newest first, at the level of the philosophical
+changes — the design decisions and what they mean for the products, not every line.
+On every software release: add its entry at the top, and after the Zenodo software
+record auto-archives from the GitHub release, mirror the cumulative changelog into the
+record's description as a metadata-only edit (the auto-archive resets the description
+to the CITATION.cff abstract).
+
 **`make_release_zips.py` builds the Zenodo archives from it** into `release/` (gitignored): one
 zip per sample (`<sample>_all.zip`; renamed from bare `<sample>.zip` on 2026-11-26 so the
 full-sample archive is unmistakable next to the per-filter ones) and one per (sample, filter),
