@@ -807,7 +807,8 @@
             },
             "J1106+5228": {
                 "band_mode": "single_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product"
             },
             "J1112+0826": {
                 "band_mode": "single_band",
@@ -896,8 +897,9 @@
                 "band_mode": "multi_band",
                 "best_band_visual": "f814W",
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
-                "category": "prime",
-                "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E."
+                "category": "complex",
+                "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E.",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product"
             },
             "J1318-0313": {
                 "band_mode": "multi_band",
@@ -976,7 +978,8 @@
             },
             "J1436-0000": {
                 "band_mode": "single_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product"
             },
             "J1443+0304": {
                 "band_mode": "single_band",
@@ -1015,7 +1018,8 @@
             },
             "J1621+3931": {
                 "band_mode": "single_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product"
             },
             "J1627-0053": {
                 "band_mode": "multi_band",
@@ -1061,8 +1065,9 @@
             },
             "J1719+2939": {
                 "band_mode": "multi_band",
-                "category": "prime",
-                "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E/S0."
+                "category": "complex",
+                "note": "Auger et al. 2009 (SLACS IX) grade A, new WFPC2 target (Auger Table 1); Auger morph E/S0.",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product (f606W, f814W)"
             },
             "J2238-0754": {
                 "band_mode": "multi_band",
