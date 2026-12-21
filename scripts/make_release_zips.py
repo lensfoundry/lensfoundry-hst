@@ -10,7 +10,8 @@ repo-relative paths, so unzipping several archives (or one into a clone) fills o
 tree, and each carries the matching rows of info/manifest.csv as manifest.csv.
 
 Files come from the ON-DISK tree (the 2026-11-27 untracking took the products off git; the
-tree restores with fetch_data.py): the science stamps, noise maps, masks, positions, PSFs
+tree restores with fetch_data.py): the science stamps, noise maps, noise-ACF kernels, masks,
+positions, PSFs
 and dataset QC PNGs, matched by name (INCLUDE_PATTERNS). The regenerable renders
 (stamp<S>.png, stamp<S>_positions.png) stay out, as does everything else. Regenerate
 info/manifest.csv first (make_manifest.py); this script refuses a band the manifest lists
@@ -38,11 +39,13 @@ MANIFEST = os.path.join(ws_path, 'info', 'manifest.csv')
 OUT_DIR = os.path.join(ws_path, 'release')
 
 # The shipped products, matched against a band directory's file names. psf*.fits covers
-# psf.fits / psf_err.fits / psf_analytic.fits; the regenerable renders (stamp<S>.png,
+# psf.fits / psf_err.fits / psf_analytic.fits; stamp*_noise_acf.fits is the blank-sky
+# noise-ACF kernel (lensfoundry.make_noise_acf), the shape companion to the scalar NOISECOR.
+# The regenerable renders (stamp<S>.png,
 # stamp<S>_positions.png) and the other lens-level files (primary_band.json, *_bands.png) stay
 # out; the colour-index map is shipped (LENS_PATTERNS below).
 INCLUDE_PATTERNS = ('psf*.fits', 'stamp*_sci.fits', 'stamp*_noise.fits', 'stamp*_mask.fits',
-                    'stamp*_positions.json', 'stamp*_dataset.png')
+                    'stamp*_noise_acf.fits', 'stamp*_positions.json', 'stamp*_dataset.png')
 # Lens-level products (beside the band dirs, not in one): the colour-index map
 # (lensfoundry.make_colour_index, multi-band lenses only). Each goes into the sample zip AND
 # into every per-filter zip of its lens, so any one archive of a lens carries its colour map.
