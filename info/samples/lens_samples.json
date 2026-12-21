@@ -1140,7 +1140,9 @@
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was f160W.",
                 "category": "complex",
                 "category_reason": "spiral disk deflector (difficult morphology); was limited for deliberately empty positions until Sam marked 2 positions on f450W (2026-11-17); moved to complex 2026-11-24 (Sam)",
-                "etherington_gold": true
+                "etherington_gold": true,
+                "note": "stamp_size 30 (2026-12-21): the disk deflector's outer arms overflow the 20\" sample standard -- the arm glow sits at r~7-10\" and the envelope reaches background at r~17-18\", and an unmasked object at r~12-14\" clipped the NW corner of the 20\" set; 30\" contains the arms and the corner object with edge wings ~1-2 sigma/px (36\" would be needed for the edge to reach pure background). Centre preserved from the 20\" set.",
+                "stamp_size": 30
             },
             "J0915+4211": {
                 "band_mode": "multi_band",

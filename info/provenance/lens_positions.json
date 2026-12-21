@@ -4644,6 +4644,25 @@
                         "deflector_tie_mas": null,
                         "deflector_tie_px": null,
                         "filt": "f438W",
+                        "grid": {
+                            "centre_radec": [
+                                139.74670778,
+                                51.08118753
+                            ],
+                            "crpix": [
+                                151.9684,
+                                157.6793
+                            ],
+                            "crval": [
+                                139.74670833,
+                                51.08125
+                            ],
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
+                            ]
+                        },
                         "prefix": "stamp12",
                         "reprojection_shift_mas": 14.09
                     },
@@ -4651,6 +4670,25 @@
                         "deflector_tie_mas": null,
                         "deflector_tie_px": null,
                         "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                139.74671401,
+                                51.08118749
+                            ],
+                            "crpix": [
+                                152.3242,
+                                157.6832
+                            ],
+                            "crval": [
+                                139.74670833,
+                                51.08125
+                            ],
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
+                            ]
+                        },
                         "prefix": "stamp12",
                         "reprojection_shift_mas": 0.0
                     },
@@ -4658,6 +4696,25 @@
                         "deflector_tie_mas": 38.4,
                         "deflector_tie_px": 0.97,
                         "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                139.74670685,
+                                51.08118828
+                            ],
+                            "crpix": [
+                                151.9152,
+                                157.6106
+                            ],
+                            "crval": [
+                                139.74670833,
+                                51.08125
+                            ],
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
+                            ]
+                        },
                         "prefix": "stamp12",
                         "reprojection_shift_mas": 16.45
                     }
@@ -4669,10 +4726,36 @@
                 "display_subtract_radial": true,
                 "display_vmax_value": null,
                 "drizzle_pass": "cr",
+                "dropped_positions_arcsec": [
+                    [
+                        -0.198,
+                        1.0296
+                    ]
+                ],
+                "grid": {
+                    "centre_radec": [
+                        139.74671401,
+                        51.08118749
+                    ],
+                    "crpix": [
+                        152.3242,
+                        157.6832
+                    ],
+                    "crval": [
+                        139.74670833,
+                        51.08125
+                    ],
+                    "pixel_scale_arcsec": 0.0396,
+                    "shape": [
+                        303,
+                        303
+                    ]
+                },
                 "marked_filt": "f606W",
                 "marked_prefix": "stamp12",
                 "n_positions": 4,
                 "n_positions_on_contaminant": 0,
+                "note": "2026-12-09 (Sam): mark 4 ((y,x)=(-0.198,+1.030), r 1.05\", W of the lens, inside the arc) dropped: in the source plane it lands 0.5\" from the common clump; without it thE 1.67\" vs catalogue 1.60\" and the SIS+shear scatter falls from 0.68\" to 0.07\" (HST_analysis positions digest 2026-12-08). It is not a lensed image: a compact source undetected in F438W, F438W-F606W > ~3.5 and F606W-F814W 1.27 AB (0.12\" aperture, radial-median subtracted), against the deflector's 2.86 / 1.52 and the four lensed images' 0.2-0.5 / -0.4 to -0.1. A red galaxy, most likely the perturber west of the main lens that Shu+16 IV (shu2016bells4, Table 3) note for this cusp quad; redshift unknown. Not in the contaminant mask.",
                 "pixel_scale_arcsec": 0.0396,
                 "positions_arcsec": [
                     [
@@ -4694,14 +4777,7 @@
                 ],
                 "search_box_size": 2,
                 "snap_moved_px_max": 2.51,
-                "snap_moved_px_mean": 1.75,
-                "note": "2026-12-09 (Sam): mark 4 ((y,x)=(-0.198,+1.030), r 1.05\", W of the lens, inside the arc) dropped: in the source plane it lands 0.5\" from the common clump; without it thE 1.67\" vs catalogue 1.60\" and the SIS+shear scatter falls from 0.68\" to 0.07\" (HST_analysis positions digest 2026-12-08). It is not a lensed image: a compact source undetected in F438W, F438W-F606W > ~3.5 and F606W-F814W 1.27 AB (0.12\" aperture, radial-median subtracted), against the deflector's 2.86 / 1.52 and the four lensed images' 0.2-0.5 / -0.4 to -0.1. A red galaxy, most likely the perturber west of the main lens that Shu+16 IV (shu2016bells4, Table 3) note for this cusp quad; redshift unknown. Not in the contaminant mask.",
-                "dropped_positions_arcsec": [
-                    [
-                        -0.198,
-                        1.0296
-                    ]
-                ]
+                "snap_moved_px_mean": 1.75
             }
         },
         "J1110+2808": {
@@ -8537,16 +8613,16 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        122.24487437,
-                        47.11091391
+                        122.24487564,
+                        47.11091474
                     ],
                     "crpix": [
                         149.6877,
                         147.2423
                     ],
                     "crval": [
-                        122.24492772,
-                        47.11080995
+                        122.24492899,
+                        47.11081078
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -8615,16 +8691,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                122.24487437,
-                                47.11091391
+                                122.24487564,
+                                47.11091474
                             ],
                             "crpix": [
                                 149.6877,
                                 147.2423
                             ],
                             "crval": [
-                                122.24492772,
-                                47.11080995
+                                122.24492899,
+                                47.11081078
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -8710,43 +8786,9 @@
         },
         "J0819+4534": {
             "f606W": {
-                "grid": {
-                    "centre_radec": [
-                        124.88306366,
-                        45.57909898
-                    ],
-                    "crpix": [
-                        64.3223,
-                        54.7012
-                    ],
-                    "crval": [
-                        124.88291257,
-                        45.57893855
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "shape": [
-                        120,
-                        120
-                    ]
-                },
-                "pixel_scale_arcsec": 0.0996,
-                "n_positions": 0,
-                "positions_arcsec": [],
-                "deliberately_empty": "deliberately left without image positions (2026-12-19); empty Grid2DIrregular written so the lens is not re-offered",
-                "dropped_positions_arcsec": [
-                    [
-                        1.192996,
-                        0.297155
-                    ],
-                    [
-                        -0.407004,
-                        -0.202845
-                    ]
-                ],
                 "broadcast_to": [
                     {
                         "filt": "f606W",
-                        "prefix": "stamp12",
                         "grid": {
                             "centre_radec": [
                                 124.88306366,
@@ -8766,11 +8808,11 @@
                                 120
                             ]
                         },
+                        "prefix": "stamp12",
                         "reprojection_shift_mas": 35.48
                     },
                     {
                         "filt": "f160W",
-                        "prefix": "stamp12",
                         "grid": {
                             "centre_radec": [
                                 124.88307015,
@@ -8790,9 +8832,43 @@
                                 94
                             ]
                         },
+                        "prefix": "stamp12",
                         "reprojection_shift_mas": 37.29
                     }
-                ]
+                ],
+                "deliberately_empty": "deliberately left without image positions (2026-12-19); empty Grid2DIrregular written so the lens is not re-offered",
+                "dropped_positions_arcsec": [
+                    [
+                        1.192996,
+                        0.297155
+                    ],
+                    [
+                        -0.407004,
+                        -0.202845
+                    ]
+                ],
+                "grid": {
+                    "centre_radec": [
+                        124.88306366,
+                        45.57909898
+                    ],
+                    "crpix": [
+                        64.3223,
+                        54.7012
+                    ],
+                    "crval": [
+                        124.88291257,
+                        45.57893855
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "n_positions": 0,
+                "pixel_scale_arcsec": 0.0996,
+                "positions_arcsec": []
             }
         },
         "J0822+2652": {
@@ -9409,7 +9485,76 @@
         },
         "J0935-0003": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                143.93309097,
+                                -0.0596727
+                            ],
+                            "crpix": [
+                                62.2819,
+                                60.7181
+                            ],
+                            "crval": [
+                                143.93304167,
+                                -0.05966667
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 3061,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        143.93309097,
+                        -0.0596727
+                    ],
+                    "crpix": [
+                        62.2819,
+                        60.7181
+                    ],
+                    "crval": [
+                        143.93304167,
+                        -0.05966667
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         0.4482,
@@ -9420,78 +9565,9 @@
                         1.245
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "grid": {
-                    "shape": [
-                        120,
-                        120
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "crpix": [
-                        62.2819,
-                        60.7181
-                    ],
-                    "crval": [
-                        143.93304167,
-                        -0.05966667
-                    ],
-                    "centre_radec": [
-                        143.93309097,
-                        -0.0596727
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.21,
                 "snap_moved_px_mean": 0.92,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 3061,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                62.2819,
-                                60.7181
-                            ],
-                            "crval": [
-                                143.93304167,
-                                -0.05966667
-                            ],
-                            "centre_radec": [
-                                143.93309097,
-                                -0.0596727
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J0936+0913": {
@@ -10643,7 +10719,138 @@
         },
         "J1023+4230": {
             "f814W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": 49.012659331526976,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.817,
+                        "filt": "f160W",
+                        "grid": {
+                            "centre_radec": [
+                                155.88440344,
+                                42.50049945
+                            ],
+                            "crpix": [
+                                47.2263,
+                                47.5154
+                            ],
+                            "crval": [
+                                155.88441667,
+                                42.5005
+                            ],
+                            "pixel_scale_arcsec": 0.1283,
+                            "shape": [
+                                94,
+                                94
+                            ]
+                        },
+                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords",
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 44.45
+                    },
+                    {
+                        "band_tie_mas": 4.8384099892172685,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.049,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                155.88438719,
+                                42.50052048
+                            ],
+                            "crpix": [
+                                66.5676,
+                                60.5237
+                            ],
+                            "crval": [
+                                155.8841595,
+                                42.50052114
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 79.51
+                    },
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                155.88438968,
+                                42.50049847
+                            ],
+                            "crpix": [
+                                119.0675,
+                                120.6099
+                            ],
+                            "crval": [
+                                155.88441667,
+                                42.5005
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f814W",
+                    "f814W",
+                    "f814W",
+                    "f814W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W",
+                    "f814W",
+                    "f160W"
+                ],
+                "display_hidden_contaminant_px": 725,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        155.88438968,
+                        42.50049847
+                    ],
+                    "crpix": [
+                        119.0675,
+                        120.6099
+                    ],
+                    "crval": [
+                        155.88441667,
+                        42.5005
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
+                "marked_filt": "f814W",
+                "marked_prefix": "stamp12",
                 "n_positions": 4,
+                "n_positions_on_contaminant": 0,
+                "n_sets": 2,
+                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
                         -1.175,
@@ -10662,7 +10869,6 @@
                         -0.875
                     ]
                 ],
-                "n_sets": 2,
                 "positions_arcsec_by_set": [
                     [
                         [
@@ -10685,82 +10891,9 @@
                         ]
                     ]
                 ],
-                "marked_filt": "f814W",
-                "clicked_filts": [
-                    "f814W",
-                    "f814W",
-                    "f814W",
-                    "f814W"
-                ],
-                "display_bands": [
-                    "f606W",
-                    "f814W",
-                    "f160W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.38,
                 "snap_moved_px_mean": 0.91,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 725,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f160W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 44.45,
-                        "band_tie_mas": 49.012659331526976,
-                        "band_tie_px": 0.817,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0,
-                        "grid": {
-                            "shape": [
-                                94,
-                                94
-                            ],
-                            "pixel_scale_arcsec": 0.1283,
-                            "crpix": [
-                                47.2263,
-                                47.5154
-                            ],
-                            "crval": [
-                                155.88441667,
-                                42.5005
-                            ],
-                            "centre_radec": [
-                                155.88440344,
-                                42.50049945
-                            ]
-                        },
-                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords"
-                    },
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 79.51,
-                        "band_tie_mas": 4.8384099892172685,
-                        "band_tie_px": 0.049,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1029+6115": {
@@ -10817,7 +10950,81 @@
         },
         "J1100+5329": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                165.10172348,
+                                53.48731126
+                            ],
+                            "crpix": [
+                                62.6179,
+                                56.2777
+                            ],
+                            "crval": [
+                                165.101625,
+                                53.48719444
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W",
+                    "f606W",
+                    "f606W",
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 2709,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        165.10172348,
+                        53.48731126
+                    ],
+                    "crpix": [
+                        62.6179,
+                        56.2777
+                    ],
+                    "crval": [
+                        165.101625,
+                        53.48719444
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 6,
+                "n_positions_on_contaminant": 0,
+                "n_sets": 2,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         -0.249,
@@ -10844,7 +11051,6 @@
                         -1.0458
                     ]
                 ],
-                "n_sets": 2,
                 "positions_arcsec_by_set": [
                     [
                         [
@@ -10875,49 +11081,83 @@
                         ]
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W",
-                    "f606W",
-                    "f606W",
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.49,
                 "snap_moved_px_mean": 0.86,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 2709,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1106+5228": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                166.69221248,
+                                52.47706962
+                            ],
+                            "crpix": [
+                                58.7568,
+                                64.0078
+                            ],
+                            "crval": [
+                                166.69229167,
+                                52.47716667
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 176,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        166.69221248,
+                        52.47706962
+                    ],
+                    "crpix": [
+                        58.7568,
+                        64.0078
+                    ],
+                    "crval": [
+                        166.69229167,
+                        52.47716667
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         -0.4482,
@@ -10928,40 +11168,9 @@
                         0.9462
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 0.94,
                 "snap_moved_px_mean": 0.88,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 176,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1112+0826": {
@@ -11472,7 +11681,139 @@
         },
         "J1153+4612": {
             "f814W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": 24.37065903562848,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.406,
+                        "filt": "f160W",
+                        "grid": {
+                            "centre_radec": [
+                                178.29498529,
+                                46.20143315
+                            ],
+                            "crpix": [
+                                48.0235,
+                                48.5963
+                            ],
+                            "crval": [
+                                178.29495833,
+                                46.20147222
+                            ],
+                            "pixel_scale_arcsec": 0.1283,
+                            "shape": [
+                                94,
+                                94
+                            ]
+                        },
+                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords",
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 76.02
+                    },
+                    {
+                        "band_tie_mas": 2.813720696476384,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.056,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                178.29494923,
+                                46.20146078
+                            ],
+                            "crpix": [
+                                57.6618,
+                                62.186
+                            ],
+                            "crval": [
+                                178.29506268,
+                                46.20150743
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords",
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 45.84
+                    },
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                178.29495904,
+                                46.20146135
+                            ],
+                            "crpix": [
+                                120.5354,
+                                121.2826
+                            ],
+                            "crval": [
+                                178.29495833,
+                                46.20147222
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f814W",
+                    "f814W",
+                    "f814W",
+                    "f814W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W",
+                    "f814W",
+                    "f160W"
+                ],
+                "display_hidden_contaminant_px": 2426,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        178.29495904,
+                        46.20146135
+                    ],
+                    "crpix": [
+                        120.5354,
+                        121.2826
+                    ],
+                    "crval": [
+                        178.29495833,
+                        46.20147222
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
+                "marked_filt": "f814W",
+                "marked_prefix": "stamp12",
                 "n_positions": 4,
+                "n_positions_on_contaminant": 0,
+                "n_sets": 2,
+                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
                         -0.025,
@@ -11491,7 +11832,6 @@
                         1.075
                     ]
                 ],
-                "n_sets": 2,
                 "positions_arcsec_by_set": [
                     [
                         [
@@ -11514,140 +11854,9 @@
                         ]
                     ]
                 ],
-                "marked_filt": "f814W",
-                "clicked_filts": [
-                    "f814W",
-                    "f814W",
-                    "f814W",
-                    "f814W"
-                ],
-                "display_bands": [
-                    "f606W",
-                    "f814W",
-                    "f160W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "grid": {
-                    "shape": [
-                        240,
-                        240
-                    ],
-                    "pixel_scale_arcsec": 0.05,
-                    "crpix": [
-                        120.5354,
-                        121.2826
-                    ],
-                    "crval": [
-                        178.29495833,
-                        46.20147222
-                    ],
-                    "centre_radec": [
-                        178.29495904,
-                        46.20146135
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.43,
                 "snap_moved_px_mean": 0.83,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 2426,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f160W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                94,
-                                94
-                            ],
-                            "pixel_scale_arcsec": 0.1283,
-                            "crpix": [
-                                48.0235,
-                                48.5963
-                            ],
-                            "crval": [
-                                178.29495833,
-                                46.20147222
-                            ],
-                            "centre_radec": [
-                                178.29498529,
-                                46.20143315
-                            ]
-                        },
-                        "reprojection_shift_mas": 76.02,
-                        "band_tie_mas": 24.37065903562848,
-                        "band_tie_px": 0.406,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0,
-                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords"
-                    },
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                57.6618,
-                                62.186
-                            ],
-                            "crval": [
-                                178.29506268,
-                                46.20150743
-                            ],
-                            "centre_radec": [
-                                178.29494923,
-                                46.20146078
-                            ]
-                        },
-                        "reprojection_shift_mas": 45.84,
-                        "band_tie_mas": 2.813720696476384,
-                        "band_tie_px": 0.056,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0,
-                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords"
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                240,
-                                240
-                            ],
-                            "pixel_scale_arcsec": 0.05,
-                            "crpix": [
-                                120.5354,
-                                121.2826
-                            ],
-                            "crval": [
-                                178.29495833,
-                                46.20147222
-                            ],
-                            "centre_radec": [
-                                178.29495904,
-                                46.20146135
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1204+0358": {
@@ -12794,20 +13003,98 @@
                 "broadcast_to": [
                     {
                         "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                199.66383713,
+                                -3.22614018
+                            ],
+                            "crpix": [
+                                59.2934,
+                                59.6598
+                            ],
+                            "crval": [
+                                199.66387056,
+                                -3.22616343
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
                         "prefix": "stamp12"
                     },
                     {
                         "filt": "f606W_visit2",
+                        "grid": {
+                            "centre_radec": [
+                                199.66384678,
+                                -3.22612288
+                            ],
+                            "crpix": [
+                                60.2706,
+                                62.6501
+                            ],
+                            "crval": [
+                                199.66385314,
+                                -3.22606339
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
                         "prefix": "stamp12"
                     },
                     {
                         "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                199.66384595,
+                                -3.22612013
+                            ],
+                            "crpix": [
+                                59.4517,
+                                58.8178
+                            ],
+                            "crval": [
+                                199.663875,
+                                -3.22616667
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
                         "prefix": "stamp12"
                     }
                 ],
+                "grid": {
+                    "centre_radec": [
+                        199.66384595,
+                        -3.22612013
+                    ],
+                    "crpix": [
+                        59.4517,
+                        58.8178
+                    ],
+                    "crval": [
+                        199.663875,
+                        -3.22616667
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
                 "marked_filt": "f814W",
                 "marked_prefix": "stamp12",
                 "n_positions": 4,
+                "n_sets": 2,
+                "note": "2026-12-17: the four marks split into two position sets, one per source clump: set 1 = bottom + right, set 2 = left + upper-right. Under the no-marks EPLS fit (HST_analysis census, 2026-12-16) each pair traces to 0.10-0.13\" while all four as one set spread 0.63\".",
                 "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
@@ -12827,8 +13114,6 @@
                         1.575
                     ]
                 ],
-                "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px; J1318: Sam's own position near image 2 kept exactly",
-                "n_sets": 2,
                 "positions_arcsec_by_set": [
                     [
                         [
@@ -12851,7 +13136,7 @@
                         ]
                     ]
                 ],
-                "note": "2026-12-17: the four marks split into two position sets, one per source clump: set 1 = bottom + right, set 2 = left + upper-right. Under the no-marks EPLS fit (HST_analysis census, 2026-12-16) each pair traces to 0.10-0.13\" while all four as one set spread 0.63\"."
+                "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px; J1318: Sam's own position near image 2 kept exactly"
             }
         },
         "J1319+1504": {
@@ -13101,39 +13386,6 @@
         },
         "J1330-0148": {
             "f606W": {
-                "grid": {
-                    "centre_radec": [
-                        202.6897082,
-                        -1.8115595
-                    ],
-                    "crpix": [
-                        60.4953,
-                        60.6424
-                    ],
-                    "crval": [
-                        202.68970833,
-                        -1.81155556
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "shape": [
-                        120,
-                        120
-                    ]
-                },
-                "pixel_scale_arcsec": 0.0996,
-                "n_positions": 0,
-                "positions_arcsec": [],
-                "deliberately_empty": "deliberately left without image positions (2026-12-19): lens-source blending; the two marks are not a reliable image pair, and a possible CR-eaten feature near the position-0 mark needs the frame-level check when the disk is back; empty Grid2DIrregular written so the lens is not re-offered",
-                "dropped_positions_arcsec": [
-                    [
-                        0.5054,
-                        1.045
-                    ],
-                    [
-                        0.0054,
-                        -0.455
-                    ]
-                ],
                 "broadcast_to": [
                     {
                         "filt": "f606W",
@@ -13158,7 +13410,40 @@
                         },
                         "prefix": "stamp12"
                     }
-                ]
+                ],
+                "deliberately_empty": "deliberately left without image positions (2026-12-19): lens-source blending; the two marks are not a reliable image pair, and a possible CR-eaten feature near the position-0 mark needs the frame-level check when the disk is back; empty Grid2DIrregular written so the lens is not re-offered",
+                "dropped_positions_arcsec": [
+                    [
+                        0.5054,
+                        1.045
+                    ],
+                    [
+                        0.0054,
+                        -0.455
+                    ]
+                ],
+                "grid": {
+                    "centre_radec": [
+                        202.6897082,
+                        -1.8115595
+                    ],
+                    "crpix": [
+                        60.4953,
+                        60.6424
+                    ],
+                    "crval": [
+                        202.68970833,
+                        -1.81155556
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "n_positions": 0,
+                "pixel_scale_arcsec": 0.0996,
+                "positions_arcsec": []
             }
         },
         "J1402+6321": {
@@ -13385,7 +13670,106 @@
         },
         "J1416+5136": {
             "f814W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": 15.652725365660705,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.313,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                214.09304504,
+                                51.60842243
+                            ],
+                            "crpix": [
+                                56.6304,
+                                68.2086
+                            ],
+                            "crval": [
+                                214.09321743,
+                                51.6086357
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords",
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 39.26
+                    },
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                214.09304484,
+                                51.60841888
+                            ],
+                            "crpix": [
+                                118.7788,
+                                122.3404
+                            ],
+                            "crval": [
+                                214.09308333,
+                                51.60844444
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f814W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W",
+                    "f814W"
+                ],
+                "display_hidden_contaminant_px": 1240,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        214.09304484,
+                        51.60841888
+                    ],
+                    "crpix": [
+                        118.7788,
+                        122.3404
+                    ],
+                    "crval": [
+                        214.09308333,
+                        51.60844444
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
+                "marked_filt": "f814W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
                         0.091173,
@@ -13396,108 +13780,9 @@
                         1.725
                     ]
                 ],
-                "marked_filt": "f814W",
-                "clicked_filts": [
-                    "f606W",
-                    "f814W"
-                ],
-                "display_bands": [
-                    "f606W",
-                    "f814W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "grid": {
-                    "shape": [
-                        240,
-                        240
-                    ],
-                    "pixel_scale_arcsec": 0.05,
-                    "crpix": [
-                        118.7788,
-                        122.3404
-                    ],
-                    "crval": [
-                        214.09308333,
-                        51.60844444
-                    ],
-                    "centre_radec": [
-                        214.09304484,
-                        51.60841888
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.17,
                 "snap_moved_px_mean": 0.88,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 1240,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                56.6304,
-                                68.2086
-                            ],
-                            "crval": [
-                                214.09321743,
-                                51.6086357
-                            ],
-                            "centre_radec": [
-                                214.09304504,
-                                51.60842243
-                            ]
-                        },
-                        "reprojection_shift_mas": 39.26,
-                        "band_tie_mas": 15.652725365660705,
-                        "band_tie_px": 0.313,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0,
-                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords"
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                240,
-                                240
-                            ],
-                            "pixel_scale_arcsec": 0.05,
-                            "crpix": [
-                                118.7788,
-                                122.3404
-                            ],
-                            "crval": [
-                                214.09308333,
-                                51.60844444
-                            ],
-                            "centre_radec": [
-                                214.09304484,
-                                51.60841888
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1420+6019": {
@@ -14310,7 +14595,77 @@
         },
         "J1443+0304": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                220.83169622,
+                                3.06901976
+                            ],
+                            "crpix": [
+                                58.5589,
+                                57.7778
+                            ],
+                            "crval": [
+                                220.83175,
+                                3.06894444
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 3678,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        220.83169622,
+                        3.06901976
+                    ],
+                    "crpix": [
+                        58.5589,
+                        57.7778
+                    ],
+                    "crval": [
+                        220.83175,
+                        3.06894444
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "note": "2026-12-17: mark 1 (counter-image) nudged from (y,x)=(-0.4482,-0.5478) to (-0.425,-0.425), the peak of the lens-subtracted blob (on the 0.05\" census fit). Traced through the no-marks EPLS fit, the two marks now land 0.025\" apart in the source plane (0.22\" before). HST_analysis positions digest 2026-12-17.",
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         0.9462,
@@ -14321,41 +14676,9 @@
                         -0.425
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.21,
                 "snap_moved_px_mean": 0.91,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 3678,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ],
-                "note": "2026-12-17: mark 1 (counter-image) nudged from (y,x)=(-0.4482,-0.5478) to (-0.425,-0.425), the peak of the lens-subtracted blob (on the 0.05\" census fit). Traced through the no-marks EPLS fit, the two marks now land 0.025\" apart in the source plane (0.22\" before). HST_analysis positions digest 2026-12-17."
+                "snap_radius_px": 1
             }
         },
         "J1451-0239": {
@@ -14463,7 +14786,106 @@
         },
         "J1525+3327": {
             "f814W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": 5.86332574829666,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.117,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                231.27788405,
+                                33.46317752
+                            ],
+                            "crpix": [
+                                59.598,
+                                60.0057
+                            ],
+                            "crval": [
+                                231.27791396,
+                                33.46316385
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords",
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 36.28
+                    },
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                231.27788681,
+                                33.46317581
+                            ],
+                            "crpix": [
+                                118.7064,
+                                119.8416
+                            ],
+                            "crval": [
+                                231.27791667,
+                                33.46316667
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f814W",
+                    "f814W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W",
+                    "f814W"
+                ],
+                "display_hidden_contaminant_px": 5254,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        231.27788681,
+                        33.46317581
+                    ],
+                    "crpix": [
+                        118.7064,
+                        119.8416
+                    ],
+                    "crval": [
+                        231.27791667,
+                        33.46316667
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
+                "marked_filt": "f814W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
                         -0.275,
@@ -14474,75 +14896,83 @@
                         -1.925
                     ]
                 ],
-                "marked_filt": "f814W",
-                "clicked_filts": [
-                    "f814W",
-                    "f814W"
-                ],
-                "display_bands": [
-                    "f606W",
-                    "f814W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 0.66,
                 "snap_moved_px_mean": 0.58,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 5254,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 36.28,
-                        "band_tie_mas": 5.86332574829666,
-                        "band_tie_px": 0.117,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0,
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                59.598,
-                                60.0057
-                            ],
-                            "crval": [
-                                231.27791396,
-                                33.46316385
-                            ],
-                            "centre_radec": [
-                                231.27788405,
-                                33.46317752
-                            ]
-                        },
-                        "native_carry": "2026-12-19 merge of the positions relook: old-grid file -> native grid through sky coords"
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1531-0105": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                232.95865526,
+                                -1.09603747
+                            ],
+                            "crpix": [
+                                61.5937,
+                                60.8502
+                            ],
+                            "crval": [
+                                232.958625,
+                                -1.09602778
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 136,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        232.95865526,
+                        -1.09603747
+                    ],
+                    "crpix": [
+                        61.5937,
+                        60.8502
+                    ],
+                    "crval": [
+                        232.958625,
+                        -1.09602778
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         -0.4482,
@@ -14553,40 +14983,9 @@
                         1.1454
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.29,
                 "snap_moved_px_mean": 0.98,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 136,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1538+5817": {
@@ -15054,6 +15453,25 @@
                         "deflector_tie_mas": 4.6,
                         "deflector_tie_px": 0.093,
                         "filt": "f555W",
+                        "grid": {
+                            "centre_radec": [
+                                247.61733924,
+                                45.34339355
+                            ],
+                            "crpix": [
+                                120.7988,
+                                122.1645
+                            ],
+                            "crval": [
+                                247.61733333,
+                                45.34341667
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
                         "prefix": "stamp12",
                         "reprojection_shift_mas": 28.02
                     },
@@ -15061,6 +15479,25 @@
                         "deflector_tie_mas": null,
                         "deflector_tie_px": null,
                         "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                247.61734975,
+                                45.34339599
+                            ],
+                            "crpix": [
+                                121.3308,
+                                121.9886
+                            ],
+                            "crval": [
+                                247.61733333,
+                                45.34341667
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
                         "prefix": "stamp12",
                         "reprojection_shift_mas": 0.0
                     }
@@ -15072,10 +15509,36 @@
                 "display_subtract_radial": true,
                 "display_vmax_value": null,
                 "drizzle_pass": "cr",
+                "dropped_positions_arcsec": [
+                    [
+                        0.125,
+                        1.575
+                    ]
+                ],
+                "grid": {
+                    "centre_radec": [
+                        247.61734975,
+                        45.34339599
+                    ],
+                    "crpix": [
+                        121.3308,
+                        121.9886
+                    ],
+                    "crval": [
+                        247.61733333,
+                        45.34341667
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
                 "marked_filt": "f814W",
                 "marked_prefix": "stamp12",
                 "n_positions": 2,
                 "n_positions_on_contaminant": 0,
+                "note": "2026-12-09 (Sam): mark 0 (W knot, (y,x)=(+0.125,+1.575), r 1.58\") dropped: it sits on the bright western knot at the lens-light edge, lens-light contaminated. The other two trace to one source point (SIS+shear scatter 0.00\") at thE 1.81\" vs catalogue 1.78\"; with it the scatter was 0.37\" (HST_analysis positions digest 2026-12-08).",
                 "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
@@ -15089,14 +15552,7 @@
                 ],
                 "search_box_size": 2,
                 "snap_moved_px_max": 1.73,
-                "snap_moved_px_mean": 1.43,
-                "note": "2026-12-09 (Sam): mark 0 (W knot, (y,x)=(+0.125,+1.575), r 1.58\") dropped: it sits on the bright western knot at the lens-light edge, lens-light contaminated. The other two trace to one source point (SIS+shear scatter 0.00\") at thE 1.81\" vs catalogue 1.78\"; with it the scatter was 0.37\" (HST_analysis positions digest 2026-12-08).",
-                "dropped_positions_arcsec": [
-                    [
-                        0.125,
-                        1.575
-                    ]
-                ]
+                "snap_moved_px_mean": 1.43
             }
         },
         "J1636+4707": {
@@ -15265,7 +15721,134 @@
         },
         "J1644+2625": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                251.17956376,
+                                26.42372268
+                            ],
+                            "crpix": [
+                                61.3014,
+                                60.5406
+                            ],
+                            "crval": [
+                                251.179539,
+                                26.4237238
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    },
+                    {
+                        "band_tie_mas": 5.640842017821439,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.057,
+                        "filt": "f606W_visit2",
+                        "grid": {
+                            "centre_radec": [
+                                251.1795547,
+                                26.42374367
+                            ],
+                            "crpix": [
+                                60.4721,
+                                59.5601
+                            ],
+                            "crval": [
+                                251.17955556,
+                                26.42371766
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 81.02
+                    },
+                    {
+                        "band_tie_mas": 2.9184606308801953,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 0,
+                        "band_tie_px": 0.029,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                251.17957133,
+                                26.42371671
+                            ],
+                            "crpix": [
+                                61.4602,
+                                60.6992
+                            ],
+                            "crval": [
+                                251.17954167,
+                                26.42372222
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 32.52
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W_visit2",
+                    "f606W_visit2"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W",
+                    "f606W_visit2",
+                    "f814W"
+                ],
+                "display_hidden_contaminant_px": 2233,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        251.17956376,
+                        26.42372268
+                    ],
+                    "crpix": [
+                        61.3014,
+                        60.5406
+                    ],
+                    "crval": [
+                        251.179539,
+                        26.4237238
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         -0.822573,
@@ -15276,136 +15859,9 @@
                         0.377813
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W_visit2",
-                    "f606W_visit2"
-                ],
-                "display_bands": [
-                    "f606W",
-                    "f606W_visit2",
-                    "f814W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "grid": {
-                    "shape": [
-                        120,
-                        120
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "crpix": [
-                        61.3014,
-                        60.5406
-                    ],
-                    "crval": [
-                        251.179539,
-                        26.4237238
-                    ],
-                    "centre_radec": [
-                        251.17956376,
-                        26.42372268
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 0.91,
                 "snap_moved_px_mean": 0.88,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 2233,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                61.3014,
-                                60.5406
-                            ],
-                            "crval": [
-                                251.179539,
-                                26.4237238
-                            ],
-                            "centre_radec": [
-                                251.17956376,
-                                26.42372268
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    },
-                    {
-                        "filt": "f606W_visit2",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                60.4721,
-                                59.5601
-                            ],
-                            "crval": [
-                                251.17955556,
-                                26.42371766
-                            ],
-                            "centre_radec": [
-                                251.1795547,
-                                26.42374367
-                            ]
-                        },
-                        "reprojection_shift_mas": 81.02,
-                        "band_tie_mas": 5.640842017821439,
-                        "band_tie_px": 0.057,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                61.4602,
-                                60.6992
-                            ],
-                            "crval": [
-                                251.17954167,
-                                26.42372222
-                            ],
-                            "centre_radec": [
-                                251.17957133,
-                                26.42371671
-                            ]
-                        },
-                        "reprojection_shift_mas": 32.52,
-                        "band_tie_mas": 2.9184606308801953,
-                        "band_tie_px": 0.029,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 0
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J1709+2324": {
@@ -16145,7 +16601,76 @@
         },
         "J2321-0939": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                350.33720092,
+                                -9.65282679
+                            ],
+                            "crpix": [
+                                60.2358,
+                                59.2595
+                            ],
+                            "crval": [
+                                350.33720833,
+                                -9.65286111
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 398,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        350.33720092,
+                        -9.65282679
+                    ],
+                    "crpix": [
+                        60.2358,
+                        59.2595
+                    ],
+                    "crval": [
+                        350.33720833,
+                        -9.65286111
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         -1.245,
@@ -16156,78 +16681,9 @@
                         1.245
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "grid": {
-                    "shape": [
-                        120,
-                        120
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "crpix": [
-                        60.2358,
-                        59.2595
-                    ],
-                    "crval": [
-                        350.33720833,
-                        -9.65286111
-                    ],
-                    "centre_radec": [
-                        350.33720092,
-                        -9.65282679
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 0.8,
                 "snap_moved_px_mean": 0.75,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 398,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                60.2358,
-                                59.2595
-                            ],
-                            "crval": [
-                                350.33720833,
-                                -9.65286111
-                            ],
-                            "centre_radec": [
-                                350.33720092,
-                                -9.65282679
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J2341+0000": {
@@ -16498,7 +16954,79 @@
         },
         "J2347-0005": {
             "f606W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f606W",
+                        "grid": {
+                            "centre_radec": [
+                                356.86701294,
+                                -0.08926289
+                            ],
+                            "crpix": [
+                                60.9678,
+                                60.9659
+                            ],
+                            "crval": [
+                                356.867,
+                                -0.08925
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f606W",
+                    "f606W",
+                    "f606W",
+                    "f606W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f606W"
+                ],
+                "display_hidden_contaminant_px": 1179,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        356.86701294,
+                        -0.08926289
+                    ],
+                    "crpix": [
+                        60.9678,
+                        60.9659
+                    ],
+                    "crval": [
+                        356.867,
+                        -0.08925
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "marked_filt": "f606W",
+                "marked_prefix": "stamp12",
                 "n_positions": 4,
+                "n_positions_on_contaminant": 0,
+                "n_sets": 2,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
                         0.3486,
@@ -16517,7 +17045,6 @@
                         1.3446
                     ]
                 ],
-                "n_sets": 2,
                 "positions_arcsec_by_set": [
                     [
                         [
@@ -16540,80 +17067,9 @@
                         ]
                     ]
                 ],
-                "marked_filt": "f606W",
-                "clicked_filts": [
-                    "f606W",
-                    "f606W",
-                    "f606W",
-                    "f606W"
-                ],
-                "display_bands": [
-                    "f606W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "grid": {
-                    "shape": [
-                        120,
-                        120
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "crpix": [
-                        60.9678,
-                        60.9659
-                    ],
-                    "crval": [
-                        356.867,
-                        -0.08925
-                    ],
-                    "centre_radec": [
-                        356.86701294,
-                        -0.08926289
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 1.25,
                 "snap_moved_px_mean": 0.68,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 1179,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f606W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                120,
-                                120
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "crpix": [
-                                60.9678,
-                                60.9659
-                            ],
-                            "crval": [
-                                356.867,
-                                -0.08925
-                            ],
-                            "centre_radec": [
-                                356.86701294,
-                                -0.08926289
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         }
     },
@@ -17086,8 +17542,8 @@
                         38.40379841
                     ],
                     "crpix": [
-                        78.4306,
-                        78.7004
+                        117.4306,
+                        117.7004
                     ],
                     "crval": [
                         130.37004167,
@@ -17095,8 +17551,8 @@
                     ],
                     "pixel_scale_arcsec": 0.1283,
                     "shape": [
-                        156,
-                        156
+                        234,
+                        234
                     ]
                 },
                 "pixel_scale_arcsec": 0.1283,
@@ -17138,8 +17594,8 @@
                                 38.40379841
                             ],
                             "crpix": [
-                                78.4306,
-                                78.7004
+                                117.4306,
+                                117.7004
                             ],
                             "crval": [
                                 130.37004167,
@@ -17147,8 +17603,8 @@
                             ],
                             "pixel_scale_arcsec": 0.1283,
                             "shape": [
-                                156,
-                                156
+                                234,
+                                234
                             ]
                         },
                         "prefix": "stamp20",
@@ -17164,8 +17620,8 @@
                                 38.40378189
                             ],
                             "crpix": [
-                                96.9281,
-                                103.4543
+                                146.9281,
+                                153.4543
                             ],
                             "crval": [
                                 130.37014686,
@@ -17173,8 +17629,8 @@
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
-                                201,
-                                201
+                                301,
+                                301
                             ]
                         },
                         "prefix": "stamp20",
@@ -17190,8 +17646,8 @@
                                 38.40379432
                             ],
                             "crpix": [
-                                103.2213,
-                                94.3382
+                                153.2213,
+                                144.3382
                             ],
                             "crval": [
                                 130.36994149,
@@ -17199,8 +17655,8 @@
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
-                                201,
-                                201
+                                301,
+                                301
                             ]
                         },
                         "prefix": "stamp20",
@@ -17216,8 +17672,8 @@
                                 38.40378922
                             ],
                             "crpix": [
-                                199.2576,
-                                201.6764
+                                299.2576,
+                                301.6764
                             ],
                             "crval": [
                                 130.37004167,
@@ -17225,8 +17681,8 @@
                             ],
                             "pixel_scale_arcsec": 0.05,
                             "shape": [
-                                400,
-                                400
+                                600,
+                                600
                             ]
                         },
                         "prefix": "stamp20",
@@ -17257,8 +17713,8 @@
                         38.40378189
                     ],
                     "crpix": [
-                        96.9281,
-                        103.4543
+                        146.9281,
+                        153.4543
                     ],
                     "crval": [
                         130.37014686,
@@ -17266,8 +17722,8 @@
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
-                        201,
-                        201
+                        301,
+                        301
                     ]
                 },
                 "marked_filt": "f450W",
@@ -17310,8 +17766,8 @@
                         38.40379432
                     ],
                     "crpix": [
-                        103.2213,
-                        94.3382
+                        153.2213,
+                        144.3382
                     ],
                     "crval": [
                         130.36994149,
@@ -17319,8 +17775,8 @@
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
-                        201,
-                        201
+                        301,
+                        301
                     ]
                 },
                 "pixel_scale_arcsec": 0.0996,
