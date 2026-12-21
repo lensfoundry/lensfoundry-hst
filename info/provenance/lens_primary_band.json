@@ -2423,6 +2423,18 @@
             },
             "theta_e": 1.4142
         },
+        "J1029+6115": {
+            "best_band_arc_snr": null,
+            "best_band_visual": null,
+            "measurable": false,
+            "min_arc_snr": 15.0,
+            "primary_band": "f606W",
+            "primary_band_source": "single_band",
+            "r0": 5.0,
+            "reviewed": false,
+            "scores": {},
+            "theta_e": null
+        },
         "J1100+5329": {
             "best_band_arc_snr": "f606W",
             "best_band_visual": null,
@@ -2740,6 +2752,18 @@
                 }
             },
             "theta_e": 1.1302
+        },
+        "J1250-0135": {
+            "best_band_arc_snr": null,
+            "best_band_visual": null,
+            "measurable": false,
+            "min_arc_snr": 15.0,
+            "primary_band": "f606W",
+            "primary_band_source": "single_band",
+            "r0": 5.0,
+            "reviewed": false,
+            "scores": {},
+            "theta_e": null
         },
         "J1306+0600": {
             "best_band_arc_snr": "f606W_visit2",
@@ -3379,6 +3403,18 @@
             },
             "theta_e": 1.0057
         },
+        "J1718+6424": {
+            "best_band_arc_snr": null,
+            "best_band_visual": null,
+            "measurable": false,
+            "min_arc_snr": 15.0,
+            "primary_band": "f606W",
+            "primary_band_source": "single_band",
+            "r0": 5.0,
+            "reviewed": false,
+            "scores": {},
+            "theta_e": null
+        },
         "J1719+2939": {
             "best_band_arc_snr": "f606W",
             "best_band_visual": null,
@@ -3463,6 +3499,18 @@
                 }
             },
             "theta_e": 1.2356
+        },
+        "J2302-0840": {
+            "best_band_arc_snr": null,
+            "best_band_visual": null,
+            "measurable": false,
+            "min_arc_snr": 15.0,
+            "primary_band": "f606W",
+            "primary_band_source": "single_band",
+            "r0": 5.0,
+            "reviewed": false,
+            "scores": {},
+            "theta_e": null
         },
         "J2303+1422": {
             "best_band_arc_snr": "f814W",
