@@ -618,7 +618,7 @@ header). Mask written to DQ bit 4096 with `resetbits=0`.
 this JSON (`{sample:{lens:{filt:{"lacosmic_sigclip":…,"lacosmic_objlim":…}}}}`) else the
 hardcoded `4.5`/`5.0`; an explicit CLI flag always wins (precedence: default < JSON < CLI,
 same as `info/overrides/psf_stars.json`). This **persists** a lens that needed non-default CR tuning so
-a blind re-drizzle keeps it instead of reverting to the default. Currently seven entries:
+a blind re-drizzle keeps it instead of reverting to the default. Currently eight entries:
 **J1420+6019 f814W** (the original case), **J1538+5817 f606W** and **J2302-0840 f606W**
 (all three `sigclip 10 / objlim 12` within `lacosmic_relax_radius` of the lens), and —
 **added 2026-11-16 after J0841+3824's arc knots were found eaten into zero-weight holes**
@@ -639,7 +639,22 @@ drizzles (weight 61k vs ~700k nearby; a high-noise blob in the stamp noise map).
 with the relax and re-cut on the identical grid: weight restored (224k), blob noise back to
 its Poisson level (2.1× sky), pos0's genuine CR in ua1l0303m still properly rejected.
 Figures: `diagnostics/J1330-0148_f606W_relax_fix_2026-12-19.png`,
-`diagnostics/J1330-0148_blob_frames_CR_2026-12-19.png`. A run whose lens/filt has an entry prints `=== LACosmic params for …
+`diagnostics/J1330-0148_blob_frames_CR_2026-12-19.png`. And **slacs J1204+0358 f606W**
+(within 2.5″, added 2026-12-22): the southern arc knot (r ≈ 1.5″ ≈ 1.15 θ_E) sits under
+genuine CRs — a 718/438-DN spike in u9qc8801m and an 846/1196-DN track in u9qc8804m — and
+LACosmic at the defaults flagged the spikes AND the surrounding real knot (17 px in
+u9qc8801m, 18 in u9qc8804m, and 9 px of completely clean arc in u9qc8802m, which has no CR
+there at all), leaving ~1 of 4 frames' weight at the knot (WHT 72k vs ~400k; a high-noise
+blob and S/N dimple in the stamp). The relaxed pass flags only the true spikes and releases
+every real knot pixel in all three frames (verified before running). Re-drizzled and
+re-cut on the identical grid: knot restored to a clean compact peak (S/N 37.5 vs 27.3),
+core noise back to its Poisson level (2.2×10⁻³ vs 4.1×10⁻³; the remaining elevation over
+the 1.7×10⁻³ surroundings is the knot's own flux), no |S/N|>5 residuals in the relax zone,
+fresh patch-median corr factor 1.12 within 0.10 of the applied band factor 1.1 — the old
+native stamp had also been carrying a stale corr factor 1.01. PSF (injection), err map and
+noise-ACF kernel rebuilt. Figure: `diagnostics/J1204+0358_crrelax_fix_2026-12-22.png`.
+Caution: the pipeline's LACosmic flags live in the `wf3_` single-chip extracts, not the
+4-group FLTs — a DQ check on the wrong file reads clean. A run whose lens/filt has an entry prints `=== LACosmic params for …
 (info/overrides/lens_cr_params.json) ===`. Read-only; nothing writes it — edit by hand.
 
 `driz_cr` compares each frame to a blotted median; on a steep, undersampled PSF core that
