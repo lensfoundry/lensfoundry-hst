@@ -1348,12 +1348,12 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f606W",
-                "n_excluded_px": 1232,
+                "n_excluded_px": 2172,
                 "brush_width": 0.05,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
-                "proposal_px": 558,
-                "n_added_px": 1079,
+                "proposal_px": 1232,
+                "n_added_px": 1555,
                 "n_erased_px": 0
             }
         },
@@ -1365,12 +1365,12 @@
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
                 "source": "edited_from_f606W",
-                "n_excluded_px": 4323,
+                "n_excluded_px": 4610,
                 "brush_width": 0.05,
                 "brush_radius_px": 6,
                 "proposal_from": "f606W",
-                "proposal_px": 3287,
-                "n_added_px": 1157,
+                "proposal_px": 4323,
+                "n_added_px": 493,
                 "n_erased_px": 0
             }
         },

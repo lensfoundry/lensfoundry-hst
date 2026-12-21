@@ -1112,7 +1112,7 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0996,
-                "frac_masked": 0.085556,
+                "frac_masked": 0.150833,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/sl2s/single_band/limited/J0858-0143/f606W/stamp12_dataset.png"
@@ -1125,7 +1125,7 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0996,
-                "frac_masked": 0.300208,
+                "frac_masked": 0.320139,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/sl2s/single_band/complex/J0901-0259/f606W/stamp12_dataset.png"
