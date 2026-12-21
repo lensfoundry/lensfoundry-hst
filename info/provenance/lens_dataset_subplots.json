@@ -3023,47 +3023,48 @@
         },
         "J0841+3824": {
             "f160W": {
-                "prefix": "stamp20",
+                "prefix": "stamp30",
                 "drizzle_pass": "nocrrej",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.1283,
-                "frac_masked": 0.034887,
+                "frac_masked": 0.026865,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f160W/stamp20_dataset.png"
+                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f160W/stamp30_dataset.png"
             },
             "f450W": {
-                "prefix": "stamp20",
+                "prefix": "stamp30",
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0996,
-                "frac_masked": 0.04042,
+                "frac_masked": 0.038366,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f450W/stamp20_dataset.png"
+                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f450W/stamp30_dataset.png"
             },
             "f606W": {
-                "prefix": "stamp20",
+                "prefix": "stamp30",
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0996,
-                "frac_masked": 0.026385,
+                "frac_masked": 0.030993,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f606W/stamp20_dataset.png"
+                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f606W/stamp30_dataset.png"
             },
             "f814W": {
-                "prefix": "stamp20",
+                "prefix": "stamp30",
                 "drizzle_pass": "cr",
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.05,
-                "frac_masked": 0.022456,
+                "frac_masked": 0.0302,
                 "bcfill": false,
-                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f814W/stamp20_dataset.png"
+                "variant": "standard",
+                "output": "data/stamps/swells/multi_band/complex/J0841+3824/f814W/stamp30_dataset.png"
             }
         },
         "J0915+4211": {
