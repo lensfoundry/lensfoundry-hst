@@ -4,7 +4,9 @@ Guidance for any coding agent (and for humans) working in this repo. This file i
 **operational** reference: commands, layout, decisions, and the traps that silently produce
 wrong products. Where a decision is stated as settled, a measurement was made and the choice
 followed from it; the result is summarised here, so don't re-derive or re-litigate it without
-new evidence.
+new evidence. **Per-lens verdicts and dated investigation records live in
+[`DECISIONS.md`](DECISIONS.md)** — consult it before changing a mask, positions file or
+category, or reopening a settled question about a specific lens.
 
 > **`main` is protected (2026-12-02):** every change lands via a pull request from a fork —
 > direct pushes, force pushes and branch deletion are rejected for everyone, admins
@@ -32,19 +34,20 @@ new evidence.
 > `stamp_paths.find_stamp` / `find_prefix`, never by spelling the name, and raise
 > `AmbiguousStampError` if two reductions ever share a dir.
 
-## Current state of the products (verified on disk 2026-11-02)
+## Current state of the products (verified on disk 2026-12-22)
 
-Science bands only — gallery's F225W/F275W were reduced, found unusable, and **every UV
-product was deleted 2026-09-29** (see *BELLS GALLERY*). "dataset" is the
-`_dataset.png` QC subplot (see *Dataset QC subplots*). `info/manifest.csv` lists every band
-(see *Manifest and release archives*).
+303 science bands on 163 lenses. "dataset" is the `_dataset.png` QC subplot (see *Dataset QC
+subplots*). `info/manifest.csv` lists every band (see *Manifest and release archives*).
+WFPC2 products are native-scale (0.0996″) and WFC3/IR F160W native (0.1283″) since the
+2026-12 re-drizzles — see *Output pixel scales* and `DECISIONS.md` § *Output pixel scale
+decisions*.
 
 | sample | lenses | bands | stamps + PSF + psf_err + dataset | contaminant masks | positions JSON |
 |---|---|---|---|---|---|
-| `slacs` | 73 (+3 with no usable data) | f606W 65 (incl. 8 `_visit2`), f814W 46, f160W 19, f555W 16 | all 146 | all 146 | all 146 (18 lenses deliberately empty) |
-| `swells` | 19 | f606W 13, f814W 15, f435W 6, f450W 11 (incl. 1 `_visit2`), f160W 4 | stamps + PSF all 49 (20″ stamps since 2026-11-10); dataset PNGs pending the mask redraw | being redrawn at 20″ (2026-11-10) | 17 of 49 (2 lenses deliberately empty; J1032+5322's removed 2026-11-16 — see *Masks*; the 11 lenses added 2026-11-09 not yet marked) |
+| `slacs` | 73 (+3 with no usable data) | f606W 65 (incl. 8 `_visit2`), f814W 46, f160W 19, f555W 16 | all 146 | all 146 | all 146 (7 lenses deliberately empty) |
+| `swells` | 19 | f606W 13, f814W 15, f435W 6, f450W 11 (incl. 1 `_visit2`), f160W 4 | all 49 (20″ stamps; J0841+3824 30″) | all 49 | all 49 (3 deliberately empty) |
 | `gallery` | 15 | f606W 15, f438W 6, f814W 6 | all 27 | all 27 | all 27 |
-| `bells` | 21 | f814W 21 | all 21 | all 21 | all 21 (6 deliberately empty) |
+| `bells` | 21 | f814W 21 | all 21 | all 21 | all 21 (4 deliberately empty) |
 | `dinos` | 20 | f475X 20, f606W 8, f600LP 4, f814W 3, f160W 1 | all 36 | all 36 | all 36 |
 | `sl2s` | 15 | f606W 10, f475X 7, f600LP 7 | all 24 | all 24 | all 24 (2 deliberately empty) |
 
@@ -52,34 +55,27 @@ Lenses by band mode (SB single_band, MB multi_band) and category (see *Sample la
 
 | sample | SB prime | SB complex | SB limited | SB multi_galaxy | MB prime | MB complex | MB limited | MB multi_galaxy |
 |---|---|---|---|---|---|---|---|---|
-| `slacs` | 7 | 9 | 4 | 2 | 27 | 9 | 13 | 2 |
-| `swells` | 0 | 2 | 0 | 0 | 0 | 14 | 2 | 1 |
+| `slacs` | 4 | 13 | 3 | 2 | 21 | 23 | 5 | 2 |
+| `swells` | 0 | 2 | 0 | 0 | 0 | 15 | 1 | 1 |
 | `gallery` | 4 | 5 | 0 | 0 | 3 | 2 | 0 | 1 |
-| `bells` | 4 | 11 | 6 | 0 | 0 | 0 | 0 | 0 |
+| `bells` | 4 | 13 | 4 | 0 | 0 | 0 | 0 | 0 |
 | `dinos` | 4 | 4 | 0 | 0 | 5 | 7 | 0 | 0 |
 | `sl2s` | 2 | 3 | 3 | 0 | 2 | 0 | 5 | 0 |
 
 - **The samples were renamed and re-laid-out on 2026-11-02** (see *Sample layout*): six survey
   samples, each lens under `<sample>/<band_mode>/<category>/<lens>` in every data layer.
-  **Older notes in this file and in the dated provenance text use earlier sample names**:
-  `slacs_gold`/`slacs_other` until 2026-10-29; then `slacs_prime`, `slacs_complex`,
-  `slacs_sparse`, `slacs_late`, `slacs_multi` (all now `slacs`); `sl2s_dinos_a`, `sl2s_dinos_x`
-  (now `dinos`); `sl2s_wf`, `sl2s_snap` (now `sl2s`). `swells`, `gallery` and `bells` kept
-  their names.
-- **No product is outstanding (2026-11-02), except the swells hand work in flight
-  (2026-11-10).** Image positions were the last stage finished
-  (BELLS 2026-10-22, all four SL2S samples 2026-10-24, a GUI step); contaminant masking is
-  finished everywhere. J0755+3445's masks and positions were reviewed on its 30″ group-centred
-  stamps (its 12″ files were removed, as for the SLACS group lenses), and J1313+4615 stays
-  `prime` (checked). **The exception: `swells` moved to a 20″ modelling stamp on 2026-11-10
-  (the disk deflectors overflow 12″), so its contaminant masks are being redrawn at 20″ and
-  the 11 lenses added 2026-11-09 still need masks and positions** (the twelfth, J1703+2451,
-  was dropped 2026-11-15 — see *Lens Samples*). The old 8 lenses'
-  positions were carried onto the 20″ grids (arcsec offsets, centre preserved).
+  **Older notes in this file, `DECISIONS.md` and the dated provenance text use earlier sample
+  names**: `slacs_gold`/`slacs_other` until 2026-10-29; then `slacs_prime`, `slacs_complex`,
+  `slacs_sparse`, `slacs_late`, `slacs_multi` (all now `slacs`); `sl2s_dinos_a`,
+  `sl2s_dinos_x` (now `dinos`); `sl2s_wf`, `sl2s_snap` (now `sl2s`). `swells`, `gallery` and
+  `bells` kept their names.
+- **No product is outstanding.** Contaminant masks and positions exist for every science
+  band; per-lens verdicts and category rationale are in `DECISIONS.md`.
 - **Arc masks are optional products, and none is tracked in git** (see *Arc masks*): a band
   or a sample without one is complete, not outstanding. The 10 SLACS Gold f606W arc masks
-  recorded in `info/provenance/lens_arc_masks.json` have no file anywhere; their provenance entries remain.
-- **28 lenses have deliberately EMPTY positions files** (images too uncertain to mark, or
+  recorded in `info/provenance/lens_arc_masks.json` have no file anywhere; their provenance
+  entries remain.
+- **17 lenses have deliberately EMPTY positions files** (images too uncertain to mark, or
   counter-images below the noise) — see *Image positions*. An empty file means "decided:
   none", not "to do".
 - The three 420 s SNAP F814W diagnostics (SLACS J1134+6027, J1403+0006, J1538+5817)
@@ -342,9 +338,9 @@ to answer, and any AGENTS.md note that cites it names the full path.
 
 | Script | Input | MAST product | Ref env | Pixel scale | Suffix |
 |---|---|---|---|---|---|
-| `drizzle_wfpc2_wf3.py` | `u*flt.fits` | FLT / CALWFPC2 | `uref` | 0.0996″ → 0.05″ | `_drw_` |
+| `drizzle_wfpc2_wf3.py` | `u*flt.fits` | FLT / CALWFPC2 | `uref` | 0.0996″ (native) | `_drw_` |
 | `drizzle_acs_wfc.py`  | `*flc.fits`  | FLC / CALACS   | `jref` | 0.05″ | `_drc_` |
-| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ → 0.06″ | `_drz_` |
+| `drizzle_wfc3_ir.py`  | `*flt.fits`  | FLT / CALWF3   | `iref` | 0.1283″ (native) | `_drz_` |
 | `drizzle_wfc3_uvis.py` | `*flc.fits` | FLC / CALWF3   | `iref` | 0.0396″ (native) | `_drc_` |
 | `drizzle_nic2.py`     | `*cal.fits`  | CAL / CALNIC   | `nref` | 0.0756″ | `_drz_` |
 
@@ -461,7 +457,7 @@ anyway under the old shared-roll criterion, its core came out ~4% broader (secon
 uncertain to mark"), possibly for this reason. Now `f606W` = `ua1l38` (2 × 1100 s, primary)
 and `f606W_visit2` = `ua1lc8` (4 × 400 s). The old "no smearing" spot-check could not see the
 offset because the injected PSF star is placed through each frame's own WCS — registered by
-construction whatever the real sky does. Full narrative: `agents_history.md` (internal, unpublished) § WCS.
+construction whatever the real sky does. Full narrative: the internal history file § WCS.
 Figure: `diagnostics/cr_defects/J1142+1001_f606W_visit_split.png`.
 
 **Diagnosing this class of bug:** compare the *spread* of per-frame WCS error, not its
@@ -491,6 +487,17 @@ uv run python scripts/align_wfpc2_to_acs.py --lens J0252+0039   # or --all
 
 **Run order: ACS + WFPC2 drizzles → `align_wfpc2_to_acs.py` → `lensfoundry.make_stamps`.**
 
+**Untied WFPC2 mosaics: only a problem with a cross-instrument reference (2026-12-18
+sweep).** 60 WFPC2 products carried no tie (no `GSC240FX`), but 58 are on WFPC2-only
+lenses, where every band shares the one visit's GSC240 WCS and registration is
+unaffected — absolute astrometry is harmless there. The two exceptions, lenses with a
+GAIA-grade band from another instrument but no ACS F814W for the default ref, were
+tied to F160W the same day: **slacs J0819+4534 f606W** (0.701″ correction, residual
+0.006″) and **swells J1251-0208 f606W** (0.462″, residual 0.026″), each then re-cut
+`--center-from` and regridded (`scripts/regrid_stamp_extras.py`). The rule: a WFPC2
+band on a lens with ACS/WFC3-IR products must carry a tie; check `GSC240FX` after
+any re-drizzle of such a lens.
+
 **`--target`/`--ref`: the mis-fit band is not always F606W.** A GAIA-grade solution is a
 property of the *delivered WCS*, not the instrument, and can fail on ACS/WFC3-IR too.
 J1016+3859 (non-Gold SLACS) came down with a bare `-GSC240` fit on its ACS F814W (the
@@ -515,7 +522,7 @@ the stamps — the crop window moves). **The rule is exact over all 16 F555W pro
 *sky* position while the band's own WCS points that sky position at the wrong pixels — and
 for the same reason the stamp itself is cut off-centre (J1402's deflector sat at pixel 145
 rather than 120). The per-lens numbers and the post-tie verification are in
-`agents_history.md` (internal, unpublished) § WCS.
+the internal history file § WCS.
 - **Verify a tie with the median VECTOR residual over field sources, never a scalar
   separation.** Post-tie cross-matched separations read 0.06–0.18″ median and look like a
   residual; they are cross-filter centroid scatter. Field sources are the right check because
@@ -607,13 +614,15 @@ header). Mask written to DQ bit 4096 with `resetbits=0`.
 this JSON (`{sample:{lens:{filt:{"lacosmic_sigclip":…,"lacosmic_objlim":…}}}}`) else the
 hardcoded `4.5`/`5.0`; an explicit CLI flag always wins (precedence: default < JSON < CLI,
 same as `info/overrides/psf_stars.json`). This **persists** a lens that needed non-default CR tuning so
-a blind re-drizzle keeps it instead of reverting to the default. Currently five entries:
-**J1420+6019 f814W** (the original case), **J1538+5817 f606W** and **J2302-0840 f606W**
-(all three `sigclip 10 / objlim 12` within `lacosmic_relax_radius` of the lens), and —
-**added 2026-11-16 after J0841+3824's arc knots were found eaten into zero-weight holes**
-— **swells J0841+3824 f606W** (within 3.0″) and **dinos J0959+0206 f606W** (within 2.5″);
-both re-drizzled and verified clean (see *Masks* → J0841+3824 for the full story and the
-tied-stamp/frame-WCS measurement trap). A run whose lens/filt has an entry prints `=== LACosmic params for …
+a blind re-drizzle keeps it instead of reverting to the default. Currently eight entries, all `sigclip 10 / objlim 12` within a
+`lacosmic_relax_radius` of the lens: **J1420+6019 f814W** (the original case), **J1538+5817
+f606W** and **J2302-0840 f606W**, **J0841+3824 f606W** (3.0″) and **J0959+0206 f606W**
+(2.5″), **J0808+4706 f606W** (2.5″), **J1330-0148 f606W** (2.0″) and **J1204+0358 f606W**
+(2.5″). Each was a real feature LACosmic flagged in every frame into a zero-weight hole; the
+per-lens fix records live in `DECISIONS.md` § *Cosmic-ray relax-radius fixes*, and the JSON
+is the authoritative list.
+Caution: the pipeline's LACosmic flags live in the `wf3_` single-chip extracts, not the
+4-group FLTs — a DQ check on the wrong file reads clean. A run whose lens/filt has an entry prints `=== LACosmic params for …
 (info/overrides/lens_cr_params.json) ===`. Read-only; nothing writes it — edit by hand.
 
 `driz_cr` compares each frame to a blotted median; on a steep, undersampled PSF core that
@@ -642,21 +651,26 @@ convention (see *Drizzle correlated noise* below).
 
 | Band | Instrument | Native | Output | pixfrac |
 |---|---|---|---|---|
-| F606W | WFPC2/WF3 | 0.0996″ | 0.05″ | 1.0 |
+| F450W, F606W, F814W | WFPC2/WF3 | 0.0996″ | 0.0996″ (native) | 1.0 |
 | F814W, F555W | ACS/WFC | 0.05″ | 0.05″ (native) | default |
-| F160W | WFC3/IR | 0.1283″ | 0.06″ | 1.0 |
+| F160W | WFC3/IR | 0.1283″ | 0.1283″ (native) | 1.0 |
 
-- **F160W stays at 0.06″** — do not re-drizzle to 0.05″ to grid-match. PyAutoLens ingests
-  each band at its native scale and fits sub-pixel inter-band offsets, so a common drizzle
-  grid buys nothing; 0.05″ opens no empty pixels but worsens weight non-uniformity. **Kept
-  at 0.06″ / pixfrac 1.0, settled 2026-07-26 after a scale/pixfrac scan.**
+**Why native won over every oversampled grid (the matched-model verdicts and the
+re-drizzle protocol): `DECISIONS.md` § *Output pixel scale decisions*.**
+
+- **F160W never grid-matches the optical bands** — it was at 0.06″ while F606W/F814W are
+  on 0.05″, and now sits at its native 0.1283″ (the 2026-12-18 decision above). Do not
+  re-drizzle to 0.05″ to grid-match: PyAutoLens ingests each band at its own scale and
+  fits sub-pixel inter-band offsets, so a common drizzle grid buys nothing; 0.05″ opens
+  no empty pixels but worsens weight non-uniformity. (The no-grid-match rule was settled
+  2026-07-26 after a scale/pixfrac scan; the scale itself moved to native on 2026-12-18.)
 - **F160W and F606W use pixfrac 1.0, not 0.8.** With ERR-based noise the goal is a uniform,
   low-correlation noise map for the likelihood, not the sharpest PSF (which PyAutoLens fits
   explicitly). pixfrac 1.0 drops adjacent-pixel noise correlation markedly at a small PSF
   cost. ACS F814W/F555W keep the default pixfrac (native 0.05″, no oversampling).
 - **Pixfrac cannot change the noise a fit sees, only where it sits** (scan 2026-09-27; the
   LACosmic CR pass re-drizzled at pixfrac 1.0/0.8/0.7/0.6, everything else identical; numbers
-  in `agents_history.md` (internal, unpublished) § Drizzle noise). Drizzle conserves noise exactly — a smaller
+  in the internal history file § Drizzle noise). Drizzle conserves noise exactly — a smaller
   drop lowers the neighbour correlation and raises the per-pixel variance by the same amount
   (Monte Carlo: ΣC = 1.006 at pixfrac 1, 0.982 at 0.6) — so the noise-map-relative factor is
   flat. **So ACS stays at pixfrac 1.0, and a smaller pixfrac is not a correlated-noise fix at
@@ -720,11 +734,12 @@ standard stamp's noise map carries it** (`NOISECOR`, since 2026-09-26):
 | F814W ACS/WFC | ±1 px | **1.17** (2026-10-06; was 1.18) | 0.57 | 1.50 |
 | F555W ACS/WFC | ±1 px | **1.17** (2026-09-26, not re-measured) | 0.57 | 1.50 |
 | F606W ACS/WFC | ±1 px | **1.20** (J0217-0513 only) | | |
-| F606W WFPC2 | ±2 px | **1.04** (2026-10-06; was 1.07) | 0.18 | 2.39 |
-| F160W WFC3/IR | ±2 px | **1.00** (2026-10-06, median 0.98 floored; was 1.05) | 0.14 | 2.53 |
+| F450W WFPC2 | ±1 px | **1.15** (native grid, 2026-12-15) | | |
+| F606W WFPC2 | ±1 px | **1.10** (native grid, 2026-12-15; was 1.04 at 0.05″) | | |
+| F814W WFPC2 | ±1 px | **1.09** (native grid, 2026-12-15) | | |
+| F160W WFC3/IR | ±1 px | **1.10** (native grid, 2026-12-18; was 1.00 at 0.06″) | | |
 | F475X / F600LP WFC3/UVIS | ±1 px | **1.21 / 1.19** (SL2S; 9 F475X overrides) | | 1.30 |
 | F438W / F606W / F814W WFC3/UVIS | ±1 px | **1.24 / 1.18 / 1.26** (gallery, 2026-09-26, not re-measured) | 0.72–0.84 | 1.30 |
-| F275W / F225W WFC3/UVIS | ±1 px | **1.38 / 1.37** | 0.92–0.95 | 1.30 |
 
 ### Repo-wide factors and the patch-median statistic (2026-10-06)
 
@@ -768,7 +783,7 @@ files.
 had combined two visits that should be split. All affected stamps were re-cut pixel-aligned
 (find the integer offset at which the new mosaic best reproduces the old stamp, cut exactly
 there with a reference stamp passed to `--center-from`) so masks and positions stayed valid;
-per-lens detail is in `agents_history.md` (internal, unpublished) § Drizzle noise.
+per-lens detail is in the internal history file § Drizzle noise.
 
 The factor is `sqrt(Σ C(d))` over |dx|,|dy| ≤ round(pixfrac × native/output) — the
 *smallest* window over which drizzle's redistribution has summed back to 1, so it measures
@@ -806,6 +821,33 @@ Consequences:
   pixel scales*), but the check is cheap.
 
 Prefer native-scale F814W where a clean per-pixel noise model matters most.
+
+### The noise-ACF kernel product (`lensfoundry.make_noise_acf`, 2026-12-12)
+
+`stamp<S>_noise_acf.fits` ships the *shape* of the correlation the scalar factor
+summarises: the sigma-normalised blank-sky 2D ACF, floor-subtracted, K(0) = 1, out to
+lags covering the resampling lattice, with the raw C(0), subtracted floor and the
+R_sub-at-drop-window cross-check in the header. The default `--source mosaic` measures
+on the stamp's own mosaic region (±30″, r > 6″, 3σ source mask — the same sky as the
+corr factors, so it needs the drizzled mosaics on the external disk). `--source stamp`
+(isophote-subtracted, adaptive-radius scan) is the no-disk fallback and is contaminated
+on 12″ stamps of bright deflectors (J0044+0113's asymmetric outer halo inflates its
+kernels 2–3× at lags 1–4; J0037-0942 and J1142+1001 mildly), so the stamp source fails
+loudly when no clean annulus survives. The header's ACFWSG card (2026-12-17) is
+sqrt(ACFC0) / NOISECOR: the per-pixel sigma of the whitened map is noise_map × ACFWSG
+(the ACF is measured against the pre-NOISECOR noise, so NOISECOR is divided back out
+before the C(0) gain applies); pre-existing kernels were backfilled header-only with
+`scripts/backfill_acfwsg.py`. Since 2026-12-19 both files also ship the usage in their
+headers (a modelling-side request after it counted the correlation twice for three
+days): the kernel carries a COMMENT block warning that the noise map already includes
+NOISECOR — use EITHER the map alone (white likelihood) OR the kernel with the
+per-pixel sigma map × ACFWSG, never the kernel with the map as shipped — and the noise
+map carries ACFWSG plus a COMMENT that it is the effective sigma for extended
+residuals in a white likelihood (a fit to the noise level gives ~ACFWSG² χ² per pixel,
+not 1). `scripts/rescale_noise_factor.py` recomputes ACFWSG from the kernel's ACFC0 in
+both headers on every rescale, so the files cannot drift apart; the backfill was
+re-run over all 303 kernels/maps (header-only). The product is regenerable and gitignored
+(`data/stamps/**/stamp*_noise_acf.fits`).
 
 ## Bad-column fill (`--bcfill`) and cosmic-ray fill (`--crfill`) — branch-only variants
 
@@ -974,6 +1016,15 @@ noise FITS (from the weight map), and a 3-panel PNG.
     `info/provenance/lens_masks.json`, `info/provenance/lens_arc_masks.json` and
     `info/provenance/lens_dataset_subplots.json` carry the same `bcfill` key, for the same reason.
 
+Two grid incidents (the FK5/ICRS noise-stamp repair of 2026-12-12 and the 2026-12-08
+re-tie grid shift, both repaired in place) are recorded in `DECISIONS.md` § *Stamp grid
+incidents*, with the backfill traps. The durable outcomes: masks carry the science stamp's
+WCS (`MASKGRID='SCI'`), every positions record and `broadcast_to` entry carries a `grid`
+record, and any sci/noise pair must agree to <0.01 px (the regression test).
+
+positions (broadcast 2026-11-16, lens deliberately empty) were never in `broadcast_to` at
+all; the entry was added.
+
 ## The GUI stack lives in the `lensfoundry` core (since 2026-12-01)
 
 make_masks, make_arc_masks, make_positions, choose_best_band, choose_primary_band,
@@ -984,6 +1035,13 @@ The repo profile is the single import seam (core modules write `from lensfoundry
 profile as mast_target_names`; `profile.use()` / `LENSFOUNDRY_PROFILE` / cwd autodetect
 pick the satellite up); the filter tables are carried jointly; the stamp layout and
 variants stay this repo's own `stamp_paths.py`.
+
+**2026-12-19: the core is de-pyauto'd.** The Scribbler, the display helpers, the
+positions JSON I/O and the dataset-subplot renderer are vendored into the core as
+`lensfoundry.gui` (Scribbler behaviour includes the thin contour outlines and the
+erase-wins overlap rule, which were not in any autolens release); `autolens` is gone
+from the core's and this repo's `pyproject.toml`. The historical notes below about
+`al.Scribbler` / `aplt` describe the pre-vendoring wiring.
 
 Behaviour contracts that hold for the shared files:
 - `mast_target_names.resolve_sample(parser, args, ...)` is the argparse-integrated form
@@ -1059,277 +1117,10 @@ bands after a lens's first came through the reviewed-proposal route (`edited_fro
 `J0822+2652 f606W_visit2` is its own product directory and has its own mask. Per-lens notes
 follow, SLACS first, then `gallery`:
 
-**Per-lens verdicts.** The detail is in each band's `note` / `edited` / `CORRECTION` keys in
-`info/provenance/lens_masks.json`; what a modeller needs to know:
+**Per-lens mask verdicts, removed lenses, what the model has to handle, and the
+review lessons all live in `DECISIONS.md` § *Mask verdicts*; each band's `note`/`edited`/
+`CORRECTION` keys in `info/provenance/lens_masks.json` carry the per-band detail.**
 
-*SLACS*
-- **J1451-0239**: the f814W mask was pulled back off lensed image A (masked pixels within
-  2.0″ of the deflector and 0.5″ of image A cleared, 2026-09-04). **The f555W mask is
-  provisional**: where its boundary belongs is a judgement call, so refit with the mask varied
-  before quoting anything sensitive to it, and check it against image A's centroid.
-- **J1020+1122**: the large masks (~47% of the f814W stamp) are the right SIZE — two large
-  galaxies contaminate the right side of the frame. The BOUNDARY is uncertain in every band,
-  f160W most: each band was drawn fresh and they exclude 67.9 / 53.4 / 66.1 arcsec²
-  (f814W / f606W / f160W). Treat as provisional; refit with the mask varied.
-- **J1016+3859** (`slacs`): the compact red object at 3.68″ (A) and the object at 3.94″
-  (B, sky NW) are **weakly sheared background galaxies, not lensed images** — no
-  counter-images, and A is redder than the deflector while B is bluer, so they cannot be two
-  images of one source. Both are masked (B in f606W only; add it to f814W if that mask is
-  redrawn). The real lensed features are faint f606W knots at r = 1.4–1.8″ (θ_E 1.09″).
-- **J1538+5817** (`slacs`, f606W only): a ring at θ_E ≈ 1.0″, cleared by the mask. Two
-  marginal features outside it, C1 (col 136, row 143; r = 1.44″) and C2 (col 117, row 161;
-  r = 2.08″), are unresolved (deflector spiral arm vs lensed emission) and left unmasked.
-- **J1416+5136** (`slacs`): θ_E 1.37″. Whether the two bright objects at 2.2″ and 2.6″
-  (1.6–1.9 θ_E, no counter-images) and the faint bridge between them are extended source
-  emission is **open** — fit with them included and excluded. Keep any mask outside ~1.6″.
-- **J1213+6708 f814W**: the faint arc at r = 1.85″ (1.30 θ_E, peak 13σ, tangential, not
-  mirror-symmetric) is real; a counter-image candidate sits at 0.68 θ_E on the opposite side.
-- **J1134+6027** (`slacs`), **J1251-0208** (`swells`) f606W: both masks are clear of the ring. J1251's
-  deflector is a **spiral**; the two-armed structure at r = 3.3–4.3″ is left unmasked, so its
-  light model has to cope with spiral structure.
-- **J0841+3824** (`swells`): two eastern features checked, both reading as **deflector
-  light, not the lensed source** (measured 2026-11-16; colours are background-subtracted,
-  PSF-matched F606W/F814W in F_λ, with the known NW arc knots ~1.5″ NW at 0.33–0.48 as the
-  source's colour): (a) the inner E lane along the disk major axis (dE ≈ 0.5–1.3″,
-  |dN| ≲ 0.2″, fading at ~θ_E) reads 0.81–0.85 ≈ the bulge (0.90) — the bar/inner disk;
-  (b) the NNE–SSW **ridge at dE ≈ 3.2–4.3″ (r = 3.4–4.5″ = 2.4–3.2 θ_E)** reads 0.965 with
-  strong F160W (F160W/F814W 0.37, vs the arc knot's 0.08) — an inner edge of the eastern
-  spiral arm, far outside the Einstein radius. **The ridge was masked anyway (2026-11-16, in
-  both bands) — he does not trust it as arm light.** (a) and the spiral arms stay unmasked,
-  the lens-light model has to cope. The **SW compact object at dE −1.2″, dN −4.8″
-  (r = 4.9″ = 3.5 θ_E) is NOT lensed either**: round and unsheared, solidly detected in
-  F160W (S/N 10.7, F160W/F814W ≈ 0.38 vs the source's 0.08) — an ordinary compact galaxy;
-  no SDSS redshift. Masked in f606W; **its f814W mask should add it** (it is a real
-  interloper, not a CR artefact — its f606W core is intact: smooth peaked profile, centre
-  noise 1.18× sky; the CR-eaten look nearby is the diagonal removed-CR noise ridges grazing
-  its southern tail, and the dark patches at dN ≈ −3.3″ appear in both bands, so they are
-  dust lanes, not LACosmic craters). Figures:
-  `diagnostics/feature_vetting/J0841+3824_east_sector_2026-11-16.png`,
-  `..._east_line2_2026-11-16.png`, `..._SW_feature_2026-11-16.png`,
-  `..._SW_f606W_detail_2026-11-16.png`.
-- **J0841+3824's NW knot chain IS the lensed arc (2026-11-16).** What looked like a "knot
-  pair" NW of the core resolves into a chain of 5 tangential peaks in f814W at
-  (dE, dN) ≈ (−1.3, +1.3) → (−2.2, +0.6), r = 1.76–2.26″ = 1.25–1.6 θ_E, S/N 11–15 per
-  peak, also detected in f606W (S/N 7–9) and **invisible in f160W** above the disk envelope
-  (no peak > 3σ) — blue (F606W/F814W 0.33–0.48 vs bulge 0.90), IR-faint, tangential, at the
-  right radius: the SWELLS I "curved lensed feature ~1.5″ NW" that Bolton+2008 modelled.
-  The SE mirror region is quiet. **The knot cores WERE eaten by LACosmic
-  (settled 2026-11-16 after a long wrong turn):** a ~10-px blob of DQ 4096 flags sits at the
-  knot peaks in every frame, and where all frames are flagged at one sky position the
-  drizzle writes an exact-zero-weight hole (noise sentinel) — knot1's peak was a 2-px hole
-  with knots 1–2 in a 7–9×-sky moat. **My earlier "DQ clean" check was a coordinate trap,
-  now documented:** the stamp/mosaics are astrometrically TIED but the frames are not, so
-  mapping a stamp position through the frame WCS lands ~the tie offset away (0.76″ = 7.6 WF3
-  px here) — off the flags. The frames must be checked through the UNTIED product's WCS.
-  pixfrac 0.9 does NOT fix it (the scratch "fix" was the same trap on a different lattice).
-  **Fixed with the relax-radius mechanism: `lens_cr_params.json` J0841+3824 f606W = sigclip
-  10 / objlim 12 within 3.0″** (the J1420+6019 precedent), re-drizzled 2026-11-16: knots now
-  S/N 15–21 with Poisson-normal noise, knot1 flux +18% (0.0205 vs 0.0174), no hole. J0959+0206
-  f606W (dinos) had the same thing — 2 px at 1.17 θ_E, LACosmic-flagged in all 3 frames —
-  same fix (2.5″ radius): the ring hole is gone (S/N 0.1 → 6.1). **The repo-wide "1e8
-  sentinel" pixels are this phenomenon** — LACosmic eating a compact source on a bright
-  background in every frame; the other cases are off-arc or inside contaminant masks.
-  Figure: `diagnostics/cr_defects/J0841_J0959_lacosmic_fix_2026-11-16.png`. **The two f606W mask circles on the knots (2026-11-16) should be pulled
-  back — they mask the lens arc in f606W; f814W correctly leaves them clear.**
-  Figure: `diagnostics/feature_vetting/J0841+3824_NW_knots_2026-11-16.png`.
-- **J1032+5322 (`swells`) is NOT multi-galaxy (checked 2026-11-16).** The brightest object
-  beyond the deflector is a red compact galaxy at (dE +1.62″, dN −1.98″, r = 2.56″ =
-  2.5 θ_E) carrying **0.65%** of the deflector's f814W light (F606W/F814W 0.94,
-  F160W/F814W 0.63 — bulge-red); everything else detected is ≤0.5% at ≥11″ (~11 θ_E).
-  No second deflector — mask the red object as a contaminant (not currently in either
-  f814W mask), no category change. **Object B at (dE −1.23″, dN −1.33″, r = 1.8″ = 1.75
-  θ_E) is the SOURCE galaxy's main body, not a lens-plane galaxy** (2026-11-16, on closer
-  inspection): resolved and extended (σ = 0.17″ = 4× the PSF σ, b/a 0.75, PA 34° ≠ disk's 49°),
-  the bluest extended thing in the field (F606W/F814W 1.13, F160W/F814W 0.27 vs disk
-  0.92/0.43–0.56), unambiguously blue in Brewer+2012 Fig. 2's colour composite, where it is
-  the clumpy blue blob at the disk's SW end — SWELLS I: "the lensed source is blue and has a
-  complex morphology, likely a spiral with a redder bulge". Singly imaged (no counter-image
-  at its radius; B + the 0.53″ inner knot fail the SIS pair test, radii 1.84 + 0.53 =
-  1.13 × 2θ_E). **Keep B unmasked as singly-imaged source light; the marked outer position
-  sits on B and should be re-checked** (a singly-imaged blob has no pair to converge with).
-  Brewer's single-SIE+shear fit (b = 1.06″, F450W) worked without a second mass — the
-  potential is the main deflector's. The C/D peaks at r = 1.06–1.07″ on the disk read
-  disk-red (0.95–1.07), probably the disk's bright edges, not images. **The arc is faint in
-  our bands by construction**: at z_s = 0.329 the redshifted 4000 Å break sits at ~5300 Å,
-  between F450W and F606W, so the source pops only blueward of F606W — Brewer fitted F450W
-  (GO-11978 WFPC2 F450W exists for this lens on MAST but is not reduced here; adding it is
-  the way to see the arc/counter-image cleanly, as for J1103+5322's F450W).
-  **Positions removed 2026-11-16:** the marked pair was B + the inner knot, but B is
-  singly imaged so the pair has nothing to converge with; the files and the
-  `lens_positions.json` record are deleted and the lens will be re-offered by the positions
-  sweep (re-mark the multiply-imaged arc, or decide empty). The lens stays a strong lens
-  because the part of the extended source that crosses the caustic is multiply imaged
-  (SWELLS I: "images and counter-images are clearly visible"; Brewer's b = 1.06″ model);
-  B is the part outside the caustic.
-  Figure: `diagnostics/feature_vetting/J1032+5322_objectB_2026-11-16.png` and
-  `..._objects_2026-11-16.png` (labelled A/B/C/D).
-- **J1037+3517 (`swells`): two nuclei inside the ring — a merger, flagged by the papers
-  (2026-11-16).** SWELLS I: "a second peak in red surface brightness indicates either a
-  merger in process or a multi-galaxy lens... possible 2nd (compact red) lens galaxy at
-  1.1″ to N"; Brewer+2012 **excluded it from lens modelling** as too complex ("involving a
-  merger") — hence no θ_E in the catalogue. Measured on the 20″ stamps: the second peak sits
-  at (dE +0.48″, dN +1.03″) = 1.14″ NNE, compact, red (F606W/F814W 0.99, F450W/F814W 0.44 —
-  as red as the main bulge), 2.05% of the deflector's 2″-aperture light; the blue arc
-  (F450W/F814W up to 1.8) wraps at r ≈ 1.6–2.4″ N/NE, **outside** the second nucleus — so the
-  arc encloses both masses and the potential needs a second component. No other group member
-  in the stamp (only source >20σ is the deflector complex). **Category `multi_galaxy`
-  (2026-11-16), keeping the 20″ stamps** (a 30″ group frame buys nothing at 1.1″
-  separation; the group light-centroid is ~0.02″ from the main nucleus, so no recentring).
-  The 3″ SDSS fibre covers both nuclei, so the z_l = 0.122 spectrum is blended.
-- **J1403+0006** (`slacs`, f606W only): **the close neighbour is UNMASKED since 2026-11-01**
-  (its whole mask component cleared, 3431 → 1042 px; `MASKEDIT`/`MASKEDDT`/`MASKEDPX` header
-  cards). Its Legacy Survey photo-z (0.47–0.55) matches z_s = 0.473, so it may be source-plane
-  light; at 1.96 θ_E it is singly imaged, so the fit must treat it as single-image source light or
-  model it. The 2026-09-21 mask (inner edge 1.00″ with the neighbour's 1σ isophote added) is in
-  git history. Inside 1.2″ the residuals are 3.2× the photon noise (galaxy-model-limited), so
-  whether an arc is present cannot be settled from this data.
-
-*SLACS additions (review 2026-11-01)*, measured on an isophote-subtracted stamp (colour as
-F606W/F814W relative to the deflector; SIS pair test = radii summing to 2θ_E, ~180° apart).
-GUI (col, row) on the 12″ stamp. Sheets: `diagnostics/feature_vetting/review_2026-11-01/`.
-- **J1029+6115**: the companion 3.7″ N holds 14% of the light (shear ~0.03), so single. But
-  θ_E ≈ 0.5″ on an SIS (σ 228 km/s, z_s only 0.251) and Auger had no model, so the marked
-  positions at 1.38″/1.85″ were unlikely to be images: positions deliberately empty (2026-11-01).
-- **J1644+2625 is NOT a double source plane.** For z_l = 0.137 a source at any z beyond 0.61
-  raises θ_E by ≤ 23%, so the blue tangential features at 2.1–2.5 θ_E are singly imaged,
-  weakly sheared background galaxies (no counter-images), and unlike the arc in colour (1.3–1.5
-  vs 0.79); no redshift is available for them. The marked pair is consistent. The compact
-  object masked at (57, 60) in F606W is in the primary visit only (local S/N 11.7; −2.3 in the
-  second visit, 0.9 in F814W), so it is a CR residual or transient, not a galaxy: F814W needs
-  nothing there.
-- **J1719+2939**: the source is three blue (1.6–2.4) tangential knots on the ring, (92, 122),
-  (141, 132), (122, 145), at 0.97–1.09 θ_E.
-- **J0819+4534**: the image pair is (125, 95) at 1.5 θ_E + (116, 128) at 0.5 θ_E (189° apart,
-  radii sum = 2θ_E). The blue object left of the deflector (85, 103) is at 2.2 θ_E, singly
-  imaged, and a different colour from the arc (2.4 vs 3.75): mask it.
-- **J0959+4416 / J1330-0148**: the bright pairs at 1.9–3.2 θ_E are satellites/contaminants (radii
-  far too large to pair, deflector colour on J0959): mask them.
-- **J1318-0313**: four blue tangential images at 0.9–1.3 θ_E (ring/quad): (93, 110), (114, 147),
-  (160, 112), (151, 90).
-- **J1313+0506**: Brewer+2012 θ_E = 0.53 ± 0.23″ (entered in `lens_einstein_radii.json`), so the object left of the core (1.12″,
-  2.1 θ_E) is not multiply imaged; the likelier pair is (127, 116) + (110, 121) at 0.43″/0.46″.
-- **J1032+5322**: the top-right object (141, 93) is the lensed image (pairs with the inner one,
-  174° apart). **J1313+4615**: the marked arc + counter-image are a consistent SIS pair.
-- **J1403+0006**: the neighbour (1.96 θ_E) is not a multiple image, but its photo-z matches z_s,
-  and an unmasked feature sits at (116, 142), 1.38 θ_E; its mask was lifted on 2026-11-01.
-- **J2321-0939**: the closest masked object, a compact knot at 1.59 θ_E (103, 167), is 0.4″ from
-  an unmasked tangential feature at 1.31 θ_E: possibly an arc knot (single band, no colour test).
-- **J0808+4706 F160W is usable**: the diffraction spike's mask starts 3.84″ from the lens, and
-  the star's halo shows no gradient across the lens.
-- **J0157-0056**: the blue object at 2.7 θ_E, (80, 102), is part of the clumpy extended source
-  and stays unmasked, as singly imaged source light.
-- **J1636+4707**: the two "objects" at 3.84″ flagged in the scan were the edge of the isophote
-  model (same radius on opposite sides), not sources: nothing to mask. A real unmarked feature
-  sits at (120, 149) on f606W, 1.38 θ_E, detected in both bands (local S/N 18 in f606W, 24 in
-  f160W at (99, 125)). With the blue knot at (121, 105), 0.67 θ_E, it forms an SIS double (176°
-  apart, radii summing to 1.02 × 2θ_E, both far bluer than the deflector). The two positions
-  marked 2026-09 sit on no detected feature (local S/N 3.9 and 3.0). The tangential feature at
-  (140, 110) on the ring has a −5σ mirror, so it is probably galaxy-model residual.
-  Figure: `diagnostics/feature_vetting/review_2026-11-01/J1636+4707_positions.png`.
-
-*GALLERY* — all 15 F606W masks were audited against Shu+2016's published SIE models
-(2026-09-15): no lensed image is masked and every S/N > 4 detection out to 6″ beyond the
-predicted image radii is masked.
-- **J2342-0120**: the mask was pulled back to 0.5″ from the NE ring knot; the red object at
-  r = 1.88″ (col 140, row 198) stays masked.
-- **J1116+0915**: the object at r = 1.35″ (col 158, row 184) is a contaminant and is masked;
-  the demagnified counter-image at r = 0.50″ (col 150, row 163) is kept clear — its flux is
-  the model's magnification-ratio constraint.
-- **J0918+5104**: the object at col 185, row 106 (r = 2.25″) is the quad's **fourth image**,
-  not a cosmic ray. The diffuse patch at col 163–170, row 92–100 is real but of unknown nature
-  and left unmasked: mask it only if the source reconstruction cannot produce it. On this lens
-  the galaxy model, not the data, is the limit (a single-PA MGE leaves a ~10σ dipole).
-
-*SL2S* — reviewed against Sonnenfeld+2013 and Sheu+2025 θ_E (2026-10-14). (col, row)
-positions here are on the current grids; see *SL2S samples → Re-centred* for lenses whose
-stamps moved.
-- **J0217-0513 is a DOUBLE SOURCE PLANE lens** (Tu+2009): the masked chain at r = 2.4–2.6″ is
-  an image of a second source at z ~ 2.9. The mask is right for a single-plane model and must
-  be lifted for a double-plane fit. R2 is masked. Q4 is lensed light kept out of the
-  contaminant mask, so a lens-light or isophote fit must exclude it via the arc mask.
-- **J0904-0059 f475X**: the edge sits 0.31″ off the arc-end knot; the faint tail running into
-  the masked patch belongs to the contaminant.
-- **J0226-0420**: the object right of the lens at 1.5 θ_E is a contaminant (2.3× redder than
-  the arc/counter-image pair, round, no counter-image).
-- **J1406+5226**: the knot just outside the arc (col 183, row 144; r = 1.65″) is a
-  **foreground object** (SL2S III Sect. 4.1); its light is masked. Its mass is not (ceiling
-  θ_E ≈ 0.15″): test an SIS fixed at that position. The "inner blob" at col 141.5, row 150.6
-  is the deflector's core.
-- **J2203+0205**: the object at col 216, row 164 is a contaminant (4.3× redder than the arc).
-  The unresolved point source at 0.73″ (Sheu+2025's "interloper") is masked as a ~0.3″ disc;
-  test any mass it has with an SIS at col 168, row 161. The knot at 0.41″ (col 155, row 162)
-  matches the arc's colour and is a counter-image candidate, kept clear.
-- **J2221+0115**: arcs at ~1.1″ (south) and ~1.8″ (north), all unmasked (Sheu+2025 needed a
-  second source-light component, as for J0232-0408).
-- **J1402+5505** (`sl2s`): a double at 0.96″ + 1.47″; the masked string at 1.7–2.1 θ_E
-  can only be imaged once by an SIS, so masking it loses no constraint. **J1401+5544**: outer
-  arc ~2.6″ (upper-left) and inner counter-arc ~1.3″ (lower-right) around θ_E 2.03″.
-- **J0225-0454** (`sl2s`): the object at col 74, row 97 is the arc's **counter-image** and
-  is unmasked. **J2213-0009**: the round object at 2.3 θ_E is a contaminant.
-- The other `sl2s` masks sit ≥ 1.2–1.5 θ_E from the lens with nothing
-  lensed masked.
-
-*BELLS* — θ_E from Brownstein+2012 Table 5; its Table 4 and Fig. 5 identify the images, which
-is what settles "source or contaminant?" on these lenses.
-- **J1601+2138**: the bright compact object at 1.38″ is the lensed source (counter-image
-  ~0.34″ opposite).
-- **J0747+4448**: the spike mask is adequate; its two nearby galaxies (2.4 and 3.7 θ_E) are
-  masked.
-- **DESI fibres sit on lensed images**, which must stay unmasked: J1215 (2.1″, z = 1.297) and
-  J1352 (z = 1.036 at E −2.24″, N −1.17″: the unmasked arc near col 165, row 97).
-- Only two papers re-model these HST data lens by lens: Tan+2024 (19 of the 24; its Table A2
-  lists which lenses got a line-of-sight foreground mask) and Du+2026 (all 24, elliptical
-  broken power law; no per-lens parameters). J1159-0007: keep Brownstein's z_L 0.5793 over the
-  DR9 redshift (the source's emission lines).
-
-**Removed lenses — the single-deflector rule.** The downstream modelling needs one deflector,
-so a lens whose companion needs its own mass, or whose mask reaches θ_E, is removed with all
-its data: BELLS J1337+3620 and J1349+3612 (same-z companions at 5.24″ and 3.9″ carrying
-35–80% of the deflector's light; 2026-10-14), BELLS J1542+1629 (the mask over its neighbouring
-elliptical reaches 1.08″, past θ_E = 1.04″; 2026-10-22), and SL2S J0213-0743 (a z = 0.016
-elliptical 10.7″ away that SL2S III models with its own SIE; 2026-10-14). The other SL2S
-removals are under *SL2S samples*.
-
-**What the lens model has to handle** (a mask can only remove pixels): a sky-gradient term,
-large residual shears on BELLS, candidate extra masses for J2203+0205 and J1406+5226,
-J0217-0513's double source plane, second source components (J2221+0115, J0232-0408),
-flattened lens light, and lensed light in isophote fits.
-
-**Method lessons from the review, each of which once produced a wrong call:**
-- **Check the image before flagging a large mask** — `n_excluded_px` alone is not evidence of
-  a bad one (J1020+1122). Conversely, on any lens whose mask reaches inward past ~2 θ_E,
-  measure the distance from the mask to each lensed image, not just how the stamp looks.
-- **Tangential elongation alone does not make an arc.** Colour as a *ratio against the
-  deflector's own* (raw cross-band flux is meaningless here; see *F606W `BUNIT`*) plus a
-  counter-image search is the cheap test, and two images of one source must share a colour.
-- **`radial_median_subtract` is a finding aid** that manufactures features at a bright
-  neighbour's azimuth and a quadrupole on any elliptical; fit an elliptical model before
-  believing anything it shows inside ~2 θ_E.
-- **A real arc is positive on one side and ~0 opposite, never negative.** A ring of constant
-  radius that reads negative across the lens is a centring dipole.
-- **The per-exposure test settles cosmic-ray questions outright**: a CR is in exactly one
-  input frame, so measure the same aperture in each `flc` against a blank-sky control.
-- **Centre on the catalogue position, not the brightest smoothed peak** — a brighter
-  neighbour hijacks the peak (gallery J0201+3228, J0742+3341, J0755+3445).
-- **SL2S: centre on the reddest band, never on F475X**, where the lensed images can outshine
-  the deflector (a peak search locked onto the arc on J0904-0059 and J1406+5226). F475X-only
-  lenses carry `stamp_box: 20` in `lens_samples.json` for the same reason. **F606W colour
-  tests are weak on SL2S** (WFPC2 blurs ~1″ arcs into the deflector).
-- **Read the paper's per-lens notes before inferring image pairs from geometry**, and register
-  the bands before measuring colours or centres (J1406+5226's "double" was a coincidence
-  measured through a misregistered band).
-- **A `lensfoundry.make_masks --force` redraw REPLACES the band's `lens_masks.json` record**, so a
-  hand-added `note`/`edited` key is lost. Re-add it after any redraw.
-- **An isophote model's outer edge fakes objects.** Beyond the outermost fitted isophote the
-  model is zero, so the residual shows the raw envelope as a bright ellipse; features found there
-  (J1636+4707 at 3.84″, J1644+2625's edge blobs) were all this. Re-measure any candidate against
-  a local background (0.15–0.2″ core minus a 0.4–0.8″ annulus) on the raw image.
-- **An object in one visit only is a transient or CR residual, not a missing mask.** Before
-  calling a band's mask incomplete, map the other band's mask component through sky coordinates
-  and measure every band and visit: J1644+2625's (57, 60) is S/N 11.7 in one F606W visit, −2.3 in
-  the other and 0.9 in F814W.
-- **A position click that snaps by ~`--search-box-size` px climbed the deflector gradient**;
-  check that each marked position sits on a detected feature (J1636+4707's did not).
 
 ### Orientation: on screen the stamps are NOT North-up-East-left
 
@@ -1385,23 +1176,9 @@ Fetch it directly (`curl` the `asu-tsv` endpoint); the Bolton+2008 table
 
 Measured values for the lenses worked on here, against what image analysis found:
 
-| lens | θ_E measured | found in the images |
-|---|---|---|
-| J1538+5817 | **1.00″** | ring measured at 1.00″ — exact |
-| J1100+5329 | **1.52″** | images at 1.50/1.63″ — 2% |
-| J1016+3859 | **1.09″** | 1.35″ inferred from shear — 24% high |
-| J1251-0208 | **0.84″** | blue arc knots at 1.22″ — 45% high |
-| J1403+0006 | **0.83″** | no arc found; masked companion at 1.77″ = **2.1×θ_E** |
-| J1416+5136 | **1.37″** | no arc found; two objects at 2.2/2.6″ = **1.6–1.9×θ_E** |
-| J1134+6027 | **1.10″** | no arc found; the N/S pair at 2.00/3.79″ |
+(The per-lens measured-θ_E-vs-found table: `DECISIONS.md` § *θ_E reference values*.)
 
-**This is the cheapest way to settle "is that bright thing the lensed source?"** — on the last
-three it confirmed, independently of colour or counter-image searches, that the eye-catching
-objects sit well outside θ_E. Two cautions: an *extended* source arcs outside θ_E (J1251 at
-1.45×), so treat θ_E as a floor not an exact locus; and a σ-based SIS estimate is a poor
-substitute where the table has no row — **measured over all 89 rows with a θ_E, θ_E/θ_SIS has median
-1.11 with a 16–84% range of 0.84–1.40** (worst: J1110+3649 0.25, J1100+5329 2.63), so the SIS
-runs ~10% low *on average* and is useless per-lens. **Any note claiming a fixed correction —
+**Any note claiming a fixed correction —
 e.g. "the SIS runs 30–40% low" — is wrong and is being corrected where it appears.**
 
 **`info/catalogues/lens_einstein_radii.json` was audited 2026-09-21 and is not stale — don't
@@ -1415,26 +1192,10 @@ downstream lens-modelling code reads its redshifts from this file.
 did that before the catalogue existed (J1403+0006 f606W, J1016+3859 f814W) and both were wrong;
 both now carry a dated `CORRECTION` in `info/provenance/lens_masks.json`. Look the lens up first.
 
-**Two ways of looking that have each produced a WRONG mask verdict here — check against them
-before recommending anything.**
-- **An integrated-aperture S/N invents sources that are not there.** Summing
-  `flux/sqrt(sum(noise^2))` over a ~100-pixel aperture turns a faint positive background
-  residual into a confident-looking detection: a phantom "counter-image" at J1403+0006 PA300
-  (integrated S/N 35.9, actual **peak S/N 1.9**, zero pixels above S/N 4) and another at
-  J1251-0208 PA240 (integrated 11.5–12.8, **peak 3.0**). **Judge a detection on per-pixel S/N
-  and the count of connected pixels above threshold**, never on an aperture sum alone; quote
-  the peak alongside any integrated number.
-- **Compact-source detection is structurally blind to a diffuse arc.** A `S/N > 4` per-pixel
-  cut with a 3x3 opening finds knots and misses low-surface-brightness lensed emission
-  entirely. At J1416+5136 that produced "no ring anywhere" — when smoothing the
-  deflector-subtracted image to 0.3″ reveals a coherent ridge over **~220 degrees of
-  azimuth**, fitting a circle centred **0.58″ from the deflector** (compare J1100+5329's
-  neighbour galaxy at **4.13″**, which really was unlensed), with the diffuse light **9%
-  bluer than the deflector** once the bright knots are excluded. **Before concluding a lens
-  has no arc, smooth and look for extended structure**, and fit the ridge curvature — an arc
-  curves about the deflector, a tidal bridge or neighbour does not. Beware the converse:
-  heavy smoothing of an imperfectly subtracted galaxy makes coherent residuals of its own, so
-  confirm with colour and with a better galaxy model.
+**Two ways of looking that each produced a WRONG mask verdict** (aperture-sum S/N
+inventing sources; compact detection blind to a diffuse arc) — case studies in
+`DECISIONS.md` § *θ_E reference values and detection lessons*.
+
 
 **One draw per BAND; the next band starts from a REVIEWED proposal, not a blank canvas
 (`--propose-from`, default `auto`).** Each run draws on one band — the lens's **primary band**
@@ -1478,10 +1239,11 @@ the very pixels being judged.
 Both routes share the same transfer, a rigorous **per-pixel WCS reprojection**
 (`reproject_mask_bool`, nearest-neighbour via `scipy.ndimage.map_coordinates`, source
 sci-header WCS → target sci-header WCS), **not** an array-index copy — only the 0.05″ optical
-bands share a grid (to <1px); **f160W is a genuinely different grid** (0.06″/px, 200px vs
-240px for a 12″ stamp — a common sky point is ~20px away by index), and only reprojection
-places the mask correctly there (verified: a test box regrids 0.05″→0.06″ area-preserving,
-centroid within 0.048″ ≈ sub-pixel). Per band, the mask is written into that band's one stamp
+bands share a grid (to <1px); **f160W is a genuinely different grid** (0.1283″/px, 94px vs
+240px for a 12″ stamp — a common sky point is ~60px away by index), and only reprojection
+places the mask correctly there (verified at the old 0.06″ grid: a test box regrids
+0.05″→0.06″ area-preserving, centroid within 0.048″ ≈ sub-pixel). Per band, the mask is
+written into that band's one stamp
 dir, beside the sci it was drawn on, and a lens is skipped if the *draw band* already has a
 mask there.
 
@@ -1671,25 +1433,9 @@ sweep re-offering the lens (`--force` to mark one after all). **Downstream: a mo
 script must skip the positions likelihood when the grid is empty**, not build an
 `al.PositionsLH` from zero points.
 
-**2026-11-25 positions re-pass with the all-bands GUI (outcomes, all verified by measurement):**
-J1143-0144 marked (f555W double, 0.46/1.39 θ_E, 180° apart, both blue, same colour);
-J1402+6321 marked (quad, all 0.97–1.08 θ_E, all blue); J2321-0939 marked (3 ring knots,
-0.93–1.06 θ_E); J1403+0006 marked (double: N knot PA +10° r=1.25 θ_E + SSE knot PA +164°
-r=1.41 θ_E; an inner mark at 0.56 θ_E was dropped — inside 1.2″ the data are
-galaxy-model-limited); J1614+4522 marked (the 2026-11-01 "undetected counter-image" IS there
-in f160W: pair at 0.61/1.48 θ_E, 186° apart, both blue, same colour). **J1319+1504 flipped
-completely: the "red satellite" is the SOURCE galaxy** — tangentially sheared (within 2–7° of
-perfect in both bands), its near edge's SIS mirror lands on the marked counter-image (m1), and
-the counter-image is a real thin tangential arc in f606W (|e| = 0.69, 74° from radial). The
-satellite's mask was LIFTED (it's the main image of the source — the J1403+0006 precedent);
-positions marked on the counter-arc + the near edge. Still `limited` (no source redshift).
-**Staying empty with measured reasons:** J1016+3859 (the one real blue knot at 1.29 θ_E has
-its counter-site reading red/envelope; the symmetric bumps at ~1.08″ are deflector-coloured
-isophote structure; the f160W "cross" is the diffraction spikes, which psf.fits carries and
-the PSF-convolved lens light models — do not mask spikes), J1134+6027 (mask verified clear of
-the ring; nothing at θ_E in either band), J1250-0135 (marks sat on spiral-arm knots; single
-band, no colour test; the 2026-11-01 verdict stands — its W-SW secondary-galaxy complex at
-r ≈ 2.1–2.3″ is now masked), J1029+6115. J1718+6424 stays empty (multi_galaxy).
+**The 2026-11-25 re-pass outcomes** (five lenses marked, one flipped verdict, four
+staying empty with measured reasons) are in `DECISIONS.md` § *Positions*.
+
 
 **The broadcast goes THROUGH SKY, not by copying arcsec (fixed 2026-09-17).** The stamps'
 tangent points differ by 21–56 mas between bands (measured on the f160W pairs), so the same
@@ -2022,26 +1768,12 @@ blue star-forming galaxy, so the detector builds a **blue-excess image** `be = B
   **inner (0.4–0.85 θ_E), RADIALLY elongated, with a −2 to −8σ hole opposite** — the dipole
   signature, not an arc's.
 
-**The band astrometry is FINE — a measurement that says otherwise is nearly always the
-estimator.** An earlier claim here that WFPC2 f606W sat up to 0.11″ off ACS f814W came from a
-flux-weighted centroid that walks onto the blue arc, run on PSF-matched frames. Cross-matched
-field sources (the only check the deflector cannot bias) give a median vector offset of
-0.002–0.026″. `lensfoundry.detect_arcs` records the band offset (`band_offset_px`) and flags anything
-over 0.8 px for `align_wfpc2_to_acs.py` rather than shifting pixels itself; fitting a shift
-by minimising the colour residual was tried and is worse than useless. Check any astrometry
-claim against field sources, never against a PSF-matched frame.
+**The band astrometry is fine — a measurement saying otherwise is nearly always the
+estimator** (field sources give 0.002–0.026″ median offsets; the old 0.11″ claim was a
+centroid walking onto the blue arc), and the 2026-09-15 x/y kernel swap translated every fit
+— case studies in `DECISIONS.md` § *Arc detection*. When a recentring step looks right but
+its product is not centred, check the coordinate order first, with an asymmetric input.
 
-**What WAS broken was the PSF kernels — an x/y swap, fixed 2026-09-15, all PSF products
-regenerated 2026-09-16.** `photutils.centroid_com` returns **(x, y), column first**; four
-sites unpacked it `(y, x)` and recentred by the transposed offset (residual `dy ≈ −dx`, up to
-1.73 px). **Convolving with an off-centre kernel translates the image**, so any fit that used
-the old kernels was shifted by up to 0.085″, differently per band. After the fix the median
-kernel offset was 0.26 px, max 0.68 px, none >1 px — recorded then as "the measurement floor
-for an undersampled PSF", **which it was not: it was the +0.25 px shift that block-summing an
-oversample-2 ePSF puts on every kernel** (a 2×2 block of samples has no centre sample), found
-on 2026-11-03 (*The 2026-11-03 PSF audit*). Masks were not affected. **When a recentring step looks right but its product is not
-centred, check the coordinate order first** — and test with an asymmetric input; a symmetric
-PSF cannot catch a transposition.
 
 **One more data fact, silent and general:**
 - **A few noise maps flag zero-coverage pixels with `1e8`** — 12 products repo-wide, a handful
@@ -2050,7 +1782,7 @@ PSF cannot catch a transposition.
   whole frame**. Any convolution or smoothing of a noise map here must detect and heal them
   first (`SENTINEL_FACTOR`). **Cause identified 2026-11-16: LACosmic eating a compact source
   on a bright background in EVERY frame** — where all frames are DQ-4096-flagged at one sky
-  position the drizzle writes zero weight (see *Masks* → J0841+3824). Where a sentinel lands
+  position the drizzle writes zero weight (the LACosmic-eaten-compact-source mechanism — see `DECISIONS.md` § *Mask verdicts*). Where a sentinel lands
   on an arc, add the lens to `lens_cr_params.json` (the relax-radius mechanism) and
   re-drizzle; the rest are off-arc or already masked.
 
@@ -2071,15 +1803,10 @@ pixel of band mismatch plus genuine WFPC2 PSF error; a better f606W kernel would
 than any detector tuning. **This is a proposal generator, not a detector to be believed** —
 nothing is written without the GUI review.
 
-**A proposal can flip on a ~1% PSF change (J0029-0055, found 2026-11-02).** The 2026-09-16
-run proposed two components on J0029-0055 (536 px, core dipole 0.75); from the 2026-09-30 PSF
-rebuild its F814W kernel (6 stars after the saturation gate) proposes nothing (dipole 1.61) —
-with the stamps byte-identical — and substituting the median of the 37 other SLACS ACS F814W
-empirical kernels brings the old result back (529 px, dipole 0.81). The two kernels differ by
-1.3% (L2), about the kernel's own bootstrap error (1.0%): neither is shown wrong. The
-components were marginal (mirror −1.8 against the −2σ cut), so the dipole change tipped them.
-**Treat a lens's proposal as fragile when its mirror values sit near the cut, and draw the
-arcs by hand there.**
+**A proposal can flip on a ~1% PSF change** (J0029-0055, 2026-11-02 — case study in
+`DECISIONS.md` § *Arc detection*): treat a proposal as fragile when its mirror values sit
+near the cut and draw by hand there.
+
 
 **The band-offset diagnostic must compare RAW against RAW** (regridded blue stamp vs red
 stamp on its own grid, *neither* PSF-matched — an earlier version measured the kernels as
@@ -2101,7 +1828,7 @@ bash scripts/run_psf_all.sh --models-only   # skip existing empirical builds; re
 ```
 
 > **Code changed on 2026-11-03; every product rebuilt on 2026-11-04/05 (this branch).** The
-> 2026-11-03 PSF audit (its own subsection below) changed what `lensfoundry.make_psf` ships: the
+> 2026-11-03 PSF audit (findings in `DECISIONS.md` § *PSF investigations*) changed what `lensfoundry.make_psf` ships: the
 > injected model is now canonical wherever a model exists, the field-star ePSF is
 > point-sampled (not block-summed) and is the check beside it, the pedestal is the measured
 > sky residual, the star gate is set against the model. The 2026-11-04/05 rebuild campaign
@@ -2125,8 +1852,8 @@ gallery UVIS bands STDPSF, WFPC2 the MAST PSF-database ePSF — and beside it th
 ePSF** from the field stars (photutils `DAOStarFinder → extract_stars → EPSFBuilder`) is
 built as the **check** (`psf_kernel_empirical.fits`, `empirical_check` in the record). The
 ePSF ships only with `--method empirical`, where no model exists (WFC3/UVIS F475X/F600LP:
-`make_psf_median.py` covers the star-poor ones), or if the injection fails. Why: *The
-2026-11-03 PSF audit* below. **Two products, two homes:**
+`make_psf_median.py` covers the star-poor ones), or if the injection fails. Why: the
+2026-11-03 PSF audit (`DECISIONS.md` § *PSF investigations*). **Two products, two homes:**
 - **`data/psf/<sample>/<band_mode>/<category>/<lens>/<filt>/`** (archival characterisation): **`psf_kernel.fits`**
   — the **full** kernel (`star_size` px: 35/41/51; the ePSF is point-sampled from the
   in-memory oversampled build, which is not itself written to disk — nothing reads it back),
@@ -2206,7 +1933,7 @@ each selected star's own position, genuine stars fit 0.99–1.07 × their twin, 
 **The traps (all cost a silently-wrong PSF):**
 - **`photutils.centroid_com` returns (x, y) — COLUMN FIRST — and unpacking it `(y, x)` put
   every kernel off its own centre (found and fixed 2026-09-15; full account under
-  *Automatic arc detection* and in `agents_history.md` (internal, unpublished) § PSF).** The residual is
+  *Automatic arc detection* and in the internal history file § PSF).** The residual is
   antisymmetric (`dy ≈ −dx`), it reached **1.73 px**, and an off-centre kernel **translates
   whatever it is convolved with** — it shifts the model in every fit that uses it. Test a
   recentring step with an **asymmetric** input, since a symmetric one cannot fail.
@@ -2305,28 +2032,9 @@ runs inside `trim_kernel_to_amplitude` and on every full kernel in `lensfoundry.
 `lensfoundry.make_psf_inject` — it also removes the small detached blobs (≤0.3% of flux) that field
 companions print into the empirical wings of some f160W/f475X/f600LP kernels.
 
-**The 2026-11-17/18 campaign and its three follow-up fixes.** 163 of the 165-product union
-(117 WFPC2 PSF-DB + 106 blobbed) was rebuilt overnight; the width scale was re-derived on
-the clean ePSF and **moved: WFPC2 F606W 0.8758 → 0.9448** (n=23, 16–84% 0.88–1.00; the
-clumps had dragged the old fit ~8% narrow), WFPC2 F814W 0.9993 → 0.9445 (n=2); every other
-pool was restored untouched. Verification then caught two things the campaign itself could
-not: (a) **blobs tethered to the core by a ≥1e-3 bridge that leaves the trim window** — the
-full kernels were clean but the crop cut the bridge, so the backstop now runs **again on the
-trimmed crop** (11 kernels); (b) **one super-giant star can set the flux floor** and kill
-every other real star — J1411+5651 kept 1 of 111 gate-passing stars because its brightest is
-~20× the second; the floor now uses the median of the top 5 when ≥5 candidates pass (J1411
-rebuilt with 25 stars). J0232-0408 f475X is genuinely star-poor (2 stars; its bright
-candidates all shape-fail as compact galaxies) and got `make_psf_median.py` from 26 clean
-donors. **Final state: all 303 kernels carry zero detached blobs ≥4px at 1e-3 of peak.**
-**The WFPC2 F450W width scale is 0.80** (2026-11-18, re-derived): the n=1 gate
-value 0.7207 was re-derived at S/N≥20 → 2 stars (0.721/0.883 → 0.80), and it is genuinely
-larger than F606W/F814W (0.9448/0.9445) because the F450W DB ePSF is built from only **39
-stars** — its azimuthal wing is ~2× the F606W ePSF wing relative to peak at r=2–7 native px,
-where the 94–131-star builds sit close to physical (few-star builds leave noisy, elevated
-wings; a 39-star subsample test on the F606W stars confirmed small builds do not converge to
-the physical wing). The bulk of all seven checked stars (S/N 7–164) reads 0.62–0.83,
-consistent. All 10 F450W kernels rebuilt with it; re-derive again if more F450W fields with
-stars ever arrive.
+**The 2026-11-17/18 blob-fix campaign and the F450W width scale** are recorded in
+`DECISIONS.md` § *PSF investigations*. Current width scales live in
+`info/overrides/psf_model_calibration.json`.
 
 **STDPSF fallback (`psf_models.py`, Anderson & King 2000; Dauphin et al. 2021; Anderson
 2016):** 4×-supersampled 101×101 grids read by photutils
@@ -2344,7 +2052,9 @@ Used for WFPC2/WFC3, and for ACS only when the focus-diverse retrieval fails.
 - **WFPC2 grids are per-chip** (3×3 fiducials × 4 chips) — select WF3 with `detector_id=3`;
   ACS/WFC has two chips (`detector_id=1`); WFC3/IR is single-detector.
 - The STDPSF is defined on the **detector native scale**, so it is resampled to the drizzled
-  output scale (WFC3/IR 0.1283″→0.06″); skipping this makes the model the wrong size.
+  output scale whenever that differs (WFC3/IR drizzles at native 0.1283″ since 2026-12-18,
+  so no resample there now; pre-native it was 0.1283″→0.06″); skipping this makes the model
+  the wrong size.
 - It is the **detector-frame** ePSF and omits AstroDrizzle broadening (Anderson 2016), so it
   runs slightly sharp — the **empirical ePSF is the true drizzled PSF and always preferred**
   when enough stars exist. It is **rotated to North-up** like the other model tiers (see
@@ -2560,7 +2270,7 @@ before this gate the only thing keeping one out of an ePSF was the Gaussian-shap
 happening to fail on its flat top (in SLACS the old builds *had* let it through, sitting in the
 ePSF and setting the 2% flux floor high — the 2026-09-29/30 rebuild of every sample removed
 it: no tier changed, star counts mostly rose, FWHM shifts tiny and mostly *decreases* where the
-saturated star had broadened the old kernel; full numbers in `agents_history.md` (internal, unpublished) § PSF).
+saturated star had broadened the old kernel; full numbers in the internal history file § PSF).
 Logged per build as `N saturated`; override with `satlevel` / `max_peak` in
 `info/overrides/psf_stars.json`.
 
@@ -2647,7 +2357,7 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
   broadened again). Now `_promote` deletes a canonical `_err` carrying `PSFINJ=True`, and
   `ensemble_err()` raises unless the analytic file is a genuine `bootstrap`/`jackknife` map
   with no `PSFINJ`. The bad files were removed and regenerated; full account in
-  `agents_history.md` (internal, unpublished) § PSF.
+  the internal history file § PSF.
   **The empirical error map** (`lensfoundry.make_psf`): the star sample is resampled and the ePSF rebuilt —
   bootstrap-with-replacement (`--n-boot`, default 100), or leave-one-out jackknife when
   `< JACKKNIFE_MAX_STARS`=6 stars (bootstrap draws degenerate at tiny N) — and the per-pixel
@@ -2715,66 +2425,10 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
   F606W DB win (which replaced a *wrong-filter* proxy), there is nothing to fix; only
   focus-matched retrieval (à la ACS focus-diverse) could close the wing gap.
 
-### The 2026-11-03 PSF audit (ported from the JWST repo; scratch tests in `diagnostics/psf_closure/`)
+### The 2026-11-03 PSF audit
 
-The JWST repo's PSF audit of 2026-10-30/31 (its AGENTS.md *PSF*, findings 1–5; commits
-5f17ea7..8c53421) was re-measured here on 2026-11-03 before anything was ported, on ACS/WFC
-(J0737+3216, J1451-0239, J1631+1854 F814W), WFC3/UVIS (J0849-0412 F475X, J1405+5243 F600LP)
-and WFC3/IR (J0728+3835 F160W), with four tests: a noiseless synthetic closure of the repo's
-own `build_epsf` (`closure_synth.py`); **twins**, the model injected at every selected
-star's own sky position into the staged science frames and drizzled with the science weights
-(`twin_test.py`: real vs twin shape at the same phase and weights, a closure ePSF built from
-the twins, the WHT at the star cores, the annulus levels; `WHT_TYPE=EXP` repeats it with
-uniform weights); and the **extended-source test** (`galaxy_test.py`, the JWST
-`lens_light_test.py`): a Sérsic (n = 4, R_e = 0.5″, q = 0.8) rendered through the model ePSF
-on each frame's detector grid, drizzled as the science, then fitted on the output grid as
-PyAutoLens would (8× oversampled Sérsic ⊗ kernel; amplitude, R_e, n free; noise at the real
-lens core's S/N) with each candidate kernel. Results and verdicts, per finding:
-
-1. **Block-summing an ePSF double-integrates it — AGREES, fixed.** A photutils ePSF's
-   samples are already pixel-integrated, so the image-scale kernel is the ePSF point-sampled
-   every `oversample`-th sample; summing 2×2 blocks integrates over the pixel again AND, a
-   block of two samples having no centre, shifts the kernel by +0.25 px in both axes.
-   Synthetic closure with the repo's own build (truth = pixel-integrated Moffat): block-summed
-   ACS peak −12.5%, radial FWHM +15%, EE(1 px) −0.029, offset +0.25/+0.25 px (UVIS −12% /
-   +13%; IR −5% / +4%; WFPC2 −4% / +4%); point-sampled: every metric within 1%, offset
-   < 0.01 px. The 0.25 px is the "0.26 px median kernel offset" the 2026-09-15 note took for
-   a measurement floor. `oversampled_to_kernel(integrated=True)` now point-samples (the
-   `integrated=False` block sum stays for a raw optical PSF; none is used here).
-2. **Compact galaxies pass the star gate — AGREES, fixed** (see *Star selection*: gate at
-   the model's FWHM × 1.2).
-3. **The model's width needs calibrating against the stars** — JWST-specific in form (STPSF's
-   charge-diffusion placeholder). Here the models are themselves ePSFs: real/twin width at
-   the same phase and weights is **1.007 (ACS focus-diverse), 0.994 (ACS STDPSF F814W, 25
-   stars), 1.03–1.06 (UVIS, through the F467M proxy), 1.067 (F160W STDPSF)**. ACS needs
-   nothing; **F160W's STDPSF is 6–7% narrower than its stars** (the "model-vs-truth" the
-   calibrated error maps already carry) and a blur calibration like JWST's would close it —
-   NOT done; UVIS F475X/F600LP have no model of their own (the nearest-pivot proxies
-  F467M/F621M exist since 2026-11-25 but are fallback-grade — the bands stay empirical).
-4. **A star-built kernel is not the PSF a faint, extended source sees — AGREES, and it is the
-   reason the model is now canonical.** Bright stars' cores carry ERR weights **100–1000×
-   below the sky's** (WHT core/annulus 0.001–0.02 at the stars against 0.05 at an ACS lens
-   core and 0.6 at a faint UVIS one) that differ frame to frame with sub-pixel phase, so the
-   resample takes a star's core from the frames where it is sharpest, and the ePSF registers
-   the phases on top. Against the injected grid mean (the model on the lens's own frames and
-   sky weights): the closure ePSF, point-sampled, has its **peak +12–16% (ACS), +11% (UVIS),
-   +21% (F160W)** too high; drizzled with uniform (EXP) weights instead, F160W agrees to
-   1–7% and ACS flips to −13%. The extended-source test settles which kernel to ship: the
-   injected grid mean recovers R_e 0.50–0.51″ and n 4.0–4.1 on every band (ACS ×2, UVIS,
-   F160W); the shipped block-summed ePSF fits 2–4× worse on ACS (χ²/px 11.8 vs 2.9; 250 vs 72
-   on F160W) with R_e 0.42–0.45; a point-sampled ePSF built from the same model (closure)
-   is unbiased in R_e (0.49–0.53) but fits 1.5–2.4× worse; the real-star ePSFs give R_e
-   0.36–0.58 depending on the field (model-vs-star mismatch adds to it). The old block sum
-   and the ERR-weight sharpening partly cancelled, which is why the shipped kernels' widths
-   looked right. **The grid mean, not one star:** on F160W single injected stars read 2.9–3.4
-   px radial FWHM by phase; the mean is the extended-source PSF, and the scatter is now an
-   error term. **What the JWST design cannot tell:** the galaxy truth is rendered through the
-   same model, so the test is blind to the model's own errors — HST's model ePSFs are ~0.6″
-   wide and carry no wing beyond it (real ACS stars have 7–8% of their flux outside 5 px that
-   the model lacks, EE(5 px) 0.85 vs 0.92), and F160W's STDPSF is 7% narrow. Those are what
-   the empirical check and the `calibrated_vs_empirical` error maps are for.
-5. **The pedestal subtraction removed real wing — AGREES, fixed** (see *Pedestal
-   subtraction*: 4% of the flux on ACS F814W, 9% on F160W).
+The findings and verdicts are in `DECISIONS.md` § *PSF investigations → The 2026-11-03 PSF
+audit*; what they changed in the product follows.
 
 **The product is a HYBRID: model core + empirical wing (2026-11-03;
 `make_psf.hybrid_kernel`).** Inside `wing_radius` (ACS/UVIS 12 px, F160W 13 px; `_INSTR`)
@@ -2814,317 +2468,61 @@ term is the ePSF's star-resample map weighted by 1 − w). Measured 2026-11-03 b
 calibration existed: ACS focus-diverse 1.007, STDPSF F814W 0.994, F160W STDPSF 1.067 (real/twin
 FWHM), so F160W is the band that needed it — its result is in the calibration JSON.
 
-**The rebuild (run manually; nothing below was run through the agent except the three smoke bands and the
-F160W calibration).** In this order, per sample where noted:
-1. Mosaics the PSF build needs. ACS F814W/F555W and gallery UVIS want a no-CR pass for the
-   ePSF (LACosmic eats star cores; the wing is unaffected, so the no-CR pass improves the
-   check and the core comparison, not the shipped wing): for the 40 SLACS F814W bands whose
-   `data/drizzled` holds only the CR pass, re-drizzle with the move-aside method
-   (`mv` the `*_cr_*` products out, `drizzle_acs_wfc.py --lens L --filt f814W --no-cr
-   --nocrrej`, `mv` back — never `--no-cr` in place, the script `rmtree`s its output dir).
-   F555W (16 lenses) and gallery (15 lenses) have no mosaics and no calibrated files on
-   disk: `drizzle_acs_wfc.py --lens L --filt f555W --nocrrej` per lens, and
-   `bash scripts/run_gallery_uvis_all.sh gallery` (idempotent, downloads from MAST).
-   **Amended 2026-11-04 (disk constraints) — f555W and gallery go NO-CR-ONLY.** The
-   downloads of 2026-11-04 were re-run as `drizzle_acs_wfc.py --lens L --filt f555W --no-cr
-   --nocrrej` and `drizzle_wfc3_uvis.py --lens L --filt <F> --no-cr --nocrrej`, so those
-   bands' `data/drizzled` holds ONLY the `*_nocrrej_*` products (any CR passes made earlier
-   that day were rmtree'd with the output dir; none are preserved). That is sound for a
-   PSF-only rebuild — no PSF step reads the CR mosaic — but it means those mosaics can no
-   longer re-cut their stamps without a fresh CR-pass drizzle. The 40 SLACS F814W top-ups
-   are UNCHANGED: the move-aside method preserves their CR passes, which the tracked
-   f814W/f814W stamps' grids still refer to. Also 2026-11-04: `*_single_*` and
-   `*_skymatch_mask*` intermediates (~77 GB) were deleted from `data/drizzle_files/`; no
-   pipeline or PSF step reads them, and any re-drizzle regenerates them.
-2. Star checks and the width calibration, once per camera+filter (the F160W one is done):
-   `bash scripts/run_psf_star_check_all.sh <sample>` for every sample, then
-   `lensfoundry.psf_star_check --calibrate`, re-run the bands of any camera+filter whose residual is
-   not a few mas, `--calibrate` again, then `lensfoundry.psf_star_check --error-maps`.
-3. The kernels: `bash scripts/run_psf_all.sh <sample>` for each of the six samples (~250
-   bands at 1–5 min each: the injection drizzle dominates). Then
-   `uv run python scripts/make_psf_median.py --lens J1358+5459 --filt f600LP --sample sl2s`
-   and `... --lens J0830+5116 --filt f814W --sample bells --donor bells/J0747+4448`.
-4. Error maps: `uv run python scripts/make_psf_err_injected.py` (all samples).
-5. Downstream: `lensfoundry.make_dataset_subplots --sample S --force` and `make_psf_mosaics.py
-   --sample S` per sample, `make_manifest.py`; commit the tracked `psf.fits` / `psf_err.fits`,
-   `info/provenance/lens_psf*.json`, the calibration JSON, the mosaics and the manifest.
+(The J1420+6019 f814W err-map-vs-core check, 2026-12-19: `DECISIONS.md` § *PSF
+investigations*.)
 
-Two more things the port fixed on the way: the focus-diverse ePSF cache is now integrity-
-checked (`psf_models.acs_fd_grid`; two concurrent runs and a dropped connection left four
-truncated grids that `psf_retriever` reused, which sent a lens silently to STDPSF), and —
-superseded 2026-11-12, see the injection section's `untied_science_wcs` bullet — a tied
-band's injection grid was put on the science lattice (`science_lattice_wcs`), which
-miscut every tied band's kernel by its tie.
 
-**What the rebuild changed (done 2026-11-04/05, this branch):** every empirical product
-moved to the injected model with the ePSF as its check (ACS F814W, F555W, F160W, gallery
-UVIS, J0217-0513 ACS F606W) except WFC3/UVIS F475X/F600LP (no model; they stay empirical,
-point-sampled with the new pedestal); every model-tier product was rebuilt as a grid mean
-with a phase term; `empirical_median`/`_donor` (2) followed their donors. The rebuild needed
-the no-CR passes re-drizzled first (124 bands; `data/drizzled/` held no no-CR pass for 40
-SLACS ACS bands and no mosaics at all for F555W and gallery — see *Cosmic-ray rejection* for
-why those bands are no-CR-only now), and a per-band star check against which the model width
-was calibrated (`lensfoundry.psf_star_check`, `info/overrides/psf_model_calibration.json`). Known
-outcomes: J1213+6708 f814W (`--align tweakreg`) ships the analytic broadened fallback (the
-lattice trap); J0217-0513 f814W's kernel is genuinely ~4.1 px FWHM — the 6-visit CANDELS
-stack's own stars measure 4.05–4.12 px; WFPC2 F606W/F814W width calibration is hand-set to 0
-(the auto value was vetoed; see the calibration JSON's notes). The smoke-tested bands showed
-the direction: J0737+3216 F814W and J0849-0412 F475X (below), J0029-0055 F160W went to the
-analytic fallback on the lattice trap before `science_lattice_wcs` and was redone.
+**The rebuild campaign of 2026-11-04/05, its run order, and the 2026-11-09
+follow-ups** (F435W calibration, the split S/N gate, the WFPC2 width scale) are recorded in
+`DECISIONS.md` § *PSF investigations*.
 
-**2026-11-09 follow-ups (with the 12-lens SWELLS expansion).** Three, all measured:
-- **ACS/WFC F435W is now width-calibrated**: `blur_sigma_det_px = 0.136` (6 stars, three
-  secant passes, residual 0.000), and its `model_vs_stars` error map exists (0.0129). WFPC2
-  F450W has no calibration-grade stars at all (0–2 per field), so it stays at blur 0 with
-  ensemble error maps — the same status as the vetoed WFPC2 filters.
-- **The S/N gate is split**: `CAL_MIN_SNR = 100` for the blur calibration, `ERR_MIN_SNR = 50`
-  for the error-map pool. A gate scan (30–200) showed lower-S/N stars read systematically
-  *wider* (F555W blur 0.075/0.048/0.029/0.000 at snr 50/100/150/200 — noise in the core fits
-  as width), while error-map pools at 50 give identical err_frac on well-populated filters
-  and better sampling on sparse ones. **Trap: re-running `--calibrate` after a gate change
-  corrupts the secant** — it compares residuals measured on different pools and extrapolates
-  garbage (F555W jumped 0.104→0.175). Restore the converged values, or reset the filter's
-  `iterations` history and re-derive pass by pass.
-- **The WFPC2 width problem: the model runs ~17% too WIDE, corrected by a width SCALE
-  (`width_scale`, 2026-11-10).** The story has a trap in it: the first scale test "rejected"
-  a scale fix because 15 of 26 F606W star-check records had twin crops miscut by 1–12 px
-  (stars at the mosaic edge or with a lattice mismatch; their ratios and residuals were
-  garbage, and they were also the 2026-11-05 blur veto's "flat χ² landscape" evidence and the
-  `err_frac ≈ 4.9` map's outliers). `lensfoundry.psf_star_check` now guards both ends (`band()` skips
-  a star whose real/twin crops disagree by >1 px; `load_checks` filters legacy records the
-  same way). On the well-centred pairs the per-star scale fits are tight (F606W median
-  **0.832**, 16–84% 0.76–0.91) and track the FWHM ratios per star. `--calibrate-scale`
-  measures it per camera+filter (twins carry that filter's blur, so blur-calibrated cameras
-  read ~1 — verified: ACS F814W 1.003, F555W 1.005, F435W 0.999, F160W 0.998); the value
-  lives in `width_scale` in the calibration JSON and is applied by
-  `psf_models.model_width_scale` in both the analytic and injection paths (`PSFSCALE` header,
-  `width_scale` in the injected record). **Shipped scales: WFPC2 F606W 0.8318, ACS F606W
-  0.8748, UVIS F438W 0.9154, UVIS F606W 1.0139** (all ≥1% off unity — two of them NEW
-  detections beyond WFPC2), everything else within 0.5% of 1. Every band whose filter moved
-  ≥1% was rebuilt (118 + 12 WFPC2 F814W at 1.003 for uniformity); verification residuals
-  came back at 0.95–1.00 (WFPC2 F606W 0.967, scatter 0.87–1.04 — the residual is field-to-field
-  focus variation, which is what the error map then covers). The blur veto STANDS for WFPC2
-  (a blur cannot shrink a too-wide model; that logic never depended on the miscut records).
-  The 3 recorded pool outliers (`error_map_pool_outliers`: J0819+4534, J1153+4612,
-  J1405+5243) remain excluded from the error-map pool — they were miscut, not deviant.
 
-### The 2026-11-28 PSF wing recheck — the blob verdicts, final (do not redo)
+**Outcome: all 303 kernels carry zero detached blobs** (`psf_backstop_refresh.py` ran
+`remove_detached_components` once, header cards `BKSTOPPX`/`BKSTOPTH`; the refresh is part of
+every build since); the hybrid is vetoed to the pure model whenever the ePSF wing is
+net-negative beyond the blend radius (`psf_hybrid_veto.py`); broken crowded-field ePSFs ship
+donor medians (`make_psf_median.py`). **The backstop is HST-only — JWST's NIRCam ring nodes
+are real and are never zeroed.** The full adjudication: `DECISIONS.md` § *PSF
+investigations → The 2026-11-28 wing recheck*.
 
-A disconnected diagonal streak was flagged in the browser PSF panel of J1420+6019 f814W
-and asked for one final, detailed adjudication of every kernel class. The verdicts below are
-**measured, not assumed**, and the rule is settled for both telescopes. Figures and JSON
-summaries: `diagnostics/psf_recheck/` (gitignored; `measure_blobs.py` /
-`survey_kernels.py` / `backstop_refresh.json` regenerate them).
 
-**HST: detached wing blobs are contaminants and star-stack noise — zeroed once, for good.**
-The trigger kernel (J1420+6019 f814W, `hybrid_inject_acs_fdpsf`) had 21 detached blobs at
-1.0–3.1e-3 × peak, several aligned into the visible streak. Evidence they are NOT real:
-- **Absent from the injected model kernel** (model values at the blob pixels ~1e-10 of peak);
-  they sit only in the star-built ePSF wing the hybrid carries beyond 12 px.
-- **The bootstrap error at every blob pixel is 0.3–2× the blob amplitude** (median err/|wing|
-  1.85 outside 12 px) — no blob is a stable feature of the star stack; a real PSF structure
-  common to all stars would have low scatter.
-- **Real optical ghosts are ruled out by position**: blobs sit at ~1″ offsets; ACS/WFC and
-  UVIS window ghosts lie 10–60″ away, far outside the 51 px kernel.
-- **No axis preference and no common structure across lenses**: over all 80 ACS f814W kernels
-  (2852 blobs), the on-axis fraction 0.13 ≈ random 0.15 (a diffraction-spike tip population
-  would cluster on the axes), and at most 9 lenses share any one offset bin (a common ghost or
-  detector structure would concentrate at fixed offsets). The blobs are per-field.
-- **Star crops are clean**: all 10 of J1420's PSF stars show no companion or CR within ±15 px.
+**The 2026-11-29 final audit passed all 303 kernels** (three small defects fixed —
+the median kernels' missing full-kernel backstop, 7 missing err maps, J1203+2535
+f450W_visit2's superseded width scale; documented not-fixed: 64 F814W kernels at blur 0.0395
+vs 0.0377). Full record: `DECISIONS.md` § *PSF investigations*.
 
-Method breakdown of the full survey (303 full kernels, 303 trimmed): **all 143 pure injected
-kernels are clean** (`inject_acs_fdpsf` 6, `inject_stdpsf` 20, `inject_wfpc2_psfdb` 117);
-blobs live exclusively in the star-built component — 96/112 `hybrid_*` (their empirical
-wing), 8/36 `empirical` (F475X/F600LP), both `empirical_median`, the `empirical_donor` copy,
-and 1 blob in the `broadened_model_acs_fdpsf` fallback (2 px, 1.2e-3).
 
-**Fix applied 2026-11-28 (`scripts/psf_backstop_refresh.py`, dry-run default, `--apply`,
-idempotent):** `remove_detached_components` (1e-3) was re-run on all 303 full kernels (108 had
-blobs, 22,037 px zeroed, `BKSTOPPX`/`BKSTOPTH` header cards), the same pixels zeroed in
-`psf_kernel_err.fits`, and every trimmed `psf.fits`/`psf_err.fits` regenerated from the
-cleaned full kernel — the campaign kernels of 2026-11-04/05 predated the backstop, which is
-why blobs survived in the shipped products. 7 further trimmed kernels carried *edge blobs*
-(a blob tethered to the core by a ≥threshold bridge that leaves the crop window and comes out
-detached inside it — the full kernel reads clean); re-trimming ran the crop-level backstop on
-them. Final state: **0 detached blobs in all 303 full and all 303 trimmed kernels.** The
-`psf_kernel_empirical.fits` / `_model` / `_blend` sidecar evidence files are deliberately
-left as built; only shipped kernels are cleaned. A blob refresh is now part of any future
-rebuild (`lensfoundry.make_psf` lines ~1310/1502 apply it at build), so this one-time refresh is the
-only campaign needed.
+### Star selection on non-canonical grids (the 2026-12-18 gate rescale)
 
-**Class A — two catastrophically broken ePSF builds, replaced with donor medians:**
-`dinos/J1405+5243 f600LP` and `dinos/J1404+5200 f475X` shipped `empirical` kernels whose
-"wing" was neighbour junk stacked from crowded-field star cutouts: a detached halo at
-13–15% of peak carrying 1.6–2.0× the kernel flux, ~1300 negative pixels cancelling it, and
-the trimmed modelling kernel crushed to 9×9 with ~50% negative pixels by the negative moat.
-The pedestal/scatter gates (measured on the OUTER annulus) did not catch it because the junk
-sits at intermediate radii. Both were replaced with `empirical_median` donor kernels
-(`make_psf_median.py`; 9 F600LP donors, 25 F475X donors), the J1358+5459 precedent; new
-trimmed sizes 23 and 21 px. **Known trap for the gates: a wing that is bright at intermediate
-radius but dark in the outer annulus passes `pedestal_bad`/`scatter_bad` — check the kernel
-image, not just the annulus scalars.**
+The `_INSTR` table's pixel-dimensioned star-selection values (the `DAOStarFinder`
+kernel `fwhm`, the shape gate `psf_fwhm`) are tuned at each instrument's reference
+output scale (WFC3/IR 0.06″ — the pre-native canonical, kept as the `_INSTR_SCALE`
+reference after the 2026-12-18 native move — ACS/WFC and the retired WFPC2 0.05″,
+WFC3/UVIS native).
+The drizzle-route `prepare_field` never told `resolve_params` the mosaic's actual
+scale, so on any other grid the gate mis-selected: on J0819+4534 `f160W_native`
+(0.1283″) it rejected every real star (1.2–1.6 px, below the 0.75 × 3.55 px floor)
+and selected 25 compact galaxies at 2.7–3.7 px. Fixed in the core (2026-12-18):
+`resolve_params` rescales `fwhm`/`psf_fwhm` by the reference-to-actual scale ratio
+(`_INSTR_SCALE`) when no per-filter gate table applies — a no-op on the canonical
+grids, and the mechanism that adapts the gate to the native WFPC2 products (4.5 →
+2.26 px) and the F160W variants. Same day, `scripts/psf_models.py`'s `_base_filter`
+gained the scale/kernel variant suffixes (`_native`, `_s08`, `_g08`, …) beside
+`_visit2`, so the model resolution and the blur/width calibration resolve a variant
+band to its base filter (the variant PSF builds had carried this as a monkeypatch in
+their diagnostics driver).
 
-**Recheck #2 (same day, from scratch, on the post-fix kernels): two further defect classes,
-both in the star-built component, both fixed.** The second pass audited the rebuilt kernels
-for anything unphysical against literature anchors (unit sum, centring, point symmetry,
-single core, drizzle-only broadening, enclosed-energy curves vs the model/empirical
-sidecars, error-map ranges, header self-consistency — `diagnostics/psf_recheck/recheck2.py`
-regenerates it). Findings:
-- **The hybrid builder did not floor `f_wing` at 0, so 7 kernels shipped a broken hybrid**:
-  when the ePSF's wing is net-negative beyond the blend radius (a crowded/shallow-field
-  ePSF floor), `1 − f_wing > 1` scales the model up and adds a negative wing. Worst is
-  J1023+4230 f814W (`PSFWINGF = −0.355`: the full kernel is the model ×1.48 in the core plus
-  a −0.355 wing; its trimmed kernel renormalised to ≈ the model, so the modelling impact was
-  small). Also J0216-0813 f555W (−0.027), J0936+0913 f160W (−0.025), J0747+5055 f814W
-  (−0.017), J0214-0405 f814W (−0.015), J0029+2544 and J0742+3341 f814W (−0.002). **Fix:
-  `lensfoundry.make_psf` now vetoes the hybrid whenever `f_wing ≤ 0` — measured AFTER the backstop,
-  because zeroing positive speckle over a negative floor can itself tip the wing negative
-  (J1023 read +0.051 before, −0.26 after) — and ships the pure injected model instead**
-  (stale wing keys are stripped from the record). Widening the scan to every hybrid found
-  **46 kernels with a net-negative wing beyond the blend radius** — all vetoed
-  (`scripts/psf_hybrid_veto.py`, surgical: ships the model sidecar, no drizzle; 3 of the 46
-  had already gone pure-model via rebuilds, and J0747+5055's rebuilt wing came out healthy,
-  so 43 kernels were vetoed, all recorded in `diagnostics/psf_recheck/hybrid_veto.json`).
-  Impact is archival/display-level for ACS (the trimmed kernel sits inside the blend radius
-  and is pure model either way); F160W wings are net-positive (healthy); J1016+3859 f160W's
-  veto genuinely cleans its trimmed kernel (its window extends past the blend radius).
-- **The F475X/F600LP snapshot ePSFs are noise-dominated in the wing**, with a net-negative
-  floor beyond ~0.4″ that reaches −33% beyond 1″ in the worst cases (J0219-0829 f600LP,
-  J0220-0949 f475X — measured on kernels with no backstop involvement) and **23 kernels with
-  2–14% negative flux inside the trimmed modelling window**: 9 dinos (J0218-0802, J0220-0949,
-  J1405+5243, J1406+5226, J0219-0829 f600LP, J0212-0555, J0205-0930, J0214-0405 f475X,
-  J1359+5535 f475X) and 14 sl2s (J0223-0651 ×2, J1358+5459 ×2, J1401+5544 ×2, J1402+5505 ×2,
-  J1419+5117 f475X, J1411+5651 ×2). All 23 were replaced with donor-median kernels
-  (`make_psf_median.py`; J1411+5651 f600LP needed `--min-donors 4`, the pool having been
-  consumed by replacements), the same route as the Class-A pair; the rebuilt medians read
-  FWHM 2.02–2.21 within donor spread and EE(1″)−1 ≈ +0.005. Three dinos kernels (J0217-0513,
-  J0226-0420, J2221+0115 f475X) keep a mild negative floor only beyond the trim window
-  (cosmetic, EE(1″) 1.02–1.06) and are left as-built and documented here.
-- **What looked like flags and is expected morphology, not defects:** WFPC2 kernels' flat-
-  topped plateau core (pixels within 2 px at 0.6–0.95 of peak — the documented flat top) is
-  what any "double core" test catches; their asymmetric DB halo + rotation pulls the flux
-  centroid ~0.3 px while the peak sits dead centre; bells/ePSF-wing centroids pull ~0.2 px on
-  wing asymmetry; pure-model antisym ~0.1 comes from rotation interpolation, and J0217-0513's
-  multi-roll CANDELS kernels (~0.35) and J1213+6708's broadened fallback spike (~0.58) are the
-  expected multi-roll/aberration structure; J0830+5116's donor kernel is sharper than the
-  analytic model by 7% (the ERR-weight effect of finding 4). Per-filter FWHM medians must be
-  computed within camera+scale — f606W pools three instruments (WFPC2 ~3.2 px, ACS ~1.9, UVIS
-  ~1.8).
-- The check otherwise came back clean: all 143 pure injected kernels are unit-sum, centred,
-  single-core, drizzle-broadened (never sharper than their own model sidecar), with EE ≈ the
-  model's; all remaining hybrids sit between model and empirical EE as designed; JWST kernels
-  have no net-negative wings (0/84); the two Class-A median replacements are healthy; and
-  after the veto/medians/backstop refresh, all 303 full and 303 trimmed kernels have zero
-  detached blobs and zero net-negative wings.
-- The J1016+3859 f160W err-map shape mismatch found en route (27 vs 29 px after its veto
-  re-trim) is fixed and `psf_hybrid_veto.py` now re-crops the error map on any veto.
+**Star-checking a non-canonical variant band needs the variant's own drizzle
+config** — the driver is `diagnostics/f160w_scale_tests/starcheck_variant.py` (verdicts in
+`DECISIONS.md` § *PSF investigations*).
 
-**Recheck #3 (same day, from scratch, new tests only — EE monotonicity, structured-vs-
-speckled negativity, core positivity, kernel↔stamp pairing, record↔file consistency, and
-the twin test; `diagnostics/psf_recheck/recheck3.py` / `recheck3_twins.py` regenerate).**
-Findings and verdicts:
-- **The twin test is the decisive new result.** For all 233 kernels with drizzled star twins
-  (the model injected at each field star's own position and drizzled with the science
-  weights), the shipped kernel matches real stars drizzled the same way to ±0.006 median
-  EE(2px) deviation (16–84% −0.017..+0.026), with no class deviating by more than ±0.015 —
-  hybrids, pure injected ACS/STDPSF/WFPC2-DB all alike. The kernels ARE what stars look
-  like drizzled as the science was. (Individual outliers to ±0.10 sit inside the known
-  per-twin phase scatter.)
-- **Kernel↔stamp pairing is clean:** all PSFPXSCL values match their stamp's WCS scale and
-  PSFPASS matches DRZPASS; every trimmed kernel equals its full kernel's central crop to
-  L1 ≤ 0.005 (the nonzero ones are the expected edge-blob handling at trim time); every
-  `psf_err.fits` matches its kernel's shape; every `lens_psf.json` record matches its file.
-- **J0226+0420 f475X's moat reaches deeper than recheck #2's coarse EE showed** — into its
-  0.38″ trim window (32% negative at r=9 px) — so it joined the median-replacement class
-  (10 donors, FWHM 2.175 within donor spread, EE(1″)−1 = +0.002 after). Its record said
-  trimmed 21 vs file 19 (stale from the backstop re-trims); fixed, and one other stale
-  record (J0959+0206 f475X, 25→23) with it.
-- **What remains is documented, not fixed:** J0830+5116's donor kernel has a small coherent
-  negative ring at r=8 px (0.7% of flux, at the trimmed window's edge — cosmetic); J0217-0513,
-  J0849-0412 f475X, J1419+5117 f600LP and J1420+5630 ×2 keep the known cosmetic outer-wing
-  floor (EE deficits −0.005..−0.019 at r≈0.8–0.9″, all beyond their trim windows).
-- **Donor-pool consistency (2026-11-28):** the median kernels had been built
-  from a progressively shrinking pool as each bad donor was itself median-replaced (F600LP:
-  9→8→7→7→6→5→4 donors per run). **Every median kernel was then rebuilt from the same final
-  pool** — the never-rejected healthy empiricals (10 F475X donors, 4 F600LP) — so all medians
-  of a band now share one kernel and one donor-scatter error map, the consistent end state.
-  The F600LP rebuilds use `--min-donors 4` (the depleted pool).
-- **Is 4 donors enough — measured, yes (question raised the same day).** Leave-one-out on the
-  healthy 10-donor F475X pool: a 4-donor median sits within ~1% of the 10-donor median in
-  enclosed energy (median 0.008–0.012 at r = 2–12 px, worst subset 0.03–0.04), and its
-  donor-scatter error map reads the same scatter (err_frac 0.019 vs 0.022 for 10 donors).
-  That is at or below the per-twin phase scatter and the calibration residuals, so the
-  median location is fine; the error map is a 3-dof lower bound, which is the documented
-  stance on these error maps already. The F600LP 4-donor pool is also the *tighter* one
-  (donor FWHM spread 0.054 vs 0.121 for F475X). Alternatives all measured worse or
-  unavailable: a wrong-filter F625W STDPSF model (uncalibratable — these fields are
-  star-poor by construction), including the rejected moaty kernels as donors (a
-  majority-moaty pool would put the floor into the median), and median-of-medians (the
-  medians are identical — adds no diversity).
-- **Estimator lessons for any future audit:** EE monotonicity is monotone only to ±1e-3 in
-  real kernels (wing noise), so gate at −0.005; a per-twin FWHM ratio is ±0.25 of pure
-  estimator noise on sharp kernels (interpolated half-radius swings on undersampled
-  profiles) — judge by encircled energy, not FWHM; a flux centroid in a 15 px window reads
-  wing asymmetry, not centring error (the peak-pixel check is the honest one).
 
-**JWST: the wing blobs are REAL — keep them (never backstop NIRCam).** 68/84 JWST kernels
-carry detached blobs at 1.5–2.1e-3, all `inject_stpsf`. The adjudicator is the star-built
-check kernel: **124/136 blobs (91%) are confirmed present at the same offsets and amplitudes
-in `psf_kernel_empirical.fits`** (36/39 lenses have ≥half their blobs star-confirmed), and
-the injected sibling reproduces them too — they are the NIRCam hexagonal-pupil diffraction
-ring nodes (worked example COSJ095914+021219 F150W, figure in `diagnostics/psf_recheck/`).
-Zeroing them would remove real PSF flux. The F444W asymmetry is also settled: there the
-empirical CHECK kernel has its own star-stack noise blobs where the shipped injected kernel
-has none — HST-like noise in the check product, not in the shipped kernel. **Consequence for
-the merged framework: the connectivity backstop is a per-instrument config — ON for HST
-(blobs measured to be contaminants), OFF for JWST (blobs measured to be real structure).** The
-JWST repo has no backstop code; do not port it.
-
-### The 2026-11-29 final PSF audit — fresh full-kernel sweep, and three small fixes
-
-A from-scratch audit of all 303 products (`diagnostics/psf_final_audit/`, gitignored;
-`audit.py` regenerates): finiteness, unit sum, centring, single core, EE monotonicity
-(−0.005 gate), detached blobs, negative flux in the trim window, hybrid wing positivity,
-error-map presence/shape/positivity, trimmed = renormalised central crop, header↔record↔stamp
-consistency, and no injected kernel sharper than its own model sidecar. **Every kernel
-passes**; the flags that came up are explained classes, not defects: the trimmed kernel is
-the central crop renormalised to unit sum (so its L1 to the raw crop ≈ the wing beyond the
-crop — expected, flux is conserved); the 3 F450W argmax "offsets" are the documented flat
-plateau cores (inner centroids within 0.26 px); the EE dips (≤0.19) all sit at r ≈ 1.35–1.77″,
-far outside every trim window, i.e. the documented cosmetic outer-wing floors of the
-star-built kernels; no hybrid keeps a net-negative wing; every kernel is unit-sum, centred,
-never sharper than its model sidecar. Literature anchors checked: ACS/WFC EE(0.5″) = 0.914
-(Bohlin 2016 / ACS ISR 2020-08, Table 5.1 of the DHB), WFC3/UVIS F606W EE(0.4″) ≈ 0.91
-(DHB ch. 9.1.3), WFC3/IR EE(0.38″) ≈ 0.84 (ISR 2009-37), WFPC2 EE(0.5″) ≈ 0.912 (Holtzman
-convention) — kernels sit where their class should (pure models a few % low at 0.5″ from the
-documented STDPSF/focus-diverse wing deficit; hybrids at the star value; drizzle leaves EE
-unchanged beyond 3 px). Three genuine defects found and fixed:
-- **The `empirical_median` kernels never got the full-kernel backstop.** `make_psf_median.py`
-  relied on `trim_kernel_to_amplitude`'s internal backstop, which cleans only the trimmed
-  copy — the archival full kernels carried the star-stack blobs (2 px on F475X, 17 px on
-  F600LP) the 2026-11-28 refresh had zeroed everywhere else; the donor-pool rebuild later
-  that day reintroduced them. Fixed in the script (it now runs `remove_detached_components`
-  on the full kernel too) and all 24 median products rebuilt — FWHM, trim sizes and donor
-  pools unchanged.
-- **7 products had no error maps at all** (6 vetoed hybrids — J0216-0813 f555W, J0936+0913
-  f160W, J1023+4230 f814W, J0214-0405 f814W, J0029+2544 and J0742+3341 f814W — plus the
-  rebuilt J0747+5055 hybrid): lensfoundry.make_psf's hybrid path deletes the pure-model err maps and
-  `make_psf_err_injected.py` was never re-run for them, which is also why their records
-  lacked `instrument`/`filter`/`err_*` keys (that script restores them). Repaired with the
-  script's own machinery (`diagnostics/psf_final_audit/fix_err_maps.py`): all 303 products
-  now carry `psf_kernel_err.fits` + `psf_err.fits` (`model_vs_stars+phase[+wing]`,
-  err_frac 0.012–0.027).
-- **J1203+2535 f450W_visit2 still carries the superseded width scale 0.7207** (the n=1
-  value): the 2026-11-18 F450W campaign rebuilt 10 kernels before the scale was re-derived
-  to 0.80 and missed this 11th. **FIXED 2026-11-29** — its `data/drizzle_files` inputs turned
-  out to be on the main disk after all (the disk copy was only a safety backup): rebuilt with
-  `lensfoundry.make_psf --lens J1203+2535 --filt f450W_visit2 --sample swells`, which now carries
-  PSFSCALE=0.80, FWHM 4.897 px (pool 4.74–4.90), zero blobs, and the err map from the same
-  machinery (`ensemble_broadened+phase`, err_frac 0.0839 — pool 0.0799–0.0861).
-- **Documented, deliberately not fixed:** 64 F814W kernels carry blur 0.0395 vs the final
-  0.0377 (built before the calibration settled; the 0.002 det px difference is ~0.02% in
-  FWHM — a rebuild would be over-engineering); PSFSCALE/PSFBLUR cards are absent on kernels
-  that predate the cards, whose applied values differ from current by ≲0.3%.
+**Known issue, not yet fixed (2026-12-18):** `psf_star_check`'s error array is the
+raw drizzle weight map without the WFC3/IR `K = EXPTIME` correction (the
+`weight_to_sigma_scale` units fix make_stamps applies), so on F160W the recorded
+`peak_snr`/`chi2_per_px` are ~600× inflated and the S/N-gated calibration pools admit
+every star. The FWHM ratios (the check's actual verdict) are unaffected; ACS/WFPC2
+records are correct.
 
 ### PSF model-error calibration (`psf_model_error.py`, `psf_model_error_injected.py`)
 
@@ -3191,7 +2589,7 @@ Written by hand:
   rejection*, *PSF generation*). **lens_cr_params.json currently has five entries** (SLACS
   J1420+6019 f814W, J1538+5817 f606W, J2302-0840 f606W; swells J0841+3824 f606W; dinos
   J0959+0206 f606W — the last two added 2026-11-16 for LACosmic eating the arc knots into
-  zero-weight holes; see *Masks* → J0841+3824).
+  zero-weight holes; see `DECISIONS.md` § *Mask verdicts*).
 - **`noise_corr_factors.json`** — `{instrument/detector: {filter: factor}}` plus
   `_lens_overrides: {sample: {lens: {filter: factor}}}` (the 9 low-sky GO-17130 F475X fields): the
   noise-map inflation `lensfoundry.make_stamps` applies by default — an ERR deficit plus faint
@@ -3379,14 +2777,10 @@ in the keys, so a reclassification moves directories, not records.
 
 ### SLACS: membership and history
 
-Since 2026-11-02 every SLACS lens is in `slacs` except the SWELLS disks (`swells`). The sample
-has been through two earlier layouts (`slacs_gold`/`slacs_other`, then a five-way
-prime/complex/sparse/late/multi split); the rules and per-lens rationale that produced the
-current roster are in `agents_history.md` (internal, unpublished) § SLACS. Auger+2009 lists 85 grade-A lenses;
-the roster holds 84 — J1618+4353 is the one left out, a single 420 s SNAP F814W frame (GO-10174)
-below `BLOCK_EXPTIME`). The original roster criteria and why late-type deflectors sat in both
-earlier samples are also in the history file; each roster lens carries a `note` in
-`lens_samples.json` with its Bolton class and Auger morphology.
+The membership history and roster rationale are in `DECISIONS.md` § *Sample
+membership*; each roster lens carries a `note` in `lens_samples.json` with its Bolton class
+and Auger morphology.
+
 
 **Multi-galaxy stamps are 30″ and centred on the deflector GROUP (2026-10-30; now the `multi_galaxy` category).** Such a lens sets `stamp_size: 30` and carries a `stamp_center`:
 the light-weighted centroid (0.5″ apertures) of its member galaxies (≥ 25% of the brightest
@@ -3416,26 +2810,10 @@ bootstrap gives one.
 the deflector centroid (0.45″), PSF from the MAST PSF database, noise factor 1.08 measured on
 this one stamp.
 
-**Missed SWELLS-program data on the SLACS-overlap lenses (found 2026-11-16).** The eight
-overlap lenses were reduced under SLACS programs, and the 2026-11-09 SWELLS expansion
-queried only the new lenses — the SWELLS programs were never re-queried on the overlap ones
-(the 2026-10-04 candidate survey did flag F450W "for four of them", but it was never
-actioned; J1103's F450W is the one that was). Status after the 2026-11-16 campaign:
-- **WFPC2 F450W GO-11978 (4×1100 s)**: **all four REDUCED 2026-11-16** (J0841+3824,
-  J1029+0420, J1032+5322, J2141-0001): drizzle, tie (F450W→F814W for the three with ACS,
-  0.34–0.43″ corrected; F450W→F606W for J2141, 0.28″), 20″ stamps, PSF-DB injected kernels
-  with error maps, positions broadcast (J1029's real marks; the two `limited` lenses' empty
-  files; J1032's stay absent pending re-marking). J2141-0001 became `multi_band` (dirs
-  moved in every layer). J1032's is the band Brewer+2012 modelled it in and where its blue
-  arc separates from the red disk. (J0955 and J1251 have no F450W; J1103's was already
-  reduced.)
-- **ACS GO-10587 — all four visits measured 420 s usable at drizzle time (one frame each)
-  and are BLOCK_EXPTIME-gated, no products** (the same class as the deleted 420 s SNAP
-  diagnostics): J0955+0101 F435W+F814W, J1313+0506 F814W, J2141-0001 F814W. J0955's F435W
-  was Brewer's "F450W" model band for that lens (there is no WFPC2 F450W on MAST for it),
-  so J0955 stays f606W-only.
-(J2141-0001's existing f606W, 4×400 s = 1600 s, already IS the GO-11978 visit — the MAST
-"3200 s" reading is row double-counting.)
+**The 2026-11-16 missed-SWELLS-data campaign** (F450W reduced for the four
+overlap lenses; the GO-10587 ACS visits all BLOCK_EXPTIME-gated) is recorded in `DECISIONS.md`
+§ *Sample membership*.
+
 
 SLACS Gold coverage: **F814W** (ACS/WFC, all 38), **F606W** (WFPC2/WF3, 22 — the other 16
 have no WFPC2 data), **F555W** (ACS/WFC, 16 — exactly those 16), **F160W** (WFC3/IR, 13 —
@@ -3507,22 +2885,12 @@ archive:**
   J0218-0802 and J0220-0949, are grade B in SL2S III but **upgraded to A in Sonnenfeld+2015
   (SL2S V) Sect. 2**, because new spectra put lens and arc at different redshifts. J0205-0930
   is only in SL2S V, where it is grade A. (8 since J0848-0351 was removed; see below.)
-- **Removed from the roster** (each removal deleted the roster entry, tracked stamps,
-  tracking-JSON records and θ_E row; the full evidence is in
-  `agents_history.md` (internal, unpublished) § SL2S):
-  - **J1423+5722** (2026-10-24): no demonstrated multiple imaging — one arc (~2.8″) with no
-    counter-image anywhere, and SL2S III's own model (q = 0.32, a 31.7 mag source) singly
-    images its knots.
-  - **J0848-0351** (2026-10-24): not a real grade-A lens — SL2S III grades it A with HST = N,
-    and its first HST image shows one arc with no counter-image, failing SL2S III's own HST
-    grade-A test.
-  - **J0233-0438** (2026-10-14): no usable data — both GO-17130 F475X visits failed
-    (`EXPFLAG='TDF-DOWN AT EXPSTART'`, blank sky). **The flag is not a rejection test on
-    its own**: one J0226-0420 frame carries it and is fine.
-  - **J0213-0743** (2026-10-14): not a single deflector (see *Masks*).
-  - Contrast J1401+5557 and J1419+5117, also arc-only: SL2S III identifies multiple images on
-    their arcs, and their predicted counter-images (5–13% of the knot flux) are below the
-    noise, so they stay with deliberately empty positions files.
+- **Removed from the roster**: J1423+5722, J0848-0351 (2026-10-24),
+  J0233-0438, J0213-0743 (2026-10-14) — the evidence per lens is in `DECISIONS.md` §
+  *Sample membership*. Contrast J1401+5557 and J1419+5117, also arc-only: SL2S III
+  identifies multiple images on their arcs, and their predicted counter-images (5–13% of the
+  knot flux) are below the noise, so they stay with deliberately empty positions files.
+
 
 Bands and how each is taken (depths from the MAST product lists):
 - **F475X (X):** WFC3/UVIS, GO-17130, 4 × ~590 s. Where a lens also has the GO-11588 snapshot
@@ -3557,7 +2925,7 @@ J0959+0206 takes ACS F814W from GO-9822 (COSMOS, 4 frames, 2028 s); its WFC3/IR 
 GO-14114 was a **bad frame combination and was dropped with all its data (2026-10-14)** —
 GO-14114 is an 8-pointing COSMOS mosaic with unfitted per-frame WCSs disagreeing by up to
 2.3″, and a whole-mosaic tie cannot fix frame-to-frame errors (the full per-frame
-measurement is in `agents_history.md` (internal, unpublished) § SL2S). **Check multi-pointing IR programs per
+measurement is in the internal history file § SL2S). **Check multi-pointing IR programs per
 frame**: J0217-0513's CANDELS F160W was checked the same way and is consistent (4 frames
 within 11 mas of each other). J0217-0513's archive ACS F606W (GO-17802, 1580 s) is **not**
 used: it would share the `f606W` band key, directory and tracking entries with the lens's
@@ -3846,20 +3214,10 @@ target), F814W second, and does **not** `rm` the output dir first (unlike
 - **PSF support: WFC3/UVIS is wired in** (`lensfoundry.make_psf`/`psf_models.py` key off `ACS/WFC`,
   `WFC3/IR`, `WFPC2`, and `WFC3/UVIS`): 27 science products, 19 empirical + 8
   `inject_stdpsf` (UVIS uses the same STDPSF machinery as ACS/WFC3). See *PSF generation* above (F160W hybrid quality gate) for the empirical/model split rationale.
-- **Per-lens caveat: J1110+2808 — F275W is noise, but F814W and F438W DO detect the lensed
-  images. The 2026-07-29 "F606W only" verdict was wrong and is RETRACTED (re-measured
-  2026-09-14).** Its F814W/F438W run ~2× the exposure of every other gallery lens (and F275W
-  15768s, the deepest). The system is a double (published theta_E 0.98", images predicted at
-  0.73"/1.28"); the observed pair sits at 0.73" (col 142, row 136) and 1.23" (col 172, row 175).
-  Measured on the **elliptical-profile-subtracted** stamp, per-pixel S/N peaks and the count of
-  pixels above S/N 4 are: F606W 11.3 (23 px) and 13.8 (32 px); **F814W 5.5 (4 px) and 8.6
-  (12 px)**; **F438W 6.5 (6 px)** for the inner image, 2.9 (0 px) for the outer; F275W 2.1/2.0
-  (nothing). Against control apertures placed at the same radius with all real structure
-  excluded, the F814W detections are +6.3 and +7.4 sigma above the local systematic floor and
-  the F438W inner image +11.3. **Why the original check missed them:** it was a same-stretch
-  *visual* S/N comparison, and both images sit on the deflector envelope, where they are
-  invisible until the galaxy is subtracted. **Consequence:** F814W is usable for this lens
-  (positions, colours); its F814W/F438W PSFs have since been built (`inject_stdpsf`).
+- **Per-lens caveat: J1110+2808 — F275W is noise, but F814W/F438W DO detect the lensed
+  images** (the older "F606W only" verdict is retracted; the measurements are in
+  `DECISIONS.md` § *Sample membership*).
+
 
 ### Published lens models — every gallery lens has one (Shu et al. 2016, Table 2)
 
@@ -3900,59 +3258,11 @@ did not treat as lensed is left standing in the residual panel — that is how J
 1.35″ object and J2342-0120's 1.88″ object were confirmed as contaminants. Render one with
 `pdftoppm -png -r 400 -f <page> -l <page> /tmp/shu.pdf out`.
 
-### Gallery audit (2026-09-13) — the inherited ACS reasoning, checked
+Checked 2026-09-13, read-only: no cross-band tie is needed (field-source offsets
+≤0.04″; **never point `align_wfpc2_to_acs.py` at gallery** — the deflector light centroid
+moves between bands there), the LACosmic default stands with no per-lens tuning, and F438W
+detects the arc but not the deflector. The full audit: `DECISIONS.md` § *Gallery audit*.
 
-Read-only; nothing was re-drizzled or rewritten. Full measurement narratives:
-`agents_history.md` (internal, unpublished) § Gallery.
-
-**Alignment: no cross-band tie is needed — verified, not assumed.** Field sources
-cross-matched between F606W and F814W on all 6 lenses that have both (8–140 matches each)
-give median VECTOR offsets of **≤0.04″**. WCSNAME does vary per lens and per filter, but
-unlike ACS F555W it does **not** predict a real offset.
-
-- **TRAP: do not point `align_wfpc2_to_acs.py` at gallery.** Its deflector-centroid test —
-  the measurement that correctly drove the F555W tie — reports **0.16–0.63″** on these same
-  well-aligned lenses. The centroid genuinely moves between bands because gallery's lensed
-  arc is blue and bright in F606W while the deflector is red, so the light centroid is not a
-  fixed point across filters. Acting on that number would shift CRVAL by up to 0.6″ and
-  **break** astrometry that is currently good (the SLACS F555W case was safe only because its
-  arcs are faint in both ACS bands). **Cross-band astrometry on gallery must use field
-  sources, not the deflector.**
-
-**CR rejection: the LACosmic default stands; no per-lens tuning is warranted.** Core flux
-(r<1″) is preserved to a median **0.985** of the no-CR pass across F606W/F814W. The arc
-annulus (1–2″) reads 0.932 vs 0.989 for a SLACS Gold F814W control — **fully explained by
-the arcs being fainter, not erosion.** The decisive control is a blank-sky annulus (8–10″) in
-the same images, where *(CR flux removed at the arc) / (CR flux removed in blank sky)* comes
-out at **gallery median 1.01** (range 0.70–2.04, n=15) and **slacs median 1.11** (n=6): the
-source region loses exactly what empty sky loses, in both samples. What differs is the
-denominator — annulus surface brightness is **6.7× fainter on gallery** (5.8 vs 38.5
-e/s/arcsec²) while the CR flux removed is the same (0.38 vs 0.48). Independent confirmation
-from frame count: a CR is diluted 1/N, and the two NDRIZIM=24 gallery lenses lose 0.154
-e/s/arcsec² against 0.381 for the NDRIZIM=8 majority — 2.5× against the 3.0 predicted.
-**Lesson for any future check: a CR/no-CR flux RATIO is not a measure of erosion, because it
-divides by source brightness** — compare the absolute flux removed against blank sky in the
-same image instead. A threshold sweep (`scripts/lacosmic_erosion_scan.py`, sigclip
-4.5–10 / objlim 5–12) agrees: gallery's CR-flags-on-real-signal fraction barely responds
-(−13%, −10% on the two worst lenses) where the documented ACS erosion case J1420+6019 halves
-(−54%) — read that script's docstring before repeating it; the absolute fraction is not
-comparable across instruments, only the response is.
-- Two measurement traps this audit walked into: **selecting pixels on the no-CR pass and then
-  measuring CR/no-CR biases the ratio low** (F438W read 0.29–0.76 that way, 0.96–1.01 the
-  other way — the truth is ~1); and **ratios of background-dominated sums are meaningless**.
-
-**F438W detects the ARC but not the deflector.** Peak S/N within 0.5″ of the lens centre is
-**2.2–3.5** on all six lenses, indistinguishable from the unusable UV bands; but over the
-inner 3″ it reaches **S/N 5.0–19.7**. The band is doing exactly what a blue filter should on
-a red lens with a blue source: the deflector is absent and the lensed arc is not. So F438W is
-usable for source/arc work and useless for deflector light or for anything keyed on the
-deflector centroid — including the tie check above.
-
-Current state: all 15 lenses have F606W; F814W/F438W on 6 each — the sparse per-lens filter
-coverage BELLS GALLERY actually has on MAST, not a pipeline gap. **F225W/F275W across every
-lens are not lensing-useful** (see bullets above) — treat F606W (all 15 lenses) and
-F814W/F438W (**all 6** of the lenses that have them, J1110+2808 included) as science-ready,
-with the F438W qualification: **arc yes, deflector no.**
 
 ## QC mosaics (`scripts/make_mosaics.py`, `scripts/make_psf_mosaics.py`)
 

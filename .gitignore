@@ -11,7 +11,7 @@
 #   stamp<S>_mask.fits       hand-drawn contaminant masks
 #   stamp<S>_positions.json  hand-marked lensed-image positions
 #   primary_band.json        the per-lens primary-band record
-# The regenerable products — stamp<S>_{sci,noise}.fits, psf*.fits, *_dataset.png,
+# The regenerable products — stamp<S>_{sci,noise,noise_acf}.fits, psf*.fits, *_dataset.png,
 # *_bands.png — and the data/mosaics QC grids ship in the Zenodo record (concept DOI
 # 10.5281/zenodo.24052764) and restore with scripts/fetch_data.py. A stamp of any other
 # size re-cuts from the drizzled mosaics with one runner call, so the stamp<S> width no
@@ -20,6 +20,7 @@ data/*
 !data/stamps/
 data/stamps/**/stamp*_sci.fits
 data/stamps/**/stamp*_noise.fits
+data/stamps/**/stamp*_noise_acf.fits
 data/stamps/**/psf*.fits
 # the lens-level colour-index map (lensfoundry.make_colour_index; its .png is covered below):
 # regenerable from the stamps, shipped in the Zenodo archives

@@ -5,21 +5,21 @@
     "primary_band_source": "visual",
     "reviewed": false,
     "best_band_visual": "f814W",
-    "best_band_arc_snr": "f160W",
+    "best_band_arc_snr": "f814W",
     "theta_e": 1.0367,
     "scores": {
         "f160W": {
-            "arc_snr": 174.69,
-            "psf_fwhm_arcsec": 0.2313,
-            "resolution_factor": 0.896,
-            "score": 156.58,
+            "arc_snr": 155.43,
+            "psf_fwhm_arcsec": 0.2438,
+            "resolution_factor": 0.85,
+            "score": 132.19,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 82.32,
-            "psf_fwhm_arcsec": 0.2387,
-            "resolution_factor": 0.869,
-            "score": 71.51,
+            "arc_snr": 81.46,
+            "psf_fwhm_arcsec": 0.2126,
+            "resolution_factor": 0.975,
+            "score": 79.42,
             "contaminant_mask": true
         },
         "f814W": {

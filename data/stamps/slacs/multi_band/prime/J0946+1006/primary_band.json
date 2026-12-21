@@ -9,17 +9,17 @@
     "theta_e": 1.3839,
     "scores": {
         "f160W": {
-            "arc_snr": 290.49,
-            "psf_fwhm_arcsec": 0.232,
+            "arc_snr": 295.9,
+            "psf_fwhm_arcsec": 0.2415,
             "resolution_factor": 1.0,
-            "score": 290.49,
+            "score": 295.9,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 173.48,
-            "psf_fwhm_arcsec": 0.2166,
+            "arc_snr": 157.14,
+            "psf_fwhm_arcsec": 0.2118,
             "resolution_factor": 1.0,
-            "score": 173.48,
+            "score": 157.14,
             "contaminant_mask": true
         },
         "f814W": {

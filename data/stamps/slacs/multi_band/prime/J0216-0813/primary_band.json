@@ -10,7 +10,7 @@
     "scores": {
         "f555W": {
             "arc_snr": -0.17,
-            "psf_fwhm_arcsec": 0.1093,
+            "psf_fwhm_arcsec": 0.1098,
             "resolution_factor": 1.0,
             "score": -0.17,
             "contaminant_mask": true

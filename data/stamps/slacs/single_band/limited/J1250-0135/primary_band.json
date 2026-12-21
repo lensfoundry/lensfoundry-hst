@@ -1,0 +1,12 @@
+{
+    "lens": "J1250-0135",
+    "sample": "slacs",
+    "primary_band": "f606W",
+    "primary_band_source": "single_band",
+    "reviewed": false,
+    "best_band_visual": null,
+    "best_band_arc_snr": null,
+    "theta_e": null,
+    "scores": {},
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
+}

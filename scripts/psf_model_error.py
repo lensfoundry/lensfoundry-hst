@@ -13,7 +13,7 @@ focus/breathing mismatch and does not shrink at all. Measuring the model against
 empirical build on the SAME lens+filter -- where the empirical ePSF is the true
 drizzled PSF of that field -- gives the model-vs-truth quantity a likelihood actually
 wants. Measured 2026-08-02: the model error runs a median 2x the bootstrap scatter on
-well-constrained builds and up to 7x. See memory: stdpsf_model_error_measured.
+well-constrained builds and up to 7x. See AGENTS.md *PSF model-error calibration*.
 
 Targets default to every empirical build whose model tier would be STDPSF: F160W
 (WFC3/IR, any sample) and all of `gallery` (WFC3/UVIS). ACS/WFC is excluded because

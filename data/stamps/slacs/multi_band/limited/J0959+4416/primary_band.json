@@ -1,25 +1,25 @@
 {
     "lens": "J0959+4416",
     "sample": "slacs",
-    "primary_band": "f606W",
+    "primary_band": "f814W",
     "primary_band_source": "visual",
     "reviewed": false,
-    "best_band_visual": "f606W",
-    "best_band_arc_snr": null,
+    "best_band_visual": "f814W",
+    "best_band_arc_snr": "f160W",
     "theta_e": 0.9606,
     "scores": {
         "f160W": {
-            "arc_snr": -36.34,
-            "psf_fwhm_arcsec": 0.2317,
-            "resolution_factor": 0.829,
-            "score": -30.13,
+            "arc_snr": 20.65,
+            "psf_fwhm_arcsec": 0.2439,
+            "resolution_factor": 0.788,
+            "score": 16.26,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 3.35,
-            "psf_fwhm_arcsec": 0.2279,
-            "resolution_factor": 0.843,
-            "score": 2.82,
+            "arc_snr": -1.74,
+            "psf_fwhm_arcsec": 0.2139,
+            "resolution_factor": 0.898,
+            "score": -1.56,
             "contaminant_mask": true
         },
         "f814W": {

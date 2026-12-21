@@ -10,14 +10,14 @@
     "scores": {
         "f475X": {
             "arc_snr": -2.09,
-            "psf_fwhm_arcsec": 0.0869,
+            "psf_fwhm_arcsec": 0.0861,
             "resolution_factor": 1.0,
             "score": -2.09,
             "contaminant_mask": true
         },
         "f600LP": {
             "arc_snr": -8.56,
-            "psf_fwhm_arcsec": 0.073,
+            "psf_fwhm_arcsec": 0.0813,
             "resolution_factor": 1.0,
             "score": -8.56,
             "contaminant_mask": true

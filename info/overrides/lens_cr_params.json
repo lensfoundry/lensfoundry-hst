@@ -1,5 +1,12 @@
 {
     "slacs": {
+        "J0808+4706": {
+            "f606W": {
+                "lacosmic_sigclip": 10.0,
+                "lacosmic_objlim": 12.0,
+                "lacosmic_relax_radius": 2.5
+            }
+        },
         "J1420+6019": {
             "f814W": {
                 "lacosmic_sigclip": 10.0,
@@ -19,6 +26,21 @@
                 "lacosmic_sigclip": 10.0,
                 "lacosmic_objlim": 12.0,
                 "lacosmic_relax_radius": 2.5
+            }
+        },
+        "J1330-0148": {
+            "f606W": {
+                "lacosmic_sigclip": 10.0,
+                "lacosmic_objlim": 12.0,
+                "lacosmic_relax_radius": 2.0
+            }
+        },
+        "J1204+0358": {
+            "f606W": {
+                "lacosmic_sigclip": 10.0,
+                "lacosmic_objlim": 12.0,
+                "lacosmic_relax_radius": 2.5,
+                "note": "2026-12-22: LACosmic over-flagged the real southern arc knot (17 px in u9qc8801m incl. the genuine 718/438-DN CR spike, 9 px of clean arc in u9qc8802m, 18 px in u9qc8804m around the 846/1196-DN CR track) -> deep weight hole at the knot (72k vs 400k WHT, S/N dimple). Relaxed params keep only the true CRs flagged, verified on all three frames."
             }
         }
     },

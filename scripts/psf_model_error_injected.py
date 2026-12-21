@@ -21,8 +21,8 @@ bootstrap ensemble scatter of 0.0086 -- a ~4x underestimate -- with the model's
 enclosed wing flux a median 9.9% low (-6.4 to -13.4%) and the residual 94% core-
 dominated. The injected model is simultaneously slightly too broad in the core and too
 faint in the wings, so one scalar cannot represent this error. J0728+3835 reproduced
-the earlier prototype's 3.93px injected FWHM exactly. See memory:
-stdpsf_model_error_measured.
+the earlier prototype's 3.93px injected FWHM exactly. See AGENTS.md
+*PSF model-error calibration*.
 
     uv run python scripts/psf_model_error_injected.py
     uv run python scripts/psf_model_error_injected.py --sample slacs --filt f160W

@@ -64,9 +64,9 @@ The data come from four HST cameras. They differ in pixel size, so the stamps do
 | Camera | Filters here | Pixel size | Stamp size in pixels |
 |---|---|---|---|
 | ACS/WFC | F814W, F555W, F606W (one lens), F435W | 0.05″ | 240 × 240 |
-| WFPC2 (its WF3 chip) | F606W, F814W, F450W | 0.05″ (resampled from 0.1″) | 240 × 240 |
+| WFPC2 (its WF3 chip) | F606W, F814W, F450W | 0.0996″ (native scale) | 120 × 120 |
 | WFC3/UVIS | F438W, F475X, F600LP, F606W, F814W | 0.0396″ | 303 × 303 |
-| WFC3/IR | F160W | 0.06″ (resampled from 0.13″) | 200 × 200 |
+| WFC3/IR | F160W | 0.1283″ (native scale) | 94 × 94 |
 
 Every stamp covers a 12″ × 12″ patch of sky centred on the deflector, except the `swells`
 lenses, whose stamps are 20″ × 20″ (the disk deflectors are too large for a 12″ patch), and
@@ -107,7 +107,7 @@ not a rotation. The FITS headers carry full sky coordinates (WCS) if you need th
 lens-modelling software, which reads them directly. Each entry is a `(y, x)` offset in
 arcseconds from the stamp centre. Following PyAutoLens's convention, +y points South and +x
 points West. To get pixels: `row = row_centre − y / pixel_size` and
-`col = col_centre + x / pixel_size`, where the centre of a 240-pixel stamp is 119.5.
+`col = col_centre + x / pixel_size`, where the centre of an N-pixel stamp is (N − 1) / 2.
 **An empty positions file is deliberate**: on 24 lenses the images were too uncertain to
 mark, or the counter-images are too faint to see. It does not mean the job was skipped.
 

@@ -24,10 +24,10 @@
 # SLACS Gold lenses have WFPC2 F606W at all; the other 16 cost one MAST query each and
 # exit 0 as "no data", which is cheaper than keeping a second list in sync with the
 # archive. No exclusion list is needed for dither coverage either -- the drizzle script
-# measures each lens's phase coverage itself and skips any lens that cannot reach
-# 0.05"/px. (J0728+3835 was once excluded for having only 2 exposures on one x-phase;
-# with the -COPY visit it has 6, which is exactly the kind of staleness a fixed list
-# accumulates.)
+# measures each lens's phase coverage itself and skips any lens whose phases cannot
+# support the output grid. (J0728+3835 was once excluded for having only 2 exposures on
+# one x-phase; with the -COPY visit it has 6, which is exactly the kind of staleness a
+# fixed list accumulates.)
 #
 # Written for macOS's bash 3.2: no `mapfile`, no associative arrays, no `[[ -v ]]`.
 set -uo pipefail
