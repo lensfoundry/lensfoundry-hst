@@ -3350,6 +3350,14 @@ the archives at the next full data version, with `make_zenodo_manifest.py` re-ru
 Regenerate after any re-cut or PSF rebuild:
 `uv run python -m lensfoundry.make_colour_index [--sample S] [--lens L]`.
 
+**`WHATSNEW.md` is the single history of "what's new" for the data record (2026-12-22).**
+It is tracked at the repo root, newest entry first. On every new data version: add the
+version's entry at the top, then rebuild `release/description.md`'s "What's new in
+version X" section from that entry and the "Earlier versions" section from the rest —
+the description mirrors the whole file, so a user landing on any version sees the full
+history in one place. Older versions' descriptions get the same backfill as free
+metadata-only edits; batch these like any description update.
+
 **`make_release_zips.py` builds the Zenodo archives from it** into `release/` (gitignored): one
 zip per sample (`<sample>_all.zip`; renamed from bare `<sample>.zip` on 2026-11-26 so the
 full-sample archive is unmistakable next to the per-filter ones) and one per (sample, filter),
