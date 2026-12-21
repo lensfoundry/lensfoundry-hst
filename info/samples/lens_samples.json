@@ -1031,7 +1031,8 @@
             },
             "J1636+4707": {
                 "band_mode": "multi_band",
-                "category": "prime"
+                "category": "complex",
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; both bands (WFPC2 f606W, WFC3/IR f160W) are native-scale products"
             },
             "J1644+2625": {
                 "band_mode": "multi_band",
