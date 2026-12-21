@@ -9,6 +9,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.058628,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/limited/J0151+0049/f814W/stamp12_dataset.png"
             }
         },
@@ -21,6 +22,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.151476,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J0747+4448/f814W/stamp12_dataset.png"
             }
         },
@@ -33,6 +35,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.126979,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J0747+5055/f814W/stamp12_dataset.png"
             }
         },
@@ -45,6 +48,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.202344,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J0801+4727/f814W/stamp12_dataset.png"
             }
         },
@@ -57,6 +61,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.100868,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/prime/J0830+5116/f814W/stamp12_dataset.png"
             }
         },
@@ -69,6 +74,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.116562,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J0944-0147/f814W/stamp12_dataset.png"
             }
         },
@@ -81,6 +87,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.161979,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/prime/J1159-0007/f814W/stamp12_dataset.png"
             }
         },
@@ -93,6 +100,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.072969,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1215+0047/f814W/stamp12_dataset.png"
             }
         },
@@ -105,6 +113,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.19151,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1221+3806/f814W/stamp12_dataset.png"
             }
         },
@@ -117,6 +126,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.017656,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/limited/J1234-0241/f814W/stamp12_dataset.png"
             }
         },
@@ -129,6 +139,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.092743,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1318-0104/f814W/stamp12_dataset.png"
             }
         },
@@ -141,6 +152,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.020556,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1352+3216/f814W/stamp12_dataset.png"
             }
         },
@@ -153,6 +165,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.01901,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1541+1812/f814W/stamp12_dataset.png"
             }
         },
@@ -165,6 +178,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.118368,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1545+2748/f814W/stamp12_dataset.png"
             }
         },
@@ -177,6 +191,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.014549,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/limited/J1601+2138/f814W/stamp12_dataset.png"
             }
         },
@@ -189,6 +204,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.118767,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/limited/J1611+1705/f814W/stamp12_dataset.png"
             }
         },
@@ -201,6 +217,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.140677,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/prime/J1631+1854/f814W/stamp12_dataset.png"
             }
         },
@@ -213,6 +230,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.036267,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J1637+1439/f814W/stamp12_dataset.png"
             }
         },
@@ -225,6 +243,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.078924,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J2122+0409/f814W/stamp12_dataset.png"
             }
         },
@@ -237,6 +256,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.019149,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/complex/J2125+0411/f814W/stamp12_dataset.png"
             }
         },
@@ -249,6 +269,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.045712,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/bells/single_band/prime/J2303+0037/f814W/stamp12_dataset.png"
             }
         }
@@ -263,6 +284,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.057511,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/complex/J0205-0930/f475X/stamp12_dataset.png"
             }
         },
@@ -275,6 +297,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.055942,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/prime/J0212-0555/f475X/stamp12_dataset.png"
             }
         },
@@ -287,6 +310,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.022601,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0214-0405/f475X/stamp12_dataset.png"
             },
             "f814W": {
@@ -297,6 +321,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.022378,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0214-0405/f814W/stamp12_dataset.png"
             }
         },
@@ -355,6 +380,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.007679,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/prime/J0218-0802/f475X/stamp12_dataset.png"
             }
         },
@@ -367,6 +393,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.060822,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0219-0829/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -377,6 +404,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.06764,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0219-0829/f600LP/stamp12_dataset.png"
             }
         },
@@ -389,6 +417,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.009814,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/prime/J0220-0949/f475X/stamp12_dataset.png"
             }
         },
@@ -449,6 +478,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.024649,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/complex/J0849-0412/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -459,6 +489,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.025618,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/complex/J0849-0412/f600LP/stamp12_dataset.png"
             }
         },
@@ -471,6 +502,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.065331,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/prime/J0855-0147/f475X/stamp12_dataset.png"
             }
         },
@@ -507,6 +539,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.059079,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0959+0206/f475X/stamp12_dataset.png"
             },
             "f606W": {
@@ -528,6 +561,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.108594,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J0959+0206/f814W/stamp12_dataset.png"
             }
         },
@@ -564,6 +598,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.088641,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/complex/J1404+5200/f475X/stamp12_dataset.png"
             }
         },
@@ -576,6 +611,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.156804,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J1405+5243/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -586,6 +622,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.093793,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/prime/J1405+5243/f600LP/stamp12_dataset.png"
             },
             "f606W": {
@@ -633,6 +670,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.023516,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/complex/J2203+0205/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -643,6 +681,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.048154,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/multi_band/complex/J2203+0205/f600LP/stamp12_dataset.png"
             }
         },
@@ -655,6 +694,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.0846,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/complex/J2205+0147/f475X/stamp12_dataset.png"
             }
         },
@@ -667,6 +707,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.000436,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/dinos/single_band/complex/J2221+0115/f475X/stamp12_dataset.png"
             }
         }
@@ -681,6 +722,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.034408,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0029+2544/f438W/stamp12_dataset.png"
             },
             "f606W": {
@@ -691,6 +733,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.031369,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0029+2544/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -701,6 +744,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.031075,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0029+2544/f814W/stamp12_dataset.png"
             }
         },
@@ -713,6 +757,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.021229,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/prime/J0201+3228/f606W/stamp12_dataset.png"
             }
         },
@@ -725,6 +770,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.071899,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/complex/J0237-0641/f606W/stamp12_dataset.png"
             }
         },
@@ -737,6 +783,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.216068,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0742+3341/f438W/stamp12_dataset.png"
             },
             "f606W": {
@@ -747,6 +794,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.208128,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0742+3341/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -757,6 +805,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.20217,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0742+3341/f814W/stamp12_dataset.png"
             }
         },
@@ -769,6 +818,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.024587,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/multi_galaxy/J0755+3445/f438W/stamp30_dataset.png"
             },
             "f606W": {
@@ -779,6 +829,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.128614,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/multi_galaxy/J0755+3445/f606W/stamp30_dataset.png"
             },
             "f814W": {
@@ -789,6 +840,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.074841,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/multi_galaxy/J0755+3445/f814W/stamp30_dataset.png"
             }
         },
@@ -801,6 +853,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.057347,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/complex/J0856+2010/f606W/stamp12_dataset.png"
             }
         },
@@ -813,6 +866,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.03089,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J0918+5104/f438W/stamp12_dataset.png"
             },
             "f606W": {
@@ -823,6 +877,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.044211,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J0918+5104/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -833,6 +888,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.040247,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J0918+5104/f814W/stamp12_dataset.png"
             }
         },
@@ -845,6 +901,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.049287,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J1110+2808/f438W/stamp12_dataset.png"
             },
             "f606W": {
@@ -855,6 +912,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.049342,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J1110+2808/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -865,6 +923,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.067237,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J1110+2808/f814W/stamp12_dataset.png"
             }
         },
@@ -877,6 +936,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.137154,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/prime/J1110+3649/f606W/stamp12_dataset.png"
             }
         },
@@ -889,6 +949,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.081931,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/complex/J1116+0915/f606W/stamp12_dataset.png"
             }
         },
@@ -901,6 +962,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.005947,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/prime/J1141+2216/f606W/stamp12_dataset.png"
             }
         },
@@ -913,6 +975,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.360793,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/complex/J1201+4743/f606W/stamp12_dataset.png"
             }
         },
@@ -925,6 +988,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.060452,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/complex/J1226+5457/f606W/stamp12_dataset.png"
             }
         },
@@ -937,6 +1001,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.077106,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/single_band/prime/J2228+1205/f606W/stamp12_dataset.png"
             }
         },
@@ -949,6 +1014,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.036914,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J2342-0120/f438W/stamp12_dataset.png"
             },
             "f606W": {
@@ -959,6 +1025,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.029834,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J2342-0120/f606W/stamp12_dataset.png"
             },
             "f814W": {
@@ -969,6 +1036,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.035835,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/complex/J2342-0120/f814W/stamp12_dataset.png"
             }
         }
@@ -983,6 +1051,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.107833,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J0223-0651/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -993,6 +1062,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.122581,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J0223-0651/f600LP/stamp12_dataset.png"
             }
         },
@@ -1105,6 +1175,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.027982,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J1401+5544/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -1115,6 +1186,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.050235,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J1401+5544/f600LP/stamp12_dataset.png"
             }
         },
@@ -1140,6 +1212,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.010653,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J1402+5505/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -1150,6 +1223,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.032535,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/limited/J1402+5505/f600LP/stamp12_dataset.png"
             }
         },
@@ -1162,6 +1236,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.002189,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/prime/J1411+5651/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -1172,6 +1247,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.003409,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/prime/J1411+5651/f600LP/stamp12_dataset.png"
             }
         },
@@ -1219,6 +1295,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.008518,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/prime/J1420+5630/f475X/stamp12_dataset.png"
             },
             "f600LP": {
@@ -1229,6 +1306,7 @@
                 "pixel_scale_arcsec": 0.0396,
                 "frac_masked": 0.038547,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/sl2s/multi_band/prime/J1420+5630/f600LP/stamp12_dataset.png"
             }
         },
@@ -1982,7 +2060,7 @@
                 "frac_masked": 0.013958,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/single_band/prime/J1106+5228/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/single_band/complex/J1106+5228/f606W/stamp12_dataset.png"
             }
         },
         "J1112+0826": {
@@ -2283,7 +2361,7 @@
                 "frac_masked": 0.124861,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/multi_band/prime/J1313+4615/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1313+4615/f606W/stamp12_dataset.png"
             },
             "f606W_visit2": {
                 "prefix": "stamp12",
@@ -2294,7 +2372,7 @@
                 "frac_masked": 0.083958,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/multi_band/prime/J1313+4615/f606W_visit2/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1313+4615/f606W_visit2/stamp12_dataset.png"
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -2305,7 +2383,7 @@
                 "frac_masked": 0.067569,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/multi_band/prime/J1313+4615/f814W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1313+4615/f814W/stamp12_dataset.png"
             }
         },
         "J1318-0313": {
@@ -2580,7 +2658,7 @@
                 "frac_masked": 0.113611,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/single_band/prime/J1436-0000/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/single_band/complex/J1436-0000/f606W/stamp12_dataset.png"
             }
         },
         "J1443+0304": {
@@ -2704,7 +2782,7 @@
                 "frac_masked": 0.066319,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/single_band/prime/J1621+3931/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/single_band/complex/J1621+3931/f606W/stamp12_dataset.png"
             }
         },
         "J1627-0053": {
@@ -2850,7 +2928,7 @@
                 "frac_masked": 0.106528,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/multi_band/prime/J1719+2939/f606W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1719+2939/f606W/stamp12_dataset.png"
             },
             "f814W": {
                 "prefix": "stamp12",
@@ -2861,7 +2939,7 @@
                 "frac_masked": 0.094306,
                 "bcfill": false,
                 "variant": "standard",
-                "output": "data/stamps/slacs/multi_band/prime/J1719+2939/f814W/stamp12_dataset.png"
+                "output": "data/stamps/slacs/multi_band/complex/J1719+2939/f814W/stamp12_dataset.png"
             }
         },
         "J2238-0754": {
@@ -3058,6 +3136,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.061669,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0822+1828/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3068,6 +3147,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.160144,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0822+1828/f814W/stamp20_dataset.png"
             }
         },
@@ -3126,6 +3206,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.046256,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0915+4211/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3136,6 +3217,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.052531,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0915+4211/f814W/stamp20_dataset.png"
             }
         },
@@ -3148,6 +3230,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.109963,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0930+2855/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3158,6 +3241,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.173788,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J0930+2855/f814W/stamp20_dataset.png"
             }
         },
@@ -3183,6 +3267,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.14975,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1021+2028/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3193,6 +3278,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.1983,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1021+2028/f814W/stamp20_dataset.png"
             }
         },
@@ -3284,6 +3370,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.057406,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1032+5322/f814W/stamp20_dataset.png"
             }
         },
@@ -3353,6 +3440,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.115937,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1103+5322/f814W/stamp20_dataset.png"
             }
         },
@@ -3365,6 +3453,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.0748,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1111+2234/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3375,6 +3464,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.106344,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1111+2234/f814W/stamp20_dataset.png"
             }
         },
@@ -3422,6 +3512,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.092375,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1135+3720/f435W/stamp20_dataset.png"
             },
             "f814W": {
@@ -3432,6 +3523,7 @@
                 "pixel_scale_arcsec": 0.05,
                 "frac_masked": 0.071219,
                 "bcfill": false,
+                "variant": "standard",
                 "output": "data/stamps/swells/multi_band/complex/J1135+3720/f814W/stamp20_dataset.png"
             }
         },
