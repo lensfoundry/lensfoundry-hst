@@ -5,10 +5,12 @@ mean for the products, not every line that changed. The git history and the GitH
 releases carry the detail; the per-lens and per-instrument decisions live in
 `DECISIONS.md`, and the data record's own history is `WHATSNEW.md`.
 
-## v2.1.0 (2026-12-22)
+## v3.0.0 (2026-12-22)
 
 **The WFPC2 and WFC3/IR production re-drizzles move to the detectors' native pixel
-scales** (WFPC2 0.0996″, F160W 0.1283″/px, square kernel, pixfrac 1.0). The matched-model
+scales** (WFPC2 0.0996″, F160W 0.1283″/px, square kernel, pixfrac 1.0) — a MAJOR bump:
+the new grids are a breaking change for consumers of the products, and it keeps the
+software and data record major versions aligned (both v3). The matched-model
 fits on the moiré pilot showed that every oversampled grid carries a resampling
 checkerboard in bright cores that can steer a pixelized source fit — on a lens with an
 image near the core it can choose the wrong mass model. Masks and positions were carried
