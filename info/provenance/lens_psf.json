@@ -1446,19 +1446,38 @@
                 "n_boot_valid": 100
             },
             "f606W": {
+                "method": "hybrid_inject_acs_fdpsf",
+                "fwhm_pix": 2.4014,
+                "kernel_size": 51,
+                "trimmed_kernel_size": 17,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 4e-06,
+                "n_frames": 12,
+                "n_stars": 14,
+                "n_passes": 1,
                 "blur_sigma_det_px": 0.4134,
+                "width_scale": 0.8837,
+                "star_fwhm_pix": [
+                    2.3793,
+                    2.3962,
+                    2.4288
+                ],
+                "phase_err_frac": 0.006484,
                 "empirical_check": {
+                    "fwhm_pix": 2.1527,
+                    "fwhm_pix_model": 2.4014,
                     "ee": [
-                        0.4252,
-                        0.6487,
-                        0.7925,
-                        0.8819
+                        0.367,
+                        0.5519,
+                        0.6668,
+                        0.7548
                     ],
                     "ee_model": [
-                        0.4348,
-                        0.712,
-                        0.8784,
-                        0.9627
+                        0.452,
+                        0.7198,
+                        0.8801,
+                        0.9625
                     ],
                     "ee_radii_px": [
                         1,
@@ -1466,54 +1485,51 @@
                         3,
                         5
                     ],
-                    "fwhm_pix": 2.2177,
-                    "fwhm_pix_model": 2.4433,
-                    "l1_core": 0.2089,
-                    "n_stars": 9,
-                    "peak_ratio": 1.1232,
-                    "pedestal_frac": 2.9e-05,
+                    "l1_core": 0.2423,
+                    "peak_ratio": 0.8843,
+                    "n_stars": 17,
+                    "pedestal_frac": 5.9e-05,
                     "poor_wings": false
                 },
-                "err_lower_bound": false,
-                "err_method": "model_vs_stars+phase+wing",
-                "err_source": "model_vs_stars/ACSWFC_F606W.fits",
-                "filter": "F606W",
-                "fwhm_pix": 2.4433,
-                "instrument": "ACS/WFC",
-                "kernel_size": 51,
-                "method": "inject_acs_fdpsf",
-                "n_frames": 12,
-                "n_passes": 1,
-                "n_stars": 14,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.00696516,
-                "psf_err_frac": 0.08151307,
-                "psf_err_frac_core": 0.08088664,
-                "psf_err_frac_wing": 0.01008621,
-                "star_fwhm_pix": [
-                    2.3974,
-                    2.4464,
-                    2.4719
-                ],
-                "trim_threshold": 0.001,
-                "trimmed_kernel_size": 17,
-                "width_scale": 0.8837,
-                "wing_scatter": 5e-06
+                "model_method": "inject_acs_fdpsf",
+                "wing_radius_px": 12.0,
+                "wing_frac": 0.040135,
+                "wing_n_stars": 17,
+                "wing_err_frac": 0.04833733
             },
             "f814W": {
+                "method": "inject_acs_fdpsf",
+                "fwhm_pix": 2.2897,
+                "kernel_size": 51,
+                "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 16,
+                "n_stars": 14,
+                "n_passes": 1,
                 "blur_sigma_det_px": 0.0377,
+                "width_scale": 1.0027,
+                "star_fwhm_pix": [
+                    2.2434,
+                    2.2878,
+                    2.3174
+                ],
+                "phase_err_frac": 0.004619,
                 "empirical_check": {
+                    "fwhm_pix": 1.7506,
+                    "fwhm_pix_model": 2.2897,
                     "ee": [
-                        0.3452,
-                        0.5444,
-                        0.7329,
-                        0.8815
+                        0.1907,
+                        0.2487,
+                        0.2771,
+                        0.3018
                     ],
                     "ee_model": [
-                        0.4027,
-                        0.6401,
-                        0.8266,
-                        0.9387
+                        0.4218,
+                        0.6442,
+                        0.8275,
+                        0.939
                     ],
                     "ee_radii_px": [
                         1,
@@ -1521,40 +1537,12 @@
                         3,
                         5
                     ],
-                    "fwhm_pix": 2.4466,
-                    "fwhm_pix_model": 2.3414,
-                    "l1_core": 0.2213,
-                    "n_stars": 4,
-                    "peak_ratio": 0.958,
-                    "pedestal_frac": 0.000161,
+                    "l1_core": 0.6456,
+                    "peak_ratio": 0.509,
+                    "n_stars": 20,
+                    "pedestal_frac": 0.001284,
                     "poor_wings": true
-                },
-                "err_lower_bound": false,
-                "err_method": "model_vs_stars+phase",
-                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
-                "filter": "F814W",
-                "fwhm_pix": 2.3414,
-                "instrument": "ACS/WFC",
-                "kernel_size": 51,
-                "method": "inject_acs_fdpsf",
-                "n_frames": 16,
-                "n_passes": 1,
-                "n_stars": 14,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.00586871,
-                "psf_err_frac": 0.0108704,
-                "psf_err_frac_core": 0.01075987,
-                "psf_err_frac_wing": 0.00154624,
-                "star_fwhm_pix": [
-                    2.3106,
-                    2.3441,
-                    2.3652
-                ],
-                "trim_threshold": 0.001,
-                "trimmed_kernel_size": 19,
-                "width_scale": 1.0027,
-                "wing_err_frac": null,
-                "wing_scatter": 0.0
+                }
             }
         },
         "J0218-0802": {
@@ -7194,19 +7182,38 @@
                 "wing_scatter": 2e-06
             },
             "f814W": {
-                "blur_sigma_det_px": 0.0395,
+                "method": "hybrid_inject_stdpsf",
+                "fwhm_pix": 2.1126,
+                "kernel_size": 51,
+                "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 5,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.0377,
+                "width_scale": 1.0027,
+                "star_fwhm_pix": [
+                    2.0539,
+                    2.1127,
+                    2.175
+                ],
+                "phase_err_frac": 0.007829,
                 "empirical_check": {
+                    "fwhm_pix": 2.2886,
+                    "fwhm_pix_model": 2.1126,
                     "ee": [
-                        0.3744,
-                        0.5622,
-                        0.7397,
-                        0.8543
+                        0.2986,
+                        0.4628,
+                        0.6173,
+                        0.7261
                     ],
                     "ee_model": [
-                        0.4212,
-                        0.6529,
-                        0.8226,
-                        0.9238
+                        0.4533,
+                        0.6718,
+                        0.8351,
+                        0.9245
                     ],
                     "ee_radii_px": [
                         1,
@@ -7214,43 +7221,17 @@
                         3,
                         5
                     ],
-                    "fwhm_pix": 2.0651,
-                    "fwhm_pix_model": 2.1871,
-                    "l1_core": 0.2893,
-                    "n_stars": 14,
-                    "peak_ratio": 1.049,
-                    "pedestal_frac": 3.9e-05,
+                    "l1_core": 0.249,
+                    "peak_ratio": 0.6807,
+                    "n_stars": 19,
+                    "pedestal_frac": 6.5e-05,
                     "poor_wings": false
                 },
-                "err_lower_bound": false,
-                "err_method": "model_vs_stars+phase+wing",
-                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
-                "filter": "F814W",
-                "fwhm_pix": 2.1871,
-                "instrument": "ACS/WFC",
-                "kernel_size": 51,
-                "method": "hybrid_inject_stdpsf",
                 "model_method": "inject_stdpsf",
-                "n_frames": 5,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.00867099,
-                "psf_err_frac": 0.01473892,
-                "psf_err_frac_core": 0.01250283,
-                "psf_err_frac_wing": 0.0078048,
-                "star_fwhm_pix": [
-                    2.1376,
-                    2.1951,
-                    2.2135
-                ],
-                "trim_threshold": 0.001,
-                "trimmed_kernel_size": 19,
-                "wing_err_frac": 0.00763715,
-                "wing_frac": 0.057135,
-                "wing_n_stars": 14,
                 "wing_radius_px": 12.0,
-                "wing_scatter": 0.0
+                "wing_frac": 0.0827,
+                "wing_n_stars": 19,
+                "wing_err_frac": 0.05114111
             }
         },
         "J1153+4612": {
@@ -7549,23 +7530,23 @@
                 "wing_err_frac": null
             },
             "f814W": {
-                "box_width_px": 0.5,
-                "err_lower_bound": false,
-                "err_method": "model_vs_stars",
-                "err_source": "model_vs_stars/ACSWFC_F814W.fits",
-                "filter": "F814W",
-                "fwhm_pix": 1.8123,
-                "instrument": "ACS/WFC",
-                "kernel_size": 51,
                 "method": "broadened_model_acs_fdpsf",
-                "pedestal_frac": 0.0,
-                "phase_err_frac": null,
-                "psf_err_frac": 0.00915008,
-                "psf_err_frac_core": 0.0090486,
-                "psf_err_frac_wing": 0.00135896,
-                "trim_threshold": 0.001,
+                "n_stars": 0,
+                "n_crowded_rejected": 0,
+                "fwhm_pix": 1.7712,
+                "oversample": 2,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 17,
-                "wing_err_frac": null
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "sky_level": null,
+                "kernel_sampling": "point",
+                "fwhm_pix_err": 0.0002,
+                "psf_err_frac": 0.00046775,
+                "err_method": "jackknife",
+                "err_source": "exposures",
+                "n_boot_valid": 4,
+                "box_width_px": 0.5
             }
         },
         "J1218+0830": {
