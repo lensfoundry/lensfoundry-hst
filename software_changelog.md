@@ -5,6 +5,16 @@ mean for the products, not every line that changed. The git history and the GitH
 releases carry the detail; the per-lens and per-instrument decisions live in
 `DECISIONS.md`, and the data record's own history is `WHATSNEW.md`.
 
+## v3.0.1 (2026-12-23)
+
+**Repin to core v1.2.1 — PSF kernels centred to their sub-pixel phase.** The core fixed
+two centring defects (see the core changelog): sub-pixel ePSF sampling in
+`make_psf.oversampled_to_kernel`, and the FK5→ICRS raw-pixel render in
+`make_psf_inject.inject_frame`. Four kernels were affected and rebuilt in place:
+J1213+6708 f814W (0.39 → 0.14 px), J1143-0144 f814W (0.40 → 0.08 px), J0217-0513
+f606W/f814W (0.19/0.18 → 0.11 px); all 303 kernels now centred ≤0.16 px. Products on
+disk carry the rebuilds; the records landed in PR #20.
+
 ## v3.0.0 (2026-12-22)
 
 **The WFPC2 and WFC3/IR production re-drizzles move to the detectors' native pixel
