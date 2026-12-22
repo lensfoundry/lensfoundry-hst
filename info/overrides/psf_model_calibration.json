@@ -256,8 +256,8 @@
     "_how": "psf_star_check.py --calibrate: each real PSF star against its noiseless twin injected at the same position into the same frames (point-like stars, peak S/N >= 100); per star the extra Gaussian blur of the twin that minimises the core chi^2, the median over the stars, in detector px; iterated (secant) because a blur on the resampled star stands in for one on the detector.",
     "model_error": {
         "WFC3IR_F160W": {
-            "n_stars": 91,
-            "err_frac": 0.00657
+            "n_stars": 93,
+            "err_frac": 0.01176
         },
         "ACSWFC_F555W": {
             "n_stars": 172,
@@ -284,16 +284,20 @@
             "err_frac": 0.01093
         },
         "WFPC2_F606W": {
-            "n_stars": 19,
-            "err_frac": 0.02304
+            "n_stars": 11,
+            "err_frac": 0.08621
         },
         "WFPC2_F814W": {
-            "n_stars": 2,
-            "err_frac": 0.0171
+            "n_stars": 1,
+            "err_frac": 0.07889
         },
         "ACSWFC_F435W": {
             "n_stars": 20,
             "err_frac": 0.01289
+        },
+        "WFPC2_F450W": {
+            "n_stars": 2,
+            "err_frac": 0.18189
         }
     },
     "notes": {

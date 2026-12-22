@@ -61,6 +61,7 @@ from psf_model_error import (align_resid, build_model_kernel, collect_targets,
                              split_residuals, unit, ws_path)
 
 PSF_JSON = os.path.join(ws_path, 'info', 'provenance', 'lens_psf.json')
+MIN_ERR_STARS = 5     # stars a model-vs-star map needs (native WFPC2 F814W has 1, F450W 2)
 
 
 # ── Target selection ────────────────────────────────────────────────────────────
@@ -123,6 +124,10 @@ def ensemble_err(psf_dir, sample, lens, filt):
         # mislabelled 21 products as ensemble lower bounds (fixed 2026-09-26). Refuse it.
         raise ValueError(f'{src} is not an analytic ensemble map (PSFERR={hdr.get("PSFERR")}, '
                          f'PSFINJ={hdr.get("PSFINJ")}) -- remove it and rebuild')
+    k_scale = fits.getheader(os.path.join(psf_dir, 'psf_kernel.fits'))['PSFPXSCL']
+    if abs(hdr['PSFPXSCL'] - k_scale) > 2e-3:
+        raise ValueError(f'{src} is at {hdr["PSFPXSCL"]}"/px, the kernel at {k_scale}"/px -- '
+                         f'rebuild the analytic kernel first')
     err = np.asarray(fits.getdata(src), dtype=float)
     box, n_frames = drizzle_box(sample, lens, filt)
     out = np.clip(psf_models.drop_convolve_box(err, box), 0.0, None)
@@ -231,10 +236,10 @@ def instrument_of(sample, lens, filt):
     return 'WFPC2' if inst.startswith('WFPC2') else inst
 
 
-def model_vs_stars_map(entry, shape):
+def model_vs_stars_map(entry, shape, scale):
     """(map, source) from data/psf/_model_error/<INST>_<FILT>.fits (psf_star_check.py
     --error-maps) for this product's camera and filter, cropped/zero-padded to `shape`; None
-    if it has not been measured."""
+    if it has not been measured. The map must have been measured at the kernel's pixel `scale`."""
     inst = str(entry.get('instrument') or '')
     filt = str(entry.get('filter') or '')
     if not inst or not filt:
@@ -242,6 +247,13 @@ def model_vs_stars_map(entry, shape):
     f = os.path.join(ws_path, 'data', 'psf', '_model_error', f'{inst.replace("/", "")}_{filt}.fits')
     if not os.path.isfile(f):
         return None
+    ehdr = fits.getheader(f)
+    if int(ehdr.get('PSFNSTAR', 0)) < MIN_ERR_STARS:
+        return None                       # too few stars to be a calibration: use the ensemble
+    em_scale = ehdr.get('PSFPXSCL')
+    if em_scale is None or abs(em_scale - scale) > 2e-3:
+        raise SystemExit(f'{f}: measured at {em_scale}"/px, the kernel is at {scale}"/px; re-run '
+                         f'lensfoundry.psf_star_check on the current products, then --error-maps')
     em = np.asarray(fits.getdata(f), float)
     n = shape[0]
     em = make_psf._crop_centered(em, n, em.shape[1] // 2, em.shape[0] // 2)
@@ -283,6 +295,41 @@ def write_maps(psf_dir, stamps_dir, err_full, trim_half, meta, dry_run):
     return err_frac, core, wing, int(err_trim.shape[0])
 
 
+def write_analytic_maps(targets, dry_run):
+    """psf_analytic_err.fits for STDPSF analytic kernels, which have no ensemble of their own:
+    the camera+filter's model-vs-star residual on the analytic kernel's own grid and trim."""
+    for sample, lens, filt, _ in targets:
+        psf_dir = os.path.join(ws_path, 'data', 'psf', stamp_paths.lens_rel(sample, lens), filt)
+        stamps_dir = stamp_paths.psf_stamp_dir(ws_path, sample, lens, filt)
+        full, trim = (os.path.join(psf_dir, 'psf_kernel_analytic.fits'),
+                      os.path.join(stamps_dir, 'psf_analytic.fits'))
+        if not (os.path.isfile(full) and os.path.isfile(trim)):
+            continue
+        khdr, thdr = fits.getheader(full), fits.getheader(trim)
+        if khdr.get('PSFMETH') != 'model':
+            continue
+        entry = dict(instrument=instrument_of(sample, lens, filt), filter=filt.split('_')[0].upper())
+        mvs = model_vs_stars_map(entry, fits.getdata(full).shape, float(khdr['PSFPXSCL']))
+        if mvs is None:
+            print(f'  skipped: {sample}/{lens}/{filt} (no model-vs-star map)')
+            continue
+        err, source = mvs
+        c, half = err.shape[0] // 2, fits.getdata(trim).shape[0] // 2
+        print(f'{sample:12s}{lens:12s}{filt:10s}analytic    {np.sqrt((err ** 2).sum()):10.4f}')
+        if dry_run:
+            continue
+        for hdr, arr, kind, dest in (
+                (khdr, err, 'full_err', full.replace('.fits', '_err.fits')),
+                (thdr, err[c - half:c + half + 1, c - half:c + half + 1], 'trimmed_err',
+                 trim.replace('.fits', '_err.fits'))):
+            hdr = hdr.copy()
+            hdr['PSFKIND'] = (kind, 'per-pixel PSF std for the analytic kernel')
+            hdr['PSFERR'] = ('model_vs_stars', 'error-map construction')
+            hdr['PSFESRC'] = (source, 'model-vs-star residual for the camera and filter')
+            hdr['PSFEFRAC'] = (round(float(np.sqrt((err ** 2).sum())), 8), 'integrated PSF error fraction')
+            make_psf.write_fits(arr, hdr, dest)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--sample', action='append', help='restrict to this sample (repeatable)')
@@ -290,7 +337,11 @@ def main():
     p.add_argument('--filt', action='append', help='restrict to this filter (repeatable)')
     p.add_argument('--dry-run', action='store_true',
                    help='report what would be written, touch nothing')
+    p.add_argument('--analytic', action='store_true',
+                   help='write psf_analytic_err.fits for STDPSF analytic kernels instead')
     a = p.parse_args()
+    if a.analytic:
+        return write_analytic_maps(injected_products(a.sample, a.filt, a.lens), a.dry_run)
 
     print('Building calibrations from empirical-truth lenses ...')
     calibs = build_calibrations()
@@ -312,6 +363,7 @@ def main():
             continue
         kernel = np.asarray(fits.getdata(kernel_path), dtype=float)
         khdr = fits.getheader(kernel_path)
+        kernel_scale = float(khdr['PSFPXSCL'])
         entry = dict(entry, instrument=khdr.get('PSFINST') or instrument_of(sample, lens, filt),
                      filter=str(khdr.get('PSFFILT', filt)).split('_')[0].upper())
 
@@ -320,7 +372,7 @@ def main():
         # camera+filter (psf_star_check.py --error-maps: real stars about their injected
         # twins, beyond their noise), (2) the analytic ensemble broadened by the drop (a lower
         # bound), (3) the old group calibration against empirical builds.
-        mvs = model_vs_stars_map(entry, kernel.shape)
+        mvs = model_vs_stars_map(entry, kernel.shape, kernel_scale)
         ens, ens_meta = (None, None) if mvs is not None else ensemble_err(psf_dir, sample, lens, filt)
         if mvs is not None:
             err_full, mvs_meta = mvs

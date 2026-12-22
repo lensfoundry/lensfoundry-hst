@@ -26,7 +26,7 @@ dinos,multi_band,prime,,J0214-0405,f475X,f475X,WFC3/UVIS,2366.0,12,data/stamps/d
 dinos,multi_band,prime,,J0214-0405,f814W,f814W,ACS/WFC,800.0,12,data/stamps/dinos/multi_band/prime/J0214-0405/f814W,2,1,inject_acs_fdpsf,0.609,1.88,1.34,
 dinos,multi_band,complex,double source plane (Tu+2009),J0217-0513,f160W,f160W,WFC3/IR,3511.7399299999997,12,data/stamps/dinos/multi_band/complex/J0217-0513/f160W,3,1,inject_stdpsf,0.646,1.85,1.272,
 dinos,multi_band,complex,double source plane (Tu+2009),J0217-0513,f475X,f475X,WFC3/UVIS,2370.0,12,data/stamps/dinos/multi_band/complex/J0217-0513/f475X,3,1,empirical,0.646,1.85,1.272,
-dinos,multi_band,complex,double source plane (Tu+2009),J0217-0513,f606W,f606W,ACS/WFC,4186.0,12,data/stamps/dinos/multi_band/complex/J0217-0513/f606W,3,1,inject_acs_fdpsf,0.646,1.85,1.272,
+dinos,multi_band,complex,double source plane (Tu+2009),J0217-0513,f606W,f606W,ACS/WFC,4186.0,12,data/stamps/dinos/multi_band/complex/J0217-0513/f606W,3,1,hybrid_inject_acs_fdpsf,0.646,1.85,1.272,
 dinos,multi_band,complex,double source plane (Tu+2009),J0217-0513,f814W,f814W,ACS/WFC,7917.0,12,data/stamps/dinos/multi_band/complex/J0217-0513/f814W,3,1,inject_acs_fdpsf,0.646,1.85,1.272,
 dinos,single_band,prime,,J0218-0802,f475X,f475X,WFC3/UVIS,2370.0,12,data/stamps/dinos/single_band/prime/J0218-0802/f475X,2,1,empirical_median,0.884,2.06,0.85,
 dinos,multi_band,prime,,J0219-0829,f475X,f475X,WFC3/UVIS,2370.0,12,data/stamps/dinos/multi_band/prime/J0219-0829/f475X,2,1,empirical,0.389,2.15,1.296,

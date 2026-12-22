@@ -1065,3 +1065,22 @@ lens are not lensing-useful** (see bullets above) — treat F606W (all 15 lenses
 F814W/F438W (**all 6** of the lenses that have them, J1110+2808 included) as science-ready,
 with the F438W qualification: **arc yes, deflector no.**
 
+## PSF error maps recalibrated on the native grids (2026-12-22, for data v3.1)
+
+Rule: an error map describes the kernel shipped beside it, on that kernel's pixel grid. Data
+v3 broke it for the re-drizzled cameras: the WFPC2 and WFC3/IR `psf_err.fits` still used
+model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05″/0.06″.
+
+- `psf_star_check` re-run on all 141 native bands, then `--error-maps`. Model term, old to
+  new: WFPC2 F606W 0.023 to 0.086 (11 stars; the independent archive-star ensemble gives
+  0.092), F160W 0.0066 to 0.0118 (93 stars). The ACS and UVIS maps reproduce exactly.
+- A model-vs-star map needs at least 5 stars (`MIN_ERR_STARS`). Native WFPC2 F814W has 1 and
+  F450W 2, so both ship the broadened archive-star ensemble.
+- 30 maps on kernels vetoed from hybrid to pure model lost a leftover ePSF wing term; the
+  4 bands recentred under core v1.2.1 got the maps their rebuild had removed.
+- All `psf_analytic.fits` rebuilt (140 of 192 were on the superseded grids) except
+  J0849-0412 f475X, which has no analytic kernel. The F450W ones stay lopsided: their source
+  ePSF rests on 39 stars. STDPSF analytic kernels have no ensemble; three UVIS ones carry the
+  model-vs-star map, the other 50 have no error map.
+- Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
+  `make_release_zips.py` warns when `psf_err.fits` is missing.
