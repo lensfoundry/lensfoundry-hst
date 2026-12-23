@@ -38,6 +38,7 @@ from lensfoundry import mmap_fits_write
 mmap_fits_write.install()
 import mast_target_names
 import mast_archive
+import frame_registration
 import visit_wcs
 from lensfoundry import info_json
 import stamp_paths
@@ -852,6 +853,8 @@ os.system('crds bestrefs --files *flc.fits --sync-references=1 --update-bestrefs
 # (e.g. WFPC2 combining two visits with different guide stars). It is wrong here.
 # --align tweakreg restores the old behaviour for comparison.
 flc_files = sorted(glob.glob('*flc.fits'))
+# Exposures whose delivered WCSs disagree: info/overrides/frame_registration.json
+frame_registration.apply(flc_files, sample, lens, filt, align=_a.align)
 
 if _a.align == 'tweakreg':
     print('\n=== updatewcs ===')

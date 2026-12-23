@@ -47,6 +47,7 @@ from lensfoundry import mmap_fits_write
 import stamp_paths
 mmap_fits_write.install()
 import mast_target_names
+import frame_registration
 import visit_wcs
 from lensfoundry import info_json
 
@@ -474,6 +475,8 @@ os.system('crds bestrefs --files *flc.fits --sync-references=1 --update-bestrefs
 # PSF looks off, compare --align mast vs tweakreg (stacked stellar FWHM) before trusting
 # a batch run. --align tweakreg restores the re-solve for that comparison.
 flc_files = sorted(glob.glob('*flc.fits'))
+# Exposures whose delivered WCSs disagree: info/overrides/frame_registration.json
+frame_registration.apply(flc_files, sample, lens, filt, align=_a.align)
 
 if _a.align == 'tweakreg':
     print('\n=== updatewcs ===')

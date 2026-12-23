@@ -720,7 +720,7 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0396,
-                "frac_masked": 0.034408,
+                "frac_masked": 0.036696,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/gallery/multi_band/prime/J0029+2544/f438W/stamp12_dataset.png"

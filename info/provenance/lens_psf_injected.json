@@ -87,23 +87,24 @@
         },
         "J0830+5116": {
             "f814W": {
-                "blur_sigma_det_px": 0.0395,
-                "fwhm_pix": 2.1415,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 4,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.015708,
-                "star_fwhm_pix": [
-                    1.963,
-                    2.1483,
-                    2.2649
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.1152,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
-                "wing_scatter": 0.0
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.0377,
+                "width_scale": 1.0027,
+                "star_fwhm_pix": [
+                    2.0407,
+                    2.1101,
+                    2.1929
+                ],
+                "phase_err_frac": 0.00812
             }
         },
         "J0944-0147": {
@@ -235,23 +236,24 @@
         },
         "J1352+3216": {
             "f814W": {
-                "blur_sigma_det_px": 0.0395,
-                "fwhm_pix": 2.2603,
-                "kernel_size": 51,
                 "method": "inject_acs_fdpsf",
-                "n_frames": 4,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.007788,
-                "star_fwhm_pix": [
-                    2.1528,
-                    2.2629,
-                    2.3273
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.2647,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
-                "wing_scatter": 0.0
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.0377,
+                "width_scale": 1.0027,
+                "star_fwhm_pix": [
+                    2.1701,
+                    2.2651,
+                    2.3052
+                ],
+                "phase_err_frac": 0.00682
             }
         },
         "J1541+1812": {
@@ -490,27 +492,27 @@
             },
             "f606W": {
                 "method": "inject_acs_fdpsf",
-                "fwhm_pix": 2.4014,
+                "fwhm_pix": 2.4083,
                 "kernel_size": 51,
                 "trimmed_kernel_size": 17,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
-                "wing_scatter": 4e-06,
+                "wing_scatter": 1e-06,
                 "n_frames": 12,
                 "n_stars": 14,
                 "n_passes": 1,
-                "blur_sigma_det_px": 0.4134,
-                "width_scale": 0.8837,
+                "blur_sigma_det_px": 0.184,
+                "width_scale": 1.0,
                 "star_fwhm_pix": [
-                    2.3793,
-                    2.3962,
-                    2.4288
+                    2.368,
+                    2.4103,
+                    2.4546
                 ],
-                "phase_err_frac": 0.006484
+                "phase_err_frac": 0.008587
             },
             "f814W": {
                 "method": "inject_acs_fdpsf",
-                "fwhm_pix": 2.2897,
+                "fwhm_pix": 2.2807,
                 "kernel_size": 51,
                 "trimmed_kernel_size": 19,
                 "trim_threshold": 0.001,
@@ -522,11 +524,11 @@
                 "blur_sigma_det_px": 0.0377,
                 "width_scale": 1.0027,
                 "star_fwhm_pix": [
-                    2.2434,
-                    2.2878,
-                    2.3174
+                    2.2148,
+                    2.2836,
+                    2.3282
                 ],
-                "phase_err_frac": 0.004619
+                "phase_err_frac": 0.008473
             }
         },
         "J0226-0420": {
@@ -727,24 +729,24 @@
                 "wing_scatter": 0.0
             },
             "f606W": {
-                "blur_sigma_det_px": 0.157,
-                "fwhm_pix": 2.5097,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 4,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.010525,
-                "star_fwhm_pix": [
-                    2.4654,
-                    2.5055,
-                    2.5534
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.5112,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 1e-06,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.157,
                 "width_scale": 1.0139,
-                "wing_scatter": 1e-06
+                "star_fwhm_pix": [
+                    2.46,
+                    2.5068,
+                    2.5605
+                ],
+                "phase_err_frac": 0.007792
             },
             "f814W": {
                 "method": "inject_stdpsf",
@@ -999,23 +1001,24 @@
                 "wing_scatter": 1e-06
             },
             "f814W": {
-                "blur_sigma_det_px": 0.0,
-                "fwhm_pix": 2.3853,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 3,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.011845,
-                "star_fwhm_pix": [
-                    2.2899,
-                    2.3904,
-                    2.436
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.384,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 21,
-                "wing_scatter": 0.0
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 3,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.0,
+                "width_scale": 0.9917,
+                "star_fwhm_pix": [
+                    2.3373,
+                    2.3845,
+                    2.4497
+                ],
+                "phase_err_frac": 0.009589
             }
         },
         "J1110+2808": {
@@ -1040,28 +1043,28 @@
                 "wing_scatter": 0.0
             },
             "f606W": {
-                "blur_sigma_det_px": 0.157,
-                "fwhm_pix": 2.5076,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 4,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.010078,
-                "star_fwhm_pix": [
-                    2.3364,
-                    2.5121,
-                    2.5917
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.5095,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 1e-06,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.157,
                 "width_scale": 1.0139,
-                "wing_scatter": 1e-06
+                "star_fwhm_pix": [
+                    2.4248,
+                    2.5103,
+                    2.5488
+                ],
+                "phase_err_frac": 0.007525
             },
             "f814W": {
                 "method": "inject_stdpsf",
-                "fwhm_pix": 2.3931,
+                "fwhm_pix": 2.3654,
                 "kernel_size": 51,
                 "trimmed_kernel_size": 21,
                 "trim_threshold": 0.001,
@@ -1073,11 +1076,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9917,
                 "star_fwhm_pix": [
-                    2.1234,
-                    2.4014,
-                    2.5923
+                    2.3045,
+                    2.3502,
+                    2.4631
                 ],
-                "phase_err_frac": 0.016828
+                "phase_err_frac": 0.009141
             }
         },
         "J1110+3649": {
@@ -1148,24 +1151,24 @@
         },
         "J1201+4743": {
             "f606W": {
-                "blur_sigma_det_px": 0.157,
-                "fwhm_pix": 2.4719,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 12,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.005688,
-                "star_fwhm_pix": [
-                    2.3936,
-                    2.4714,
-                    2.5117
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.4861,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 1e-06,
+                "n_frames": 12,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.157,
                 "width_scale": 1.0139,
-                "wing_scatter": 1e-06
+                "star_fwhm_pix": [
+                    2.3696,
+                    2.4923,
+                    2.5559
+                ],
+                "phase_err_frac": 0.007022
             }
         },
         "J1226+5457": {
@@ -1234,24 +1237,24 @@
                 "wing_scatter": 0.0
             },
             "f606W": {
-                "blur_sigma_det_px": 0.157,
-                "fwhm_pix": 2.5069,
-                "kernel_size": 51,
                 "method": "inject_stdpsf",
-                "n_frames": 4,
-                "n_passes": 1,
-                "n_stars": 25,
-                "pedestal_frac": 0.0,
-                "phase_err_frac": 0.006672,
-                "star_fwhm_pix": [
-                    2.4108,
-                    2.5124,
-                    2.5712
-                ],
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.5134,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 19,
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 1e-06,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.157,
                 "width_scale": 1.0139,
-                "wing_scatter": 1e-06
+                "star_fwhm_pix": [
+                    2.4598,
+                    2.5046,
+                    2.5872
+                ],
+                "phase_err_frac": 0.006484
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0,
@@ -1624,7 +1627,7 @@
         "J0044+0113": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1262,
+                "fwhm_pix": 2.1408,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -1636,17 +1639,17 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.8394,
-                    2.1526,
-                    2.3563
+                    1.9788,
+                    2.1414,
+                    2.2778
                 ],
-                "phase_err_frac": 0.042037
+                "phase_err_frac": 0.017487
             }
         },
         "J0157-0056": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1183,
+                "fwhm_pix": 2.1158,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -1658,11 +1661,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.8212,
-                    2.1187,
-                    2.3383
+                    1.9932,
+                    2.1199,
+                    2.2977
                 ],
-                "phase_err_frac": 0.037797
+                "phase_err_frac": 0.022679
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -1789,7 +1792,7 @@
         "J0330-0020": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1216,
+                "fwhm_pix": 2.1315,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -1801,11 +1804,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.9762,
-                    2.0963,
-                    2.3048
+                    1.0953,
+                    2.1158,
+                    2.2616
                 ],
-                "phase_err_frac": 0.029589
+                "phase_err_frac": 0.020366
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -1850,7 +1853,7 @@
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1396,
+                "fwhm_pix": 2.1177,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -1862,11 +1865,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.0139,
-                    2.1486,
-                    2.2581
+                    1.9508,
+                    2.1255,
+                    2.2843
                 ],
-                "phase_err_frac": 0.020531
+                "phase_err_frac": 0.018628
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -3248,9 +3251,9 @@
         "J1313+4615": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.087,
+                "fwhm_pix": 2.0803,
                 "kernel_size": 35,
-                "trimmed_kernel_size": 15,
+                "trimmed_kernel_size": 13,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
                 "wing_scatter": 1e-06,
@@ -3260,11 +3263,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.8543,
-                    2.0965,
-                    2.3309
+                    1.0906,
+                    2.0746,
+                    2.1708
                 ],
-                "phase_err_frac": 0.029587
+                "phase_err_frac": 0.013682
             },
             "f606W_visit2": {
                 "method": "inject_wfpc2_psfdb",
@@ -3434,7 +3437,7 @@
         "J1330-0148": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1402,
+                "fwhm_pix": 2.1242,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -3446,11 +3449,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    0.9539,
-                    2.1377,
-                    2.406
+                    1.9026,
+                    2.1127,
+                    2.3443
                 ],
-                "phase_err_frac": 0.040161
+                "phase_err_frac": 0.023349
             }
         },
         "J1402+6321": {
@@ -3619,7 +3622,7 @@
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1049,
+                "fwhm_pix": 2.1192,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -3631,11 +3634,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.0166,
-                    2.1144,
-                    2.3783
+                    2.0075,
+                    2.1106,
+                    2.2855
                 ],
-                "phase_err_frac": 0.03509
+                "phase_err_frac": 0.020279
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -3660,7 +3663,7 @@
         "J1432+6317": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1129,
+                "fwhm_pix": 2.1121,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -3672,11 +3675,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.9393,
-                    2.112,
-                    2.2912
+                    1.0075,
+                    2.0937,
+                    2.2971
                 ],
-                "phase_err_frac": 0.025366
+                "phase_err_frac": 0.021382
             },
             "f814W": {
                 "blur_sigma_det_px": 0.0395,
@@ -4346,7 +4349,7 @@
         "J2302-0840": {
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.1318,
+                "fwhm_pix": 2.1261,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 15,
                 "trim_threshold": 0.001,
@@ -4358,11 +4361,11 @@
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.9448,
                 "star_fwhm_pix": [
-                    1.925,
-                    2.1508,
-                    2.4073
+                    1.0051,
+                    2.1074,
+                    2.299
                 ],
-                "phase_err_frac": 0.025996
+                "phase_err_frac": 0.019234
             }
         },
         "J2303+1422": {
@@ -5004,23 +5007,23 @@
         "J1037+3517": {
             "f450W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.4828,
+                "fwhm_pix": 2.4897,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 19,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
-                "wing_scatter": 5.4e-05,
+                "wing_scatter": 5.1e-05,
                 "n_frames": 4,
                 "n_stars": 25,
                 "n_passes": 1,
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.8,
                 "star_fwhm_pix": [
-                    2.0946,
-                    2.4085,
-                    2.7366
+                    1.9626,
+                    2.3837,
+                    2.827
                 ],
-                "phase_err_frac": 0.049532
+                "phase_err_frac": 0.068567
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",
@@ -5478,23 +5481,23 @@
         "J2141-0001": {
             "f450W": {
                 "method": "inject_wfpc2_psfdb",
-                "fwhm_pix": 2.4779,
+                "fwhm_pix": 2.4626,
                 "kernel_size": 35,
                 "trimmed_kernel_size": 19,
                 "trim_threshold": 0.001,
                 "pedestal_frac": 0.0,
-                "wing_scatter": 5.9e-05,
+                "wing_scatter": 5.7e-05,
                 "n_frames": 4,
                 "n_stars": 25,
                 "n_passes": 1,
                 "blur_sigma_det_px": 0.0,
                 "width_scale": 0.8,
                 "star_fwhm_pix": [
-                    1.9878,
-                    2.4069,
-                    2.9262
+                    2.0453,
+                    2.4138,
+                    2.9267
                 ],
-                "phase_err_frac": 0.069197
+                "phase_err_frac": 0.066987
             },
             "f606W": {
                 "method": "inject_wfpc2_psfdb",

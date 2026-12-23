@@ -232,8 +232,8 @@ The traps it exists to avoid (a prior runner drifted into quietly-wrong products
   script default is now `mast`; the runner reads the JSON per lens; a lens absent from the
   file falls back to `mast`. `tweakreg` is never a safe fallback — it erases the dither it
   is asked to align.
-- **Split-visit handling.** J0728+3835 and J0822+2652 must be drizzled per visit, not as a
-  combined dataset across a ~15° roll — else the stack smears *and* the tracking JSON keys
+- **Split-visit handling.** J0822+2652 (and the other lenses in the runner's table) must be
+  drizzled per visit, not as a combined dataset with two guide-star solutions — else the stack smears *and* the tracking JSON keys
   get rewritten to a bogus combined `f606W`.
 - **The align step is not optional.** A re-drizzle discards the astrometric tie (it's a
   `CRVAL1/2` edit on the drizzled product), so `align_wfpc2_to_acs.py` must run after
@@ -423,8 +423,8 @@ drizzled as separate per-visit datasets (`--pa <PA_V3>` or `--visit <rootname pr
 --out-suffix ''/_visit2`); the **longer-exptime visit is the primary product, keyed bare
 `f606W`**, any shorter visit `_visit2` (`_visit3`, ... if a lens ever has more). Outcome:
 **J0822+2652** = `f606W` (4×1100s) + `f606W_visit2` (2×1100s); **J0728+3835** = `f606W`
-only (its other, 2-frame visit has 1 x-dither-phase, can't reach 0.05″, dropped — never gets
-a product or suffix at all). `align_wfpc2_to_acs.py --f606-dir` and `lensfoundry.make_stamps --filt
+from both visits (6×1100s), combined since 2026-12-23 once its frame registration was corrected
+(see *Frame registration* below). `align_wfpc2_to_acs.py --f606-dir` and `lensfoundry.make_stamps --filt
 f606W_visit2` handle the suffixed dir; the primary needs no flag, same as any other filter.
 
 **The combine criterion is the MEASURED visit-to-visit WCS offset, not the roll (2026-10-29).**
@@ -439,7 +439,7 @@ within-visit control (~0.01″). It reproduces the deflector-centroid tie to a f
 
 | lens | roll difference | visit offset | product |
 |---|---|---|---|
-| J0728+3835 | 15.5° | 0.638″ (GSC240 vs Gaia SVM) | primary visit only (other visit has 1 dither phase) |
+| J0728+3835 | 15.5° | 0.638″ as delivered; 0.014″ after `frame_registration.json` | **combined** since 2026-12-23, 6 × 1100 s |
 | J0822+2652 | 13.9° | 0.196″ | split, `f606W` + `f606W_visit2` |
 | **J1142+1001** | **0.13°** | **0.212″** | **split 2026-10-29** (was combined; see below) |
 | J1306+0600 | 39.5° | 0.484″ | split |
@@ -459,6 +459,32 @@ and `f606W_visit2` = `ua1lc8` (4 × 400 s). The old "no smearing" spot-check cou
 offset because the injected PSF star is placed through each frame's own WCS — registered by
 construction whatever the real sky does. Full narrative: the internal history file § WCS.
 Figure: `diagnostics/cr_defects/J1142+1001_f606W_visit_split.png`.
+
+### Frame registration (`info/overrides/frame_registration.json`, `scripts/frame_registration.py`)
+
+`--align mast` trusts the delivered WCS of every exposure. On 27 bands the exposures of one band
+disagree by 0.01–0.6″, which smears the stack. **The injected PSF cannot show it**: the artificial
+star is placed through the same wrong WCS, so the image is blurred and the kernel is not. Since
+2026-12-23 those bands carry a measured per-frame correction (shift, and rotation/scale where the
+stars constrain them), applied to the working copies before the drizzle by
+`frame_registration.apply` in the ACS, UVIS and WFPC2 scripts. `data/calibrated/` is not touched;
+a corrected frame carries `FRAMEREG=T`.
+
+- **It fails loudly**: `apply` stops if a frame of a listed band has no entry, if the delivered
+  `CRVAL` moved by > 2 mas since the measurement (MAST re-solved it), or with `--align tweakreg`.
+  In each case re-measure; do not delete the entry.
+- **The combine rule is unchanged** (visits agree to < 0.03″), but it is judged after the correction.
+- **Measuring**: field stars for UVIS/ACS (similarity fit per frame); each frame against the stack
+  of the others on the deflector and arcs for WFPC2 and J0217-0513's ACS bands. **Do not use the
+  deflector on faint F438W/F475X/F600LP cores**: it returned false offsets on J1358+5459 F475X and
+  on F438W, where the stars agree to ≤ 10 mas.
+- **After any new multi-frame drizzle, check that field stars match the injected kernel's width**
+  (`lensfoundry.psf_star_check`). Stars much wider than their twins mean misregistered frames;
+  never absorb that into `blur_sigma_det_px` or `width_scale`.
+- A re-drizzle still discards the band-to-band tie: re-run it, then re-cut with `--center-from` and
+  `regrid_stamp_extras.py --keep-masks` (masks stay as drawn when the grid moved < 0.75 px).
+
+The bands and residuals are in `DECISIONS.md` § *Frame registration*.
 
 **Diagnosing this class of bug:** compare the *spread* of per-frame WCS error, not its
 magnitude — a common offset is a harmless absolute-astrometry shift; frame-to-frame scatter
@@ -1838,8 +1864,8 @@ bash scripts/run_psf_all.sh --models-only   # skip existing empirical builds; re
 > `info/overrides/psf_model_calibration.json`) and rebuilt all 271 kernels and error maps;
 > `info/provenance/lens_psf.json` carries the per-band `empirical_check`. Known outcomes to
 > review: J1213+6708 f814W fell to the analytic broadened fallback on
-> the lattice trap (fixed 2026-12-23: its staged frames carried a TweakReg WCS); J0217-0513 f814W's injected kernel is genuinely ~4.1 px because the
-> 6-visit CANDELS stack's stars measure 4.05–4.12 px; the WFPC2 F606W/F814W width
+> the lattice trap (fixed 2026-12-23: its staged frames carried a TweakReg WCS); J0217-0513 f814W's stars measured ~4.1 px
+> because its visits were misregistered (fixed 2026-12-23, see *Frame registration*; the kernel is 2.28 px); the WFPC2 F606W/F814W width
 > calibration is hand-set to 0 (auto value vetoed, see the calibration JSON's notes).
 > The rest of this section describes the code as it now is; *Current state* lists the products.
 
@@ -2144,7 +2170,8 @@ from the mosaic).
   64 tied bands plus every star-bearing untied WFPC2 F606W band (93 in all; the two pools to
   re-derive ran with scale-1.0 twins, since `--calibrate-scale` writes its fitted value as
   absolute while the twins carry the current scale), giving **WFPC2 F606W width scale
-  0.8318 → 0.8758 (n=22, 16–84% 0.81–1.02)** and **ACS/WFC F606W 0.8748 → 0.8837 (n=9)**;
+  0.8318 → 0.8758 (n=22, 16–84% 0.81–1.02)** and **ACS/WFC F606W 0.8748 → 0.8837 (n=9)** (void: smeared stars; since 2026-12-23
+  blur 0.184 det px, scale 1.0);
   every other pool's scale was kept (its twins legitimately carry it). All 110 products (64
   tied + 46 untied WFPC2 F606W — the scale moved > 0.02, so the whole camera+filter was
   rebuilt for uniformity) were re-injected/re-blended with zero failures, every kernel's
@@ -2334,7 +2361,7 @@ wing — most ACS F814W/F555W and gallery UVIS), `inject_wfpc2_psfdb` 97 (WFPC2 
 including the 8 split-visit `f606W_visit2`), `hybrid_inject_stdpsf` 35 (F160W, F606W/F438W
 models with ePSF wings), plain `inject_stdpsf` 20 (model injections where no usable stars
 exist for a wing), `empirical` 37 (all F475X and most F600LP — no model exists there),
-`inject_acs_fdpsf` 2, `empirical_donor` 1 (J0830+5116 f814W) and `empirical_median` 1
+`inject_acs_fdpsf` 2, `empirical_donor` 1 (J0830+5116 f814W, a hybrid since 2026-12-23) and `empirical_median` 1
 (J1358+5459 f600LP). J1213+6708 f814W, once the only analytic broadened fallback, is a
 hybrid since 2026-12-23. Every product carries an error map whose
 `err_method` says what it means (`bootstrap`/`jackknife` star ensemble,
@@ -2701,9 +2728,9 @@ No data for a filter → value `null`.
 - **The key is the product directory, not the filter.** Usually they coincide (`f606W`), but
   a split-visit lens is keyed per visit: `f606W` for its primary (longer-exptime) visit,
   `f606W_visit2` for a shorter one — so a bare `f606W` key does not by itself mean "the whole
-  filter, unsplit" for J0728+3835/J0822+2652 the way it does for every other WFPC2 lens.
-  Check keys against product directories, not against the filter name, when auditing these
-  two. Root cause of the rule: pre-2026-08-03 naming recorded a plausible-but-nonexistent
+  filter, unsplit" for J0822+2652 the way it does for every other WFPC2 lens.
+  Check keys against product directories, not against the filter name, when auditing
+  split-visit lenses. Root cause of the rule: pre-2026-08-03 naming recorded a plausible-but-nonexistent
   combined `f606W` under the visit-order `_v1`/`_v2` scheme because JSON writes were keyed on
   the bare filter while writing to a `--out-suffix` dir; keyed on `product_key = filt +
   out_suffix` since.
@@ -3051,8 +3078,9 @@ whichever bands exist. So the order is:
 5. The F160W-to-F814W tie for J0217-0513 (J0959+0206's F160W was dropped 2026-10-14).
 6. `run_stamps_all.sh`.
 
-**BELLS J0830+5116 F814W PSF: borrowed from J0747+4448** (`make_psf_median.py --donor`, method
-`empirical_donor`; 2026-10-05). The field has 2 usable stars, and STScI's focus-diverse ePSF
+**BELLS J0830+5116 F814W PSF: its own hybrid model since 2026-12-23.** With the frames registered
+the field yields 24 usable stars and they match the injected model to 1.2%. Until then it was
+borrowed from J0747+4448 (`make_psf_median.py --donor`, method `empirical_donor`; 2026-10-05): The field has 2 usable stars, and STScI's focus-diverse ePSF
 service has no model for any of its four exposures. Fitted to those 2 stars, J0747+4448's
 empirical PSF (observed the same day) scored best of all candidates (chi2/dof 156 vs the
 BELLS median 224 and 251 for STDPSF+injection). Its error map is the BELLS donor scatter,

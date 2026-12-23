@@ -5,7 +5,7 @@
         },
         "ACS/WFC": {
             "F555W": 0.1037,
-            "F606W": 0.4134,
+            "F606W": 0.184,
             "F814W": 0.0377,
             "F435W": 0.136
         },
@@ -52,28 +52,6 @@
                 "blur_used": 0.0861,
                 "residual_det_px": 0.048,
                 "n_stars": 122
-            }
-        ],
-        "ACSWFC_F606W": [
-            {
-                "blur_used": 0.0,
-                "residual_det_px": 0.3884,
-                "n_stars": 5
-            },
-            {
-                "blur_used": 0.3884,
-                "residual_det_px": 0.119,
-                "n_stars": 4
-            },
-            {
-                "blur_used": 0.408,
-                "residual_det_px": 0.1121,
-                "n_stars": 7
-            },
-            {
-                "blur_used": 0.4134,
-                "residual_det_px": 0.0,
-                "n_stars": 5
             }
         ],
         "ACSWFC_F814W": [
@@ -149,6 +127,13 @@
                 "residual_det_px": 0.0,
                 "n_stars": 6
             }
+        ],
+        "ACSWFC_F606W": [
+            {
+                "blur_used": 0.0,
+                "residual_det_px": 0.184,
+                "n_stars": 15
+            }
         ]
     },
     "calibration_fit": {
@@ -173,14 +158,14 @@
             "blur_next": 0.1037
         },
         "ACSWFC_F606W": {
-            "n_stars": 5,
-            "residual_det_px": 0.0,
+            "n_stars": 15,
+            "residual_det_px": 0.184,
             "residual_16_84_det_px": [
-                0.0,
-                0.0
+                0.1352,
+                0.217
             ],
-            "blur_used": 0.4134,
-            "blur_next": 0.4134
+            "blur_used": 0.0,
+            "blur_next": 0.184
         },
         "ACSWFC_F814W": {
             "n_stars": 664,
@@ -264,28 +249,28 @@
             "err_frac": 0.01102
         },
         "ACSWFC_F606W": {
-            "n_stars": 8,
-            "err_frac": 0.0811
+            "n_stars": 22,
+            "err_frac": 0.01775
         },
         "ACSWFC_F814W": {
-            "n_stars": 863,
-            "err_frac": 0.00915
+            "n_stars": 915,
+            "err_frac": 0.00923
         },
         "WFC3UVIS_F438W": {
             "n_stars": 15,
             "err_frac": 0.0222
         },
         "WFC3UVIS_F606W": {
-            "n_stars": 57,
-            "err_frac": 0.01031
+            "n_stars": 67,
+            "err_frac": 0.01172
         },
         "WFC3UVIS_F814W": {
-            "n_stars": 28,
-            "err_frac": 0.01093
+            "n_stars": 23,
+            "err_frac": 0.01135
         },
         "WFPC2_F606W": {
             "n_stars": 11,
-            "err_frac": 0.08621
+            "err_frac": 0.10474
         },
         "WFPC2_F814W": {
             "n_stars": 1,
@@ -302,7 +287,8 @@
     },
     "notes": {
         "WFPC2": "2026-11-05: blur set to 0 by hand after the auto-calibration disagreed with itself. F606W pass-1 chi^2 residual 0.753 det px rested on 5 marginal stars with a FLAT chi^2 landscape (flat-topped WFPC2 cores); applied to the twins it produced a 2.2x peak-flux deficit vs the real stars (median peak_frac 0.022 vs 0.051). At blur 0 the 22 S/N>=100 stars prefer no extra blur (FWHM ratios 0.51-0.84 i.e. real stars NARROWER than the model, peak-frac ratio 1.40 +/- 0.5): the MAST-DB model runs slightly wide for some fields, which is a model-error matter for psf_err, not fixable by blur>=0. F814W rested on 1 star. Revisit with a peak-flux-based calibrator if WFPC2 model width becomes a science question. 2026-11-09 follow-up: the width-SCALE alternative (option 4) was measured on the star-check crops and REJECTED -- per-star best scales scatter 0.3-1.2 with no global value that helps (median chi2(s)/chi2(1) 0.97 at any s in 0.5-0.8, 16-84% spanning 0.74-2.05; the mismatch is per-field focus/breathing SHAPE, not a coherent width). The err_frac ~4.9 F606W map was then traced to 3 outlier stars (J0819+4534, J1153+4612, J1405+5243; error_map_pool_outliers) and the pool-cleaned map reads 0.041, in line with F814W 0.035. The blur veto stands; WFPC2 model error ships as the cleaned model_vs_stars map. 2026-11-10 CORRECTION: the \"scale rejected\" conclusion above was drawn on a corrupted pool -- 15 of 26 F606W star-check records had twin crops miscut by 1-12 px (edge/lattice-mismatch stars; the miscut records were also the flat-chi^2-landscape evidence and the 4.9-map outliers). On well-centred pairs (guards now in band() and load_checks) the scale fit is tight: F606W 0.832, applied as width_scale (PSFSCALE) to every WFPC2 F606W kernel; residual after rebuild 0.967 (scatter 0.87-1.04), the field-to-field part left to the error map. The blur veto itself stands (a blur cannot shrink).",
-        "WFPC2_F450W": "2026-11-18: re-derived at S/N>=20 (2 stars, both J0820+4847: 0.721/0.883, median 0.80; supersedes the S/N>=50 n=1 value 0.7207). The correction is real and larger than F606W/F814W (0.9448/0.9445) because the F450W DB ePSF is built from only 39 stars: its azimuthal wing is ~2x the F606W ePSF wing relative to peak at r=2-7 native px (the 94-131-star builds sit close to physical), i.e. the small-sample build leaves noisy, elevated wings. The bulk of all 7 checked stars (S/N 7-164) reads 0.62-0.83, consistent. If more F450W fields with stars arrive, re-derive."
+        "WFPC2_F450W": "2026-11-18: re-derived at S/N>=20 (2 stars, both J0820+4847: 0.721/0.883, median 0.80; supersedes the S/N>=50 n=1 value 0.7207). The correction is real and larger than F606W/F814W (0.9448/0.9445) because the F450W DB ePSF is built from only 39 stars: its azimuthal wing is ~2x the F606W ePSF wing relative to peak at r=2-7 native px (the 94-131-star builds sit close to physical), i.e. the small-sample build leaves noisy, elevated wings. The bulk of all 7 checked stars (S/N 7-164) reads 0.62-0.83, consistent. If more F450W fields with stars arrive, re-derive.",
+        "ACSWFC_F606W": "2026-12-23: re-derived from J0217-0513 (the only ACS F606W field) after its frame registration was corrected. The earlier blur 0.4134 / width scale 0.8837 fitted stars smeared by 0.24\" visit offsets and are void. At blur 0, scale 1 the realigned stars read 1.03x their twins (15 stars at S/N >= 100)."
     },
     "error_map_pool_outliers": {
         "_note": "2026-11-09: per-star residual breakdown of the WFPC2_F606W model_vs_stars pool. The shipped err_frac ~4.9 map is these three stars, not a genuine 5x model error; the three clean stars imply ~0.04 (in line with WFPC2_F814W 0.035). Recorded in case option 2 (per-star outlier rejection in --error-maps) is revisited; option 4 (width-scale calibration) was chosen instead.",
@@ -353,7 +339,7 @@
         "ACS/WFC": {
             "F435W": 0.999,
             "F555W": 1.0052,
-            "F606W": 0.8837,
+            "F606W": 1.0,
             "F814W": 1.0027
         },
         "WFC3/IR": {
@@ -385,14 +371,6 @@
             "scale_16_84": [
                 0.9895,
                 1.0274
-            ]
-        },
-        "ACSWFC_F606W": {
-            "n_stars": 9,
-            "scale": 0.8837,
-            "scale_16_84": [
-                0.8578,
-                0.9253
             ]
         },
         "ACSWFC_F814W": {

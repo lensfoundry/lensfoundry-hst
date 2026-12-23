@@ -36,6 +36,7 @@ from stwcs.updatewcs import updatewcs
 
 # Resolve MAST target names (some lenses are archived under GAL-* not SDSS<LENS>).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import frame_registration
 import mast_target_names
 from lensfoundry import info_json
 import stamp_paths
@@ -120,8 +121,8 @@ _p.add_argument('--nocrrej', action=argparse.BooleanOptionalAction, default=Fals
 # within 1 deg of that PA_V3 (one guide-star solution -> clean MAST registration);
 # --out-suffix tags the output/work dir (e.g. f606W -> f606W_visit2) so the two visits do
 # not overwrite each other -- empty (default) for the primary, longer-exptime visit,
-# same as any other filter. Used for J0728+3835 / J0822+2652, whose two visits have a
-# 14-15 deg roll split that TweakReg cannot co-register below ~0.3": drizzle each visit
+# same as any other filter. Used for J0822+2652, whose two visits have a
+# 14 deg roll split that TweakReg cannot co-register below ~0.3": drizzle each visit
 # separately and let the modelling (PyAutoLens DatasetModel.grid_offset) fit the offset.
 _p.add_argument('--pa',          type=float, default=None)
 # --visit keeps only the frames of one visit: those whose rootname starts with the given
@@ -293,8 +294,8 @@ filt_key             = filt  # e.g. 'f606W' — the MAST filter name, used for q
 # (--out-suffix _visit2) is recorded under 'f606W_visit2', not 'f606W' -- only the primary
 # (longer-exptime, empty-suffix) visit takes the bare filter key. Writing every visit
 # under the bare filter name is what once left J0728+3835 claiming a combined
-# 6600s/6-obsid f606W product that has never existed on disk (the real product is
-# now 'f606W', 4400s/4 frames — its 2-frame visit is dropped for want of dither phase).
+# 6600s/6-obsid f606W product that did not then exist on disk. (Since 2026-12-23 it does:
+# both visits are combined after info/overrides/frame_registration.json aligns them.)
 # That error was invisible precisely because the key was present and plausible.
 product_key          = filt + _a.out_suffix
 json_path            = os.path.join(ws_path, 'info', 'provenance', 'lens_products.json')
@@ -613,6 +614,10 @@ os.system('crds bestrefs --files u*flt.fits --sync-references=1 --update-bestref
 # solution back from the astrometry database (IDC_ta81040lu-GSC240).
 print('\n=== updatewcs ===')
 updatewcs('u*flt.fits', use_db=(_a.align == 'mast'))
+# Exposures whose WCSs disagree: info/overrides/frame_registration.json. After updatewcs, which
+# would overwrite the correction, and before the WF3 extraction, which copies the SCI header.
+frame_registration.apply(sorted(glob.glob('u*flt.fits')), sample, lens, product_key,
+                         ref_extver=3, align=_a.align)
 
 if _a.align == 'tweakreg':
     # ── TweakReg: align exposures ─────────────────────────────────────────────

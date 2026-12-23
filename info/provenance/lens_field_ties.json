@@ -55,6 +55,16 @@
                         "n_sources": 198,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f475X",
+                        "dE_mas": 16.1,
+                        "dN_mas": -14.4,
+                        "err_mas": 1.6,
+                        "n_sources": 207,
+                        "files": 4,
+                        "residual_after": "0 mas"
                     }
                 ]
             },
@@ -69,6 +79,16 @@
                         "err_mas": 2.6,
                         "n_sources": 185,
                         "files": 2,
+                        "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f475X",
+                        "dE_mas": 13.9,
+                        "dN_mas": -72.9,
+                        "err_mas": 1.6,
+                        "n_sources": 195,
+                        "files": 4,
                         "residual_after": "0 mas"
                     }
                 ]
@@ -268,6 +288,25 @@
             }
         }
     },
+    "gallery": {
+        "J0029+2544": {
+            "f438W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f814W",
+                        "dE_mas": 265.5,
+                        "dN_mas": -20.0,
+                        "err_mas": 7.9,
+                        "n_sources": 17,
+                        "files": 2,
+                        "residual_after": "0 mas"
+                    }
+                ]
+            }
+        }
+    },
     "sl2s": {
         "J0223-0651": {
             "f600LP": {
@@ -299,6 +338,16 @@
                         "n_sources": 108,
                         "files": 2,
                         "residual_after": "1 mas"
+                    },
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f475X",
+                        "dE_mas": 7.3,
+                        "dN_mas": -34.2,
+                        "err_mas": 4.6,
+                        "n_sources": 90,
+                        "files": 4,
+                        "residual_after": "0 mas"
                     }
                 ]
             },
@@ -472,6 +521,16 @@
                         "n_sources": 20,
                         "files": 2,
                         "residual_after": "2 mas"
+                    },
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": 56.3,
+                        "dN_mas": 119.6,
+                        "err_mas": 8.3,
+                        "n_sources": 17,
+                        "files": 2,
+                        "residual_after": "0 mas"
                     }
                 ]
             }

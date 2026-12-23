@@ -59,17 +59,17 @@ done < <(uv run --project "$WS" python "$SCRIPT_DIR/mast_target_names.py" "$SAMP
 echo "=== WFPC2/WF3: ${#LENSES[@]} lenses in sample '$SAMPLE' ==="
 
 # ── Split-visit lenses ─────────────────────────────────────────────────────────
-# J0728+3835 and J0822+2652 each have two visits at a ~14-16 deg roll difference, i.e.
-# two guide-star solutions. They are drizzled as SEPARATE per-visit datasets rather
+# J0822+2652 (and the lenses in the table below) have two visits with two different
+# guide-star solutions. They are drizzled as SEPARATE per-visit datasets rather
 # than cross-registered, so each visit is single-guide-star and can use MAST alignment.
 # Each field is "SEL:out_suffix", SEL being either a PA_V3 (the drizzle keeps frames within
 # 1 deg of it) or "v<visit>" (frames whose rootname starts with that 6-character visit prefix).
 # The longer-exptime visit is the primary product (bare "f606W", no suffix); any
 # shorter visit is "_visit2", "_visit3", ... in descending exptime order.
 #   J0822+2652 -> f606W (4x1100s, PA 87.918716) + f606W_visit2 (2x1100s, PA 101.8479)
-#   J0728+3835 -> f606W only (PA 91.374092); its other, 2-frame visit has just 1
-#                 x-dither-phase and cannot reach 0.05", so the drizzle script skips
-#                 it by design and it never gets a product/suffix at all.
+# J0728+3835 is NOT split: both its visits (6 x 1100 s) are combined since 2026-12-23. As
+# delivered they are 0.64" apart; info/overrides/frame_registration.json corrects that before
+# the drizzle, leaving 0.014" (field stars), inside the 0.03" combine rule.
 # Whether to split is decided by the MEASURED visit-to-visit offset (combine only below 0.03";
 # scripts/measure_visit_offset.py), not by roll. J1142+1001 was combined until 2026-10-29 because
 # its visits share a roll (PA 119.00 vs 118.87), but they are 0.212" apart, so it is split by visit:
@@ -79,7 +79,6 @@ echo "=== WFPC2/WF3: ${#LENSES[@]} lenses in sample '$SAMPLE' ==="
 # being the visit of these lenses' WFPC2 F814W (J1436+3640: its F160W program).
 split_visits_for() {
   case "$1" in
-    J0728+3835) echo "91.374092:" ;;
     J0822+2652) echo "87.918716: 101.8479:_visit2" ;;
     J1142+1001) echo "vua1l38: vua1lc8:_visit2" ;;
     J1306+0600) echo "vua1l36: vu9op52:_visit2" ;;

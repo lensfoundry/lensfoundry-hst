@@ -16,10 +16,10 @@
             "contaminant_mask": true
         },
         "f600LP": {
-            "arc_snr": 0.5,
+            "arc_snr": 4.09,
             "psf_fwhm_arcsec": 0.0813,
             "resolution_factor": 1.0,
-            "score": 0.5,
+            "score": 4.09,
             "contaminant_mask": true
         },
         "f606W": {

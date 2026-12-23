@@ -637,7 +637,7 @@ F160W calibration).** In this order, per sample where noted:
 3. The kernels: `bash scripts/run_psf_all.sh <sample>` for each of the six samples (~250
    bands at 1–5 min each: the injection drizzle dominates). Then
    `uv run python scripts/make_psf_median.py --lens J1358+5459 --filt f600LP --sample sl2s`
-   and `... --lens J0830+5116 --filt f814W --sample bells --donor bells/J0747+4448`.
+   (J0830+5116 f814W no longer uses a donor, § *Frame registration*.)
 4. Error maps: `uv run python scripts/make_psf_err_injected.py` (all samples).
 5. Downstream: `lensfoundry.make_dataset_subplots --sample S --force` and `make_psf_mosaics.py
    --sample S` per sample, `make_manifest.py`; commit the tracked `psf.fits` / `psf_err.fits`,
@@ -660,8 +660,8 @@ SLACS ACS bands and no mosaics at all for F555W and gallery — see *Cosmic-ray 
 why those bands are no-CR-only now), and a per-band star check against which the model width
 was calibrated (`lensfoundry.psf_star_check`, `info/overrides/psf_model_calibration.json`). Known
 outcomes: J1213+6708 f814W shipped the analytic broadened fallback (the
-lattice trap; a hybrid since 2026-12-23); J0217-0513 f814W's kernel is genuinely ~4.1 px FWHM — the 6-visit CANDELS
-stack's own stars measure 4.05–4.12 px; WFPC2 F606W/F814W width calibration is hand-set to 0
+lattice trap; a hybrid since 2026-12-23); J0217-0513 f814W's stars measured 4.05–4.12 px because the 6 CANDELS
+visits were misregistered (fixed 2026-12-23, § *Frame registration*); WFPC2 F606W/F814W width calibration is hand-set to 0
 (the auto value was vetoed; see the calibration JSON's notes). The smoke-tested bands showed
 the direction: J0737+3216 F814W and J0849-0412 F475X (below), J0029-0055 F160W went to the
 analytic fallback on the lattice trap before `science_lattice_wcs` and was redone.
@@ -1097,3 +1097,57 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05�
   FWHM, and `psf_err` is 0.012.
 - Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
   `make_release_zips.py` warns when `psf_err.fits` is missing.
+
+## Frame registration (2026-12-23, for data v3.1)
+
+The exposures of 27 bands disagreed in their delivered WCS, so their stacks were smeared while
+the injected kernels were not. All 27 were re-drizzled with the measured corrections in
+`info/overrides/frame_registration.json`, re-tied, re-cut on their old grids and given new PSFs.
+"Peak" is the peak the registration errors leave, as a fraction of a perfectly registered stack;
+"stars" is the median width of real field stars over their injected twins (number of stars).
+
+| lens | band | peak before | peak after | stars / model |
+|---|---|---|---|---|
+| J0830+5116 | f814W | 0.71 | 0.998 | 1.012 (24) |
+| J1352+3216 | f814W | 0.91 | 1.000 | 0.999 (10) |
+| J0212-0555 | f475X | 0.51 | 1.000 | — |
+| J0217-0513 | f475X | 0.95 | 0.999 | — |
+| J0217-0513 | f606W | 0.59 | 0.996 | 1.007 (23) |
+| J0217-0513 | f814W | 0.58 | 0.998 | 0.998 (24) |
+| J0232-0408 | f475X | 0.62 | 1.000 | — |
+| J1404+5200 | f475X | 0.78 | 0.999 | — |
+| J0029+2544 | f606W | 0.61 | 0.999 | 1.055 (9) |
+| J0918+5104 | f814W | 0.87 | 0.996 | — |
+| J1110+2808 | f606W | 0.72 | 0.996 | 0.976 (8) |
+| J1110+2808 | f814W | 0.87 | 0.998 | 0.981 (5) |
+| J1201+4743 | f606W | 0.94 | 0.999 | 0.942 (11) |
+| J2342-0120 | f606W | 0.82 | 0.996 | 1.088 (1) |
+| J1358+5459 | f600LP | 0.84 | 0.999 | — |
+| J1411+5651 | f475X | 0.69 | 1.000 | — |
+| J0044+0113 | f606W | 0.54 | 1.000 | — |
+| J0157-0056 | f606W | 0.62 | 1.000 | — |
+| J0330-0020 | f606W | 0.74 | 1.000 | — |
+| J0728+3835 | f606W | 0.58 | 1.000 | 1.021 (3) |
+| J1313+4615 | f606W | 0.58 | 1.000 | — |
+| J1330-0148 | f606W | 0.83 | 1.000 | — |
+| J1430+4105 | f606W | 0.89 | 1.000 | 1.069 (2) |
+| J1432+6317 | f606W | 0.95 | 1.000 | 1.084 (1) |
+| J2302-0840 | f606W | 0.91 | 1.000 | — |
+| J1037+3517 | f450W | 0.95 | 1.000 | 0.747 (1) |
+| J2141-0001 | f450W | 0.39 | 0.999 | 0.629 (2) |
+
+- **J0728+3835 f606W uses both visits** (6 × 1100 s): 0.64″ apart as delivered, 0.014″ after.
+- **Checked and left alone** (stars agree to ≤ 10 mas): J1358+5459 f475X and the f438W bands of
+  J0029+2544, J0755+3445, J0918+5104, J1110+2808, J2342-0120.
+- **J0029+2544 f438W** was well stacked but 0.27″ off f814W; tied and re-cut, mask moved with it.
+- **PSF sources.** J0830+5116 f814W: own hybrid instead of the J0747+4448 donor. J0217-0513 f475X:
+  rebuilt from its 21 stars (the old kernel had 25% negative flux); the F475X medians it feeds were
+  rebuilt. J0212, J0232, J1404, J1411 f475X keep the median: own-star builds fitted the field stars
+  no better on three of the four, and their wings were noisier.
+- **Calibration.** ACS/WFC F606W blur 0.4134 / scale 0.8837 had fitted J0217-0513's smeared stars;
+  now 0.184 / 1.0. Every other camera+filter re-fitted to within 2% of its existing width and was
+  kept (the WFPC2 blur veto stands). The two F450W bands have 1–2 stars each, 25–37% narrower than
+  the model: too few to act on, but the F450W kernel may be too broad.
+- **`choose_primary_band` reads J0044+0113 as unmeasurable** (arc S/N 22 → 0.8). That is the metric:
+  the deflector sits 1 px off the stamp centre it assumes, and a 0.5 px change of centre moves the
+  value between −21 and +63. The lens has one band, so nothing depends on it.
