@@ -659,8 +659,8 @@ the no-CR passes re-drizzled first (124 bands; `data/drizzled/` held no no-CR pa
 SLACS ACS bands and no mosaics at all for F555W and gallery — see *Cosmic-ray rejection* for
 why those bands are no-CR-only now), and a per-band star check against which the model width
 was calibrated (`lensfoundry.psf_star_check`, `info/overrides/psf_model_calibration.json`). Known
-outcomes: J1213+6708 f814W (`--align tweakreg`) ships the analytic broadened fallback (the
-lattice trap); J0217-0513 f814W's kernel is genuinely ~4.1 px FWHM — the 6-visit CANDELS
+outcomes: J1213+6708 f814W shipped the analytic broadened fallback (the
+lattice trap; a hybrid since 2026-12-23); J0217-0513 f814W's kernel is genuinely ~4.1 px FWHM — the 6-visit CANDELS
 stack's own stars measure 4.05–4.12 px; WFPC2 F606W/F814W width calibration is hand-set to 0
 (the auto value was vetoed; see the calibration JSON's notes). The smoke-tested bands showed
 the direction: J0737+3216 F814W and J0849-0412 F475X (below), J0029-0055 F160W went to the
@@ -1088,8 +1088,12 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05�
   that offset. Star-built kernels, not used in the map, mostly differ from the analytic ones
   by 0.05–0.08; the F160W field stars by 0.13 against a map of 0.11. WFPC2 keeps its
   archive-star ensemble (0.09–0.11).
-- J1213+6708 f814W ships the broadened fallback, which is sharper than every injected ACS
-  F814W kernel (peak 0.20 against 0.14–0.16). Its `psf_err.fits` therefore adds the offset
-  from their median: 0.009 to 0.059.
+- **J1213+6708 f814W moved from `tweakreg` to `mast`** (2026-12-23), the last TweakReg band.
+  The override rested on a stacked width (0.206″ against 0.227″) that was twice a real star.
+  TweakReg had erased the dither in the staged frames, so the comparison mosaic was smeared
+  and PSF injection failed the lattice guard. The science mosaic was already on the MAST WCS
+  and is unchanged. The kernel is now a hybrid of the injected model and a 17-star ePSF wing
+  (peak 0.149, the fallback had 0.201); the injected twins match 17 field stars to 0.2% in
+  FWHM, and `psf_err` is 0.012.
 - Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
   `make_release_zips.py` warns when `psf_err.fits` is missing.

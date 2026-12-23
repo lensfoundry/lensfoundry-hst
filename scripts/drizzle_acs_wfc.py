@@ -69,15 +69,15 @@ _p.add_argument('--cr-method',   default='lacosmic', choices=['lacosmic', 'drizc
 #
 # Per-lens alignment override. --align mast is right for ACS in general (the
 # delivered FIT_REL WCS beats anything TweakReg derives), but four lens/filter
-# combos ship a frame carrying no astrometric fit at all (bare IDC_4bb1536oj):
-# J0008-0004 f814W, J0912+0029 f814W/f555W, J1213+6708 f814W. Measured stacked
-# stellar FWHM on those, against a population median of 0.203":
-#     J0008-0004 f814W  mast 0.162"                 -> mast (sharpest in the sample)
-#     J0912+0029 f814W  mast 0.229"  tweakreg 0.265" -> mast
-#     J1213+6708 f814W  mast 0.227"  tweakreg 0.206" -> tweakreg   <- the one override
-# So an unfitted frame does not automatically mean TweakReg helps; measure, do not
-# assume. An explicit --align on the command line still wins over this table.
-ALIGN_OVERRIDES = {('J1213+6708', 'f814W'): 'tweakreg'}
+# combos once shipped a frame carrying no astrometric fit at all (bare IDC_4bb1536oj):
+# J0008-0004 f814W, J0912+0029 f814W/f555W, J1213+6708 f814W. J1213+6708 f814W was on
+# 'tweakreg' until 2026-12-23 on a stacked FWHM of 0.206" against 0.227" for mast, both
+# about twice a real ACS star. It was wrong: TweakReg erased the dither (four frames, one
+# CRVAL), the same stars measure 0.20" there against 0.09-0.10" on the MAST WCS the
+# science mosaic used, and the staged frames made PSF injection fail.
+# Judge an override on individual stars, not a stacked width. An explicit --align on the
+# command line still wins over this table.
+ALIGN_OVERRIDES = {}
 _p.add_argument('--align',       default=None, choices=['mast', 'tweakreg'])
 # Total-exposure-time gate (frames that reach the drizzle, i.e. EXPTIME>MIN_EXPTIME
 # only). non-Gold SLACS runs generally shorter total exposures than SLACS Gold; below
@@ -732,6 +732,14 @@ _skip_sentinel = 'acs_wfc_flc_cr_drc_sci.fits' if do_cr else 'acs_wfc_flc_nocrre
 if os.path.exists(os.path.join(output_path, _skip_sentinel)):
     print(f'=== {lens} {filt_key}: drizzled products already exist, skipping ===')
     sys.exit(0)
+
+# The output folder is emptied below: never let a single-pass run delete the other pass.
+_not_rebuilt = [f for f, rebuilt in (('acs_wfc_flc_cr_drc_sci.fits', do_cr),
+                                     ('acs_wfc_flc_nocrrej_drc_sci.fits', do_nocrrej))
+                if not rebuilt and os.path.exists(os.path.join(output_path, f))]
+if _not_rebuilt:
+    sys.exit(f'{output_path} holds {_not_rebuilt[0]}, which this run would delete and not '
+             f'rebuild. Request both passes (--cr --nocrrej) or move it aside first.')
 
 for p in (output_path, work_path):
     if os.path.exists(p):

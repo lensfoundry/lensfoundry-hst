@@ -3060,14 +3060,24 @@
                 "phase_err_frac": 0.020739
             },
             "f814W": {
-                "fwhm_pix": 2.2942,
-                "kernel_size": 51,
                 "method": "inject_acs_fdpsf",
-                "n_frames": 4,
-                "pedestal_frac": 0.0,
-                "trim_threshold": 0.001,
+                "fwhm_pix": 2.164,
+                "kernel_size": 51,
                 "trimmed_kernel_size": 17,
-                "wing_scatter": 0.0
+                "trim_threshold": 0.001,
+                "pedestal_frac": 0.0,
+                "wing_scatter": 0.0,
+                "n_frames": 4,
+                "n_stars": 25,
+                "n_passes": 1,
+                "blur_sigma_det_px": 0.0377,
+                "width_scale": 1.0027,
+                "star_fwhm_pix": [
+                    2.1092,
+                    2.1642,
+                    2.2089
+                ],
+                "phase_err_frac": 0.006807
             }
         },
         "J1218+0830": {

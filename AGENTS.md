@@ -142,8 +142,8 @@ HST image reduction for gravitational-lens samples (SLACS, BELLS). Per lens+filt
 3. Align + combine with `AstroDrizzle`. All bands trust the delivered MAST WCS
    (`--align mast`) by default: ACS/WFC3 skip `updatewcs` and TweakReg; WFPC2 runs
    `updatewcs` (for the distortion arrays) but **not** TweakReg. TweakReg is opt-in
-   (`--align tweakreg`) and used by one lens, J1213+6708 f814W, where it measured sharper
-   (`ALIGN_OVERRIDES` in `drizzle_acs_wfc.py`) — see *WCS alignment*.
+   (`--align tweakreg`) and no band uses it (J1213+6708 f814W was moved to `mast` on
+   2026-12-23) — see *WCS alignment*.
 4. Produce a CR-rejected mosaic (LACosmic) — now the default and the science product for
    ACS and WFPC2. The no-CR-rejection mosaic is opt-in (`--nocrrej`) for comparison only.
    WFC3/IR F160W has no CR pass (see *Cosmic-ray rejection*).
@@ -469,7 +469,7 @@ TweakReg's self-consistency even when the deflector is split.
 
 TweakReg `threshold` is in **image data units** and does not transfer between detectors
 (WFPC2/WF3 100, WFC3/IR 20, ACS default). This only takes effect under `--align tweakreg`,
-which only J1213+6708 f814W uses.
+which no band uses.
 
 ### `align_wfpc2_to_acs.py` — F606W absolute astrometry (after drizzle, before stamps)
 
@@ -923,8 +923,9 @@ from the science image, and absent in the other band; dropping the exposure inst
   `lensfoundry.make_stamps --output <scratch>` run does not touch
   `info/provenance/lens_stamp_qc.json` (the pre-split script updated it even on a
   scratch cut, so a scratch run overwrote the tracked stamp's provenance).
-- **A re-drizzle of J1213+6708 f814W lands 180 mas (3.6 px) from the archived product** — it
-  is the one `--align tweakreg` lens, so TweakReg re-solves. Never compare a fresh product
+- **A `--align tweakreg` re-drizzle of J1213+6708 f814W landed 180 mas (3.6 px) from the
+  archived product**, which was always on the MAST WCS. On `mast` (its setting since
+  2026-12-23) a re-drizzle reproduces the stamp to rounding. Never compare a fresh product
   against its archived stamp; build a fresh no-op reference (`--crfill --crfill-radius 0.001`
   fills 0 px) and difference against that. Also check a "control re-run" actually drizzled:
   the script prints *"already exist, skipping"* and exits 0.
@@ -1836,8 +1837,8 @@ bash scripts/run_psf_all.sh --models-only   # skip existing empirical builds; re
 > rejection*), ran the star checks (271/271, calibration in
 > `info/overrides/psf_model_calibration.json`) and rebuilt all 271 kernels and error maps;
 > `info/provenance/lens_psf.json` carries the per-band `empirical_check`. Known outcomes to
-> review: J1213+6708 f814W (`--align tweakreg`) fell to the analytic broadened fallback on
-> the lattice trap; J0217-0513 f814W's injected kernel is genuinely ~4.1 px because the
+> review: J1213+6708 f814W fell to the analytic broadened fallback on
+> the lattice trap (fixed 2026-12-23: its staged frames carried a TweakReg WCS); J0217-0513 f814W's injected kernel is genuinely ~4.1 px because the
 > 6-visit CANDELS stack's stars measure 4.05–4.12 px; the WFPC2 F606W/F814W width
 > calibration is hand-set to 0 (auto value vetoed, see the calibration JSON's notes).
 > The rest of this section describes the code as it now is; *Current state* lists the products.
@@ -2149,9 +2150,8 @@ from the mosaic).
   rebuilt for uniformity) were re-injected/re-blended with zero failures, every kernel's
   peak pixel at its centre. **Trap: `--calibrate` re-derived a WFPC2 F606W blur of 0.231
   det px on top of the width scale — the veto is a hand edit it knows nothing about;
-  re-zero the WFPC2 blur after every `--calibrate` run.** J1213+6708 f814W was retried and
-  stays on the analytic broadened fallback (its TweakReg shiftfile still fails the lattice
-  guard). The kernel is a
+  re-zero the WFPC2 blur after every `--calibrate` run.** J1213+6708 f814W is a hybrid
+  since 2026-12-23, once its frames were restaged on the MAST WCS. The kernel is a
   cutout and does not care about the tie: a tied band's kernel is correct the moment it is
   centred on the injected lattice.
 
@@ -2335,8 +2335,8 @@ including the 8 split-visit `f606W_visit2`), `hybrid_inject_stdpsf` 35 (F160W, F
 models with ePSF wings), plain `inject_stdpsf` 20 (model injections where no usable stars
 exist for a wing), `empirical` 37 (all F475X and most F600LP — no model exists there),
 `inject_acs_fdpsf` 2, `empirical_donor` 1 (J0830+5116 f814W) and `empirical_median` 1
-(J1358+5459 f600LP), plus J1213+6708 f814W on the analytic broadened fallback
-(`broadened_model_acs_fdpsf`, the lattice trap). Every product carries an error map whose
+(J1358+5459 f600LP). J1213+6708 f814W, once the only analytic broadened fallback, is a
+hybrid since 2026-12-23. Every product carries an error map whose
 `err_method` says what it means (`bootstrap`/`jackknife` star ensemble,
 `model_vs_stars[+phase+wing]` calibrated, `ensemble_broadened` lower bound, or
 `donor_scatter`); the calibration lives in `info/overrides/psf_model_calibration.json`.

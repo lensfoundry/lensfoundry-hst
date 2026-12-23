@@ -183,7 +183,7 @@ slacs,single_band,prime,,J1204+0358,f606W,f606W,WFPC2/WF3,4400.0,12,data/stamps/
 slacs,multi_band,prime,,J1205+4910,f555W,f555W,ACS/WFC,2320.0,12,data/stamps/slacs/multi_band/prime/J1205+4910/f555W,3,1,inject_acs_fdpsf,0.215,0.481,1.2234,yes
 slacs,multi_band,prime,,J1205+4910,f814W,f814W,ACS/WFC,2388.0,12,data/stamps/slacs/multi_band/prime/J1205+4910/f814W,3,1,hybrid_inject_acs_fdpsf,0.215,0.481,1.2234,yes
 slacs,multi_band,complex,double marked 2026-11-25 (the 1.30-thE arc + counter-candidate),J1213+6708,f606W,f606W,WFPC2/WF3,4400.0,12,data/stamps/slacs/multi_band/complex/J1213+6708/f606W,2,1,inject_wfpc2_psfdb,0.123,0.64,1.4164,yes
-slacs,multi_band,complex,double marked 2026-11-25 (the 1.30-thE arc + counter-candidate),J1213+6708,f814W,f814W,ACS/WFC,2240.0,12,data/stamps/slacs/multi_band/complex/J1213+6708/f814W,2,1,broadened_model_acs_fdpsf,0.123,0.64,1.4164,yes
+slacs,multi_band,complex,double marked 2026-11-25 (the 1.30-thE arc + counter-candidate),J1213+6708,f814W,f814W,ACS/WFC,2240.0,12,data/stamps/slacs/multi_band/complex/J1213+6708/f814W,2,1,hybrid_inject_acs_fdpsf,0.123,0.64,1.4164,yes
 slacs,multi_band,complex,by-eye difficult morphology,J1218+0830,f606W,f606W,WFPC2/WF3,4400.0,12,data/stamps/slacs/multi_band/complex/J1218+0830/f606W,2,1,inject_wfpc2_psfdb,0.135,0.717,1.4502,yes
 slacs,multi_band,complex,by-eye difficult morphology,J1218+0830,f814W,f814W,ACS/WFC,2088.0,12,data/stamps/slacs/multi_band/complex/J1218+0830/f814W,2,1,inject_acs_fdpsf,0.135,0.717,1.4502,yes
 slacs,multi_band,prime,,J1250+0523,f555W,f555W,ACS/WFC,2160.0,12,data/stamps/slacs/multi_band/prime/J1250+0523/f555W,4,1,inject_acs_fdpsf,0.232,0.795,1.1302,yes
