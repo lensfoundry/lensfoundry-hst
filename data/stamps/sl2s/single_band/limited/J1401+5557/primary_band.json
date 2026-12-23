@@ -1,8 +1,8 @@
 {
     "lens": "J1401+5557",
     "sample": "sl2s",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f606W",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
@@ -10,7 +10,7 @@
     "scores": {
         "f606W": {
             "arc_snr": 5.9,
-            "psf_fwhm_arcsec": 0.212,
+            "psf_fwhm_arcsec": 0.2178,
             "resolution_factor": 1.0,
             "score": 5.9,
             "contaminant_mask": true

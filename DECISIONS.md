@@ -1098,6 +1098,48 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05â
 - Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
   `make_release_zips.py` warns when `psf_err.fits` is missing.
 
+## PSF kernels rebuilt: pooled wing, UVIS focus, WFPC2 fit (2026-12-23, for data v3.1)
+
+**Supersedes** the hybrid kernels, the star-built and donor-median F475X/F600LP kernels, the WFPC2
+F606W/F450W width scales, and every description of negative or missing wings in the sections above
+as "cosmetic" or "documented".
+
+**What was wrong.** A check of the full and trimmed kernels of all 303 bands found:
+- negative flux in 103 full kernels (87 above 1%, worst 18% in J1420+5630 F475X) and 51 trimmed ones
+  (at most 1.8%), all from noise in the star-stack wings;
+- a clip added in core v1.2.1 turned that noise into a false positive halo in at least 10 kernels
+  rebuilt that week (worst J1110+2808);
+- every library model misses real wing light: stars hold about 1.7 times the model's light at 6-12 px.
+
+**What replaced it, and the evidence.** All tests hold out the field or lens being scored.
+
+| change | test | result |
+|---|---|---|
+| pooled wing | squared residual at 8-12 px against the bare model, 235 ACS F814W stars | 0.24; the hybrids scored 0.91 |
+| UVIS focus model | median star/model width by filter | F438W 1.00, F475X 1.01, F600LP 0.99, F606W 1.01, F814W 0.99 |
+| WFPC2 F606W fit | 12 bright stars, drizzled as the science | light inside 1.5 px 0.99 of the model's, chi^2 x0.84 |
+| WFPC2 F450W fit | 5 stars, same test | 1.05 (old model 1.08), FWHM 0.97 (old 0.80), chi^2 x0.36 |
+
+**Wing flux, % of the light inside 5 px (stars, fields):** ACS F435W 8.4 (5, 3), F555W 6.4 (44, 15),
+F606W 7.8 (16, 1), F814W 7.3 (261, 61); UVIS F438W 7.1 (6, 3), F475X 8.2 (16, 10), F600LP 9.7 (28, 8),
+F606W 8.6 (17, 9), F814W 9.6 (1, 1); IR F160W 13.4 (33, 18); WFPC2 F606W 11.3 (6, 6), borrowed for
+F814W and F450W.
+
+**Effect on the trimmed kernel (median peak change):** ACS -3 to -4%, F160W -8%, UVIS F438W -9%, F475X -7%,
+F600LP -13%, F606W -1%, F814W -4%, WFPC2 F606W -10%, F814W -6%, F450W +20%.
+
+**Rejected on the way:** a WFPC2 F606W model built from this repo's own field stars. It beat the archive
+model on the held-out stars, but about half of those are compact galaxies; on genuine point sources drizzled
+as the science the stars were 15% more concentrated than it.
+
+**Limits.** F160W's measured wing is about 50% above STScI's published encircled energy, though held-out
+stars still prefer it. WFPC2 F450W and F814W have too few bright stars to test their own wing. The
+error-map model term for WFPC2 F606W (0.052) rests on 13 stars.
+
+**Ties made the same day**, each checked by cross-correlation to 13 mas or better: gallery F438W of
+J0755+3445, J2342-0120, J1110+2808 and J0918+5104, J0232-0408 F606W, J1037+3517 F450W. J2342-0120 F814W's
+frames were re-registered; its offset from F606W, about 33 mas, remains.
+
 ## Frame registration (2026-12-23, for data v3.1)
 
 The exposures of 27 bands disagreed in their delivered WCS, so their stacks were smeared while

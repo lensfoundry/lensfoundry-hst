@@ -16,10 +16,10 @@
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": -5.52,
-            "psf_fwhm_arcsec": 0.2093,
-            "resolution_factor": 0.804,
-            "score": -4.43,
+            "arc_snr": -6.51,
+            "psf_fwhm_arcsec": 0.2162,
+            "resolution_factor": 0.778,
+            "score": -5.06,
             "contaminant_mask": true
         }
     },

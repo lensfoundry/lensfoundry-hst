@@ -31,6 +31,8 @@ BELLS median and the STDPSF+injection kernel on the bright star: chi2/dof 156 ag
     uv run python scripts/make_psf_median.py --lens J0830+5116 --filt f814W --sample bells \
         --donor bells/J0747+4448 --pool-samples bells
 """
+raise NotImplementedError('superseded 2026-12-23 by lensfoundry.psf_wing: this would overwrite '
+                          'current PSF kernels (AGENTS.md, The pooled wing)')
 import argparse
 import glob
 import os

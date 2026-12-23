@@ -17,7 +17,7 @@
         },
         "f475X": {
             "arc_snr": 74.78,
-            "psf_fwhm_arcsec": 0.0849,
+            "psf_fwhm_arcsec": 0.0918,
             "resolution_factor": 1.0,
             "score": 74.78,
             "contaminant_mask": true

@@ -10,7 +10,7 @@
     "scores": {
         "f475X": {
             "arc_snr": 46.92,
-            "psf_fwhm_arcsec": 0.0855,
+            "psf_fwhm_arcsec": 0.0932,
             "resolution_factor": 1.0,
             "score": 46.92,
             "contaminant_mask": true

@@ -1,8 +1,8 @@
 {
     "lens": "J1541+1812",
     "sample": "bells",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f814W",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,

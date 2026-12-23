@@ -83,9 +83,9 @@ _LIB = {
     # WFC3/UVIS is a two-CCD optical detector; its STDPSF grid stacks both chips, so a
     # detector_id (1 or 2, like ACS/WFC) must be selected -- chip 1 by default, the same
     # secondary-effect choice as ACS. Every gallery science band (F438W/F606W/F814W) has an
-    # EXACT published grid, so no nearest-filter substitution fires there. SL2S's F475X and
-    # F600LP have no STDPSF grid and no pivot entry (nearest_filter raises); those bands use
-    # make_psf_median.py when a field is star-poor.
+    # EXACT published grid, so no nearest-filter substitution fires there. F475X and
+    # F600LP have no STDPSF grid; since 2026-12-23 every UVIS band ships the focus-resolved
+    # model instead (uvis_focus_*, below), so this table is their fallback only.
     'WFC3/UVIS': dict(subdir='WFC3UV', detector_id=1,
                       filters=['F225W', 'F275W', 'F336W', 'F390W', 'F410M', 'F438W',
                                'F467M', 'F555W', 'F606W', 'F621M', 'F775W', 'F814W',
@@ -103,6 +103,80 @@ _PIVOT = {
 }
 
 _GRID_CACHE = {}
+
+# ── WFC3/UVIS: focus-resolved library (2026-12-23) ───────────────────────────────
+# HST's focus drifts through every orbit, so one exposure's PSF can be several per cent wider or
+# narrower than the next. The STDPSF grid is the average over all of it. STScI's STDPBF grids add
+# a focus axis; scripts/fit_uvis_focus.py measures each exposure's focus from its own field stars
+# and stores it in info/overrides/uvis_focus.json. On held-out stars the core residual falls from
+# 8.7% to 4.4% of the flux (F606W), 11.6% to 5.1% (F438W) and 7.6% to 6.1% (F814W).
+# F475X and F600LP have no grid of their own. Interpolating two grids in pivot wavelength does as
+# well as a native one (held-out 5.8% and 4.2%), so these bands have a real model too.
+_STDPBF_BASE = 'https://www.stsci.edu/~jayander/HST1PASS/LIB/PSFs/STDPBFs/WFC3UV'
+_STDPBF_CACHE = os.path.join(ws_path, 'data', 'reference_files', 'stdpbf')
+UVIS_FOCUS_JSON = os.path.join(ws_path, 'info', 'overrides', 'uvis_focus.json')
+UVIS_FOCUS = {                      # filter -> ((grid, weight), ...), focus used with no stars
+    'F438W': ((('F438W', 1.0),), 4.0),
+    'F475X': ((('F438W', 0.60), ('F606W', 0.40)), 4.0),
+    'F606W': ((('F606W', 1.0),), 5.0),
+    'F600LP': ((('F606W', 0.27), ('F814W', 0.73)), 5.0),
+    'F814W': ((('F814W', 1.0),), 5.0),
+}
+_UVIS_X = np.array([0, 682, 1365, 2048, 2731, 3413, 4096], float)
+_UVIS_Y = np.array([0, 682, 1365, 2048], float)
+_PBF = {}
+
+
+def uvis_focus_library(filt):
+    """(focus, chip, iy, ix, 101, 101) array for a UVIS filter; chip 0 is CCDCHIP 2 (the lower
+    chip, SCI ext 1), chip 1 is CCDCHIP 1. Focus runs over the grid's own levels (index 0...)."""
+    from astropy.io import fits
+    fu = _base_filter(filt).upper()
+    if fu not in _PBF:
+        parts = []
+        for name, w in UVIS_FOCUS[fu][0]:
+            path = os.path.join(_STDPBF_CACHE, f'STDPBF_WFC3UV_{name}.fits')
+            if not os.path.exists(path):
+                os.makedirs(_STDPBF_CACHE, exist_ok=True)
+                print(f'  fetching {os.path.basename(path)}')
+                urllib.request.urlretrieve(f'{_STDPBF_BASE}/{os.path.basename(path)}', path + '.part')
+                os.replace(path + '.part', path)
+            d = np.asarray(fits.getdata(path), float)
+            parts.append((w, d.reshape(d.shape[0], 2, 4, 7, 101, 101)))
+        n = min(d.shape[0] for _, d in parts)
+        _PBF[fu] = sum(w * d[:n] for w, d in parts)
+    return _PBF[fu]
+
+
+def uvis_focus_grid(filt, focus=None, ccdchip=1):
+    """The UVIS grid at one focus (default: the filter's typical one) as a GriddedPSFModel."""
+    from astropy.nddata import NDData
+    fu = _base_filter(filt).upper()
+    focus = UVIS_FOCUS[fu][1] if focus is None else float(focus)
+    key = ('uvis_focus', fu, round(focus, 3), int(ccdchip))
+    if key not in _GRID_CACHE:
+        lib = uvis_focus_library(fu)
+        focus = float(np.clip(focus, 0, lib.shape[0] - 1))
+        i = min(int(focus), lib.shape[0] - 2)
+        d = (1 - (focus - i)) * lib[i] + (focus - i) * lib[i + 1]
+        d = d[1 if int(ccdchip) == 1 else 0].reshape(28, 101, 101)
+        xy = [(x, y) for y in _UVIS_Y for x in _UVIS_X]
+        _GRID_CACHE[key] = GriddedPSFModel(NDData(d, meta=dict(grid_xypos=xy, oversampling=4)))
+    return _GRID_CACHE[key]
+
+
+def uvis_exposure_focus(sample, lens, filt):
+    """{exposure rootname: focus} measured for a band, or {} (the typical focus is then used)."""
+    if not os.path.isfile(UVIS_FOCUS_JSON):
+        return {}
+    with open(UVIS_FOCUS_JSON) as f:
+        rec = json.load(f).get(sample, {}).get(lens, {}).get(filt, {})
+    return {k: v['focus'] for k, v in rec.get('exposures', {}).items()}
+
+
+def has_uvis_focus_model(inst_key, filt):
+    return inst_key == 'WFC3/UVIS' and _base_filter(filt).upper() in UVIS_FOCUS
+
 
 # ── Detector-frame -> North-up rotation ──────────────────────────────────────────
 # Every model ePSF here (STDPSF, the WFPC2 F606W DB build, the ACS focus-diverse ePSF)
@@ -181,12 +255,15 @@ def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blu
     """
     if inst_key not in _DET_SCALE:
         raise KeyError(f'no detector pixel scale recorded for {inst_key!r}')
-    stdpsf_filt, substituted = _resolve_filter(inst_key, filt)
-    if substituted:
-        print(f'  NOTE: no STDPSF for {inst_key} {filt}; using nearest band '
-              f'{stdpsf_filt} ({_PIVOT[_base_filter(filt).upper()]}->'
-              f'{_PIVOT[stdpsf_filt]} nm)')
-    grid = _load_grid(inst_key, stdpsf_filt)
+    if has_uvis_focus_model(inst_key, filt):
+        grid = uvis_focus_grid(filt)
+    else:
+        stdpsf_filt, substituted = _resolve_filter(inst_key, filt)
+        if substituted:
+            print(f'  NOTE: no STDPSF for {inst_key} {filt}; using nearest band '
+                  f'{stdpsf_filt} ({_PIVOT[_base_filter(filt).upper()]}->'
+                  f'{_PIVOT[stdpsf_filt]} nm)')
+        grid = _load_grid(inst_key, stdpsf_filt)
 
     # Evaluate at the centre of the fiducial-PSF grid (representative; the drizzled-mosaic
     # coordinate is not in the chip frame, and across-chip variation is second order here).
@@ -250,6 +327,9 @@ def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blu
 # F814W grid, but no error calibration exists for it, while the DB bootstrap gives one.
 # F606W keeps its original cache paths; other filters get wfpc2_<filt>_psfdb/.
 WFPC2_DB_FILTERS = ('F450W', 'F606W', 'F814W')   # F450W: J1103+5322 (SWELLS GO-11978)
+# Built by scripts/build_wfpc2_epsf.py (a regularised fit of the same archive
+# cutouts), not by the EPSFBuilder route below, which only F814W still uses.
+WFPC2_REGULARISED = ('F450W', 'F606W')
 
 def _wfpc2_db_cache(filt):
     f = filt.upper()
@@ -420,6 +500,8 @@ def _wfpc2_f606w_db_build(force_rebuild=False, filt='F606W'):
     cache = os.path.join(_wfpc2_db_cache(filt), f'wf3_{filt.lower()}_epsf.fits')
     if os.path.exists(cache) and not force_rebuild:
         return np.asarray(fits.getdata(cache), float), samp
+    if filt.upper() in WFPC2_REGULARISED:
+        raise RuntimeError(f'no {os.path.basename(cache)}; run scripts/build_wfpc2_epsf.py')
 
     stars = _wfpc2_f606w_collect_stars(force_rebuild=force_rebuild, filt=filt)
     builder = EPSFBuilder(oversampling=cfg['build_oversample'], maxiters=cfg['maxiters'],
@@ -489,6 +571,8 @@ def _wfpc2_f606w_db_ensemble(force_rebuild=False, n_boot=100, rng=None, filt='F6
         cube = np.asarray(fits.getdata(cache), float)
         method = fits.getheader(cache).get('ENSMETH', 'bootstrap')
         return [cube[i] for i in range(cube.shape[0])], samp, method
+    if filt.upper() in WFPC2_REGULARISED:
+        raise RuntimeError(f'no {os.path.basename(cache)}; run scripts/build_wfpc2_epsf.py')
 
     stars = _wfpc2_f606w_collect_stars(force_rebuild=force_rebuild, filt=filt)
     n = len(stars)

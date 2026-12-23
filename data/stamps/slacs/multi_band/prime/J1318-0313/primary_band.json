@@ -10,14 +10,14 @@
     "scores": {
         "f606W": {
             "arc_snr": 19.68,
-            "psf_fwhm_arcsec": 0.2072,
+            "psf_fwhm_arcsec": 0.2145,
             "resolution_factor": 1.0,
             "score": 19.68,
             "contaminant_mask": true
         },
         "f606W_visit2": {
             "arc_snr": 18.21,
-            "psf_fwhm_arcsec": 0.2115,
+            "psf_fwhm_arcsec": 0.2163,
             "resolution_factor": 1.0,
             "score": 18.21,
             "contaminant_mask": true

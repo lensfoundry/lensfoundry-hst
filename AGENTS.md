@@ -246,6 +246,9 @@ The traps it exists to avoid (a prior runner drifted into quietly-wrong products
   WF3 products. Override `ALLOW_SUPERSEDED_WFPC2_PC=1`.
 - `drizzle_nic2.py` — **deprioritised**: an accidental run re-downloads ~472 MB and
   repopulates NICMOS entries. Override `ALLOW_NICMOS=1`.
+- `make_psf_median.py`, `psf_hybrid_veto.py`, `psf_backstop_refresh.py` — PSF tools of the
+  star-built and hybrid kernels, superseded 2026-12-23 by `lensfoundry.psf_wing`; they refuse to run,
+  since they would overwrite current kernels.
 - `run_all_lenses.sh` — retired WFPC2 driver; refuses to run (its retry pass moved into
   `run_wfpc2_wf3.sh`).
 
@@ -1878,8 +1881,8 @@ exists** — ACS/WFC the focus-diverse ePSF (STDPSF if its retrieval fails), WFC
 gallery UVIS bands STDPSF, WFPC2 the MAST PSF-database ePSF — and beside it the **empirical
 ePSF** from the field stars (photutils `DAOStarFinder → extract_stars → EPSFBuilder`) is
 built as the **check** (`psf_kernel_empirical.fits`, `empirical_check` in the record). The
-ePSF ships only with `--method empirical`, where no model exists (WFC3/UVIS F475X/F600LP:
-`make_psf_median.py` covers the star-poor ones), or if the injection fails. Why: the
+ePSF ships only with `--method empirical` or if the injection fails; no band does today. Since
+2026-12-23 every kernel also carries the **pooled wing** (*The pooled wing* below). Why: the
 2026-11-03 PSF audit (`DECISIONS.md` § *PSF investigations*). **Two products, two homes:**
 - **`data/psf/<sample>/<band_mode>/<category>/<lens>/<filt>/`** (archival characterisation): **`psf_kernel.fits`**
   — the **full** kernel (`star_size` px: 35/41/51; the ePSF is point-sampled from the
@@ -2059,7 +2062,15 @@ runs inside `trim_kernel_to_amplitude` and on every full kernel in `lensfoundry.
 `lensfoundry.make_psf_inject` — it also removes the small detached blobs (≤0.3% of flux) that field
 companions print into the empirical wings of some f160W/f475X/f600LP kernels.
 
-**The 2026-11-17/18 blob-fix campaign and the F450W width scale** are recorded in
+**Since 2026-12-23 F606W and F450W use a regularised fit instead of EPSFBuilder**
+(`scripts/build_wfpc2_epsf.py`: the same archive cutouts and gates, a spline surface solved by
+least squares with a curvature penalty). It needs no width correction (`width_scale` 1.0 for both).
+On bright stars drizzled as the science, chi^2 falls to 0.84 (F606W, 12 stars) and 0.36 (F450W, 5
+stars) of the old models'. F814W keeps the EPSFBuilder ePSF (0.9445): the new fit was no better.
+**Never build or score a WFPC2 model on this repo's own field stars without a concentration cut**:
+about half are compact galaxies, and a model built from them was ~15% too broad yet scored well.
+
+**The 2026-11-17/18 blob-fix campaign and the old F450W width scale** are recorded in
 `DECISIONS.md` § *PSF investigations*. Current width scales live in
 `info/overrides/psf_model_calibration.json`.
 
@@ -2073,9 +2084,13 @@ Used for WFPC2/WFC3, and for ACS only when the focus-diverse retrieval fails.
   F600LP→**F621M**) with a printed NOTE. WFC3/IR F160W and ACS F814W are
   exact. (The ACS F555W substitution only bites if the focus-diverse path above also fails.)
   **A substitution is fallback-grade, never a shipped band kernel** (the F555W-for-F606W
-  lesson above): the UVIS proxies' verified role is calibration measurement (the UVIS blur
-  widths above were derived through the F467M proxy), and the F475X/F600LP bands keep their
-  empirical kernels as canonical — no shipped kernel is a substituted filter.
+  lesson above). Since 2026-12-23 the UVIS bands use the focus-resolved library below, F475X and
+  F600LP included, so their star-built and donor-median kernels are gone.
+- **WFC3/UVIS model = the focus-resolved STDPBF library** (`inject_uvis_focus`, 2026-12-23).
+  `scripts/fit_uvis_focus.py` fits each exposure's focus to its own stars and writes
+  `info/overrides/uvis_focus.json`; `psf_models` reads the model at that focus. Blur 0, width scale
+  1. Median star/model width is 0.99-1.01 in every UVIS filter. A new or re-registered UVIS band
+  needs a fit before its PSF is built.
 - **WFPC2 grids are per-chip** (3×3 fiducials × 4 chips) — select WF3 with `detector_id=3`;
   ACS/WFC has two chips (`detector_id=1`); WFC3/IR is single-detector.
 - The STDPSF is defined on the **detector native scale**, so it is resampled to the drizzled
@@ -2170,14 +2185,15 @@ from the mosaic).
   64 tied bands plus every star-bearing untied WFPC2 F606W band (93 in all; the two pools to
   re-derive ran with scale-1.0 twins, since `--calibrate-scale` writes its fitted value as
   absolute while the twins carry the current scale), giving **WFPC2 F606W width scale
-  0.8318 → 0.8758 (n=22, 16–84% 0.81–1.02)** and **ACS/WFC F606W 0.8748 → 0.8837 (n=9)** (void: smeared stars; since 2026-12-23
+  0.8318 → 0.8758 (n=22, 16–84% 0.81–1.02)** (void since 2026-12-23: 1.0) and **ACS/WFC F606W 0.8748 → 0.8837 (n=9)** (void: smeared stars; since 2026-12-23
   blur 0.184 det px, scale 1.0);
   every other pool's scale was kept (its twins legitimately carry it). All 110 products (64
   tied + 46 untied WFPC2 F606W — the scale moved > 0.02, so the whole camera+filter was
   rebuilt for uniformity) were re-injected/re-blended with zero failures, every kernel's
   peak pixel at its centre. **Trap: `--calibrate` re-derived a WFPC2 F606W blur of 0.231
   det px on top of the width scale — the veto is a hand edit it knows nothing about;
-  re-zero the WFPC2 blur after every `--calibrate` run.** J1213+6708 f814W is a hybrid
+  re-zero the WFPC2 blur after every `--calibrate` run, and leave the UVIS and WFPC2
+  F606W/F450W entries at blur 0, scale 1.** J1213+6708 f814W injects normally
   since 2026-12-23, once its frames were restaged on the MAST WCS. The kernel is a
   cutout and does not care about the tie: a tied band's kernel is correct the moment it is
   centred on the injected lattice.
@@ -2268,7 +2284,7 @@ mosaic, and only that level is removed (`PSFPED` / `pedestal_frac`, with `sky_le
 record). Model, injected and median kernels are noiseless and are no longer passed through
 it at all.
 
-### F160W hybrid quality gate
+### F160W empirical quality gate (now affects only the check kernel)
 
 A *validated* empirical ePSF whose wing pedestal or scatter exceeds
 `pedestal_bad`/`scatter_bad` (both 3e-3, in `_BASE`) is dropped to the model under `--method
@@ -2348,25 +2364,12 @@ method — `mv` the cr files out, drizzle `--no-cr --nocrrej`, `mv` back; **neve
 dir on every non-skipped run). Grids are pixel-identical between passes (crop = dither
 footprint), so `psf_stars.json` exclude boxes transfer unchanged.
 
-**Current state (2026-11-05, after the rebuild campaign — checked against
-`info/provenance/lens_psf.json`): 271 PSF products, every science band has one, 0 failures.**
-**Resolved 2026-11-14: all 64 tied products were re-injected/re-blended, plus all 46 untied
-WFPC2 F606W products (the re-derived width scale moved past the uniformity threshold), zero
-failures — every rebuilt kernel's peak pixel sits at its centre (109/110 exactly, worst 1.0
-px). The re-derived calibration: WFPC2 F606W width scale 0.8318 → 0.8758. See the injection
-section's `untied_science_wcs` bullet for the bug, the campaign and the `--calibrate`
-blur-veto trap.**
-By method: `hybrid_inject_acs_fdpsf` 77 (the focus-diverse model with the field-star ePSF
-wing — most ACS F814W/F555W and gallery UVIS), `inject_wfpc2_psfdb` 97 (WFPC2 F606W/F814W/F450W,
-including the 8 split-visit `f606W_visit2`), `hybrid_inject_stdpsf` 35 (F160W, F606W/F438W
-models with ePSF wings), plain `inject_stdpsf` 20 (model injections where no usable stars
-exist for a wing), `empirical` 37 (all F475X and most F600LP — no model exists there),
-`inject_acs_fdpsf` 2, `empirical_donor` 1 (J0830+5116 f814W, a hybrid since 2026-12-23) and `empirical_median` 1
-(J1358+5459 f600LP). J1213+6708 f814W, once the only analytic broadened fallback, is a
-hybrid since 2026-12-23. Every product carries an error map whose
-`err_method` says what it means (`bootstrap`/`jackknife` star ensemble,
-`model_vs_stars[+phase+wing]` calibrated, `ensemble_broadened` lower bound, or
-`donor_scatter`); the calibration lives in `info/overrides/psf_model_calibration.json`.
+**Current state (2026-12-23, checked against `info/provenance/lens_psf.json` and on disk): 303
+kernels, every one an injected model plus the pooled wing, no star-built kernel shipped.** By method:
+`inject_acs_fdpsf` 92, `inject_stdpsf` 29 (24 F160W; 5 ACS bands whose focus retrieval fails),
+`inject_uvis_focus` 65, `inject_wfpc2_psfdb` 117. No kernel, full or trimmed, has a negative pixel;
+all sum to 1, peak on the centre pixel and are centred to 0.17 px. Every error map describes the
+kernel beside it. The calibration lives in `info/overrides/psf_model_calibration.json`.
 ACS empirical PSFs are built from the no-CR pass; the f555W and gallery bands are no-CR-only
 (their CR passes were not rebuilt — see *Cosmic-ray rejection*). Each product carries
 `pedestal_frac`; the model tier is rotated to North-up. Vet after any no-CR rebuild: more
@@ -2461,21 +2464,30 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
 The findings and verdicts are in `DECISIONS.md` § *PSF investigations → The 2026-11-03 PSF
 audit*; what they changed in the product follows.
 
-**The product is a HYBRID: model core + empirical wing (2026-11-03;
-`make_psf.hybrid_kernel`).** Inside `wing_radius` (ACS/UVIS 12 px, F160W 13 px; `_INSTR`)
-the injected model; outside it the field-star ePSF, point-sampled with the sky residual
-removed; a linear ramp over ±2 px; the model unit-normalised over its weighted footprint
-and scaled by 1 − f_wing, the ePSF's flux in the wing, so the kernel keeps the real wing
-fraction (J0737+3216 F814W: 6.2%, where the model holds 0.2% there). Why those radii: the
-ERR-weight artefact that deforms a star-built core has deposited all its displaced flux
-inside 13 px (the closure ePSF's encircled energy reaches 1.000 by r = 14 on ACS), and the
-model ePSFs hold < 0.1% of their flux beyond 12 px, so beyond the switch the ePSF carries only
-real light and the model none. Files: `psf_kernel.fits` / `psf.fits` the hybrid (`PSFMETH`
-`hybrid_<model method>`, `PSFWINGR`, `PSFWINGF`), `psf_kernel_model.fits` the pure injected
-model, `psf_kernel_blend.fits` the weight, `psf_kernel_empirical.fits` the ePSF and
-`psf_kernel_empirical_err.fits` its star-resample map; the record carries `model_method`,
-`wing_radius_px`, `wing_frac`, `wing_n_stars`, `wing_err_frac`. A band whose ePSF is poor or
-absent ships the pure model (WFPC2, star-poor fields); a band with no model the ePSF.
+**The pooled wing (2026-12-23, `lensfoundry.psf_wing`): model core + one measured wing per camera and
+filter.** The library models fade out about 6 px from the core: real stars hold roughly 1.7 times
+their light at 6-12 px, and 4% or more of the flux beyond. That missing light is nearly the same in every
+field, so it is measured once, as the median over fields of (stars - injected model) in annuli from
+5 to 25 px, and added to every injected kernel, which is then renormalised.
+
+```bash
+uv run python -m lensfoundry.psf_wing --measure          # needs the mosaics and the star checks
+uv run python -m lensfoundry.psf_wing --apply [--lens L] [--filt F]
+```
+
+- `lensfoundry.make_psf` applies it to every new build. `--apply` starts from the bare model
+  (`psf_kernel_model.fits`), so it can be repeated. Header cards `PSFWING`, `PSFWINGF`, `PSFTRIMF`;
+  record keys `wing: pooled` and `trimmed_flux_frac`.
+- **`--apply` deletes the band's error maps**, which described the previous kernel. Then run
+  `lensfoundry.psf_star_check --error-maps`, `make_psf_err_injected.py` and
+  `make_psf_err_injected.py --analytic`.
+- **Re-run `--measure` whenever a camera's core model changes.**
+- It replaced the hybrid of 2026-11-03 (each field's own ePSF beyond 12 px), whose wings were
+  dominated by star-stack noise: negative flux in 103 of 303 full kernels, and, once core v1.2.1
+  clipped the negatives, a false positive halo in at least 10.
+- WFPC2 F814W and F450W borrow F606W's wing (one bright F814W star agrees; F450W has none bright
+  enough). ACS F606W and UVIS F814W each rest on one field, ACS F435W and UVIS F438W on three.
+- The trimmed `psf.fits` still leaves out the flux beyond its edge: 3.4-6.2% by band.
 
 **The model's width is calibrated against the stars (`lensfoundry.psf_star_check`; the JWST
 repo's finding 3 in HST form).** `lensfoundry.psf_star_check --lens L --filt F` injects the model at
@@ -2494,8 +2506,8 @@ detector only approximately, so the bands are re-run with the blur and `--calibr
 (secant on residual² vs width², logged in `iterations`). `--error-maps` then writes the
 per-camera+filter rms residual of the real stars about their twins beyond their noise to
 `data/psf/_model_error/<INST>_<FILT>.fits`, which `make_psf_err_injected.py` ships as the
-model term of the error map (`err_method` `model_vs_stars[+phase][+wing]`; the hybrid's wing
-term is the ePSF's star-resample map weighted by 1 − w). Measured 2026-11-03 before the
+model term of the error map model term of the error map (`err_method` `model_vs_stars[+phase]`; the twins carry the pooled
+wing).. Measured 2026-11-03 before the
 calibration existed: ACS focus-diverse 1.007, STDPSF F814W 0.994, F160W STDPSF 1.067 (real/twin
 FWHM), so F160W is the band that needed it — its result is in the calibration JSON.
 
@@ -2508,13 +2520,11 @@ follow-ups** (F435W calibration, the split S/N gate, the WFPC2 width scale) are 
 `DECISIONS.md` § *PSF investigations*.
 
 
-**Outcome: all 303 kernels carry zero detached blobs** (`psf_backstop_refresh.py` ran
-`remove_detached_components` once, header cards `BKSTOPPX`/`BKSTOPTH`; the refresh is part of
-every build since); the hybrid is vetoed to the pure model whenever the ePSF wing is
-net-negative beyond the blend radius (`psf_hybrid_veto.py`); broken crowded-field ePSFs ship
-donor medians (`make_psf_median.py`). **The backstop is HST-only — JWST's NIRCam ring nodes
-are real and are never zeroed.** The full adjudication: `DECISIONS.md` § *PSF
-investigations → The 2026-11-28 wing recheck*.
+**The backstop is HST-only, and is off for the pooled wing** (nothing in it is star-built, and it
+would zero pixels of a smooth wing). JWST's NIRCam ring nodes are real and are never zeroed. The
+scripts of the hybrid era (`psf_backstop_refresh.py`, `psf_hybrid_veto.py`, `make_psf_median.py`)
+are in `scripts/stale_scripts/` and refuse to run. The 2026-11-28 adjudication: `DECISIONS.md`
+§ *PSF investigations → The 2026-11-28 wing recheck*.
 
 
 **The 2026-11-29 final audit passed all 303 kernels** (three small defects fixed —
@@ -3078,15 +3088,9 @@ whichever bands exist. So the order is:
 5. The F160W-to-F814W tie for J0217-0513 (J0959+0206's F160W was dropped 2026-10-14).
 6. `run_stamps_all.sh`.
 
-**BELLS J0830+5116 F814W PSF: its own hybrid model since 2026-12-23.** With the frames registered
-the field yields 24 usable stars and they match the injected model to 1.2%. Until then it was
-borrowed from J0747+4448 (`make_psf_median.py --donor`, method `empirical_donor`; 2026-10-05): The field has 2 usable stars, and STScI's focus-diverse ePSF
-service has no model for any of its four exposures. Fitted to those 2 stars, J0747+4448's
-empirical PSF (observed the same day) scored best of all candidates (chi2/dof 156 vs the
-BELLS median 224 and 251 for STDPSF+injection). Its error map is the BELLS donor scatter,
-which still includes the removed lenses J1337+3620, J1349+3612 and J1542+1629 among its 23
-donors — their PSF stars are still valid, so the map was not rebuilt (a rebuild would use 20
-donors).
+**BELLS J0830+5116 F814W PSF**: an ordinary injected model since 2026-12-23. With the frames
+registered the field yields 24 usable stars and they match the model to 1.2%; until then it
+borrowed J0747+4448's star-built kernel.
 
 **Noise-map inflation:** see *Drizzle correlated noise → Repo-wide factors and the
 patch-median statistic (2026-10-06)*. SL2S F475X is 1.21, with 9 low-sky GO-17130 overrides (11 before J0233-0438 and J0848-0351 were removed)
@@ -3097,14 +3101,8 @@ chosen for the 22 products with too few stars (2026-10-05):
 - **WFPC2 F606W (18) and ACS F814W (2)** use `lensfoundry.make_psf --method auto`: the usual model
   tiers (WFPC2: MAST PSF DB; ACS: focus-diverse ePSF, else STDPSF), with the injection step.
   The WF3 chip's 80″ field gave 0 usable stars in every SL2S WFPC2 field.
-- **J1358+5459 F600LP (2 stars)** uses (as did J0233-0438 F475X, 0 stars, before its removal)
-  `scripts/make_psf_median.py`. Those bands have no STDPSF grid. The script takes the
-  per-pixel median of the other fields' empirical kernels in the same band and pixel scale
-  (29 F475X donors, 11 F600LP), with the donor-to-donor std as the PSF error map.
-  `lens_psf.json` records method `empirical_median` and lists the donors.
-  `run_psf_all.sh --all` or `--empirical-only` would rebuild these two products and overwrite
-  the median PSFs (`--models-only` skips them), so re-run `make_psf_median.py` after any
-  such sweep.
+- **J1358+5459 F600LP and the star-poor F475X fields** used a median of other fields' star-built
+  kernels until 2026-12-23. They now use the focus-resolved UVIS model like every other UVIS band.
 
 **J0217-0513's F814W** is GO-12064 alone (2026-10-04): 7917 s over 6 visits, Nov 2010 to
 Jan 2011, matching its F606W and F160W. Not used: GO-10876 (800 s, 2006), GO-12328 (480 s)
@@ -3245,7 +3243,7 @@ target), F814W second, and does **not** `rm` the output dir first (unlike
     should be expected there.
 - **PSF support: WFC3/UVIS is wired in** (`lensfoundry.make_psf`/`psf_models.py` key off `ACS/WFC`,
   `WFC3/IR`, `WFPC2`, and `WFC3/UVIS`): 27 science products, 19 empirical + 8
-  `inject_stdpsf` (UVIS uses the same STDPSF machinery as ACS/WFC3). See *PSF generation* above (F160W hybrid quality gate) for the empirical/model split rationale.
+  `inject_stdpsf` (UVIS uses the same STDPSF machinery as ACS/WFC3). All 27 are `inject_uvis_focus` plus the pooled wing since 2026-12-23; see *PSF generation* above.
 - **Per-lens caveat: J1110+2808 — F275W is noise, but F814W/F438W DO detect the lensed
   images** (the older "F606W only" verdict is retracted; the measurements are in
   `DECISIONS.md` § *Sample membership*).

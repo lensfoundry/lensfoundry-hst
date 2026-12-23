@@ -3381,7 +3381,7 @@
                 "stretch": "asinh",
                 "cmap": "inferno",
                 "pixel_scale_arcsec": 0.0996,
-                "frac_masked": 0.152595,
+                "frac_masked": 0.154031,
                 "bcfill": false,
                 "variant": "standard",
                 "output": "data/stamps/swells/multi_band/multi_galaxy/J1037+3517/f450W/stamp20_dataset.png"

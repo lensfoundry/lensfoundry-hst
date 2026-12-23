@@ -151,6 +151,16 @@
                         "n_sources": 33,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f475X",
+                        "dE_mas": -82.7,
+                        "dN_mas": 15.7,
+                        "err_mas": 9.4,
+                        "n_sources": 23,
+                        "files": 2,
+                        "residual_after": "0 mas"
                     }
                 ]
             }
@@ -305,6 +315,74 @@
                     }
                 ]
             }
+        },
+        "J0755+3445": {
+            "f438W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": -189.4,
+                        "dN_mas": -266.1,
+                        "err_mas": 18.2,
+                        "n_sources": 8,
+                        "files": 2,
+                        "residual_after": "13 mas"
+                    }
+                ]
+            }
+        },
+        "J0918+5104": {
+            "f438W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": -28.6,
+                        "dN_mas": -65.5,
+                        "err_mas": 3.0,
+                        "n_sources": 5,
+                        "files": 2,
+                        "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
+        "J1110+2808": {
+            "f438W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": -101.5,
+                        "dN_mas": 57.2,
+                        "err_mas": 11.4,
+                        "n_sources": 17,
+                        "files": 2,
+                        "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
+        "J2342-0120": {
+            "f438W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": -30.6,
+                        "dN_mas": -137.8,
+                        "err_mas": 6.5,
+                        "n_sources": 13,
+                        "files": 2,
+                        "residual_after": "0 mas"
+                    }
+                ]
+            }
         }
     },
     "sl2s": {
@@ -454,6 +532,23 @@
         }
     },
     "swells": {
+        "J1037+3517": {
+            "f450W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-23",
+                        "ref": "f606W",
+                        "dE_mas": -64.1,
+                        "dN_mas": 8.1,
+                        "err_mas": 7.3,
+                        "n_sources": 41,
+                        "files": 2,
+                        "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
         "J1135+3720": {
             "f435W": {
                 "ref": "f814W",

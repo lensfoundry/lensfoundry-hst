@@ -938,6 +938,42 @@
     },
     "measured": "2026-12-23",
     "method": "9 field stars"
+   },
+   "f814W": {
+    "frames": {
+     "iep213m8q": {
+      "crval": [
+       355.69137761763,
+       -1.3559834445993
+      ],
+      "north_mas": 9.801,
+      "rot_mrad": 0.062,
+      "scale_mrad": -0.283,
+      "west_mas": -1.854
+     },
+     "iep213maq": {
+      "crval": [
+       355.69154445046,
+       -1.3559120761408
+      ],
+      "north_mas": -7.988,
+      "rot_mrad": -0.082,
+      "scale_mrad": 0.047,
+      "west_mas": 8.249
+     },
+     "iep213mcq": {
+      "crval": [
+       355.69171415626,
+       -1.35583065462
+      ],
+      "north_mas": -1.813,
+      "rot_mrad": 0.02,
+      "scale_mrad": 0.236,
+      "west_mas": -6.395
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "12 field stars"
    }
   }
  },

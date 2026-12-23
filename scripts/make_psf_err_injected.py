@@ -61,7 +61,7 @@ from psf_model_error import (align_resid, build_model_kernel, collect_targets,
                              split_residuals, unit, ws_path)
 
 PSF_JSON = os.path.join(ws_path, 'info', 'provenance', 'lens_psf.json')
-MIN_ERR_STARS = 5     # stars a model-vs-star map needs (native WFPC2 F814W has 1, F450W 2)
+MIN_ERR_STARS = 4     # stars a model-vs-star map needs (WFC3/UVIS F814W has 4; WFPC2 F814W 1, F450W 2)
 
 
 # ── Target selection ────────────────────────────────────────────────────────────

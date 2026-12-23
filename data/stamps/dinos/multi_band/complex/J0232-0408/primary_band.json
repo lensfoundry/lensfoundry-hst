@@ -10,16 +10,16 @@
     "scores": {
         "f475X": {
             "arc_snr": 32.54,
-            "psf_fwhm_arcsec": 0.0861,
+            "psf_fwhm_arcsec": 0.0946,
             "resolution_factor": 1.0,
             "score": 32.54,
             "contaminant_mask": true
         },
         "f606W": {
             "arc_snr": 7.31,
-            "psf_fwhm_arcsec": 0.2118,
-            "resolution_factor": 0.962,
-            "score": 7.03,
+            "psf_fwhm_arcsec": 0.2174,
+            "resolution_factor": 0.937,
+            "score": 6.85,
             "contaminant_mask": true
         }
     },

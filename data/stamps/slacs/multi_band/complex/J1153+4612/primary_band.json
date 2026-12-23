@@ -17,9 +17,9 @@
         },
         "f606W": {
             "arc_snr": 20.19,
-            "psf_fwhm_arcsec": 0.2103,
-            "resolution_factor": 0.997,
-            "score": 20.12,
+            "psf_fwhm_arcsec": 0.2161,
+            "resolution_factor": 0.97,
+            "score": 19.59,
             "contaminant_mask": true
         },
         "f814W": {

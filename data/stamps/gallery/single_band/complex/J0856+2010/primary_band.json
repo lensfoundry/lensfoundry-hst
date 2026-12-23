@@ -1,8 +1,8 @@
 {
     "lens": "J0856+2010",
     "sample": "gallery",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f606W",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
@@ -10,7 +10,7 @@
     "scores": {
         "f606W": {
             "arc_snr": 4.28,
-            "psf_fwhm_arcsec": 0.0995,
+            "psf_fwhm_arcsec": 0.0987,
             "resolution_factor": 1.0,
             "score": 4.28,
             "contaminant_mask": true

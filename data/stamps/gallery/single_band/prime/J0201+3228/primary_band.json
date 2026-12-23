@@ -10,13 +10,11 @@
     "scores": {
         "f606W": {
             "arc_snr": 191.56,
-            "psf_fwhm_arcsec": 0.0993,
+            "psf_fwhm_arcsec": 0.0981,
             "resolution_factor": 1.0,
             "score": 191.56,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-12-18",
-    "review_note": "best_band_visual removed 2026-12-18: it equalled the measured band (f606W) and had been written by the 2026-11-10 port-day GUI, which recorded every pick as visual; the arc_snr choice is the reviewed record again."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

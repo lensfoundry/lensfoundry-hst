@@ -10,7 +10,7 @@
     "scores": {
         "f438W": {
             "arc_snr": 10.63,
-            "psf_fwhm_arcsec": 0.0904,
+            "psf_fwhm_arcsec": 0.0927,
             "resolution_factor": 1.0,
             "score": 10.63,
             "contaminant_mask": true
@@ -24,7 +24,7 @@
         },
         "f814W": {
             "arc_snr": 23.66,
-            "psf_fwhm_arcsec": 0.0938,
+            "psf_fwhm_arcsec": 0.0935,
             "resolution_factor": 1.0,
             "score": 23.66,
             "contaminant_mask": true

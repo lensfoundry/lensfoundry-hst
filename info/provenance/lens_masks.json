@@ -539,19 +539,26 @@
                 "brush_radius_px": 6
             },
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 5814,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": 0,
+                    "dcol_px": 0,
+                    "net_masked_px_change": 0,
+                    "ref": "f475X"
+                },
+                "n_added_px": 1323,
+                "n_erased_px": 164,
+                "n_excluded_px": 5814,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 5260,
-                "n_added_px": 1323,
-                "n_erased_px": 164
+                "source": "edited_from_f606W"
             }
         },
         "J0849-0412": {
@@ -986,19 +993,27 @@
         },
         "J0755+3445": {
             "f438W": {
-                "prefix": "stamp30",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0396,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f438W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f438W",
-                "n_excluded_px": 14127,
-                "brush_width": 0.007916,
                 "brush_radius_px": 6,
+                "brush_width": 0.007916,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f438W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": 7,
+                    "dcol_px": -5,
+                    "net_masked_px_change": 0,
+                    "ref": "f606W"
+                },
+                "n_added_px": 10998,
+                "n_erased_px": 0,
+                "n_excluded_px": 14127,
+                "pixel_scale_arcsec": 0.0396,
+                "prefix": "stamp30",
                 "proposal_from": "f438W",
                 "proposal_px": 3129,
-                "n_added_px": 10998,
-                "n_erased_px": 0
+                "source": "edited_from_f438W",
+                "tie_shift_note": "2026-12-23 band tie: outlines inherited from f606W kept at their sky position; outlines drawn on this band moved with the pixels by (dy,dx)=(7, -5) px"
             },
             "f606W": {
                 "prefix": "stamp30",
@@ -1046,19 +1061,27 @@
         },
         "J0918+5104": {
             "f438W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0396,
-                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 2836,
-                "brush_width": 0.019802,
                 "brush_radius_px": 6,
+                "brush_width": 0.019802,
+                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": 2,
+                    "dcol_px": 0,
+                    "net_masked_px_change": 72,
+                    "ref": "f606W"
+                },
+                "n_added_px": 1216,
+                "n_erased_px": 4770,
+                "n_excluded_px": 2836,
+                "pixel_scale_arcsec": 0.0396,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 3977,
-                "n_added_px": 1216,
-                "n_erased_px": 4770
+                "source": "edited_from_f606W",
+                "tie_shift_note": "2026-12-23 band tie: outlines inherited from f606W kept at their sky position; outlines drawn on this band moved with the pixels by (dy,dx)=(2, 0) px"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -1090,19 +1113,27 @@
         },
         "J1110+2808": {
             "f438W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0396,
-                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 4525,
-                "brush_width": 0.019802,
                 "brush_radius_px": 6,
+                "brush_width": 0.019802,
+                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": -1,
+                    "dcol_px": -2,
+                    "net_masked_px_change": -97,
+                    "ref": "f606W"
+                },
+                "n_added_px": 206,
+                "n_erased_px": 201,
+                "n_excluded_px": 4525,
+                "pixel_scale_arcsec": 0.0396,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 4509,
-                "n_added_px": 206,
-                "n_erased_px": 201
+                "source": "edited_from_f606W",
+                "tie_shift_note": "2026-12-23 band tie: outlines inherited from f606W kept at their sky position; outlines drawn on this band moved with the pixels by (dy,dx)=(-1, -2) px"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -1215,19 +1246,27 @@
         },
         "J2342-0120": {
             "f438W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0396,
-                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 3389,
-                "brush_width": 0.019802,
                 "brush_radius_px": 6,
+                "brush_width": 0.019802,
+                "display": "S/N, radial-subtracted + as-observed (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": 3,
+                    "dcol_px": -2,
+                    "net_masked_px_change": 90,
+                    "ref": "f606W"
+                },
+                "n_added_px": 1026,
+                "n_erased_px": 0,
+                "n_excluded_px": 3389,
+                "pixel_scale_arcsec": 0.0396,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 2694,
-                "n_added_px": 1026,
-                "n_erased_px": 0
+                "source": "edited_from_f606W",
+                "tie_shift_note": "2026-12-23 band tie: outlines inherited from f606W kept at their sky position; outlines drawn on this band moved with the pixels by (dy,dx)=(3, -2) px"
             },
             "f606W": {
                 "prefix": "stamp12",
@@ -4201,19 +4240,26 @@
         },
         "J1037+3517": {
             "f450W": {
-                "prefix": "stamp20",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f450W",
-                "n_excluded_px": 6165,
-                "brush_width": 0.029851,
                 "brush_radius_px": 6,
+                "brush_width": 0.029851,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f450W mask outlined)",
+                "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-23",
+                    "drow_px": -1,
+                    "dcol_px": -1,
+                    "net_masked_px_change": 58,
+                    "ref": "f606W"
+                },
+                "n_added_px": 268,
+                "n_erased_px": 0,
+                "n_excluded_px": 6223,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp20",
                 "proposal_from": "f450W",
                 "proposal_px": 5897,
-                "n_added_px": 268,
-                "n_erased_px": 0
+                "source": "edited_from_f450W"
             },
             "f606W": {
                 "prefix": "stamp20",

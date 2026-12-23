@@ -11,7 +11,9 @@
         },
         "WFC3/UVIS": {
             "F438W": 0.0,
-            "F606W": 0.157,
+            "F475X": 0.0,
+            "F600LP": 0.0,
+            "F606W": 0.0,
             "F814W": 0.0
         },
         "WFPC2": {
@@ -242,53 +244,62 @@
     "model_error": {
         "WFC3IR_F160W": {
             "n_stars": 93,
-            "err_frac": 0.01176
+            "err_frac": 0.01062
         },
         "ACSWFC_F555W": {
             "n_stars": 172,
-            "err_frac": 0.01102
+            "err_frac": 0.01048
         },
         "ACSWFC_F606W": {
             "n_stars": 22,
-            "err_frac": 0.01775
+            "err_frac": 0.0167
         },
         "ACSWFC_F814W": {
             "n_stars": 915,
-            "err_frac": 0.00923
+            "err_frac": 0.00879
         },
         "WFC3UVIS_F438W": {
-            "n_stars": 15,
-            "err_frac": 0.0222
+            "n_stars": 14,
+            "err_frac": 0.01045
         },
         "WFC3UVIS_F606W": {
-            "n_stars": 67,
-            "err_frac": 0.01172
+            "n_stars": 62,
+            "err_frac": 0.00805
         },
         "WFC3UVIS_F814W": {
-            "n_stars": 23,
-            "err_frac": 0.01135
+            "n_stars": 4,
+            "err_frac": 0.01156
         },
         "WFPC2_F606W": {
-            "n_stars": 11,
-            "err_frac": 0.10474
+            "n_stars": 13,
+            "err_frac": 0.05232
         },
         "WFPC2_F814W": {
             "n_stars": 1,
-            "err_frac": 0.07889
+            "err_frac": 0.07193
         },
         "ACSWFC_F435W": {
             "n_stars": 20,
-            "err_frac": 0.01289
+            "err_frac": 0.01223
         },
         "WFPC2_F450W": {
             "n_stars": 2,
-            "err_frac": 0.18189
+            "err_frac": 0.03194
+        },
+        "WFC3UVIS_F475X": {
+            "n_stars": 186,
+            "err_frac": 0.00876
+        },
+        "WFC3UVIS_F600LP": {
+            "n_stars": 71,
+            "err_frac": 0.00542
         }
     },
     "notes": {
         "WFPC2": "2026-11-05: blur set to 0 by hand after the auto-calibration disagreed with itself. F606W pass-1 chi^2 residual 0.753 det px rested on 5 marginal stars with a FLAT chi^2 landscape (flat-topped WFPC2 cores); applied to the twins it produced a 2.2x peak-flux deficit vs the real stars (median peak_frac 0.022 vs 0.051). At blur 0 the 22 S/N>=100 stars prefer no extra blur (FWHM ratios 0.51-0.84 i.e. real stars NARROWER than the model, peak-frac ratio 1.40 +/- 0.5): the MAST-DB model runs slightly wide for some fields, which is a model-error matter for psf_err, not fixable by blur>=0. F814W rested on 1 star. Revisit with a peak-flux-based calibrator if WFPC2 model width becomes a science question. 2026-11-09 follow-up: the width-SCALE alternative (option 4) was measured on the star-check crops and REJECTED -- per-star best scales scatter 0.3-1.2 with no global value that helps (median chi2(s)/chi2(1) 0.97 at any s in 0.5-0.8, 16-84% spanning 0.74-2.05; the mismatch is per-field focus/breathing SHAPE, not a coherent width). The err_frac ~4.9 F606W map was then traced to 3 outlier stars (J0819+4534, J1153+4612, J1405+5243; error_map_pool_outliers) and the pool-cleaned map reads 0.041, in line with F814W 0.035. The blur veto stands; WFPC2 model error ships as the cleaned model_vs_stars map. 2026-11-10 CORRECTION: the \"scale rejected\" conclusion above was drawn on a corrupted pool -- 15 of 26 F606W star-check records had twin crops miscut by 1-12 px (edge/lattice-mismatch stars; the miscut records were also the flat-chi^2-landscape evidence and the 4.9-map outliers). On well-centred pairs (guards now in band() and load_checks) the scale fit is tight: F606W 0.832, applied as width_scale (PSFSCALE) to every WFPC2 F606W kernel; residual after rebuild 0.967 (scatter 0.87-1.04), the field-to-field part left to the error map. The blur veto itself stands (a blur cannot shrink).",
-        "WFPC2_F450W": "2026-11-18: re-derived at S/N>=20 (2 stars, both J0820+4847: 0.721/0.883, median 0.80; supersedes the S/N>=50 n=1 value 0.7207). The correction is real and larger than F606W/F814W (0.9448/0.9445) because the F450W DB ePSF is built from only 39 stars: its azimuthal wing is ~2x the F606W ePSF wing relative to peak at r=2-7 native px (the 94-131-star builds sit close to physical), i.e. the small-sample build leaves noisy, elevated wings. The bulk of all 7 checked stars (S/N 7-164) reads 0.62-0.83, consistent. If more F450W fields with stars arrive, re-derive.",
-        "ACSWFC_F606W": "2026-12-23: re-derived from J0217-0513 (the only ACS F606W field) after its frame registration was corrected. The earlier blur 0.4134 / width scale 0.8837 fitted stars smeared by 0.24\" visit offsets and are void. At blur 0, scale 1 the realigned stars read 1.03x their twins (15 stars at S/N >= 100)."
+        "WFPC2_F450W": "2026-11-18: re-derived at S/N>=20 (2 stars, both J0820+4847: 0.721/0.883, median 0.80; supersedes the S/N>=50 n=1 value 0.7207). The correction is real and larger than F606W/F814W (0.9448/0.9445) because the F450W DB ePSF is built from only 39 stars: its azimuthal wing is ~2x the F606W ePSF wing relative to peak at r=2-7 native px (the 94-131-star builds sit close to physical), i.e. the small-sample build leaves noisy, elevated wings. The bulk of all 7 checked stars (S/N 7-164) reads 0.62-0.83, consistent. If more F450W fields with stars arrive, re-derive. 2026-12-23: superseded. F606W and F450W now use a regularised fit of the same archive star cutouts (scripts/build_wfpc2_epsf.py), which needs no width correction: scale 1.0, blur 0. On bright genuine point sources drizzled as the science, star/model FWHM is 0.98 (F606W, 12 stars) and 0.97 (F450W, 5 stars).",
+        "ACSWFC_F606W": "2026-12-23: re-derived from J0217-0513 (the only ACS F606W field) after its frame registration was corrected. The earlier blur 0.4134 / width scale 0.8837 fitted stars smeared by 0.24\" visit offsets and are void. At blur 0, scale 1 the realigned stars read 1.03x their twins (15 stars at S/N >= 100).",
+        "WFC3UVIS": "2026-12-23: blur and width scale reset to 0 / 1 for the focus-resolved library (psf_models.uvis_focus_library). The earlier values corrected an average-focus, chip-1 grid and must not be applied to it."
     },
     "error_map_pool_outliers": {
         "_note": "2026-11-09: per-star residual breakdown of the WFPC2_F606W model_vs_stars pool. The shipped err_frac ~4.9 map is these three stars, not a genuine 5x model error; the three clean stars imply ~0.04 (in line with WFPC2_F814W 0.035). Recorded in case option 2 (per-star outlier rejection in --error-maps) is revisited; option 4 (width-scale calibration) was chosen instead.",
@@ -346,14 +357,16 @@
             "F160W": 0.9977
         },
         "WFC3/UVIS": {
-            "F438W": 0.9154,
-            "F606W": 1.0139,
-            "F814W": 0.9917
+            "F438W": 1.0,
+            "F475X": 1.0,
+            "F600LP": 1.0,
+            "F606W": 1.0,
+            "F814W": 1.0
         },
         "WFPC2": {
-            "F606W": 0.9448,
+            "F606W": 1.0,
             "F814W": 0.9445,
-            "F450W": 0.8
+            "F450W": 1.0
         }
     },
     "scale_fit": {
@@ -438,5 +451,391 @@
             ]
         }
     },
-    "_how_scale": "psf_star_check.py --calibrate-scale: each real PSF star against its noiseless twin, well-centred pairs at peak S/N >= 50, narrow stars kept; per star the width scale of the twin that minimises the core chi^2 (flux-conserving stretch), the median over the stars. Twins carry the calibrated blur, so ~1 is expected for blur-calibrated cameras; for WFPC2 (blur vetoed) it is the width correction."
+    "_how_scale": "psf_star_check.py --calibrate-scale: each real PSF star against its noiseless twin, well-centred pairs at peak S/N >= 50, narrow stars kept; per star the width scale of the twin that minimises the core chi^2 (flux-conserving stretch), the median over the stars. Twins carry the calibrated blur, so ~1 is expected for blur-calibrated cameras; for WFPC2 (blur vetoed) it is the width correction.",
+    "wing": {
+        "_note": "lensfoundry.psf_wing: light real stars have beyond the injected library model, per output px, in units of the flux inside 5 px",
+        "ACS/WFC": {
+            "F435W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001317,
+                    0.0001432,
+                    0.0001092,
+                    9.005e-05,
+                    8.525e-05,
+                    5.873e-05,
+                    4.373e-05,
+                    2.939e-05,
+                    1.96e-05
+                ],
+                "flux": 0.08398,
+                "flux_err": 0.0034,
+                "n_fields": 3,
+                "n_stars": 5,
+                "min_peak_snr": 100
+            },
+            "F555W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001276,
+                    0.0001155,
+                    0.0001006,
+                    8.33e-05,
+                    6.243e-05,
+                    5.882e-05,
+                    3.076e-05,
+                    1.709e-05,
+                    1.108e-05
+                ],
+                "flux": 0.06431,
+                "flux_err": 0.00123,
+                "n_fields": 15,
+                "n_stars": 44,
+                "min_peak_snr": 200
+            },
+            "F606W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0002639,
+                    0.0001446,
+                    0.0001105,
+                    9.791e-05,
+                    7.557e-05,
+                    6.607e-05,
+                    3.641e-05,
+                    1.887e-05,
+                    1.105e-05
+                ],
+                "flux": 0.07757,
+                "flux_err": null,
+                "n_fields": 1,
+                "n_stars": 16,
+                "min_peak_snr": 100
+            },
+            "F814W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001468,
+                    0.000133,
+                    9.873e-05,
+                    8.327e-05,
+                    6.889e-05,
+                    6.112e-05,
+                    4.216e-05,
+                    2.452e-05,
+                    1.087e-05
+                ],
+                "flux": 0.07263,
+                "flux_err": 0.00136,
+                "n_fields": 61,
+                "n_stars": 261,
+                "min_peak_snr": 200
+            }
+        },
+        "WFC3/IR": {
+            "F160W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0004557,
+                    0.0002741,
+                    0.000237,
+                    0.0002079,
+                    0.000145,
+                    0.0001075,
+                    5.953e-05,
+                    2.668e-05,
+                    1.112e-05
+                ],
+                "flux": 0.13378,
+                "flux_err": 0.01952,
+                "n_fields": 18,
+                "n_stars": 33,
+                "min_peak_snr": 200
+            }
+        },
+        "WFC3/UVIS": {
+            "F438W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001074,
+                    0.0001157,
+                    0.0001102,
+                    0.0001244,
+                    7.972e-05,
+                    5.239e-05,
+                    3.345e-05,
+                    1.475e-05,
+                    1.235e-05
+                ],
+                "flux": 0.07092,
+                "flux_err": 0.00222,
+                "n_fields": 3,
+                "n_stars": 6,
+                "min_peak_snr": 100
+            },
+            "F475X": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0003129,
+                    0.0001641,
+                    8.036e-05,
+                    0.0001137,
+                    9.314e-05,
+                    6.747e-05,
+                    3.738e-05,
+                    2.004e-05,
+                    9.167e-06
+                ],
+                "flux": 0.08244,
+                "flux_err": 0.00722,
+                "n_fields": 10,
+                "n_stars": 16,
+                "min_peak_snr": 200
+            },
+            "F600LP": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001854,
+                    0.0002168,
+                    0.0001779,
+                    0.0001266,
+                    9.564e-05,
+                    7.273e-05,
+                    5.089e-05,
+                    2.861e-05,
+                    1.317e-05
+                ],
+                "flux": 0.09722,
+                "flux_err": 0.00357,
+                "n_fields": 8,
+                "n_stars": 28,
+                "min_peak_snr": 100
+            },
+            "F606W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0002048,
+                    0.0001769,
+                    0.0001327,
+                    0.0001298,
+                    9.967e-05,
+                    6.745e-05,
+                    4.026e-05,
+                    2.137e-05,
+                    9.284e-06
+                ],
+                "flux": 0.08581,
+                "flux_err": 0.00141,
+                "n_fields": 9,
+                "n_stars": 17,
+                "min_peak_snr": 200
+            },
+            "F814W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0001454,
+                    0.0001639,
+                    0.0001454,
+                    0.0001486,
+                    0.0001036,
+                    7.58e-05,
+                    5.265e-05,
+                    3.236e-05,
+                    9.714e-06
+                ],
+                "flux": 0.09561,
+                "flux_err": null,
+                "n_fields": 1,
+                "n_stars": 1,
+                "min_peak_snr": 100
+            }
+        },
+        "WFPC2": {
+            "F606W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0002438,
+                    0.0002072,
+                    0.0001745,
+                    0.000164,
+                    0.0001006,
+                    7.318e-05,
+                    5.09e-05,
+                    3.399e-05,
+                    2.354e-05
+                ],
+                "flux": 0.11288,
+                "flux_err": 0.0039,
+                "n_fields": 6,
+                "n_stars": 6,
+                "min_peak_snr": 100
+            },
+            "F814W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0002438,
+                    0.0002072,
+                    0.0001745,
+                    0.000164,
+                    0.0001006,
+                    7.318e-05,
+                    5.09e-05,
+                    3.399e-05,
+                    2.354e-05
+                ],
+                "flux": 0.11288,
+                "mixed_from": {
+                    "F606W": 1.0
+                }
+            },
+            "F450W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    0.0002438,
+                    0.0002072,
+                    0.0001745,
+                    0.000164,
+                    0.0001006,
+                    7.318e-05,
+                    5.09e-05,
+                    3.399e-05,
+                    2.354e-05
+                ],
+                "flux": 0.11288,
+                "mixed_from": {
+                    "F606W": 1.0
+                }
+            }
+        }
+    }
 }

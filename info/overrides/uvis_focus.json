@@ -1,0 +1,1337 @@
+{
+  "dinos": {
+    "J0205-0930": {
+      "f475X": {
+        "exposures": {
+          "iewp01fkq": {
+            "focus": 4.0,
+            "n_stars": 2
+          },
+          "iewp01flq": {
+            "focus": 4.0,
+            "n_stars": 4
+          },
+          "iewp01fnq": {
+            "focus": 4.0,
+            "n_stars": 4
+          },
+          "iewp01foq": {
+            "focus": 4.5,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0212-0555": {
+      "f475X": {
+        "exposures": {
+          "iewp02vvq": {
+            "focus": 3.5,
+            "n_stars": 10
+          },
+          "iewp02vwq": {
+            "focus": 4.5,
+            "n_stars": 7
+          },
+          "iewp02vyq": {
+            "focus": 4.5,
+            "n_stars": 9
+          },
+          "iewp02vzq": {
+            "focus": 5.0,
+            "n_stars": 10
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0214-0405": {
+      "f475X": {
+        "exposures": {
+          "iewp03a7q": {
+            "focus": 3.5,
+            "n_stars": 9
+          },
+          "iewp03a8q": {
+            "focus": 6.0,
+            "n_stars": 10
+          },
+          "iewp03aaq": {
+            "focus": 7.5,
+            "n_stars": 7
+          },
+          "iewp03abq": {
+            "focus": 7.5,
+            "n_stars": 10
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0217-0513": {
+      "f475X": {
+        "exposures": {
+          "iewp04xyq": {
+            "focus": 3.5,
+            "n_stars": 11
+          },
+          "iewp04xzq": {
+            "focus": 4.5,
+            "n_stars": 9
+          },
+          "iewp04y1q": {
+            "focus": 4.5,
+            "n_stars": 9
+          },
+          "iewp04y2q": {
+            "focus": 3.0,
+            "n_stars": 11
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0218-0802": {
+      "f475X": {
+        "exposures": {
+          "iewp05oiq": {
+            "focus": 5.5,
+            "n_stars": 4
+          },
+          "iewp05ojq": {
+            "focus": 2.5,
+            "n_stars": 3
+          },
+          "iewp05olq": {
+            "focus": 7.0,
+            "n_stars": 5
+          },
+          "iewp05omq": {
+            "focus": 7.0,
+            "n_stars": 3
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0219-0829": {
+      "f475X": {
+        "exposures": {
+          "iewp06p3q": {
+            "focus": 3.0,
+            "n_stars": 6
+          },
+          "iewp06p4q": {
+            "focus": 7.5,
+            "n_stars": 6
+          },
+          "iewp06p6q": {
+            "focus": 8.0,
+            "n_stars": 5
+          },
+          "iewp06p7q": {
+            "focus": 8.0,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a20mfq": {
+            "focus": 4.5,
+            "n_stars": 6
+          },
+          "ib4a20mjq": {
+            "focus": 4.0,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0220-0949": {
+      "f475X": {
+        "exposures": {
+          "iewp07hpq": {
+            "focus": 4.0,
+            "n_stars": 5
+          },
+          "iewp07hqq": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "iewp07htq": {
+            "focus": 2.5,
+            "n_stars": 3
+          },
+          "iewp07hvq": {
+            "focus": 4.5,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0226-0420": {
+      "f475X": {
+        "exposures": {
+          "iewp08bpq": {
+            "focus": 3.0,
+            "n_stars": 8
+          },
+          "iewp08brq": {
+            "focus": 3.5,
+            "n_stars": 8
+          },
+          "iewp08btq": {
+            "focus": 4.5,
+            "n_stars": 8
+          },
+          "iewp08buq": {
+            "focus": 5.5,
+            "n_stars": 10
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0232-0408": {
+      "f475X": {
+        "exposures": {
+          "iewp09daq": {
+            "focus": 3.5,
+            "n_stars": 4
+          },
+          "iewp09dbq": {
+            "focus": 5.5,
+            "n_stars": 4
+          },
+          "iewp09dgq": {
+            "focus": 6.5,
+            "n_stars": 2
+          },
+          "iewp09dhq": {
+            "focus": 8.0,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0849-0412": {
+      "f475X": {
+        "exposures": {
+          "iewp12a2q": {
+            "focus": 4.5,
+            "n_stars": 13
+          },
+          "iewp12a3q": {
+            "focus": 4.5,
+            "n_stars": 10
+          },
+          "iewp12a8q": {
+            "focus": 5.0,
+            "n_stars": 10
+          },
+          "iewp12a9q": {
+            "focus": 6.5,
+            "n_stars": 12
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a55ctq": {
+            "focus": 5.5,
+            "n_stars": 14
+          },
+          "ib4a55cxq": {
+            "focus": 3.5,
+            "n_stars": 14
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0855-0147": {
+      "f475X": {
+        "exposures": {
+          "iewp13f9q": {
+            "focus": 1.5,
+            "n_stars": 11
+          },
+          "iewp13faq": {
+            "focus": 4.5,
+            "n_stars": 13
+          },
+          "iewp13fcq": {
+            "focus": 3.5,
+            "n_stars": 11
+          },
+          "iewp13fdq": {
+            "focus": 3.0,
+            "n_stars": 12
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0904-0059": {
+      "f475X": {
+        "exposures": {
+          "iewp14r4q": {
+            "focus": 0.0,
+            "n_stars": 13
+          },
+          "iewp14r5q": {
+            "focus": 0.5,
+            "n_stars": 12
+          },
+          "iewp14r8q": {
+            "focus": 2.0,
+            "n_stars": 13
+          },
+          "iewp14r9q": {
+            "focus": 3.0,
+            "n_stars": 12
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0959+0206": {
+      "f475X": {
+        "exposures": {
+          "iewp65k9q": {
+            "focus": 2.0,
+            "n_stars": 9
+          },
+          "iewp65kaq": {
+            "focus": 4.5,
+            "n_stars": 9
+          },
+          "iewp65kcq": {
+            "focus": 4.5,
+            "n_stars": 8
+          },
+          "iewp65kdq": {
+            "focus": 3.0,
+            "n_stars": 9
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1359+5535": {
+      "f475X": {
+        "exposures": {
+          "iewp16lmq": {
+            "focus": 2.5,
+            "n_stars": 4
+          },
+          "iewp16lnq": {
+            "focus": 3.5,
+            "n_stars": 5
+          },
+          "iewp16lsq": {
+            "focus": 4.0,
+            "n_stars": 6
+          },
+          "iewp16ltq": {
+            "focus": 2.5,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1404+5200": {
+      "f475X": {
+        "exposures": {
+          "iewp17b4q": {
+            "focus": 5.0,
+            "n_stars": 8
+          },
+          "iewp17b5q": {
+            "focus": 5.5,
+            "n_stars": 7
+          },
+          "iewp17beq": {
+            "focus": 5.0,
+            "n_stars": 8
+          },
+          "iewp17bgq": {
+            "focus": 6.5,
+            "n_stars": 8
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1405+5243": {
+      "f475X": {
+        "exposures": {
+          "iewp18hgq": {
+            "focus": 4.0,
+            "n_stars": 7
+          },
+          "iewp18hhq": {
+            "focus": 4.5,
+            "n_stars": 5
+          },
+          "iewp18hjq": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "iewp18hkq": {
+            "focus": 4.0,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a73cfq": {
+            "focus": 5.5,
+            "n_stars": 9
+          },
+          "ib4a73ckq": {
+            "focus": 5.0,
+            "n_stars": 10
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1406+5226": {
+      "f475X": {
+        "exposures": {
+          "iewp19tjq": {
+            "focus": 1.0,
+            "n_stars": 7
+          },
+          "iewp19tkq": {
+            "focus": 2.0,
+            "n_stars": 5
+          },
+          "iewp19tpq": {
+            "focus": 4.5,
+            "n_stars": 7
+          },
+          "iewp19tqq": {
+            "focus": 3.5,
+            "n_stars": 8
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J2203+0205": {
+      "f475X": {
+        "exposures": {
+          "iewp20vcq": {
+            "focus": 2.5,
+            "n_stars": 14
+          },
+          "iewp20vdq": {
+            "focus": 3.0,
+            "n_stars": 13
+          },
+          "iewp20vfq": {
+            "focus": 5.5,
+            "n_stars": 13
+          },
+          "iewp20vgq": {
+            "focus": 5.5,
+            "n_stars": 14
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a92mdq": {
+            "focus": 5.5,
+            "n_stars": 14
+          },
+          "ib4a92mhq": {
+            "focus": 3.5,
+            "n_stars": 14
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J2205+0147": {
+      "f475X": {
+        "exposures": {
+          "iewp21vjq": {
+            "focus": 3.0,
+            "n_stars": 14
+          },
+          "iewp21vkq": {
+            "focus": 3.5,
+            "n_stars": 12
+          },
+          "iewp21vpq": {
+            "focus": 3.5,
+            "n_stars": 10
+          },
+          "iewp21vqq": {
+            "focus": 6.0,
+            "n_stars": 12
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J2221+0115": {
+      "f475X": {
+        "exposures": {
+          "iewp22egq": {
+            "focus": 3.0,
+            "n_stars": 11
+          },
+          "iewp22ehq": {
+            "focus": 4.0,
+            "n_stars": 11
+          },
+          "iewp22ekq": {
+            "focus": 4.0,
+            "n_stars": 13
+          },
+          "iewp22elq": {
+            "focus": 4.5,
+            "n_stars": 11
+          }
+        },
+        "fallback": null
+      }
+    }
+  },
+  "gallery": {
+    "J0029+2544": {
+      "f438W": {
+        "exposures": {
+          "iep206icq": {
+            "focus": 3.0,
+            "n_stars": 1
+          },
+          "iep206ieq": {
+            "focus": 3.5,
+            "n_stars": 2
+          },
+          "iep206igq": {
+            "focus": 3.25,
+            "n_stars": 0
+          }
+        },
+        "fallback": "band mean"
+      },
+      "f606W": {
+        "exposures": {
+          "icv201cyq": {
+            "focus": 8.0,
+            "n_stars": 8
+          },
+          "icv201czq": {
+            "focus": 7.0,
+            "n_stars": 6
+          },
+          "icv201d1q": {
+            "focus": 6.0,
+            "n_stars": 6
+          },
+          "icv201d3q": {
+            "focus": 5.0,
+            "n_stars": 3
+          }
+        },
+        "fallback": null
+      },
+      "f814W": {
+        "exposures": {
+          "iep207ooq": {
+            "focus": 4.5,
+            "n_stars": 0
+          },
+          "iep207oqq": {
+            "focus": 4.5,
+            "n_stars": 0
+          },
+          "iep207osq": {
+            "focus": 4.5,
+            "n_stars": 1
+          }
+        },
+        "fallback": "band mean"
+      }
+    },
+    "J0201+3228": {
+      "f606W": {
+        "exposures": {
+          "icv204rhq": {
+            "focus": 6.17,
+            "n_stars": 0
+          },
+          "icv204riq": {
+            "focus": 6.0,
+            "n_stars": 2
+          },
+          "icv204rkq": {
+            "focus": 4.5,
+            "n_stars": 3
+          },
+          "icv204rmq": {
+            "focus": 8.0,
+            "n_stars": 1
+          }
+        },
+        "fallback": "band mean"
+      }
+    },
+    "J0237-0641": {
+      "f606W": {
+        "exposures": {
+          "icv205siq": {
+            "focus": 5.0,
+            "n_stars": 1
+          },
+          "icv205sjq": {
+            "focus": 7.0,
+            "n_stars": 2
+          },
+          "icv205slq": {
+            "focus": 5.0,
+            "n_stars": 5
+          },
+          "icv205snq": {
+            "focus": 7.0,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0742+3341": {
+      "f438W": {
+        "exposures": {
+          "iep201e4q": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "iep201e6q": {
+            "focus": 4.5,
+            "n_stars": 6
+          },
+          "iep201e8q": {
+            "focus": 4.5,
+            "n_stars": 7
+          }
+        },
+        "fallback": null
+      },
+      "f606W": {
+        "exposures": {
+          "icv206d7q": {
+            "focus": 8.0,
+            "n_stars": 6
+          },
+          "icv206d9q": {
+            "focus": 6.5,
+            "n_stars": 4
+          },
+          "icv206deq": {
+            "focus": 5.5,
+            "n_stars": 6
+          },
+          "icv206dhq": {
+            "focus": 4.5,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      },
+      "f814W": {
+        "exposures": {
+          "iep201edq": {
+            "focus": 5.5,
+            "n_stars": 2
+          },
+          "iep201efq": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "iep201ehq": {
+            "focus": 5.0,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0755+3445": {
+      "f438W": {
+        "exposures": {
+          "iep214jaq": {
+            "focus": 1.5,
+            "n_stars": 2
+          },
+          "iep214jeq": {
+            "focus": 4.5,
+            "n_stars": 2
+          },
+          "iep214jiq": {
+            "focus": 6.5,
+            "n_stars": 2
+          }
+        },
+        "fallback": null
+      },
+      "f606W": {
+        "exposures": {
+          "icv207poq": {
+            "focus": 6.5,
+            "n_stars": 11
+          },
+          "icv207ppq": {
+            "focus": 5.0,
+            "n_stars": 11
+          },
+          "icv207prq": {
+            "focus": 3.0,
+            "n_stars": 9
+          },
+          "icv207ptq": {
+            "focus": 7.0,
+            "n_stars": 11
+          }
+        },
+        "fallback": null
+      },
+      "f814W": {
+        "exposures": {
+          "iep214jcq": {
+            "focus": 3.0,
+            "n_stars": 2
+          },
+          "iep214jgq": {
+            "focus": 3.5,
+            "n_stars": 3
+          },
+          "iep214jkq": {
+            "focus": 3.25,
+            "n_stars": 0
+          }
+        },
+        "fallback": "band mean"
+      }
+    },
+    "J0856+2010": {
+      "f606W": {
+        "exposures": {
+          "icv208meq": {
+            "focus": 8.0,
+            "n_stars": 7
+          },
+          "icv208mfq": {
+            "focus": 6.5,
+            "n_stars": 5
+          },
+          "icv208mhq": {
+            "focus": 5.5,
+            "n_stars": 8
+          },
+          "icv208mjq": {
+            "focus": 4.5,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J0918+5104": {
+      "f438W": {
+        "exposures": {
+          "iep208vtq": {
+            "focus": 5.0,
+            "n_stars": 1
+          },
+          "iep208vvq": {
+            "focus": 5.0,
+            "n_stars": 2
+          },
+          "iep208vxq": {
+            "focus": 7.0,
+            "n_stars": 2
+          }
+        },
+        "fallback": null
+      },
+      "f606W": {
+        "exposures": {
+          "icv210nvq": {
+            "focus": 4.5,
+            "n_stars": 2
+          },
+          "icv210nwq": {
+            "focus": 4.5,
+            "n_stars": 1
+          },
+          "icv210nxq": {
+            "focus": 4.5,
+            "n_stars": 2
+          },
+          "icv210nzq": {
+            "focus": 4.5,
+            "n_stars": 0
+          }
+        },
+        "fallback": "band mean"
+      },
+      "f814W": {
+        "exposures": {
+          "iep209szq": {
+            "focus": 5.0,
+            "n_stars": 0
+          },
+          "iep209t1q": {
+            "focus": 5.0,
+            "n_stars": 0
+          },
+          "iep209t3q": {
+            "focus": 5.0,
+            "n_stars": 0
+          }
+        },
+        "fallback": "typical focus"
+      }
+    },
+    "J1110+2808": {
+      "f438W": {
+        "exposures": {
+          "iep204fuq": {
+            "focus": 1.5,
+            "n_stars": 2
+          },
+          "iep204fvq": {
+            "focus": 3.5,
+            "n_stars": 0
+          },
+          "iep204fxq": {
+            "focus": 3.0,
+            "n_stars": 1
+          },
+          "iep204fzq": {
+            "focus": 6.0,
+            "n_stars": 2
+          }
+        },
+        "fallback": "band mean"
+      },
+      "f606W": {
+        "exposures": {
+          "icv211erq": {
+            "focus": 8.0,
+            "n_stars": 3
+          },
+          "icv211esq": {
+            "focus": 6.0,
+            "n_stars": 3
+          },
+          "icv211euq": {
+            "focus": 5.0,
+            "n_stars": 3
+          },
+          "icv211ewq": {
+            "focus": 4.0,
+            "n_stars": 3
+          }
+        },
+        "fallback": null
+      },
+      "f814W": {
+        "exposures": {
+          "iep204g1q": {
+            "focus": 5.5,
+            "n_stars": 1
+          },
+          "iep204g3q": {
+            "focus": 5.5,
+            "n_stars": 3
+          },
+          "iep204g5q": {
+            "focus": 4.5,
+            "n_stars": 1
+          },
+          "iep204g7q": {
+            "focus": 3.0,
+            "n_stars": 2
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1110+3649": {
+      "f606W": {
+        "exposures": {
+          "ie5h08paq": {
+            "focus": 6.5,
+            "n_stars": 5
+          },
+          "ie5h08pcq": {
+            "focus": 5.5,
+            "n_stars": 5
+          },
+          "ie5h08peq": {
+            "focus": 5.0,
+            "n_stars": 4
+          },
+          "ie5h08pgq": {
+            "focus": 6.5,
+            "n_stars": 5
+          },
+          "ie5h08pis": {
+            "focus": 5.5,
+            "n_stars": 5
+          },
+          "ie5h08pkq": {
+            "focus": 5.0,
+            "n_stars": 4
+          },
+          "ie5h08pms": {
+            "focus": 6.5,
+            "n_stars": 5
+          },
+          "ie5h08poq": {
+            "focus": 5.5,
+            "n_stars": 3
+          },
+          "ie5h08pqq": {
+            "focus": 5.0,
+            "n_stars": 4
+          },
+          "ie5h08psq": {
+            "focus": 6.5,
+            "n_stars": 5
+          },
+          "ie5h08puq": {
+            "focus": 5.5,
+            "n_stars": 5
+          },
+          "ie5h08pwq": {
+            "focus": 5.0,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1116+0915": {
+      "f606W": {
+        "exposures": {
+          "icv213y5q": {
+            "focus": 4.5,
+            "n_stars": 2
+          },
+          "icv213y6q": {
+            "focus": 3.0,
+            "n_stars": 2
+          },
+          "icv213y8q": {
+            "focus": 5.5,
+            "n_stars": 2
+          },
+          "icv213yaq": {
+            "focus": 3.0,
+            "n_stars": 3
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1141+2216": {
+      "f606W": {
+        "exposures": {
+          "icv214cdq": {
+            "focus": 5.0,
+            "n_stars": 1
+          },
+          "icv214ceq": {
+            "focus": 5.0,
+            "n_stars": 0
+          },
+          "icv214cgq": {
+            "focus": 5.5,
+            "n_stars": 1
+          },
+          "icv214czq": {
+            "focus": 4.5,
+            "n_stars": 1
+          }
+        },
+        "fallback": "band mean"
+      }
+    },
+    "J1201+4743": {
+      "f606W": {
+        "exposures": {
+          "ie5h09cyq": {
+            "focus": 5.5,
+            "n_stars": 4
+          },
+          "ie5h09czq": {
+            "focus": 5.0,
+            "n_stars": 5
+          },
+          "ie5h09d1q": {
+            "focus": 4.0,
+            "n_stars": 5
+          },
+          "ie5h09d3q": {
+            "focus": 3.0,
+            "n_stars": 7
+          },
+          "ie5h09d5q": {
+            "focus": 6.0,
+            "n_stars": 5
+          },
+          "ie5h09d7q": {
+            "focus": 5.0,
+            "n_stars": 6
+          },
+          "ie5h09d9q": {
+            "focus": 4.0,
+            "n_stars": 5
+          },
+          "ie5h09dbq": {
+            "focus": 3.0,
+            "n_stars": 7
+          },
+          "ie5h09ddq": {
+            "focus": 5.5,
+            "n_stars": 6
+          },
+          "ie5h09dgq": {
+            "focus": 5.0,
+            "n_stars": 5
+          },
+          "ie5h09diq": {
+            "focus": 4.0,
+            "n_stars": 4
+          },
+          "ie5h09dlq": {
+            "focus": 3.0,
+            "n_stars": 7
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1226+5457": {
+      "f606W": {
+        "exposures": {
+          "icv216mkq": {
+            "focus": 5.0,
+            "n_stars": 2
+          },
+          "icv216mlq": {
+            "focus": 5.0,
+            "n_stars": 4
+          },
+          "icv216mmq": {
+            "focus": 5.0,
+            "n_stars": 4
+          },
+          "icv216msq": {
+            "focus": 6.5,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J2228+1205": {
+      "f606W": {
+        "exposures": {
+          "icv219byq": {
+            "focus": 8.0,
+            "n_stars": 2
+          },
+          "icv219bzq": {
+            "focus": 7.5,
+            "n_stars": 3
+          },
+          "icv219c1q": {
+            "focus": 7.0,
+            "n_stars": 2
+          },
+          "icv219c4q": {
+            "focus": 6.0,
+            "n_stars": 2
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J2342-0120": {
+      "f438W": {
+        "exposures": {
+          "iep212j8q": {
+            "focus": 2.0,
+            "n_stars": 1
+          },
+          "iep212jaq": {
+            "focus": 2.5,
+            "n_stars": 1
+          },
+          "iep212jcq": {
+            "focus": 3.5,
+            "n_stars": 1
+          }
+        },
+        "fallback": null
+      },
+      "f606W": {
+        "exposures": {
+          "icv221qpq": {
+            "focus": 8.0,
+            "n_stars": 1
+          },
+          "icv221qqq": {
+            "focus": 8.0,
+            "n_stars": 1
+          },
+          "icv221qsq": {
+            "focus": 7.0,
+            "n_stars": 1
+          },
+          "icv221quq": {
+            "focus": 7.67,
+            "n_stars": 0
+          }
+        },
+        "fallback": "band mean"
+      },
+      "f814W": {
+        "exposures": {
+          "iep213m8q": {
+            "focus": 6.5,
+            "n_stars": 0
+          },
+          "iep213maq": {
+            "focus": 6.5,
+            "n_stars": 1
+          },
+          "iep213mcq": {
+            "focus": 6.5,
+            "n_stars": 0
+          }
+        },
+        "fallback": "band mean"
+      }
+    }
+  },
+  "sl2s": {
+    "J0223-0651": {
+      "f475X": {
+        "exposures": {
+          "ib4a28kvq": {
+            "focus": 0.0,
+            "n_stars": 4
+          },
+          "ib4a28kyq": {
+            "focus": 2.5,
+            "n_stars": 4
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a28kwq": {
+            "focus": 6.5,
+            "n_stars": 9
+          },
+          "ib4a28l0q": {
+            "focus": 5.5,
+            "n_stars": 8
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1358+5459": {
+      "f475X": {
+        "exposures": {
+          "ib4a63cvq": {
+            "focus": 3.5,
+            "n_stars": 6
+          },
+          "ib4a63cyq": {
+            "focus": 4.5,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a63cwq": {
+            "focus": 5.0,
+            "n_stars": 5
+          },
+          "ib4a63d0q": {
+            "focus": 5.5,
+            "n_stars": 5
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1401+5544": {
+      "f475X": {
+        "exposures": {
+          "ib4a68b0q": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "ib4a68b3q": {
+            "focus": 3.5,
+            "n_stars": 4
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a68b1q": {
+            "focus": 5.0,
+            "n_stars": 6
+          },
+          "ib4a68b5q": {
+            "focus": 5.5,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1402+5505": {
+      "f475X": {
+        "exposures": {
+          "ib4a69okq": {
+            "focus": 4.5,
+            "n_stars": 4
+          },
+          "ib4a69onq": {
+            "focus": 4.0,
+            "n_stars": 4
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a69olq": {
+            "focus": 4.5,
+            "n_stars": 8
+          },
+          "ib4a69opq": {
+            "focus": 5.0,
+            "n_stars": 10
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1411+5651": {
+      "f475X": {
+        "exposures": {
+          "ib4a79muq": {
+            "focus": 3.5,
+            "n_stars": 7
+          },
+          "ib4a79mxq": {
+            "focus": 4.0,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a79mvq": {
+            "focus": 4.5,
+            "n_stars": 8
+          },
+          "ib4a79mzq": {
+            "focus": 4.5,
+            "n_stars": 9
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1419+5117": {
+      "f475X": {
+        "exposures": {
+          "ib4a80g0q": {
+            "focus": 3.0,
+            "n_stars": 6
+          },
+          "ib4a80g3q": {
+            "focus": 3.0,
+            "n_stars": 6
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a80g1q": {
+            "focus": 5.5,
+            "n_stars": 8
+          },
+          "ib4a80g5q": {
+            "focus": 4.5,
+            "n_stars": 8
+          }
+        },
+        "fallback": null
+      }
+    },
+    "J1420+5630": {
+      "f475X": {
+        "exposures": {
+          "ib4a83stq": {
+            "focus": 5.0,
+            "n_stars": 7
+          },
+          "ib4a83swq": {
+            "focus": 7.5,
+            "n_stars": 8
+          }
+        },
+        "fallback": null
+      },
+      "f600LP": {
+        "exposures": {
+          "ib4a83suq": {
+            "focus": 2.5,
+            "n_stars": 10
+          },
+          "ib4a83syq": {
+            "focus": 3.5,
+            "n_stars": 11
+          }
+        },
+        "fallback": null
+      }
+    }
+  }
+}
