@@ -2465,13 +2465,14 @@ The findings and verdicts are in `DECISIONS.md` § *PSF investigations → The 2
 audit*; what they changed in the product follows.
 
 **The pooled wing (2026-12-23, `lensfoundry.psf_wing`): model core + one measured wing per camera and
-filter.** The library models fade out about 6 px from the core: real stars hold roughly 1.7 times
-their light at 6-12 px, and 4% or more of the flux beyond. That missing light is nearly the same in every
-field, so it is measured once, as the median over fields of (stars - injected model) in annuli from
-5 to 25 px, and added to every injected kernel, which is then renormalised.
+filter.** The library models fade out about 6 px from the core. The missing light (4-7% of the light
+inside 5 px, by filter) is nearly the same in every field, so it is measured once, as the median of
+(stars - bare model) in annuli from 5 to 25 px, and added to every injected kernel, which is then
+renormalised.
 
 ```bash
-uv run python -m lensfoundry.psf_wing --measure          # needs the mosaics and the star checks
+uv run python scripts/fetch_standard_stars.py            # archive standards, about 2.5 GB, once
+uv run python -m lensfoundry.psf_wing --measure          # needs calibrated/ and the star checks
 uv run python -m lensfoundry.psf_wing --apply [--lens L] [--filt F]
 ```
 
@@ -2485,9 +2486,15 @@ uv run python -m lensfoundry.psf_wing --apply [--lens L] [--filt F]
 - It replaced the hybrid of 2026-11-03 (each field's own ePSF beyond 12 px), whose wings were
   dominated by star-stack noise: negative flux in 103 of 303 full kernels, and, once core v1.2.1
   clipped the negatives, a false positive halo in at least 10.
-- WFPC2 F814W and F450W borrow F606W's wing (one bright F814W star agrees; F450W has none bright
-  enough). ACS F606W and UVIS F814W each rest on one field, ACS F435W and UVIS F438W on three.
-- The trimmed `psf.fits` still leaves out the flux beyond its edge: 3.4-6.2% by band.
+- **Never measure a wing, or any light ratio of a bright star, on a mosaic.** The drizzle weights
+  include each pixel's source noise, so a bright star's core has 1-17% of the sky's weight and loses
+  20-60% of its flux; the wing measured against it came out a third to a half too strong. The
+  calibrated frames have no such bias, and give the PSF a faint arc sees.
+- **Two samples, compared in every filter**: the fields' own stars, and archive exposures of flux standards
+  (`info/overrides/wing_standard_stars.json`). Field stars are used alone where at least 5 fields settle
+  the wing to 0.4%; otherwise the standards are pooled with them. Numbers per filter:
+  `DECISIONS.md` § *PSF kernels rebuilt*. WFPC2 F450W rests on the standards alone.
+- The trimmed `psf.fits` still leaves out the flux beyond its edge: 2.3-5.7% by band.
 
 **The model's width is calibrated against the stars (`lensfoundry.psf_star_check`; the JWST
 repo's finding 3 in HST form).** `lensfoundry.psf_star_check --lens L --filt F` injects the model at
@@ -2506,8 +2513,8 @@ detector only approximately, so the bands are re-run with the blur and `--calibr
 (secant on residual² vs width², logged in `iterations`). `--error-maps` then writes the
 per-camera+filter rms residual of the real stars about their twins beyond their noise to
 `data/psf/_model_error/<INST>_<FILT>.fits`, which `make_psf_err_injected.py` ships as the
-model term of the error map model term of the error map (`err_method` `model_vs_stars[+phase]`; the twins carry the pooled
-wing).. Measured 2026-11-03 before the
+model term of the error map (`err_method` `model_vs_stars[+phase]`; the twins carry the pooled
+wing). Measured 2026-11-03 before the
 calibration existed: ACS focus-diverse 1.007, STDPSF F814W 0.994, F160W STDPSF 1.067 (real/twin
 FWHM), so F160W is the band that needed it — its result is in the calibration JSON.
 

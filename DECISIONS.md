@@ -1109,32 +1109,54 @@ as "cosmetic" or "documented".
   (at most 1.8%), all from noise in the star-stack wings;
 - a clip added in core v1.2.1 turned that noise into a false positive halo in at least 10 kernels
   rebuilt that week (worst J1110+2808);
-- every library model misses real wing light: stars hold about 1.7 times the model's light at 6-12 px.
+- every library model misses real wing light: 4-7% of the light inside 5 px, by filter.
 
 **What replaced it, and the evidence.** All tests hold out the field or lens being scored.
 
 | change | test | result |
 |---|---|---|
-| pooled wing | squared residual at 8-12 px against the bare model, 235 ACS F814W stars | 0.24; the hybrids scored 0.91 |
+| pooled wing | squared residual at 8-12 px on calibrated frames against the bare model, held-out field | 0.00-0.09 in the 12 filters with field stars |
+| pooled wing | the same at 5-8 px | 0.02-0.91; UVIS F438W 2.65, where the kernel is 1% of the core flux too bright (3 fields) |
 | UVIS focus model | median star/model width by filter | F438W 1.00, F475X 1.01, F600LP 0.99, F606W 1.01, F814W 0.99 |
 | WFPC2 F606W fit | 12 bright stars, drizzled as the science | light inside 1.5 px 0.99 of the model's, chi^2 x0.84 |
 | WFPC2 F450W fit | 5 stars, same test | 1.05 (old model 1.08), FWHM 0.97 (old 0.80), chi^2 x0.36 |
 
-**Wing flux, % of the light inside 5 px (stars, fields):** ACS F435W 8.4 (5, 3), F555W 6.4 (44, 15),
-F606W 7.8 (16, 1), F814W 7.3 (261, 61); UVIS F438W 7.1 (6, 3), F475X 8.2 (16, 10), F600LP 9.7 (28, 8),
-F606W 8.6 (17, 9), F814W 9.6 (1, 1); IR F160W 13.4 (33, 18); WFPC2 F606W 11.3 (6, 6), borrowed for
-F814W and F450W.
+**Wing flux, % of the light inside 5 px.** Measured on calibrated frames, on the fields' own stars and
+on archive exposures of flux standards. The two agree to 0.6 or better wherever five or more fields have
+stars, except WFPC2 F606W (7 faint stars, 7.1 against 4.4); the standards then carry most of the weight.
+UVIS F438W (3 fields) differs by 1.5:
 
-**Effect on the trimmed kernel (median peak change):** ACS -3 to -4%, F160W -8%, UVIS F438W -9%, F475X -7%,
-F600LP -13%, F606W -1%, F814W -4%, WFPC2 F606W -10%, F814W -6%, F450W +20%.
+| filter | wing used | field stars (stars, fields) | standards (exposures) |
+|---|---|---|---|
+| ACS/WFC F435W | 4.8 ± 0.1 | 5.1 (5, 3) | 4.8 (11) |
+| ACS/WFC F555W | 3.7 ± 0.2 | 3.6 (75, 16) | 4.0 (12) |
+| ACS/WFC F606W | 3.9 ± 0.1 | 4.8 (5, 1) | 3.7 (12) |
+| ACS/WFC F814W | 5.0 ± 0.1 | 5.0 (314, 72) | 4.6 (14) |
+| WFC3/IR F160W | 6.9 ± 0.3 | 6.9 (55, 20) | 6.3 (25) |
+| WFC3/UVIS F438W | 4.8 ± 0.2 | 3.6 (6, 3) | 5.1 (25) |
+| WFC3/UVIS F475X | 5.3 ± 0.2 | 5.3 (60, 20) | 5.6 (10) |
+| WFC3/UVIS F600LP | 7.2 ± 0.2 | 7.2 (19, 7) | 7.0 (11) |
+| WFC3/UVIS F606W | 5.5 ± 0.2 | 5.5 (25, 9) | 5.7 (29) |
+| WFC3/UVIS F814W | 6.1 ± 0.1 | 6.2 (1, 1) | 6.1 (33) |
+| WFPC2 F450W | 4.3 ± 0.3 | - (0, 0) | 4.0 (16) |
+| WFPC2 F606W | 5.0 ± 0.3 | 7.1 (7, 7) | 4.4 (19) |
+| WFPC2 F814W | 4.7 ± 0.1 | 6.4 (1, 1) | 4.6 (23) |
+
+**A first version of the same day measured the wing on the mosaics and was wrong**: 6.4-13.4%, a third to
+a half too strong, and at 5-8 px usually worse than no wing. Source noise in the drizzle weights dims a
+bright star's core there by 20-60%. The same stars on calibrated frames give the values above, F160W's
+excess over STScI's encircled energy disappears, and WFPC2 F450W/F814W no longer borrow F606W's wing.
+
+**Median peak change of the trimmed kernel against data v3:** ACS -0.5 to -1.4%, F160W -1.5%, UVIS F438W
+-7%, F475X -4%, F600LP -11%, F606W +3%, F814W -1%, WFPC2 F606W -7%, F814W -2%, F450W +26%.
 
 **Rejected on the way:** a WFPC2 F606W model built from this repo's own field stars. It beat the archive
 model on the held-out stars, but about half of those are compact galaxies; on genuine point sources drizzled
 as the science the stars were 15% more concentrated than it.
 
-**Limits.** F160W's measured wing is about 50% above STScI's published encircled energy, though held-out
-stars still prefer it. WFPC2 F450W and F814W have too few bright stars to test their own wing. The
-error-map model term for WFPC2 F606W (0.052) rests on 13 stars.
+**Limits.** On held-out field stars the WFPC2 F606W and F814W kernels still hold 2.0% and 1.6% of the core
+flux too little beyond 5 px; every other filter is within 1.1%. WFPC2 F450W's wing rests on the standards alone, and its core was tested on five stars. The
+error-map model term for WFPC2 F606W (0.054) rests on 13 stars.
 
 **Ties made the same day**, each checked by cross-correlation to 13 mas or better: gallery F438W of
 J0755+3445, J2342-0120, J1110+2808 and J0918+5104, J0232-0408 F606W, J1037+3517 F450W. J2342-0120 F814W's

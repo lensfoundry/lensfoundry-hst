@@ -244,55 +244,55 @@
     "model_error": {
         "WFC3IR_F160W": {
             "n_stars": 93,
-            "err_frac": 0.01062
+            "err_frac": 0.0111
         },
         "ACSWFC_F555W": {
             "n_stars": 172,
-            "err_frac": 0.01048
+            "err_frac": 0.0107
         },
         "ACSWFC_F606W": {
             "n_stars": 22,
-            "err_frac": 0.0167
+            "err_frac": 0.01727
         },
         "ACSWFC_F814W": {
             "n_stars": 915,
-            "err_frac": 0.00879
+            "err_frac": 0.00884
         },
         "WFC3UVIS_F438W": {
             "n_stars": 14,
-            "err_frac": 0.01045
+            "err_frac": 0.01087
         },
         "WFC3UVIS_F606W": {
             "n_stars": 62,
-            "err_frac": 0.00805
+            "err_frac": 0.00836
         },
         "WFC3UVIS_F814W": {
             "n_stars": 4,
-            "err_frac": 0.01156
+            "err_frac": 0.0122
         },
         "WFPC2_F606W": {
             "n_stars": 13,
-            "err_frac": 0.05232
+            "err_frac": 0.05394
         },
         "WFPC2_F814W": {
             "n_stars": 1,
-            "err_frac": 0.07193
+            "err_frac": 0.0753
         },
         "ACSWFC_F435W": {
             "n_stars": 20,
-            "err_frac": 0.01223
+            "err_frac": 0.01246
         },
         "WFPC2_F450W": {
             "n_stars": 2,
-            "err_frac": 0.03194
+            "err_frac": 0.03383
         },
         "WFC3UVIS_F475X": {
             "n_stars": 186,
-            "err_frac": 0.00876
+            "err_frac": 0.00886
         },
         "WFC3UVIS_F600LP": {
             "n_stars": 71,
-            "err_frac": 0.00542
+            "err_frac": 0.00529
         }
     },
     "notes": {
@@ -453,7 +453,7 @@
     },
     "_how_scale": "psf_star_check.py --calibrate-scale: each real PSF star against its noiseless twin, well-centred pairs at peak S/N >= 50, narrow stars kept; per star the width scale of the twin that minimises the core chi^2 (flux-conserving stretch), the median over the stars. Twins carry the calibrated blur, so ~1 is expected for blur-calibrated cameras; for WFPC2 (blur vetoed) it is the width correction.",
     "wing": {
-        "_note": "lensfoundry.psf_wing: light real stars have beyond the injected library model, per output px, in units of the flux inside 5 px",
+        "_note": "lensfoundry.psf_wing: light real stars have beyond the injected library model, measured on calibrated frames, per output px, in units of the flux inside 5 px",
         "ACS/WFC": {
             "F435W": {
                 "radius_px": [
@@ -468,21 +468,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001317,
-                    0.0001432,
-                    0.0001092,
-                    9.005e-05,
-                    8.525e-05,
-                    5.873e-05,
-                    4.373e-05,
-                    2.939e-05,
-                    1.96e-05
+                    1.383e-05,
+                    0.0,
+                    3.036e-05,
+                    4.99e-05,
+                    4.308e-05,
+                    4.324e-05,
+                    3.229e-05,
+                    2.2e-05,
+                    1.454e-05
                 ],
-                "flux": 0.08398,
-                "flux_err": 0.0034,
+                "flux": 0.04796,
+                "flux_err": 0.0013,
+                "source": "field stars + standards",
                 "n_fields": 3,
                 "n_stars": 5,
-                "min_peak_snr": 100
+                "n_standard_programmes": 11,
+                "n_standard_exposures": 11,
+                "flux_field_stars": 0.05063,
+                "flux_standards": 0.04784
             },
             "F555W": {
                 "radius_px": [
@@ -497,21 +501,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001276,
-                    0.0001155,
-                    0.0001006,
-                    8.33e-05,
-                    6.243e-05,
-                    5.882e-05,
-                    3.076e-05,
-                    1.709e-05,
-                    1.108e-05
+                    0.0,
+                    1.66e-05,
+                    3.148e-05,
+                    3.53e-05,
+                    3.67e-05,
+                    4.587e-05,
+                    2.351e-05,
+                    1.427e-05,
+                    9.651e-06
                 ],
-                "flux": 0.06431,
-                "flux_err": 0.00123,
-                "n_fields": 15,
-                "n_stars": 44,
-                "min_peak_snr": 200
+                "flux": 0.03739,
+                "flux_err": 0.00216,
+                "source": "field stars",
+                "n_fields": 16,
+                "n_stars": 75,
+                "n_standard_programmes": 12,
+                "n_standard_exposures": 12,
+                "flux_field_stars": 0.03569,
+                "flux_standards": 0.04019
             },
             "F606W": {
                 "radius_px": [
@@ -526,21 +534,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0002639,
-                    0.0001446,
-                    0.0001105,
-                    9.791e-05,
-                    7.557e-05,
-                    6.607e-05,
-                    3.641e-05,
-                    1.887e-05,
-                    1.105e-05
+                    0.0,
+                    0.0,
+                    3.2e-05,
+                    4.101e-05,
+                    4.733e-05,
+                    4.238e-05,
+                    2.728e-05,
+                    1.478e-05,
+                    8.974e-06
                 ],
-                "flux": 0.07757,
-                "flux_err": null,
+                "flux": 0.03908,
+                "flux_err": 0.00128,
+                "source": "field stars + standards",
                 "n_fields": 1,
-                "n_stars": 16,
-                "min_peak_snr": 100
+                "n_stars": 5,
+                "n_standard_programmes": 12,
+                "n_standard_exposures": 12,
+                "flux_field_stars": 0.04778,
+                "flux_standards": 0.03672
             },
             "F814W": {
                 "radius_px": [
@@ -555,21 +567,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001468,
-                    0.000133,
-                    9.873e-05,
-                    8.327e-05,
-                    6.889e-05,
-                    6.112e-05,
-                    4.216e-05,
-                    2.452e-05,
-                    1.087e-05
+                    1.677e-05,
+                    6.285e-05,
+                    3.037e-05,
+                    4.664e-05,
+                    5.326e-05,
+                    4.948e-05,
+                    3.451e-05,
+                    2.12e-05,
+                    1.052e-05
                 ],
-                "flux": 0.07263,
-                "flux_err": 0.00136,
-                "n_fields": 61,
-                "n_stars": 261,
-                "min_peak_snr": 200
+                "flux": 0.05021,
+                "flux_err": 0.00076,
+                "source": "field stars",
+                "n_fields": 72,
+                "n_stars": 314,
+                "n_standard_programmes": 14,
+                "n_standard_exposures": 14,
+                "flux_field_stars": 0.05021,
+                "flux_standards": 0.04588
             }
         },
         "WFC3/IR": {
@@ -586,21 +602,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0004557,
-                    0.0002741,
-                    0.000237,
-                    0.0002079,
-                    0.000145,
-                    0.0001075,
-                    5.953e-05,
-                    2.668e-05,
-                    1.112e-05
+                    0.0001509,
+                    7.114e-05,
+                    0.0001086,
+                    0.0001077,
+                    8.698e-05,
+                    6.73e-05,
+                    3.597e-05,
+                    1.626e-05,
+                    6.533e-06
                 ],
-                "flux": 0.13378,
-                "flux_err": 0.01952,
-                "n_fields": 18,
-                "n_stars": 33,
-                "min_peak_snr": 200
+                "flux": 0.06923,
+                "flux_err": 0.00345,
+                "source": "field stars",
+                "n_fields": 20,
+                "n_stars": 55,
+                "n_standard_programmes": 6,
+                "n_standard_exposures": 25,
+                "flux_field_stars": 0.06923,
+                "flux_standards": 0.06319
             }
         },
         "WFC3/UVIS": {
@@ -617,21 +637,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001074,
-                    0.0001157,
-                    0.0001102,
-                    0.0001244,
-                    7.972e-05,
-                    5.239e-05,
-                    3.345e-05,
-                    1.475e-05,
-                    1.235e-05
+                    2.409e-05,
+                    8.532e-05,
+                    9.656e-05,
+                    6.825e-05,
+                    5.412e-05,
+                    3.956e-05,
+                    2.322e-05,
+                    1.195e-05,
+                    9.426e-06
                 ],
-                "flux": 0.07092,
-                "flux_err": 0.00222,
+                "flux": 0.04814,
+                "flux_err": 0.00162,
+                "source": "field stars + standards",
                 "n_fields": 3,
                 "n_stars": 6,
-                "min_peak_snr": 100
+                "n_standard_programmes": 12,
+                "n_standard_exposures": 25,
+                "flux_field_stars": 0.03649,
+                "flux_standards": 0.05087
             },
             "F475X": {
                 "radius_px": [
@@ -646,21 +670,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0003129,
-                    0.0001641,
-                    8.036e-05,
-                    0.0001137,
-                    9.314e-05,
-                    6.747e-05,
-                    3.738e-05,
-                    2.004e-05,
-                    9.167e-06
+                    0.0001143,
+                    7.172e-05,
+                    1.615e-05,
+                    7.835e-05,
+                    6.424e-05,
+                    4.711e-05,
+                    2.91e-05,
+                    1.53e-05,
+                    8.557e-06
                 ],
-                "flux": 0.08244,
-                "flux_err": 0.00722,
-                "n_fields": 10,
-                "n_stars": 16,
-                "min_peak_snr": 200
+                "flux": 0.05296,
+                "flux_err": 0.00241,
+                "source": "field stars",
+                "n_fields": 20,
+                "n_stars": 60,
+                "n_standard_programmes": 9,
+                "n_standard_exposures": 10,
+                "flux_field_stars": 0.05296,
+                "flux_standards": 0.05575
             },
             "F600LP": {
                 "radius_px": [
@@ -675,21 +703,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001854,
-                    0.0002168,
-                    0.0001779,
-                    0.0001266,
-                    9.564e-05,
-                    7.273e-05,
-                    5.089e-05,
-                    2.861e-05,
-                    1.317e-05
+                    7e-05,
+                    0.000122,
+                    0.0001129,
+                    9.335e-05,
+                    7.506e-05,
+                    5.918e-05,
+                    4.024e-05,
+                    2.309e-05,
+                    1.226e-05
                 ],
-                "flux": 0.09722,
-                "flux_err": 0.00357,
-                "n_fields": 8,
-                "n_stars": 28,
-                "min_peak_snr": 100
+                "flux": 0.0718,
+                "flux_err": 0.00224,
+                "source": "field stars",
+                "n_fields": 7,
+                "n_stars": 19,
+                "n_standard_programmes": 11,
+                "n_standard_exposures": 11,
+                "flux_field_stars": 0.0718,
+                "flux_standards": 0.07012
             },
             "F606W": {
                 "radius_px": [
@@ -704,21 +736,25 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0002048,
-                    0.0001769,
-                    0.0001327,
-                    0.0001298,
-                    9.967e-05,
-                    6.745e-05,
-                    4.026e-05,
-                    2.137e-05,
-                    9.284e-06
+                    1.592e-05,
+                    6.055e-05,
+                    6.155e-05,
+                    8.966e-05,
+                    7.525e-05,
+                    4.953e-05,
+                    3.141e-05,
+                    1.694e-05,
+                    7.726e-06
                 ],
-                "flux": 0.08581,
-                "flux_err": 0.00141,
+                "flux": 0.0551,
+                "flux_err": 0.00206,
+                "source": "field stars",
                 "n_fields": 9,
-                "n_stars": 17,
-                "min_peak_snr": 200
+                "n_stars": 25,
+                "n_standard_programmes": 13,
+                "n_standard_exposures": 29,
+                "flux_field_stars": 0.0551,
+                "flux_standards": 0.05725
             },
             "F814W": {
                 "radius_px": [
@@ -733,81 +769,28 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001454,
-                    0.0001639,
-                    0.0001454,
-                    0.0001486,
-                    0.0001036,
-                    7.58e-05,
-                    5.265e-05,
-                    3.236e-05,
-                    9.714e-06
+                    2.112e-05,
+                    5.514e-05,
+                    7.57e-05,
+                    6.286e-05,
+                    6.303e-05,
+                    6.852e-05,
+                    3.824e-05,
+                    2.323e-05,
+                    1.163e-05
                 ],
-                "flux": 0.09561,
-                "flux_err": null,
+                "flux": 0.06106,
+                "flux_err": 0.00106,
+                "source": "field stars + standards",
                 "n_fields": 1,
                 "n_stars": 1,
-                "min_peak_snr": 100
+                "n_standard_programmes": 15,
+                "n_standard_exposures": 33,
+                "flux_field_stars": 0.0617,
+                "flux_standards": 0.0606
             }
         },
         "WFPC2": {
-            "F606W": {
-                "radius_px": [
-                    5.5,
-                    6.5,
-                    7.5,
-                    9.0,
-                    11.0,
-                    13.0,
-                    15.5,
-                    18.5,
-                    22.5
-                ],
-                "per_px": [
-                    0.0002438,
-                    0.0002072,
-                    0.0001745,
-                    0.000164,
-                    0.0001006,
-                    7.318e-05,
-                    5.09e-05,
-                    3.399e-05,
-                    2.354e-05
-                ],
-                "flux": 0.11288,
-                "flux_err": 0.0039,
-                "n_fields": 6,
-                "n_stars": 6,
-                "min_peak_snr": 100
-            },
-            "F814W": {
-                "radius_px": [
-                    5.5,
-                    6.5,
-                    7.5,
-                    9.0,
-                    11.0,
-                    13.0,
-                    15.5,
-                    18.5,
-                    22.5
-                ],
-                "per_px": [
-                    0.0002438,
-                    0.0002072,
-                    0.0001745,
-                    0.000164,
-                    0.0001006,
-                    7.318e-05,
-                    5.09e-05,
-                    3.399e-05,
-                    2.354e-05
-                ],
-                "flux": 0.11288,
-                "mixed_from": {
-                    "F606W": 1.0
-                }
-            },
             "F450W": {
                 "radius_px": [
                     5.5,
@@ -821,20 +804,90 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0002438,
-                    0.0002072,
-                    0.0001745,
-                    0.000164,
-                    0.0001006,
-                    7.318e-05,
-                    5.09e-05,
-                    3.399e-05,
-                    2.354e-05
+                    0.0,
+                    0.0,
+                    0.0,
+                    4.965e-05,
+                    5.671e-05,
+                    4.499e-05,
+                    3.225e-05,
+                    2.054e-05,
+                    8.386e-06
                 ],
-                "flux": 0.11288,
-                "mixed_from": {
-                    "F606W": 1.0
-                }
+                "flux": 0.04332,
+                "flux_err": 0.00301,
+                "source": "standards",
+                "n_fields": 0,
+                "n_stars": 0,
+                "n_standard_programmes": 14,
+                "n_standard_exposures": 16,
+                "flux_standards": 0.03983
+            },
+            "F606W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    2.396e-05,
+                    3.022e-05,
+                    4.705e-05,
+                    7.397e-05,
+                    5.571e-05,
+                    3.567e-05,
+                    2.897e-05,
+                    1.915e-05,
+                    1.267e-05
+                ],
+                "flux": 0.05027,
+                "flux_err": 0.003,
+                "source": "field stars + standards",
+                "n_fields": 7,
+                "n_stars": 7,
+                "n_standard_programmes": 14,
+                "n_standard_exposures": 19,
+                "flux_field_stars": 0.07137,
+                "flux_standards": 0.04419
+            },
+            "F814W": {
+                "radius_px": [
+                    5.5,
+                    6.5,
+                    7.5,
+                    9.0,
+                    11.0,
+                    13.0,
+                    15.5,
+                    18.5,
+                    22.5
+                ],
+                "per_px": [
+                    4.336e-05,
+                    0.0001354,
+                    0.0001307,
+                    8.207e-05,
+                    3.079e-05,
+                    3.023e-05,
+                    2.058e-05,
+                    1.141e-05,
+                    8.173e-06
+                ],
+                "flux": 0.04743,
+                "flux_err": 0.00142,
+                "source": "field stars + standards",
+                "n_fields": 1,
+                "n_stars": 1,
+                "n_standard_programmes": 22,
+                "n_standard_exposures": 23,
+                "flux_field_stars": 0.06378,
+                "flux_standards": 0.04623
             }
         }
     }
