@@ -1080,7 +1080,16 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05�
   4 bands recentred under core v1.2.1 got the maps their rebuild had removed.
 - All `psf_analytic.fits` rebuilt (140 of 192 were on the superseded grids) except
   J0849-0412 f475X, which has no analytic kernel. The F450W ones stay lopsided: their source
-  ePSF rests on 39 stars. STDPSF analytic kernels have no ensemble; three UVIS ones carry the
-  model-vs-star map, the other 50 have no error map.
+  ePSF rests on 39 stars. Every one now has an error map (next item).
+- `psf_analytic_err.fits` for the STDPSF and ACS focus-diverse kernels is
+  sqrt(model_vs_stars² + (analytic − injected)²) (`PSFERR = model_vs_stars+offset`). The
+  calibration alone describes the injected kernel; the analytic one lacks the drizzle
+  broadening and sits 0.04–0.12 from it. The focus-diverse jackknife (0.002–0.010) missed
+  that offset. Star-built kernels, not used in the map, mostly differ from the analytic ones
+  by 0.05–0.08; the F160W field stars by 0.13 against a map of 0.11. WFPC2 keeps its
+  archive-star ensemble (0.09–0.11).
+- J1213+6708 f814W ships the broadened fallback, which is sharper than every injected ACS
+  F814W kernel (peak 0.20 against 0.14–0.16). Its `psf_err.fits` therefore adds the offset
+  from their median: 0.009 to 0.059.
 - Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
   `make_release_zips.py` warns when `psf_err.fits` is missing.

@@ -295,37 +295,87 @@ def write_maps(psf_dir, stamps_dir, err_full, trim_half, meta, dry_run):
     return err_frac, core, wing, int(err_trim.shape[0])
 
 
+def median_injected(inst, filt, scale, shape):
+    """(unit-sum median kernel, n) of the bands with a pure injected kernel for this camera,
+    filter and pixel scale: the reference for a band whose own injection failed."""
+    stack = []
+    for sample, lens, band, rec in injected_products():
+        if not rec['method'].startswith('inject_') or band.split('_')[0].upper() != filt:
+            continue
+        k, hdr = fits.getdata(os.path.join(ws_path, 'data', 'psf', stamp_paths.lens_rel(sample, lens),
+                                           band, 'psf_kernel.fits'), header=True)
+        if instrument_of(sample, lens, band) != inst or abs(hdr['PSFPXSCL'] - scale) > 2e-3:
+            continue
+        k = np.asarray(k, float)
+        stack.append(make_psf._crop_centered(k / k.sum(), shape[0], k.shape[1] // 2, k.shape[0] // 2))
+    if len(stack) < MIN_ERR_STARS:
+        raise SystemExit(f'{inst} {filt}: only {len(stack)} injected kernels to compare a fallback with')
+    med = np.median(stack, axis=0)
+    return med / med.sum(), len(stack)
+
+
+def analytic_targets(samples=None, filts=None, lenses=None):
+    """(sample, lens, filt, entry) of every band with an analytic kernel (archived or shipped)."""
+    rec = info_json.load(PSF_JSON)
+    return [(s, l, b, e) for s, ls in rec.items() for l, bs in (ls or {}).items() for b, e in (bs or {}).items()
+            if e and (not samples or s in samples) and (not lenses or l in lenses)
+            and (not filts or b in filts)
+            and os.path.isfile(os.path.join(ws_path, 'data', 'psf', stamp_paths.lens_rel(s, l), b,
+                                            'psf_kernel_analytic.fits'))]
+
+
 def write_analytic_maps(targets, dry_run):
-    """psf_analytic_err.fits for STDPSF analytic kernels, which have no ensemble of their own:
-    the camera+filter's model-vs-star residual on the analytic kernel's own grid and trim."""
-    for sample, lens, filt, _ in targets:
+    """psf_analytic_err.fits for the STDPSF and focus-diverse analytic kernels.
+
+    The model-vs-star calibration is about the injected kernel, and the analytic kernel is
+    sharper (it lacks the drizzle broadening), so the calibration alone is several times too
+    small for it. The map is sqrt(model_vs_stars^2 + (analytic - injected)^2) per pixel. The
+    focus-diverse ensemble is a scatter between model realisations and misses that offset too.
+    The WFPC2 analytic kernels keep their own map: an ensemble of real archive stars."""
+    for sample, lens, filt, rec in targets:
         psf_dir = os.path.join(ws_path, 'data', 'psf', stamp_paths.lens_rel(sample, lens), filt)
         stamps_dir = stamp_paths.psf_stamp_dir(ws_path, sample, lens, filt)
         full, trim = (os.path.join(psf_dir, 'psf_kernel_analytic.fits'),
                       os.path.join(stamps_dir, 'psf_analytic.fits'))
-        if not (os.path.isfile(full) and os.path.isfile(trim)):
+        khdr = fits.getheader(full)
+        if khdr.get('PSFMETH') not in ('model', 'model_acs_fdpsf'):
             continue
-        khdr, thdr = fits.getheader(full), fits.getheader(trim)
-        if khdr.get('PSFMETH') != 'model':
-            continue
+        scale = float(khdr['PSFPXSCL'])
         entry = dict(instrument=instrument_of(sample, lens, filt), filter=filt.split('_')[0].upper())
-        mvs = model_vs_stars_map(entry, fits.getdata(full).shape, float(khdr['PSFPXSCL']))
+        ana = np.asarray(fits.getdata(full), float)
+        mvs = model_vs_stars_map(entry, ana.shape, scale)
         if mvs is None:
-            print(f'  skipped: {sample}/{lens}/{filt} (no model-vs-star map)')
-            continue
-        err, source = mvs
-        c, half = err.shape[0] // 2, fits.getdata(trim).shape[0] // 2
-        print(f'{sample:12s}{lens:12s}{filt:10s}analytic    {np.sqrt((err ** 2).sum()):10.4f}')
+            raise SystemExit(f'{sample}/{lens}/{filt}: no model-vs-star map for its camera and filter')
+        if rec['method'].startswith('broadened'):      # its own injection failed
+            inj, _ = median_injected(entry['instrument'], entry['filter'], scale, ana.shape)
+        else:
+            # canonical, or kept aside where the canonical kernel is a hybrid or a donor
+            ref = os.path.join(psf_dir, 'psf_kernel.fits' if rec['method'].startswith('inject_')
+                               else 'psf_kernel_model.fits')
+            rhdr = fits.getheader(ref)
+            if not str(rhdr.get('PSFMETH')).startswith('inject_') or abs(rhdr['PSFPXSCL'] - scale) > 2e-3:
+                raise SystemExit(f'{ref}: not an injected kernel at {scale}"/px')
+            inj = np.asarray(fits.getdata(ref), float)
+            inj = make_psf._crop_centered(inj / inj.sum(), ana.shape[0], inj.shape[1] // 2, inj.shape[0] // 2)
+        offset = ana / ana.sum() - inj
+        err = np.hypot(mvs[0], offset)
+        off_frac = float(np.sqrt((offset ** 2).sum()))
+        print(f'{sample:12s}{lens:12s}{filt:10s}analytic    {np.sqrt((err ** 2).sum()):10.4f}'
+              f'  (offset {off_frac:.4f})')
         if dry_run:
             continue
-        for hdr, arr, kind, dest in (
-                (khdr, err, 'full_err', full.replace('.fits', '_err.fits')),
-                (thdr, err[c - half:c + half + 1, c - half:c + half + 1], 'trimmed_err',
-                 trim.replace('.fits', '_err.fits'))):
+        out = [(khdr, err, 'full_err', full.replace('.fits', '_err.fits'))]
+        if os.path.isfile(trim):                       # not every sample ships the analytic kernel
+            thdr = fits.getheader(trim)
+            c, half = err.shape[0] // 2, thdr['NAXIS1'] // 2
+            out.append((thdr, err[c - half:c + half + 1, c - half:c + half + 1], 'trimmed_err',
+                        trim.replace('.fits', '_err.fits')))
+        for hdr, arr, kind, dest in out:
             hdr = hdr.copy()
-            hdr['PSFKIND'] = (kind, 'per-pixel PSF std for the analytic kernel')
-            hdr['PSFERR'] = ('model_vs_stars', 'error-map construction')
-            hdr['PSFESRC'] = (source, 'model-vs-star residual for the camera and filter')
+            hdr['PSFKIND'] = (kind, 'per-pixel PSF error for the analytic kernel')
+            hdr['PSFERR'] = ('model_vs_stars+offset', 'error-map construction')
+            hdr['PSFESRC'] = (mvs[1], 'injected-kernel residual about field stars')
+            hdr['PSFEOFF'] = (round(off_frac, 8), 'analytic - injected term (fraction)')
             hdr['PSFEFRAC'] = (round(float(np.sqrt((err ** 2).sum())), 8), 'integrated PSF error fraction')
             make_psf.write_fits(arr, hdr, dest)
 
@@ -338,10 +388,10 @@ def main():
     p.add_argument('--dry-run', action='store_true',
                    help='report what would be written, touch nothing')
     p.add_argument('--analytic', action='store_true',
-                   help='write psf_analytic_err.fits for STDPSF analytic kernels instead')
+                   help='write psf_analytic_err.fits for the STDPSF and focus-diverse analytic kernels instead')
     a = p.parse_args()
     if a.analytic:
-        return write_analytic_maps(injected_products(a.sample, a.filt, a.lens), a.dry_run)
+        return write_analytic_maps(analytic_targets(a.sample, a.filt, a.lens), a.dry_run)
 
     print('Building calibrations from empirical-truth lenses ...')
     calibs = build_calibrations()
@@ -377,6 +427,12 @@ def main():
         if mvs is not None:
             err_full, mvs_meta = mvs
             meta = dict(err_method='model_vs_stars', err_source=mvs_meta, lower_bound=False)
+            # The calibration is about injected kernels. The broadened fallback is not one, so
+            # its departure from the injected kernels of the same camera and filter is added.
+            if str(entry.get('method', '')).startswith('broadened'):
+                ref, _ = median_injected(entry['instrument'], entry['filter'], kernel_scale, kernel.shape)
+                err_full = np.hypot(err_full, kernel / kernel.sum() - ref)
+                meta['err_method'] += '+offset'
         elif ens is not None:
             err_full = ens
             meta = dict(err_method='ensemble_broadened',

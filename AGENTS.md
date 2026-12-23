@@ -2381,6 +2381,10 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
   ensemble). Measured: J1213+6708 f814W (jackknife) `psf_err_frac` 3.83e-04; all 23 WFPC2
   F606W lenses cluster at 0.0555–0.0593 (same shared ensemble, only the per-lens rotation
   differs).
+- **The shipped ACS/WFC3 analytic error maps are not these ensembles** (since data v3.1): run
+  `make_psf_err_injected.py --analytic` after any PSF rebuild. It writes
+  sqrt(model_vs_stars² + (analytic − injected)²), because an ensemble of model realisations
+  misses the drizzle broadening the analytic kernel lacks. WFPC2 keeps its ensemble map.
 - **These write to `psf_kernel_analytic_err.fits` / `psf_analytic_err.fits`, not the
   canonical `_err` names** — a model-tier build immediately auto-chains the injection
   promotion, which replaces the canonical kernel. `make_psf_inject._promote` moves the
