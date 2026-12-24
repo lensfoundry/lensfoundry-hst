@@ -17,8 +17,8 @@ Gaia; the old ones were too broad, most of all in F450W. Median change of the ke
 |---|---|
 | ACS/WFC | F435W -0.5%, F555W -1.9%, F606W +8% (J0217-0513 only), F814W -2.1% |
 | WFC3/IR | F160W -3.9% |
-| WFC3/UVIS | F438W -8%, F475X -4%, F600LP -11%, F606W +1%, F814W -0.6% |
-| WFPC2 | F450W +42%, F606W +9%, F814W -1.3% |
+| WFC3/UVIS | F438W -8%, F475X -5%, F600LP -11%, F606W +1%, F814W -0.6% |
+| WFPC2 | F450W +53%, F606W +9%, F814W -1.3% |
 
 Kernels are now 15 to 21 pixels on a side, so read the size from the file. All error maps (`psf_err.fits`,
 `psf_analytic_err.fits`) are remade for the kernels beside them; the v3 WFPC2 and F160W maps were unreliable.

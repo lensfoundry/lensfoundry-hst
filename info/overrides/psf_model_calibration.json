@@ -283,12 +283,12 @@
             "err_frac": 0.01245
         },
         "WFPC2_F450W": {
-            "n_stars": 5,
-            "err_frac": 0.03324
+            "n_stars": 99,
+            "err_frac": 0.02418
         },
         "WFC3UVIS_F475X": {
             "n_stars": 186,
-            "err_frac": 0.00879
+            "err_frac": 0.00871
         },
         "WFC3UVIS_F600LP": {
             "n_stars": 71,
@@ -696,27 +696,27 @@
                     22.5
                 ],
                 "per_px": [
-                    0.0001463,
-                    0.0001217,
-                    5.658e-05,
-                    8.222e-05,
-                    9.577e-05,
-                    8.118e-05,
-                    6.179e-05,
-                    5.064e-05,
-                    3.315e-05,
+                    0.0001234,
+                    0.0001458,
+                    9.165e-05,
+                    9.18e-05,
+                    0.0001084,
+                    9.055e-05,
+                    6.799e-05,
+                    5.224e-05,
+                    3.316e-05,
                     1.871e-05,
                     1.215e-05
                 ],
-                "flux": 0.06569,
-                "flux_err": 0.00234,
+                "flux": 0.07013,
+                "flux_err": 0.00178,
                 "source": "field stars",
                 "n_fields": 20,
                 "n_stars": 43,
                 "n_standard_programmes": 9,
                 "n_standard_exposures": 10,
-                "flux_field_stars": 0.06569,
-                "flux_standards": 0.06319
+                "flux_field_stars": 0.07013,
+                "flux_standards": 0.06809
             },
             "F600LP": {
                 "radius_px": [
@@ -846,11 +846,11 @@
                     22.5
                 ],
                 "per_px": [
-                    -5.464e-05,
-                    -4.416e-05,
-                    -3.875e-05,
-                    1.022e-05,
-                    7.95e-05,
+                    -2.503e-05,
+                    -2.645e-05,
+                    -2.773e-05,
+                    1.436e-05,
+                    7.96e-05,
                     7.225e-05,
                     6.611e-05,
                     4.88e-05,
@@ -858,15 +858,15 @@
                     2.196e-05,
                     1.342e-05
                 ],
-                "flux": 0.04484,
+                "flux": 0.04733,
                 "flux_err": 0.00208,
                 "source": "field stars + standards",
                 "n_fields": 4,
                 "n_stars": 4,
                 "n_standard_programmes": 15,
                 "n_standard_exposures": 17,
-                "flux_field_stars": 0.04488,
-                "flux_standards": 0.04433
+                "flux_field_stars": 0.04719,
+                "flux_standards": 0.04682
             },
             "F606W": {
                 "radius_px": [

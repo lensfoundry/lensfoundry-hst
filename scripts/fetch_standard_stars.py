@@ -7,6 +7,8 @@ The outer light of a PSF belongs to the camera and filter, not to the target, so
 standards (GRW+70D5824, G191B2B, GD71, GD153, P330E) constrain it as well as a lens field's own
 stars do. The files are listed in info/overrides/wing_standard_stars.json and go to
 data/reference_files/standard_stars/<camera>_<filter>/ (about 2.5 GB; files already there are kept).
+The archive exposures whose field stars scripts/build_wfpc2_epsf.py uses
+(info/overrides/wfpc2_archive_stars.json) go to data/reference_files/archive_stars/ (about 1 GB).
 """
 import argparse
 import json
@@ -17,7 +19,8 @@ import requests
 
 ws_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIST = os.path.join(ws_path, 'info', 'overrides', 'wing_standard_stars.json')
-OUT = os.path.join(ws_path, 'data', 'reference_files', 'standard_stars')
+ARCHIVE = os.path.join(ws_path, 'info', 'overrides', 'wfpc2_archive_stars.json')
+OUT = os.path.join(ws_path, 'data', 'reference_files')
 URL = 'https://mast.stsci.edu/api/v0.1/Download/file'
 
 
@@ -44,7 +47,9 @@ def main():
     p.add_argument('--workers', type=int, default=6)
     a = p.parse_args()
     with open(LIST) as f:
-        jobs = [(k, n) for k, v in json.load(f)['files'].items() for n in v]
+        jobs = [(f'standard_stars/{k}', n) for k, v in json.load(f)['files'].items() for n in v]
+    with open(ARCHIVE) as f:
+        jobs += [(f'archive_stars/WFPC2_{k}', n) for k, v in json.load(f).items() if k != '_note' for n in v]
     with ThreadPoolExecutor(a.workers) as pool:
         res = list(pool.map(fetch, jobs))
     failed = [r for r in res if r.startswith('FAILED')]

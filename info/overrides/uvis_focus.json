@@ -8,15 +8,15 @@
             "n_stars": 2
           },
           "iewp01flq": {
-            "focus": 4.0,
+            "focus": 4.5,
             "n_stars": 4
           },
           "iewp01fnq": {
-            "focus": 4.0,
+            "focus": 4.5,
             "n_stars": 4
           },
           "iewp01foq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 6
           }
         },
@@ -31,11 +31,11 @@
             "n_stars": 10
           },
           "iewp02vwq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 7
           },
           "iewp02vyq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 9
           },
           "iewp02vzq": {
@@ -50,7 +50,7 @@
       "f475X": {
         "exposures": {
           "iewp03a7q": {
-            "focus": 3.5,
+            "focus": 5.0,
             "n_stars": 9
           },
           "iewp03a8q": {
@@ -58,11 +58,11 @@
             "n_stars": 10
           },
           "iewp03aaq": {
-            "focus": 7.5,
+            "focus": 7.0,
             "n_stars": 7
           },
           "iewp03abq": {
-            "focus": 7.5,
+            "focus": 6.5,
             "n_stars": 10
           }
         },
@@ -73,19 +73,19 @@
       "f475X": {
         "exposures": {
           "iewp04xyq": {
-            "focus": 3.5,
+            "focus": 4.5,
             "n_stars": 11
           },
           "iewp04xzq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 9
           },
           "iewp04y1q": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 9
           },
           "iewp04y2q": {
-            "focus": 3.0,
+            "focus": 6.0,
             "n_stars": 11
           }
         },
@@ -96,15 +96,15 @@
       "f475X": {
         "exposures": {
           "iewp05oiq": {
-            "focus": 5.5,
+            "focus": 6.0,
             "n_stars": 4
           },
           "iewp05ojq": {
-            "focus": 2.5,
+            "focus": 6.5,
             "n_stars": 3
           },
           "iewp05olq": {
-            "focus": 7.0,
+            "focus": 6.5,
             "n_stars": 5
           },
           "iewp05omq": {
@@ -119,15 +119,15 @@
       "f475X": {
         "exposures": {
           "iewp06p3q": {
-            "focus": 3.0,
+            "focus": 6.0,
             "n_stars": 6
           },
           "iewp06p4q": {
-            "focus": 7.5,
+            "focus": 7.0,
             "n_stars": 6
           },
           "iewp06p6q": {
-            "focus": 8.0,
+            "focus": 7.5,
             "n_stars": 5
           },
           "iewp06p7q": {
@@ -159,11 +159,11 @@
             "n_stars": 5
           },
           "iewp07hqq": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 4
           },
           "iewp07htq": {
-            "focus": 2.5,
+            "focus": 3.5,
             "n_stars": 3
           },
           "iewp07hvq": {
@@ -178,15 +178,15 @@
       "f475X": {
         "exposures": {
           "iewp08bpq": {
-            "focus": 3.0,
-            "n_stars": 8
-          },
-          "iewp08brq": {
             "focus": 3.5,
             "n_stars": 8
           },
+          "iewp08brq": {
+            "focus": 5.0,
+            "n_stars": 8
+          },
           "iewp08btq": {
-            "focus": 4.5,
+            "focus": 5.5,
             "n_stars": 8
           },
           "iewp08buq": {
@@ -201,11 +201,11 @@
       "f475X": {
         "exposures": {
           "iewp09daq": {
-            "focus": 3.5,
+            "focus": 5.0,
             "n_stars": 4
           },
           "iewp09dbq": {
-            "focus": 5.5,
+            "focus": 6.0,
             "n_stars": 4
           },
           "iewp09dgq": {
@@ -213,7 +213,7 @@
             "n_stars": 2
           },
           "iewp09dhq": {
-            "focus": 8.0,
+            "focus": 7.0,
             "n_stars": 6
           }
         },
@@ -224,7 +224,7 @@
       "f475X": {
         "exposures": {
           "iewp12a2q": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 13
           },
           "iewp12a3q": {
@@ -232,7 +232,7 @@
             "n_stars": 10
           },
           "iewp12a8q": {
-            "focus": 5.0,
+            "focus": 5.5,
             "n_stars": 10
           },
           "iewp12a9q": {
@@ -260,19 +260,19 @@
       "f475X": {
         "exposures": {
           "iewp13f9q": {
-            "focus": 1.5,
+            "focus": 2.0,
             "n_stars": 11
           },
           "iewp13faq": {
-            "focus": 4.5,
+            "focus": 3.5,
             "n_stars": 13
           },
           "iewp13fcq": {
-            "focus": 3.5,
+            "focus": 4.5,
             "n_stars": 11
           },
           "iewp13fdq": {
-            "focus": 3.0,
+            "focus": 5.5,
             "n_stars": 12
           }
         },
@@ -287,15 +287,15 @@
             "n_stars": 13
           },
           "iewp14r5q": {
-            "focus": 0.5,
+            "focus": 1.5,
             "n_stars": 12
           },
           "iewp14r8q": {
-            "focus": 2.0,
+            "focus": 3.0,
             "n_stars": 13
           },
           "iewp14r9q": {
-            "focus": 3.0,
+            "focus": 3.5,
             "n_stars": 12
           }
         },
@@ -306,11 +306,11 @@
       "f475X": {
         "exposures": {
           "iewp65k9q": {
-            "focus": 2.0,
+            "focus": 2.5,
             "n_stars": 9
           },
           "iewp65kaq": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 9
           },
           "iewp65kcq": {
@@ -318,7 +318,7 @@
             "n_stars": 8
           },
           "iewp65kdq": {
-            "focus": 3.0,
+            "focus": 5.5,
             "n_stars": 9
           }
         },
@@ -329,11 +329,11 @@
       "f475X": {
         "exposures": {
           "iewp16lmq": {
-            "focus": 2.5,
+            "focus": 3.5,
             "n_stars": 4
           },
           "iewp16lnq": {
-            "focus": 3.5,
+            "focus": 4.0,
             "n_stars": 5
           },
           "iewp16lsq": {
@@ -341,7 +341,7 @@
             "n_stars": 6
           },
           "iewp16ltq": {
-            "focus": 2.5,
+            "focus": 3.5,
             "n_stars": 6
           }
         },
@@ -352,11 +352,11 @@
       "f475X": {
         "exposures": {
           "iewp17b4q": {
-            "focus": 5.0,
+            "focus": 6.0,
             "n_stars": 8
           },
           "iewp17b5q": {
-            "focus": 5.5,
+            "focus": 6.0,
             "n_stars": 7
           },
           "iewp17beq": {
@@ -364,7 +364,7 @@
             "n_stars": 8
           },
           "iewp17bgq": {
-            "focus": 6.5,
+            "focus": 7.0,
             "n_stars": 8
           }
         },
@@ -379,11 +379,11 @@
             "n_stars": 7
           },
           "iewp18hhq": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 5
           },
           "iewp18hjq": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 4
           },
           "iewp18hkq": {
@@ -411,15 +411,15 @@
       "f475X": {
         "exposures": {
           "iewp19tjq": {
-            "focus": 1.0,
+            "focus": 1.5,
             "n_stars": 7
           },
           "iewp19tkq": {
-            "focus": 2.0,
+            "focus": 2.5,
             "n_stars": 5
           },
           "iewp19tpq": {
-            "focus": 4.5,
+            "focus": 3.5,
             "n_stars": 7
           },
           "iewp19tqq": {
@@ -434,19 +434,19 @@
       "f475X": {
         "exposures": {
           "iewp20vcq": {
-            "focus": 2.5,
+            "focus": 3.5,
             "n_stars": 14
           },
           "iewp20vdq": {
-            "focus": 3.0,
+            "focus": 5.5,
             "n_stars": 13
           },
           "iewp20vfq": {
-            "focus": 5.5,
+            "focus": 6.0,
             "n_stars": 13
           },
           "iewp20vgq": {
-            "focus": 5.5,
+            "focus": 6.5,
             "n_stars": 14
           }
         },
@@ -470,19 +470,19 @@
       "f475X": {
         "exposures": {
           "iewp21vjq": {
-            "focus": 3.0,
+            "focus": 5.0,
             "n_stars": 14
           },
           "iewp21vkq": {
-            "focus": 3.5,
+            "focus": 5.0,
             "n_stars": 12
           },
           "iewp21vpq": {
-            "focus": 3.5,
+            "focus": 5.5,
             "n_stars": 10
           },
           "iewp21vqq": {
-            "focus": 6.0,
+            "focus": 6.5,
             "n_stars": 12
           }
         },
@@ -493,19 +493,19 @@
       "f475X": {
         "exposures": {
           "iewp22egq": {
-            "focus": 3.0,
+            "focus": 3.5,
             "n_stars": 11
           },
           "iewp22ehq": {
-            "focus": 4.0,
+            "focus": 5.0,
             "n_stars": 11
           },
           "iewp22ekq": {
-            "focus": 4.0,
+            "focus": 5.0,
             "n_stars": 13
           },
           "iewp22elq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 11
           }
         },
@@ -1141,11 +1141,11 @@
       "f475X": {
         "exposures": {
           "ib4a28kvq": {
-            "focus": 0.0,
+            "focus": 0.5,
             "n_stars": 4
           },
           "ib4a28kyq": {
-            "focus": 2.5,
+            "focus": 3.0,
             "n_stars": 4
           }
         },
@@ -1169,11 +1169,11 @@
       "f475X": {
         "exposures": {
           "ib4a63cvq": {
-            "focus": 3.5,
+            "focus": 4.5,
             "n_stars": 6
           },
           "ib4a63cyq": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 6
           }
         },
@@ -1197,11 +1197,11 @@
       "f475X": {
         "exposures": {
           "ib4a68b0q": {
-            "focus": 4.5,
+            "focus": 4.0,
             "n_stars": 4
           },
           "ib4a68b3q": {
-            "focus": 3.5,
+            "focus": 4.5,
             "n_stars": 4
           }
         },
@@ -1225,11 +1225,11 @@
       "f475X": {
         "exposures": {
           "ib4a69okq": {
-            "focus": 4.5,
+            "focus": 5.0,
             "n_stars": 4
           },
           "ib4a69onq": {
-            "focus": 4.0,
+            "focus": 5.0,
             "n_stars": 4
           }
         },
@@ -1253,11 +1253,11 @@
       "f475X": {
         "exposures": {
           "ib4a79muq": {
-            "focus": 3.5,
+            "focus": 5.0,
             "n_stars": 7
           },
           "ib4a79mxq": {
-            "focus": 4.0,
+            "focus": 5.0,
             "n_stars": 6
           }
         },
@@ -1281,11 +1281,11 @@
       "f475X": {
         "exposures": {
           "ib4a80g0q": {
-            "focus": 3.0,
+            "focus": 5.5,
             "n_stars": 6
           },
           "ib4a80g3q": {
-            "focus": 3.0,
+            "focus": 5.0,
             "n_stars": 6
           }
         },
@@ -1309,11 +1309,11 @@
       "f475X": {
         "exposures": {
           "ib4a83stq": {
-            "focus": 5.0,
+            "focus": 6.0,
             "n_stars": 7
           },
           "ib4a83swq": {
-            "focus": 7.5,
+            "focus": 7.0,
             "n_stars": 8
           }
         },

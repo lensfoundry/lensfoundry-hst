@@ -110,14 +110,18 @@ _GRID_CACHE = {}
 # a focus axis; scripts/fit_uvis_focus.py measures each exposure's focus from its own field stars
 # and stores it in info/overrides/uvis_focus.json. On held-out stars the core residual falls from
 # 8.7% to 4.4% of the flux (F606W), 11.6% to 5.1% (F438W) and 7.6% to 6.1% (F814W).
-# F475X and F600LP have no grid of their own. Interpolating two grids in pivot wavelength does as
-# well as a native one (held-out 5.8% and 4.2%), so these bands have a real model too.
+# F475X and F600LP have no grid of their own: each is a mix of two grids, chosen 2026-12-24 on
+# Gaia-certain stars in raw frames (lens exposures, and archive exposures of other targets).
+# F475X: star/model light < 1.5 px was 0.986 with F438W+F606W and is 0.999 with F467M+F606W, in
+# both sets alike (64 and 60 stars). F600LP: 0.997 in both (24 and 153 stars); no mix does better.
+# Place a star at its FITTED position in such a test: a flux centroid is ~0.1 px off on UVIS, which
+# alone makes stars look 1-2% broader than their model.
 _STDPBF_BASE = 'https://www.stsci.edu/~jayander/HST1PASS/LIB/PSFs/STDPBFs/WFC3UV'
 _STDPBF_CACHE = os.path.join(ws_path, 'data', 'reference_files', 'stdpbf')
 UVIS_FOCUS_JSON = os.path.join(ws_path, 'info', 'overrides', 'uvis_focus.json')
 UVIS_FOCUS = {                      # filter -> ((grid, weight), ...), focus used with no stars
     'F438W': ((('F438W', 1.0),), 4.0),
-    'F475X': ((('F438W', 0.60), ('F606W', 0.40)), 4.0),
+    'F475X': ((('F467M', 0.70), ('F606W', 0.30)), 4.5),
     'F606W': ((('F606W', 1.0),), 5.0),
     'F600LP': ((('F606W', 0.27), ('F814W', 0.73)), 5.0),
     'F814W': ((('F814W', 1.0),), 5.0),
@@ -139,7 +143,11 @@ def uvis_focus_library(filt):
             if not os.path.exists(path):
                 os.makedirs(_STDPBF_CACHE, exist_ok=True)
                 print(f'  fetching {os.path.basename(path)}')
-                urllib.request.urlretrieve(f'{_STDPBF_BASE}/{os.path.basename(path)}', path + '.part')
+                import requests                # carries its own certificates, unlike urllib
+                r = requests.get(f'{_STDPBF_BASE}/{os.path.basename(path)}', timeout=300)
+                r.raise_for_status()
+                with open(path + '.part', 'wb') as f:
+                    f.write(r.content)
                 os.replace(path + '.part', path)
             d = np.asarray(fits.getdata(path), float)
             parts.append((w, d.reshape(d.shape[0], 2, 4, 7, 101, 101)))

@@ -1152,8 +1152,8 @@ excess over STScI's encircled energy disappears, and WFPC2 F450W/F814W no longer
 |---|---|
 | ACS/WFC | F435W -0.5%, F555W -1.9%, F606W +8% (J0217-0513 only), F814W -2.1% |
 | WFC3/IR | F160W -3.9% |
-| WFC3/UVIS | F438W -8%, F475X -4%, F600LP -11%, F606W +1%, F814W -0.6% |
-| WFPC2 | F450W +42%, F606W +9%, F814W -1.3% |
+| WFC3/UVIS | F438W -8%, F475X -5%, F600LP -11%, F606W +1%, F814W -0.6% |
+| WFPC2 | F450W +53%, F606W +9%, F814W -1.3% |
 
 **Rejected on the way:** a WFPC2 F606W model built from this repo's own field stars. It beat the archive
 model on the held-out stars, but about half of those are compact galaxies; on genuine point sources drizzled
@@ -1182,7 +1182,7 @@ Shipped kernels against the certain stars, drizzle averaging included (star over
 
 | filter (stars) | centre pixel: v3, now | light < 1.5 px: v3, now | light < 2.5 px: v3, now |
 |---|---|---|---|
-| F450W (5) | 1.39, 0.94 | 1.12, 0.96 | 1.01, 0.99 |
+| F450W (5; superseded, see *PSF limits revisited*) | 1.39, 0.94 | 1.12, 0.96 | 1.01, 0.99 |
 | F606W (39) | 1.07, 0.97 | 1.06, 0.99 | 1.00, 0.99 |
 | F814W (5) | 1.04, 1.00 | 1.02, 1.01 | 0.99, 0.99 |
 
@@ -1196,7 +1196,7 @@ stars about a model without their field, by radius, measured on the frames (`--e
 F450W 0.033, F814W 0.026, before the sub-pixel term. `psf_analytic_err.fits` of the 117 WFPC2 bands now
 includes the analytic-minus-injected term, as for the other cameras (0.07-0.10).
 
-**Limits.** F450W and F814W rest on five field stars each. Between 5 and 17 px the field stars hold about 0.8%
+**Limits.** F814W rests on five field stars. Between 5 and 17 px the field stars hold about 0.8%
 of the core flux more than the F606W and F814W kernels.
 
 ## Frame registration (2026-12-23, for data v4)
@@ -1291,9 +1291,8 @@ the ACS F814W wing by 0.2% of the core flux.
 
 **Known limits, left as they are.**
 
-- *UVIS F475X and F600LP cores depend on the star's colour.* These filters are very wide. The kernels are 1.3-1.7%
-  too concentrated for blue stars and 3-3.6% for the reddest. Arcs are blue, so no blur was added.
-- *WFPC2 F450W* is 4.7% too concentrated inside 1.5 px, from four stars.
+- *UVIS F475X, UVIS F600LP and WFPC2 F450W cores* were listed here as 1-5% too concentrated. That was revisited the
+  same day; see *PSF limits revisited*.
 - *The drizzle weights bias the mosaics slightly low*, in every data version, because they include each pixel's own
   source noise: a frame that caught less light in a pixel counts for more. Against equal weights (cosmic rays
   excluded), light a little above the sky is low by 0-2%, 4% in UVIS F475X, and bright lens cores by about 6% in
@@ -1301,3 +1300,45 @@ the ACS F814W wing by 0.2% of the core flux.
   with little galaxy light at the edge it sits at -0.1 to -0.25 of the noise map. A re-drizzle with sky-only weights would remove both.
 - *Registration left in other WFPC2 bands* costs at most 2.5% of the peak (J0225-0454), 1.5% elsewhere.
 - *The ACS and WFC3 error maps* come from stars on the mosaics, whose cores carry the dimming above.
+
+## PSF limits revisited: F450W, F475X, F600LP (2026-12-24, for data v4)
+
+Numbers are star over kernel, light inside 1.5 px (1 = perfect), on Gaia-certain stars in calibrated frames.
+
+| filter | before | now | evidence |
+|---|---|---|---|
+| WFPC2 F450W | 1.03 | 1.00 | 174 stars in 21 archive fields the model never used; field mean 1.011 +- 0.008 |
+| UVIS F475X | 0.986 | 0.999 | 64 stars in lens exposures, 60 in archive exposures, the same in both |
+| UVIS F600LP | 0.997 | unchanged | 24 stars in lens exposures, 153 in archive exposures; no other mix does better |
+
+- **F450W** was fitted to 5 stars. It now also uses 94 stars from 23 archive exposures of other targets
+  (`info/overrides/wfpc2_archive_stars.json`, fetched by `scripts/fetch_standard_stars.py`), and the MAST database
+  cutouts are dropped. The earlier "4.7% too concentrated" was a small-sample effect: the old kernel was slightly too
+  broad. The five stars in our own lens exposures still read 0.98, and four more from the same programme 1.03 +- 0.02,
+  so 2% is the honest uncertainty. The error map's model term is now 0.024, from 99 stars.
+- **F475X** now mixes STScI's F467M and F606W focus grids (0.70, 0.30) instead of F438W and F606W (0.60, 0.40). The
+  focus of all its exposures was refitted.
+- **Part of the old limit was the test itself.** A star's flux centroid is about 0.1 px off in UVIS, and centring on
+  it makes a star look 1-2% broader than its model. Use the fitted position.
+- A colour trend remains: about +-0.5% in F475X; in F600LP the reddest stars are 1% broader than the kernel.
+
+## Sky-only drizzle weights: test (2026-12-24)
+
+The shipped weights include each pixel's own source noise, so a frame that caught less light in a pixel counts for
+more, and images come out low. Six bands were re-drizzled with weights from sky, read noise and dark only, on real
+data and on simulations with a known answer. Error of the flux inside 0.3":
+
+| band | simulation, shipped weights | real data, shipped against sky-only |
+|---|---|---|
+| ACS F814W (J1023+4230) | -2.3% | -2.6% |
+| WFC3/IR F160W (J1023+4230) | -4.5% | -8.7% |
+| WFPC2 F606W (J1023+4230) | -3.7% | -5.4% |
+| UVIS F475X (J1405+5243) | -3.0% | -3.5% |
+| UVIS F600LP (J1405+5243) | -1.8% | -2.0% |
+| WFPC2 F450W (J1029+0420) | -2.6% | -3.1% |
+
+- Sky-only weights recover the simulated truth to 0.4%, and remove the offset of 0.1-0.3 of the noise per pixel that
+  the shipped weights leave in rings and blank sky.
+- The noise map, sky plus the image's own Poisson noise, stays within 4% of the shipped one: no loss of depth.
+- The output grids do not change, so masks and positions stay valid.
+- **The products still use the shipped weights.** Adopting sky-only weights means re-drizzling every band.

@@ -2065,7 +2065,8 @@ companions print into the empirical wings of some f160W/f475X/f600LP kernels.
 **Since 2026-12-24 all three WFPC2 filters use a regularised fit to three kinds of star, not
 EPSFBuilder** (`scripts/build_wfpc2_epsf.py`): certain Gaia stars in the lens exposures (weight 1,
 listed by `scripts/find_wfpc2_field_stars.py`), archive flux standards (0.5) and the database cutouts
-(0.3). No width scale. Details and tests: `DECISIONS.md` § *WFPC2 core model rebuilt*.
+(0.3). F450W uses Gaia stars from archive exposures of other targets (`info/overrides/wfpc2_archive_stars.json`)
+instead of the database cutouts. No width scale. Details and tests: `DECISIONS.md` § *WFPC2 core model rebuilt*.
 **Never build, score or make an error map of a WFPC2 PSF from the mosaics**: about half the "stars" on
 them are compact galaxies, and the cosmic-ray masks remove a bright star's core. After a change of
 model: rebuild the PSFs, `psf_wing --measure` and `--apply`, `build_wfpc2_epsf.py --error-maps`,
@@ -2090,7 +2091,8 @@ Used for WFPC2/WFC3, and for ACS only when the focus-diverse retrieval fails.
 - **WFC3/UVIS model = the focus-resolved STDPBF library** (`inject_uvis_focus`, 2026-12-23).
   `scripts/fit_uvis_focus.py` fits each exposure's focus to its own stars and writes
   `info/overrides/uvis_focus.json`; `psf_models` reads the model at that focus. Blur 0, width scale
-  1. Median star/model width is 0.99-1.01 in every UVIS filter. A new or re-registered UVIS band
+  1. F475X and F600LP mix two of STScI's grids (`psf_models.UVIS_FOCUS`). Median star/model width is
+  0.99-1.01 in every UVIS filter. Test a kernel at a star's fitted position, not its flux centroid. A new or re-registered UVIS band
   needs a fit before its PSF is built.
 - **WFPC2 grids are per-chip** (3×3 fiducials × 4 chips) — select WF3 with `detector_id=3`;
   ACS/WFC has two chips (`detector_id=1`); WFC3/IR is single-detector.

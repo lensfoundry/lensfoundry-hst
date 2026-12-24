@@ -4,20 +4,23 @@
 The ePSF is a cubic-spline surface on a 4x grid, solved by least squares with a curvature penalty
 that grows outward, iterated with each star's position, flux and background, with robust weights
 (photutils' EPSFBuilder amplifies noise on these small, undersampled samples). One fit per filter
-takes three kinds of star, down-weighted by how far each stands from a lens exposure:
+takes several kinds of star, down-weighted by how far each stands from a lens exposure:
 
   1    certain (Gaia) stars in the lens exposures themselves, at most 4 frames per star
        (info/overrides/wfpc2_field_stars.json, scripts/find_wfpc2_field_stars.py)
+  1    F450W only, whose lens exposures hold just 4 such stars: certain stars in other archive
+       exposures of 400-1400 s (info/overrides/wfpc2_archive_stars.json, scripts/fetch_standard_stars.py)
   0.5  archive flux standards (data/reference_files/standard_stars/, scripts/fetch_standard_stars.py):
        seconds-long exposures, 2-7% more concentrated than the lens exposures
-  0.3  the MAST PSF-database cutouts, 2-8% less concentrated
+  0.3  the MAST PSF-database cutouts, 2-8% less concentrated (not used where there are archive stars)
 
 Validated 2026-12-24 on the certain stars with their fields held out, previous model to this one
 (star over model, 1 = perfect; residual = rms over the light within 5 px):
              light < 1.5 px     brightest pixel    residual         stars
   F606W      1.081 to 1.003     1.37 to 1.06       0.090 to 0.050   41
-  F450W      1.061 to 0.997     1.23 to 1.04       0.075 to 0.074    6
   F814W      1.039 to 1.003     1.21 to 1.14       0.065 to 0.043    5
+F450W, on 94 archive stars in 23 fields held out by field, before and after adding them: light
+< 1.5 px 1.026 to 1.003 (+-0.007), brightest pixel 1.16 to 1.02.
 No width correction is applied to any of them.
 Never build from, or score on, "stars" picked on the mosaics: about half are compact galaxies.
 
@@ -50,6 +53,7 @@ import psf_models                                                          # noq
 OV, REACH, HALF = 4, 9.0, 8           # samples per WF3 px; ePSF radius and stamp half-size, px
 LAM, R_STIFF = 3e-5, 2.0              # curvature penalty and the radius beyond which it stiffens
 GAIN, MODEL_ERR = 7.0, 0.02
+ARCHIVE = os.path.join(ws_path, 'info', 'overrides', 'wfpc2_archive_stars.json')
 R_PROTECT, PROTECT = 1.5, 0.1          # px: robust weights ten times softer inside this radius
 W_STANDARD, W_DATABASE, MAX_FRAMES = 0.5, 0.3, 4
 PEAK = 3300                           # DN: WF3 saturates above this
@@ -203,6 +207,28 @@ def field_stars(filt):
     return out
 
 
+def archive_stars(filt):
+    """[(star, stamp, sigma)] of the certain stars in archive exposures of other targets."""
+    from find_wfpc2_field_stars import wf3
+    with open(ARCHIVE) as f:
+        listed = json.load(f).get(filt, {})
+    out = []
+    for name, stars in listed.items():
+        path = os.path.join(ws_path, 'data', 'reference_files', 'archive_stars', f'WFPC2_{filt}', name)
+        data, gain = wf3(path)[0], float(fits.getval(path, 'ATODGAIN'))
+        for star, s in stars.items():                  # one visit = one field
+            d, e, _ = _cut(data, *s['xy'], gain, 1)
+            out.append((f'{name[:6]} {star}', d, e))
+    return out
+
+
+def star_groups(filt):
+    """(stars of real fields, the rest): the first are what a held-out test can use."""
+    archive = archive_stars(filt)
+    database = [] if archive else [(n, d, e / W_DATABASE) for n, d, e in database_stars(filt)]
+    return [field_stars(filt), archive], [standard_stars(filt), database]
+
+
 def standard_stars(filt):
     """[(exposure, stamp, sigma)] of the archive standards near the lens position on WF3."""
     from find_wfpc2_field_stars import wf3
@@ -279,8 +305,7 @@ def error_map(pool, filt, size=71, folds=4):
     from astropy.stats import sigma_clip
     from lensfoundry import psf_wing
     wing = psf_wing.entry('WFPC2', filt)
-    field = field_stars(filt)
-    rest = standard_stars(filt) + [(n, d, e / W_DATABASE) for n, d, e in database_stars(filt)]
+    field, rest = (sum(g, []) for g in star_groups(filt))
     lenses = sorted({n.split()[0] for n, *_ in field})
     fold = {n: lenses.index(n.split()[0]) % folds for n, *_ in field}
     models = pool.map(_build, [[s for s in field if fold[s[0]] != k] + rest for k in range(folds)], chunksize=1)
@@ -315,7 +340,7 @@ def write_error_maps(pool):
         h['PSFERR'] = ('model_vs_stars', 'rms star residual, held-out model')
         h['PSFESRC'] = ('calibrated frames', 'build_wfpc2_epsf.py --error-maps')
         h['PSFPXSCL'] = (0.0996, 'pixel scale of the map (arcsec)')
-        h['PSFNSTAR'] = (n, 'Gaia stars in the lens exposures')
+        h['PSFNSTAR'] = (n, 'Gaia stars, lens and archive exposures')
         fits.writeto(os.path.join(ws_path, 'data', 'psf', '_model_error', f'{key}.fits'), em.astype(np.float32),
                      h, overwrite=True)
         frac = float(np.sqrt((em ** 2).sum()))
@@ -333,19 +358,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('--workers', type=int, default=10)
     p.add_argument('--error-maps', action='store_true')
+    p.add_argument('--filt', choices=['F606W', 'F450W', 'F814W'], help='rebuild one ePSF only')
     a = p.parse_args()
     with Pool(a.workers) as pool:
         if a.error_maps:
             return write_error_maps(pool)
-        for filt in ('F606W', 'F450W', 'F814W'):
-            groups = [field_stars(filt), standard_stars(filt),
-                      [(n, d, e / W_DATABASE) for n, d, e in database_stars(filt)]]
+        for filt in (a.filt,) if a.filt else ('F606W', 'F450W', 'F814W'):
+            groups = sum(star_groups(filt), [])
             stars = sum(groups, [])
             rng = np.random.default_rng(0)
             draws = [stars]
             for _ in range(N_BOOT):               # whole stars, within each kind
                 draw = []
-                for g in groups:
+                for g in filter(None, groups):
                     names = sorted({s[0] for s in g})
                     for k in rng.integers(0, len(names), len(names)):
                         draw += [s for s in g if s[0] == names[k]]
@@ -358,15 +383,16 @@ def main():
                     os.replace(path, f'{base}{suffix}_epsfbuilder.fits')
                 h = fits.Header()
                 h['PSFBUILD'] = ('regularised', 'scripts/build_wfpc2_epsf.py')
-                h['PSFSRC'] = ('field+standards+MAST PSF DB', 'where the stars come from')
+                h['PSFSRC'] = ('field+archive+standards+MAST PSF DB', 'where the stars come from')
                 h['NSTARS'] = (len(stars), 'star cutouts used')
-                for k, g, c in zip(('NFIELD', 'NSTAND', 'NDB'), groups, ('field-star', 'standard-star', 'database')):
+                for k, g, c in zip(('NFIELD', 'NARCH', 'NSTAND', 'NDB'), groups,
+                                   ('field-star', 'archive-star', 'standard-star', 'database')):
                     h[k] = (len(g), f'{c} cutouts')
                 h['PIXSCALE'] = (round(0.0996 / OV, 5), 'ePSF arcsec/pixel')
                 if suffix:
                     h['ENSMETH'], h['NMEMBER'] = 'bootstrap', len(out) - 1
                 fits.writeto(path, data, h, overwrite=True)
-            print(f'{filt}: {" + ".join(str(len(g)) for g in groups)} field, standard and database cutouts, peak scatter over the bootstrap '
+            print(f'{filt}: {" + ".join(str(len(g)) for g in groups)} field, archive, standard and database cutouts, peak scatter over the bootstrap '
                   f'{np.std([o.max() for o in out[1:]]) / out[0].max():.1%} -> {base}.fits')
 
 
