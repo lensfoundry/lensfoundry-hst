@@ -10,21 +10,21 @@
     "scores": {
         "f606W": {
             "arc_snr": 3.41,
-            "psf_fwhm_arcsec": 0.2159,
+            "psf_fwhm_arcsec": 0.1951,
             "resolution_factor": 1.0,
             "score": 3.41,
             "contaminant_mask": true
         },
         "f606W_visit2": {
             "arc_snr": 9.19,
-            "psf_fwhm_arcsec": 0.2172,
+            "psf_fwhm_arcsec": 0.1961,
             "resolution_factor": 1.0,
             "score": 9.19,
             "contaminant_mask": true
         },
         "f814W": {
             "arc_snr": 2.54,
-            "psf_fwhm_arcsec": 0.2115,
+            "psf_fwhm_arcsec": 0.2073,
             "resolution_factor": 1.0,
             "score": 2.54,
             "contaminant_mask": true

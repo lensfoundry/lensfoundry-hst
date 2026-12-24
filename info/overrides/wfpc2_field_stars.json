@@ -1,0 +1,1203 @@
+{
+ "_note": "scripts/find_wfpc2_field_stars.py: Gaia DR3 stars certain from proper motion or parallax; ra/dec at the epoch of the exposures (Gaia frame), frames: WF3 pixel (0-based) of the peak",
+ "dinos": {
+  "J0226-0420": {
+   "f606W": {
+    "2489959117503329792": {
+     "ra": 36.5403326,
+     "dec": -4.3355701,
+     "g_mag": 20.57,
+     "frames": {
+      "ua1n3101m_c0m.fits": [
+       330,
+       291
+      ],
+      "ua1n3102m_c0m.fits": [
+       323,
+       284
+      ],
+      "ua1n3103m_c0m.fits": [
+       316,
+       276
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  }
+ },
+ "sl2s": {
+  "J0226-0406": {
+   "f606W": {
+    "2489988529439400448": {
+     "ra": 36.6964829,
+     "dec": -4.0960439,
+     "g_mag": 20.53,
+     "frames": {
+      "ua1n3301m_c0m.fits": [
+       519,
+       139
+      ],
+      "ua1n3302m_c0m.fits": [
+       511,
+       131
+      ],
+      "ua1n3303m_c0m.fits": [
+       504,
+       124
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J0858-0143": {
+   "f606W": {
+    "5764142532695738624": {
+     "ra": 134.6063878,
+     "dec": -1.725973,
+     "g_mag": 19.87,
+     "frames": {
+      "ua1n7701m_c0m.fits": [
+       113,
+       647
+      ],
+      "ua1n7702m_c0m.fits": [
+       105,
+       640
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "5764142841933415040": {
+     "ra": 134.6124756,
+     "dec": -1.707342,
+     "g_mag": 18.92,
+     "frames": {
+      "ua1n7703m_c0m.fits": [
+       613,
+       142
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1427+5516": {
+   "f606W": {
+    "1610137029718363392": {
+     "ra": 216.8861189,
+     "dec": 55.2897262,
+     "g_mag": 20.05,
+     "frames": {
+      "ua1n9701m_c0m.fits": [
+       731,
+       165
+      ],
+      "ua1n9702m_c0m.fits": [
+       724,
+       158
+      ],
+      "ua1n9703m_c0m.fits": [
+       716,
+       151
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J2213-0009": {
+   "f606W": {
+    "2678650504129172224": {
+     "ra": 333.3660516,
+     "dec": -0.1697705,
+     "g_mag": 20.2,
+     "frames": {
+      "ua1n4101m_c0m.fits": [
+       126,
+       630
+      ],
+      "ua1n4102m_c0m.fits": [
+       118,
+       623
+      ],
+      "ua1n4103m_c0m.fits": [
+       111,
+       616
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  }
+ },
+ "slacs": {
+  "J0008-0004": {
+   "f606W": {
+    "2545881859439804544": {
+     "ra": 2.0108148,
+     "dec": -0.0596081,
+     "g_mag": 20.54,
+     "frames": {
+      "u9op6301m_c0m.fits": [
+       735,
+       248
+      ],
+      "u9op6302m_c0m.fits": [
+       730,
+       246
+      ],
+      "u9op6303m_c0m.fits": [
+       727,
+       241
+      ],
+      "u9op6304m_c0m.fits": [
+       733,
+       243
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J0819+4534": {
+   "f606W": {
+    "928764928046528768": {
+     "ra": 124.8837328,
+     "dec": 45.5812347,
+     "g_mag": 20.75,
+     "frames": {
+      "ua1l0101m_c0m.fits": [
+       504,
+       374
+      ],
+      "ua1l0102m_c0m.fits": [
+       499,
+       372
+      ],
+      "ua1l0103m_c0m.fits": [
+       496,
+       367
+      ],
+      "ua1l0104m_c0m.fits": [
+       501,
+       369
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "928764687528036864": {
+     "ra": 124.8834195,
+     "dec": 45.5678063,
+     "g_mag": 19.48,
+     "frames": {
+      "ua1l0104m_c0m.fits": [
+       192,
+       747
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J0822+2652": {
+   "f606W": {
+    "683018272442477952": {
+     "ra": 125.678204,
+     "dec": 26.8721359,
+     "g_mag": 20.0,
+     "frames": {
+      "ua1l2303m_c0m.fits": [
+       347,
+       639
+      ],
+      "ua1l2304m_c0m.fits": [
+       353,
+       655
+      ],
+      "ua1lt301m_c0m.fits": [
+       297,
+       630
+      ],
+      "ua1lt303m_c0m.fits": [
+       290,
+       623
+      ],
+      "ua1lt304m_c0m.fits": [
+       295,
+       625
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J0946+1006": {
+   "f606W": {
+    "612534835457676672": {
+     "ra": 146.7439788,
+     "dec": 10.1154746,
+     "g_mag": 20.44,
+     "frames": {
+      "ua1l2901m_c0m.fits": [
+       700,
+       509
+      ],
+      "ua1l2902m_c0m.fits": [
+       694,
+       506
+      ],
+      "ua1l2903m_c0m.fits": [
+       692,
+       501
+      ],
+      "ua1l2904m_c0m.fits": [
+       697,
+       504
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1023+4230": {
+   "f606W": {
+    "804966240950063360": {
+     "ra": 155.8962159,
+     "dec": 42.4929251,
+     "g_mag": 20.16,
+     "frames": {
+      "ua1l3302m_c0m.fits": [
+       741,
+       711
+      ],
+      "ua1l3303m_c0m.fits": [
+       738,
+       706
+      ],
+      "ua1l3304m_c0m.fits": [
+       743,
+       709
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1134+6027": {
+   "f606W": {
+    "859295721818671872": {
+     "ra": 173.5194271,
+     "dec": 60.4573289,
+     "g_mag": 20.28,
+     "frames": {
+      "ua1lo101m_c0m.fits": [
+       291,
+       359
+      ],
+      "ua1lo102m_c0m.fits": [
+       286,
+       356
+      ],
+      "ua1lo103m_c0m.fits": [
+       284,
+       351
+      ],
+      "ua1lo104m_c0m.fits": [
+       289,
+       354
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1142+1001": {
+   "f606W": {
+    "3912955724825128832": {
+     "ra": 175.7401428,
+     "dec": 10.0160482,
+     "g_mag": 19.77,
+     "frames": {
+      "ua1l3803m_c0m.fits": [
+       428,
+       575
+      ],
+      "ua1l3804m_c0m.fits": [
+       428,
+       573
+      ],
+      "ua1lc801m_c0m.fits": [
+       436,
+       568
+      ],
+      "ua1lc802m_c0m.fits": [
+       431,
+       565
+      ],
+      "ua1lc803m_c0m.fits": [
+       429,
+       560
+      ],
+      "ua1lc804m_c0m.fits": [
+       434,
+       563
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1250-0135": {
+   "f606W": {
+    "3682787637161457280": {
+     "ra": 192.7186086,
+     "dec": -1.5963472,
+     "g_mag": 20.15,
+     "frames": {
+      "u9qc8501m_c0m.fits": [
+       513,
+       748
+      ],
+      "u9qc8502m_c0m.fits": [
+       508,
+       745
+      ],
+      "u9qc8503m_c0m.fits": [
+       505,
+       740
+      ],
+      "u9qc8504m_c0m.fits": [
+       510,
+       743
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "3682790596390833024": {
+     "ra": 192.7090604,
+     "dec": -1.5891497,
+     "g_mag": 20.43,
+     "frames": {
+      "u9qc8501m_c0m.fits": [
+       481,
+       316
+      ],
+      "u9qc8502m_c0m.fits": [
+       476,
+       313
+      ],
+      "u9qc8503m_c0m.fits": [
+       474,
+       308
+      ],
+      "u9qc8504m_c0m.fits": [
+       479,
+       311
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1403+0006": {
+   "f606W": {
+    "3660868116944417408": {
+     "ra": 210.8792048,
+     "dec": 0.1113431,
+     "g_mag": 20.3,
+     "frames": {
+      "u9qc8701m_c0m.fits": [
+       453,
+       647
+      ],
+      "u9qc8702m_c0m.fits": [
+       448,
+       645
+      ],
+      "u9qc8703m_c0m.fits": [
+       446,
+       640
+      ],
+      "u9qc8704m_c0m.fits": [
+       451,
+       642
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1430+4105": {
+   "f606W": {
+    "1491349710464937856": {
+     "ra": 217.5169855,
+     "dec": 41.103033,
+     "g_mag": 19.79,
+     "frames": {
+      "ua1l4502m_c0m.fits": [
+       567,
+       392
+      ],
+      "ua1l4503m_c0m.fits": [
+       565,
+       387
+      ],
+      "ua1l4504m_c0m.fits": [
+       570,
+       390
+      ]
+     },
+     "saturated_in_some_frames": true
+    },
+    "1491349671808272384": {
+     "ra": 217.5148558,
+     "dec": 41.100665,
+     "g_mag": 19.32,
+     "frames": {
+      "ua1l4503m_c0m.fits": [
+       470,
+       346
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1436-0000": {
+   "f606W": {
+    "3653171879150153216": {
+     "ra": 219.1142862,
+     "dec": -0.0072066,
+     "g_mag": 19.83,
+     "frames": {
+      "u9qc9202m_c0m.fits": [
+       469,
+       409
+      ],
+      "u9qc9203m_c0m.fits": [
+       467,
+       404
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1443+0304": {
+   "f606W": {
+    "3655762775218615168": {
+     "ra": 220.8324895,
+     "dec": 3.0721333,
+     "g_mag": 19.84,
+     "frames": {
+      "ua1l0404m_c0m.fits": [
+       536,
+       363
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1525+3327": {
+   "f606W": {
+    "1278505695507047936": {
+     "ra": 231.2738703,
+     "dec": 33.464879,
+     "g_mag": 20.49,
+     "frames": {
+      "ua1l4701m_c0m.fits": [
+       368,
+       300
+      ],
+      "ua1l4702m_c0m.fits": [
+       363,
+       297
+      ],
+      "ua1l4703m_c0m.fits": [
+       361,
+       292
+      ],
+      "ua1l4704m_c0m.fits": [
+       366,
+       295
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "1278505695507159936": {
+     "ra": 231.2710568,
+     "dec": 33.4561771,
+     "g_mag": 20.18,
+     "frames": {
+      "ua1l4701m_c0m.fits": [
+       113,
+       503
+      ],
+      "ua1l4702m_c0m.fits": [
+       108,
+       500
+      ],
+      "ua1l4703m_c0m.fits": [
+       105,
+       495
+      ],
+      "ua1l4704m_c0m.fits": [
+       110,
+       498
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1531-0105": {
+   "f606W": {
+    "4416121348397967104": {
+     "ra": 232.9531066,
+     "dec": -1.0940467,
+     "g_mag": 20.3,
+     "frames": {
+      "u9qc9001m_c0m.fits": [
+       628,
+       317
+      ],
+      "u9qc9002m_c0m.fits": [
+       623,
+       314
+      ],
+      "u9qc9003m_c0m.fits": [
+       620,
+       309
+      ],
+      "u9qc9004m_c0m.fits": [
+       625,
+       312
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1538+5817": {
+   "f606W": {
+    "1602861522622074240": {
+     "ra": 234.5580003,
+     "dec": 58.2813378,
+     "g_mag": 19.82,
+     "frames": {
+      "u9qc9102m_c0m.fits": [
+       264,
+       496
+      ],
+      "u9qc9103m_c0m.fits": [
+       261,
+       491
+      ],
+      "u9qc9104m_c0m.fits": [
+       266,
+       493
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1644+2625": {
+   "f606W": {
+    "1301252911755757440": {
+     "ra": 251.1685775,
+     "dec": 26.4257824,
+     "g_mag": 19.8,
+     "frames": {
+      "ua1l4901m_c0m.fits": [
+       248,
+       110
+      ],
+      "ua1l4902m_c0m.fits": [
+       243,
+       108
+      ],
+      "ua1l4903m_c0m.fits": [
+       241,
+       102
+      ],
+      "ua1l4904m_c0m.fits": [
+       246,
+       105
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   },
+   "f814W": {
+    "1301252911755757440": {
+     "ra": 251.1685775,
+     "dec": 26.4257824,
+     "g_mag": 19.8,
+     "frames": {
+      "ua1l4905m_c0m.fits": [
+       249,
+       110
+      ],
+      "ua1l4906m_c0m.fits": [
+       243,
+       107
+      ],
+      "ua1l4907m_c0m.fits": [
+       241,
+       102
+      ],
+      "ua1l4908m_c0m.fits": [
+       246,
+       105
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1709+2324": {
+   "f606W": {
+    "4571717297588180352": {
+     "ra": 257.4180744,
+     "dec": 23.405418,
+     "g_mag": 19.96,
+     "frames": {
+      "u9op6001m_c0m.fits": [
+       601,
+       570
+      ],
+      "u9op6002m_c0m.fits": [
+       596,
+       568
+      ],
+      "u9op6003m_c0m.fits": [
+       593,
+       563
+      ],
+      "u9op6004m_c0m.fits": [
+       599,
+       565
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "4571717362011313280": {
+     "ra": 257.4077226,
+     "dec": 23.4120455,
+     "g_mag": 20.5,
+     "frames": {
+      "u9op6001m_c0m.fits": [
+       720,
+       167
+      ],
+      "u9op6002m_c0m.fits": [
+       715,
+       164
+      ],
+      "u9op6003m_c0m.fits": [
+       713,
+       159
+      ],
+      "u9op6004m_c0m.fits": [
+       718,
+       162
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1718+6424": {
+   "f606W": {
+    "1632854000804903680": {
+     "ra": 259.6683291,
+     "dec": 64.4126279,
+     "g_mag": 20.31,
+     "frames": {
+      "u9qc9301m_c0m.fits": [
+       252,
+       521
+      ],
+      "u9qc9302m_c0m.fits": [
+       247,
+       518
+      ],
+      "u9qc9303m_c0m.fits": [
+       245,
+       513
+      ],
+      "u9qc9304m_c0m.fits": [
+       250,
+       516
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "1632854206967884032": {
+     "ra": 259.6613566,
+     "dec": 64.4232681,
+     "g_mag": 19.76,
+     "frames": {
+      "u9qc9302m_c0m.fits": [
+       605,
+       700
+      ],
+      "u9qc9303m_c0m.fits": [
+       602,
+       695
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1719+2939": {
+   "f606W": {
+    "4599430312069615872": {
+     "ra": 259.8941713,
+     "dec": 29.6676261,
+     "g_mag": 19.39,
+     "frames": {
+      "u9op6101m_c0m.fits": [
+       749,
+       200
+      ],
+      "u9op6102m_c0m.fits": [
+       743,
+       198
+      ],
+      "u9op6103m_c0m.fits": [
+       741,
+       193
+      ],
+      "u9op6104m_c0m.fits": [
+       746,
+       195
+      ],
+      "ua1l5001m_c0m.fits": [
+       738,
+       192
+      ],
+      "ua1l5002m_c0m.fits": [
+       732,
+       189
+      ],
+      "ua1l5003m_c0m.fits": [
+       730,
+       184
+      ],
+      "ua1l5004m_c0m.fits": [
+       735,
+       186
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "4599429934112491520": {
+     "ra": 259.8827908,
+     "dec": 29.6529682,
+     "g_mag": 19.07,
+     "frames": {
+      "u9op6103m_c0m.fits": [
+       110,
+       312
+      ],
+      "u9op6104m_c0m.fits": [
+       116,
+       314
+      ],
+      "ua1l5002m_c0m.fits": [
+       106,
+       327
+      ],
+      "ua1l5003m_c0m.fits": [
+       103,
+       321
+      ],
+      "ua1l5004m_c0m.fits": [
+       108,
+       324
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   },
+   "f814W": {
+    "4599429934112491520": {
+     "ra": 259.8827903,
+     "dec": 29.6529655,
+     "g_mag": 19.07,
+     "frames": {
+      "ua1l5005m_c0m.fits": [
+       111,
+       329
+      ],
+      "ua1l5006m_c0m.fits": [
+       106,
+       326
+      ],
+      "ua1l5007m_c0m.fits": [
+       104,
+       321
+      ],
+      "ua1l5008m_c0m.fits": [
+       109,
+       324
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "4599430312069615872": {
+     "ra": 259.8941693,
+     "dec": 29.6676233,
+     "g_mag": 19.39,
+     "frames": {
+      "ua1l5005m_c0m.fits": [
+       738,
+       191
+      ],
+      "ua1l5006m_c0m.fits": [
+       733,
+       189
+      ],
+      "ua1l5007m_c0m.fits": [
+       730,
+       184
+      ],
+      "ua1l5008m_c0m.fits": [
+       735,
+       186
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "4599429556155370240": {
+     "ra": 259.9042585,
+     "dec": 29.6548532,
+     "g_mag": 18.51,
+     "frames": {
+      "ua1l5006m_c0m.fits": [
+       643,
+       744
+      ],
+      "ua1l5007m_c0m.fits": [
+       641,
+       739
+      ],
+      "ua1l5008m_c0m.fits": [
+       646,
+       742
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J2343-0030": {
+   "f606W": {
+    "2642547485780270848": {
+     "ra": 355.9872439,
+     "dec": -0.5029813,
+     "g_mag": 20.3,
+     "frames": {
+      "u9op6201m_c0m.fits": [
+       365,
+       116
+      ],
+      "u9op6202m_c0m.fits": [
+       360,
+       113
+      ],
+      "u9op6203m_c0m.fits": [
+       358,
+       108
+      ],
+      "u9op6204m_c0m.fits": [
+       363,
+       111
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  }
+ },
+ "swells": {
+  "J0820+4847": {
+   "f450W": {
+    "931761887506004736": {
+     "ra": 125.0581024,
+     "dec": 48.7869374,
+     "g_mag": 18.55,
+     "frames": {
+      "uba40901m_c0m.fits": [
+       309,
+       193
+      ],
+      "uba40902m_c0m.fits": [
+       304,
+       191
+      ],
+      "uba40903m_c0m.fits": [
+       301,
+       186
+      ],
+      "uba40904m_c0m.fits": [
+       307,
+       188
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   },
+   "f606W": {
+    "931761887506004736": {
+     "ra": 125.0581024,
+     "dec": 48.7869374,
+     "g_mag": 18.55,
+     "frames": {
+      "uba40908m_c0m.fits": [
+       306,
+       189
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1029+0420": {
+   "f450W": {
+    "3857303673202424448": {
+     "ra": 157.3459795,
+     "dec": 4.3229384,
+     "g_mag": 18.57,
+     "frames": {
+      "uba42201m_c0m.fits": [
+       649,
+       758
+      ],
+      "uba42202m_c0m.fits": [
+       643,
+       756
+      ],
+      "uba42203m_c0m.fits": [
+       641,
+       751
+      ],
+      "uba42204m_c0m.fits": [
+       646,
+       753
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "3857303771986615168": {
+     "ra": 157.3391992,
+     "dec": 4.3393098,
+     "g_mag": 19.58,
+     "frames": {
+      "uba42201m_c0m.fits": [
+       142,
+       362
+      ],
+      "uba42202m_c0m.fits": [
+       137,
+       359
+      ],
+      "uba42203m_c0m.fits": [
+       134,
+       354
+      ],
+      "uba42204m_c0m.fits": [
+       139,
+       357
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   },
+   "f606W": {
+    "3857303771986615168": {
+     "ra": 157.3391996,
+     "dec": 4.3393129,
+     "g_mag": 19.58,
+     "frames": {
+      "ua1l3404m_c0m.fits": [
+       138,
+       348
+      ]
+     },
+     "saturated_in_some_frames": true
+    }
+   }
+  },
+  "J1037+3517": {
+   "f450W": {
+    "751135702137639040": {
+     "ra": 159.426925,
+     "dec": 35.2926041,
+     "g_mag": 19.73,
+     "frames": {
+      "uba41901m_c0m.fits": [
+       713,
+       267
+      ],
+      "uba41902m_c0m.fits": [
+       708,
+       265
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   },
+   "f606W": {
+    "751135702137639040": {
+     "ra": 159.426925,
+     "dec": 35.2926041,
+     "g_mag": 19.73,
+     "frames": {
+      "uba41905m_c0m.fits": [
+       713,
+       268
+      ],
+      "uba41906m_c0m.fits": [
+       707,
+       265
+      ],
+      "uba41907m_c0m.fits": [
+       705,
+       260
+      ],
+      "uba41908m_c0m.fits": [
+       710,
+       263
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   },
+   "f814W": {
+    "751135702137639040": {
+     "ra": 159.426925,
+     "dec": 35.2926041,
+     "g_mag": 19.73,
+     "frames": {
+      "uba41909m_c0m.fits": [
+       713,
+       268
+      ],
+      "uba4190bm_c0m.fits": [
+       705,
+       260
+      ],
+      "uba4190cm_c0m.fits": [
+       710,
+       262
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1251-0208": {
+   "f606W": {
+    "3682689127788692352": {
+     "ra": 192.9035978,
+     "dec": -2.1354896,
+     "g_mag": 19.88,
+     "frames": {
+      "ua1l0201m_c0m.fits": [
+       604,
+       485
+      ],
+      "ua1l0202m_c0m.fits": [
+       599,
+       482
+      ],
+      "ua1l0203m_c0m.fits": [
+       597,
+       477
+      ],
+      "ua1l0204m_c0m.fits": [
+       602,
+       480
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J1331+3638": {
+   "f450W": {
+    "1474979219277268096": {
+     "ra": 202.9255714,
+     "dec": 36.4753237,
+     "g_mag": 18.03,
+     "frames": {
+      "uba41001m_c0m.fits": [
+       608,
+       655
+      ],
+      "uba41002m_c0m.fits": [
+       603,
+       653
+      ],
+      "uba41003m_c0m.fits": [
+       601,
+       648
+      ],
+      "uba41004m_c0m.fits": [
+       605,
+       650
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  },
+  "J2141-0001": {
+   "f606W": {
+    "2687183053663076736": {
+     "ra": 325.4761643,
+     "dec": -0.0139449,
+     "g_mag": 20.48,
+     "frames": {
+      "uba42505m_c0m.fits": [
+       591,
+       255
+      ],
+      "uba42506m_c0m.fits": [
+       586,
+       253
+      ],
+      "uba42507m_c0m.fits": [
+       583,
+       248
+      ],
+      "uba42508m_c0m.fits": [
+       588,
+       250
+      ]
+     },
+     "saturated_in_some_frames": false
+    },
+    "2687183053662894464": {
+     "ra": 325.4816565,
+     "dec": -0.0116171,
+     "g_mag": 19.73,
+     "frames": {
+      "uba42507m_c0m.fits": [
+       761,
+       372
+      ]
+     },
+     "saturated_in_some_frames": false
+    }
+   }
+  }
+ }
+}

@@ -327,9 +327,9 @@ def model_psf(inst_key, filt, oversample, size, out_scale, cd_detector=None, blu
 # F814W grid, but no error calibration exists for it, while the DB bootstrap gives one.
 # F606W keeps its original cache paths; other filters get wfpc2_<filt>_psfdb/.
 WFPC2_DB_FILTERS = ('F450W', 'F606W', 'F814W')   # F450W: J1103+5322 (SWELLS GO-11978)
-# Built by scripts/build_wfpc2_epsf.py (a regularised fit of the same archive
-# cutouts), not by the EPSFBuilder route below, which only F814W still uses.
-WFPC2_REGULARISED = ('F450W', 'F606W')
+# Built by scripts/build_wfpc2_epsf.py (a regularised fit of field stars, standards and the
+# archive cutouts), not by the EPSFBuilder route below.
+WFPC2_REGULARISED = ('F450W', 'F606W', 'F814W')
 
 def _wfpc2_db_cache(filt):
     f = filt.upper()

@@ -618,7 +618,7 @@
                 },
                 "f606W": {
                     "arc_snr": -3.9,
-                    "psf_fwhm_arcsec": 0.2162,
+                    "psf_fwhm_arcsec": 0.1953,
                     "resolution_factor": 1.0,
                     "score": -3.9,
                     "contaminant_mask": true
@@ -647,9 +647,9 @@
                 },
                 "f606W": {
                     "arc_snr": 7.31,
-                    "psf_fwhm_arcsec": 0.2174,
-                    "resolution_factor": 0.937,
-                    "score": 6.85,
+                    "psf_fwhm_arcsec": 0.1963,
+                    "resolution_factor": 1.0,
+                    "score": 7.31,
                     "contaminant_mask": true
                 }
             },
@@ -723,7 +723,7 @@
                 },
                 "f606W": {
                     "arc_snr": 23.22,
-                    "psf_fwhm_arcsec": 0.2165,
+                    "psf_fwhm_arcsec": 0.1959,
                     "resolution_factor": 1.0,
                     "score": 23.22,
                     "contaminant_mask": true
@@ -749,10 +749,10 @@
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": 20.97,
-                    "psf_fwhm_arcsec": 0.2168,
-                    "resolution_factor": 0.656,
-                    "score": 13.75,
+                    "arc_snr": 21.67,
+                    "psf_fwhm_arcsec": 0.1958,
+                    "resolution_factor": 0.726,
+                    "score": 15.74,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -786,7 +786,7 @@
                 },
                 "f606W": {
                     "arc_snr": 16.72,
-                    "psf_fwhm_arcsec": 0.2167,
+                    "psf_fwhm_arcsec": 0.1964,
                     "resolution_factor": 1.0,
                     "score": 16.72,
                     "contaminant_mask": true
@@ -840,7 +840,7 @@
                 },
                 "f606W": {
                     "arc_snr": 6.96,
-                    "psf_fwhm_arcsec": 0.217,
+                    "psf_fwhm_arcsec": 0.1963,
                     "resolution_factor": 1.0,
                     "score": 6.96,
                     "contaminant_mask": true
@@ -869,9 +869,9 @@
                 },
                 "f606W": {
                     "arc_snr": 4.74,
-                    "psf_fwhm_arcsec": 0.2159,
-                    "resolution_factor": 0.953,
-                    "score": 4.52,
+                    "psf_fwhm_arcsec": 0.1948,
+                    "resolution_factor": 1.0,
+                    "score": 4.74,
                     "contaminant_mask": true
                 }
             },
@@ -1383,7 +1383,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -9.86,
-                    "psf_fwhm_arcsec": 0.215,
+                    "psf_fwhm_arcsec": 0.1932,
                     "resolution_factor": 1.0,
                     "score": -9.86,
                     "contaminant_mask": true
@@ -1403,7 +1403,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 0.45,
-                    "psf_fwhm_arcsec": 0.2169,
+                    "psf_fwhm_arcsec": 0.1956,
                     "resolution_factor": 1.0,
                     "score": 0.45,
                     "contaminant_mask": true
@@ -1423,7 +1423,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 4.11,
-                    "psf_fwhm_arcsec": 0.2151,
+                    "psf_fwhm_arcsec": 0.1949,
                     "resolution_factor": 1.0,
                     "score": 4.11,
                     "contaminant_mask": true
@@ -1443,9 +1443,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 2.57,
-                    "psf_fwhm_arcsec": 0.2164,
-                    "resolution_factor": 0.832,
-                    "score": 2.14,
+                    "psf_fwhm_arcsec": 0.1963,
+                    "resolution_factor": 0.917,
+                    "score": 2.36,
                     "contaminant_mask": true
                 }
             },
@@ -1463,9 +1463,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 5.19,
-                    "psf_fwhm_arcsec": 0.216,
-                    "resolution_factor": 0.954,
-                    "score": 4.95,
+                    "psf_fwhm_arcsec": 0.1955,
+                    "resolution_factor": 1.0,
+                    "score": 5.19,
                     "contaminant_mask": true
                 }
             },
@@ -1497,7 +1497,7 @@
                 },
                 "f606W": {
                     "arc_snr": -1.48,
-                    "psf_fwhm_arcsec": 0.218,
+                    "psf_fwhm_arcsec": 0.198,
                     "resolution_factor": 1.0,
                     "score": -1.48,
                     "contaminant_mask": true
@@ -1544,7 +1544,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 5.9,
-                    "psf_fwhm_arcsec": 0.2178,
+                    "psf_fwhm_arcsec": 0.1967,
                     "resolution_factor": 1.0,
                     "score": 5.9,
                     "contaminant_mask": true
@@ -1634,7 +1634,7 @@
                 },
                 "f606W": {
                     "arc_snr": -8.19,
-                    "psf_fwhm_arcsec": 0.2162,
+                    "psf_fwhm_arcsec": 0.1947,
                     "resolution_factor": 1.0,
                     "score": -8.19,
                     "contaminant_mask": true
@@ -1682,10 +1682,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": 14.86,
-                    "psf_fwhm_arcsec": 0.217,
-                    "resolution_factor": 0.747,
-                    "score": 11.09,
+                    "arc_snr": 14.67,
+                    "psf_fwhm_arcsec": 0.1964,
+                    "resolution_factor": 0.825,
+                    "score": 12.1,
                     "contaminant_mask": true
                 }
             },
@@ -1703,9 +1703,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 7.18,
-                    "psf_fwhm_arcsec": 0.2175,
-                    "resolution_factor": 0.984,
-                    "score": 7.06,
+                    "psf_fwhm_arcsec": 0.1964,
+                    "resolution_factor": 1.0,
+                    "score": 7.18,
                     "contaminant_mask": true
                 }
             },
@@ -1725,7 +1725,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 4.21,
-                    "psf_fwhm_arcsec": 0.2172,
+                    "psf_fwhm_arcsec": 0.1969,
                     "resolution_factor": 1.0,
                     "score": 4.21,
                     "contaminant_mask": true
@@ -1761,9 +1761,9 @@
                 },
                 "f606W": {
                     "arc_snr": 54.99,
-                    "psf_fwhm_arcsec": 0.2171,
-                    "resolution_factor": 0.881,
-                    "score": 48.46,
+                    "psf_fwhm_arcsec": 0.1962,
+                    "resolution_factor": 0.975,
+                    "score": 53.61,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -1788,7 +1788,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 15.68,
-                    "psf_fwhm_arcsec": 0.2173,
+                    "psf_fwhm_arcsec": 0.1962,
                     "resolution_factor": 1.0,
                     "score": 15.68,
                     "contaminant_mask": true
@@ -1807,10 +1807,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": 5.56,
-                    "psf_fwhm_arcsec": 0.2178,
-                    "resolution_factor": 0.73,
-                    "score": 4.06,
+                    "arc_snr": 0.83,
+                    "psf_fwhm_arcsec": 0.1967,
+                    "resolution_factor": 0.808,
+                    "score": 0.67,
                     "contaminant_mask": true
                 }
             },
@@ -1827,10 +1827,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": -0.04,
-                    "psf_fwhm_arcsec": 0.2166,
-                    "resolution_factor": 0.73,
-                    "score": -0.03,
+                    "arc_snr": -0.1,
+                    "psf_fwhm_arcsec": 0.1957,
+                    "resolution_factor": 0.808,
+                    "score": -0.08,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -1889,9 +1889,9 @@
                 },
                 "f606W": {
                     "arc_snr": 81.46,
-                    "psf_fwhm_arcsec": 0.2163,
-                    "resolution_factor": 0.959,
-                    "score": 78.09,
+                    "psf_fwhm_arcsec": 0.1944,
+                    "resolution_factor": 1.0,
+                    "score": 81.46,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -1916,7 +1916,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -0.8,
-                    "psf_fwhm_arcsec": 0.2158,
+                    "psf_fwhm_arcsec": 0.1956,
                     "resolution_factor": 1.0,
                     "score": -0.8,
                     "contaminant_mask": true
@@ -1950,7 +1950,7 @@
                 },
                 "f606W": {
                     "arc_snr": 52.17,
-                    "psf_fwhm_arcsec": 0.2159,
+                    "psf_fwhm_arcsec": 0.195,
                     "resolution_factor": 1.0,
                     "score": 52.17,
                     "contaminant_mask": true
@@ -2026,10 +2026,10 @@
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": 24.06,
-                    "psf_fwhm_arcsec": 0.2163,
-                    "resolution_factor": 0.784,
-                    "score": 18.86,
+                    "arc_snr": 22.88,
+                    "psf_fwhm_arcsec": 0.1958,
+                    "resolution_factor": 0.866,
+                    "score": 19.8,
                     "contaminant_mask": true
                 }
             },
@@ -2054,14 +2054,14 @@
                 },
                 "f606W": {
                     "arc_snr": 42.62,
-                    "psf_fwhm_arcsec": 0.2165,
+                    "psf_fwhm_arcsec": 0.1957,
                     "resolution_factor": 1.0,
                     "score": 42.62,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": 31.33,
-                    "psf_fwhm_arcsec": 0.2153,
+                    "psf_fwhm_arcsec": 0.1946,
                     "resolution_factor": 1.0,
                     "score": 31.33,
                     "contaminant_mask": true
@@ -2095,7 +2095,7 @@
                 },
                 "f606W": {
                     "arc_snr": 30.93,
-                    "psf_fwhm_arcsec": 0.2173,
+                    "psf_fwhm_arcsec": 0.1974,
                     "resolution_factor": 1.0,
                     "score": 30.93,
                     "contaminant_mask": true
@@ -2151,9 +2151,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 4.36,
-                    "psf_fwhm_arcsec": 0.216,
-                    "resolution_factor": 0.803,
-                    "score": 3.5,
+                    "psf_fwhm_arcsec": 0.1957,
+                    "resolution_factor": 0.886,
+                    "score": 3.86,
                     "contaminant_mask": true
                 }
             },
@@ -2180,7 +2180,7 @@
                 },
                 "f606W": {
                     "arc_snr": 20.3,
-                    "psf_fwhm_arcsec": 0.2164,
+                    "psf_fwhm_arcsec": 0.1956,
                     "resolution_factor": 1.0,
                     "score": 20.3,
                     "contaminant_mask": true
@@ -2214,7 +2214,7 @@
                 },
                 "f606W": {
                     "arc_snr": 140.36,
-                    "psf_fwhm_arcsec": 0.2168,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": 140.36,
                     "contaminant_mask": true
@@ -2304,9 +2304,9 @@
                 },
                 "f606W": {
                     "arc_snr": 0.72,
-                    "psf_fwhm_arcsec": 0.2179,
-                    "resolution_factor": 0.882,
-                    "score": 0.64,
+                    "psf_fwhm_arcsec": 0.1969,
+                    "resolution_factor": 0.975,
+                    "score": 0.71,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -2338,7 +2338,7 @@
                 },
                 "f606W": {
                     "arc_snr": 27.22,
-                    "psf_fwhm_arcsec": 0.2173,
+                    "psf_fwhm_arcsec": 0.1962,
                     "resolution_factor": 1.0,
                     "score": 27.22,
                     "contaminant_mask": true
@@ -2372,7 +2372,7 @@
                 },
                 "f606W": {
                     "arc_snr": 10.58,
-                    "psf_fwhm_arcsec": 0.2162,
+                    "psf_fwhm_arcsec": 0.1952,
                     "resolution_factor": 1.0,
                     "score": 10.58,
                     "contaminant_mask": true
@@ -2408,7 +2408,7 @@
                 },
                 "f606W": {
                     "arc_snr": 32.59,
-                    "psf_fwhm_arcsec": 0.2178,
+                    "psf_fwhm_arcsec": 0.197,
                     "resolution_factor": 1.0,
                     "score": 32.59,
                     "contaminant_mask": true
@@ -2447,7 +2447,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 57.74,
-                    "psf_fwhm_arcsec": 0.2166,
+                    "psf_fwhm_arcsec": 0.1959,
                     "resolution_factor": 1.0,
                     "score": 57.74,
                     "contaminant_mask": true
@@ -2467,7 +2467,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 170.54,
-                    "psf_fwhm_arcsec": 0.2186,
+                    "psf_fwhm_arcsec": 0.198,
                     "resolution_factor": 1.0,
                     "score": 170.54,
                     "contaminant_mask": true
@@ -2487,7 +2487,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -2.13,
-                    "psf_fwhm_arcsec": 0.2182,
+                    "psf_fwhm_arcsec": 0.1972,
                     "resolution_factor": 1.0,
                     "score": -2.13,
                     "contaminant_mask": true
@@ -2516,7 +2516,7 @@
                 },
                 "f606W": {
                     "arc_snr": -10.62,
-                    "psf_fwhm_arcsec": 0.2167,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": -10.62,
                     "contaminant_mask": true
@@ -2538,16 +2538,16 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 3.81,
-                    "psf_fwhm_arcsec": 0.2174,
-                    "resolution_factor": 0.905,
-                    "score": 3.45,
+                    "psf_fwhm_arcsec": 0.1959,
+                    "resolution_factor": 1.0,
+                    "score": 3.81,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": 9.59,
-                    "psf_fwhm_arcsec": 0.2175,
-                    "resolution_factor": 0.905,
-                    "score": 8.68,
+                    "psf_fwhm_arcsec": 0.1967,
+                    "resolution_factor": 1.0,
+                    "score": 9.59,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -2608,9 +2608,9 @@
                 },
                 "f606W": {
                     "arc_snr": 20.19,
-                    "psf_fwhm_arcsec": 0.2161,
-                    "resolution_factor": 0.97,
-                    "score": 19.59,
+                    "psf_fwhm_arcsec": 0.1951,
+                    "resolution_factor": 1.0,
+                    "score": 20.19,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -2635,7 +2635,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 34.96,
-                    "psf_fwhm_arcsec": 0.2157,
+                    "psf_fwhm_arcsec": 0.1953,
                     "resolution_factor": 1.0,
                     "score": 34.96,
                     "contaminant_mask": true
@@ -2684,7 +2684,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 12.51,
-                    "psf_fwhm_arcsec": 0.2168,
+                    "psf_fwhm_arcsec": 0.1962,
                     "resolution_factor": 1.0,
                     "score": 12.51,
                     "contaminant_mask": true
@@ -2711,7 +2711,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 1.85,
-                    "psf_fwhm_arcsec": 0.2172,
+                    "psf_fwhm_arcsec": 0.1959,
                     "resolution_factor": 1.0,
                     "score": 1.85,
                     "contaminant_mask": true
@@ -2777,21 +2777,21 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 10.43,
-                    "psf_fwhm_arcsec": 0.2161,
+                    "psf_fwhm_arcsec": 0.1955,
                     "resolution_factor": 1.0,
                     "score": 10.43,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": 114.65,
-                    "psf_fwhm_arcsec": 0.2179,
+                    "psf_fwhm_arcsec": 0.197,
                     "resolution_factor": 1.0,
                     "score": 114.65,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 22.26,
-                    "psf_fwhm_arcsec": 0.2115,
+                    "psf_fwhm_arcsec": 0.2073,
                     "resolution_factor": 1.0,
                     "score": 22.26,
                     "contaminant_mask": true
@@ -2811,21 +2811,21 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -3.44,
-                    "psf_fwhm_arcsec": 0.2162,
+                    "psf_fwhm_arcsec": 0.1973,
                     "resolution_factor": 1.0,
                     "score": -3.44,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": -10.99,
-                    "psf_fwhm_arcsec": 0.2171,
+                    "psf_fwhm_arcsec": 0.1963,
                     "resolution_factor": 1.0,
                     "score": -10.99,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": -3.67,
-                    "psf_fwhm_arcsec": 0.2091,
+                    "psf_fwhm_arcsec": 0.2052,
                     "resolution_factor": 1.0,
                     "score": -3.67,
                     "contaminant_mask": true
@@ -2847,21 +2847,21 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 19.68,
-                    "psf_fwhm_arcsec": 0.2145,
+                    "psf_fwhm_arcsec": 0.1937,
                     "resolution_factor": 1.0,
                     "score": 19.68,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": 18.21,
-                    "psf_fwhm_arcsec": 0.2163,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": 18.21,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 10.83,
-                    "psf_fwhm_arcsec": 0.2114,
+                    "psf_fwhm_arcsec": 0.2076,
                     "resolution_factor": 1.0,
                     "score": 10.83,
                     "contaminant_mask": true
@@ -2893,9 +2893,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 117.79,
-                    "psf_fwhm_arcsec": 0.2159,
-                    "resolution_factor": 0.801,
-                    "score": 94.33,
+                    "psf_fwhm_arcsec": 0.195,
+                    "resolution_factor": 0.887,
+                    "score": 104.44,
                     "contaminant_mask": true
                 }
             },
@@ -2941,10 +2941,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": 44.21,
-                    "psf_fwhm_arcsec": 0.2164,
-                    "resolution_factor": 0.767,
-                    "score": 33.93,
+                    "arc_snr": 21.41,
+                    "psf_fwhm_arcsec": 0.1945,
+                    "resolution_factor": 0.854,
+                    "score": 18.28,
                     "contaminant_mask": true
                 }
             },
@@ -2962,7 +2962,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -41.07,
-                    "psf_fwhm_arcsec": 0.2157,
+                    "psf_fwhm_arcsec": 0.195,
                     "resolution_factor": 1.0,
                     "score": -41.07,
                     "contaminant_mask": true
@@ -3025,7 +3025,7 @@
                 },
                 "f606W": {
                     "arc_snr": 82.75,
-                    "psf_fwhm_arcsec": 0.2167,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": 82.75,
                     "contaminant_mask": true
@@ -3052,7 +3052,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -6.3,
-                    "psf_fwhm_arcsec": 0.2159,
+                    "psf_fwhm_arcsec": 0.1961,
                     "resolution_factor": 1.0,
                     "score": -6.3,
                     "contaminant_mask": true
@@ -3091,7 +3091,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 29.96,
-                    "psf_fwhm_arcsec": 0.2161,
+                    "psf_fwhm_arcsec": 0.1947,
                     "resolution_factor": 1.0,
                     "score": 29.96,
                     "contaminant_mask": true
@@ -3110,10 +3110,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": 44.81,
-                    "psf_fwhm_arcsec": 0.2155,
-                    "resolution_factor": 0.753,
-                    "score": 33.75,
+                    "arc_snr": 42.69,
+                    "psf_fwhm_arcsec": 0.1939,
+                    "resolution_factor": 0.837,
+                    "score": 35.74,
                     "contaminant_mask": true
                 }
             },
@@ -3158,7 +3158,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -4.74,
-                    "psf_fwhm_arcsec": 0.2156,
+                    "psf_fwhm_arcsec": 0.1949,
                     "resolution_factor": 1.0,
                     "score": -4.74,
                     "contaminant_mask": true
@@ -3185,7 +3185,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 44.23,
-                    "psf_fwhm_arcsec": 0.2165,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": 44.23,
                     "contaminant_mask": true
@@ -3205,9 +3205,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 76.65,
-                    "psf_fwhm_arcsec": 0.2168,
-                    "resolution_factor": 0.918,
-                    "score": 70.36,
+                    "psf_fwhm_arcsec": 0.196,
+                    "resolution_factor": 1.0,
+                    "score": 76.65,
                     "contaminant_mask": true
                 }
             },
@@ -3233,10 +3233,10 @@
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": 9.85,
-                    "psf_fwhm_arcsec": 0.2164,
-                    "resolution_factor": 0.78,
-                    "score": 7.69,
+                    "arc_snr": 9.61,
+                    "psf_fwhm_arcsec": 0.1959,
+                    "resolution_factor": 0.862,
+                    "score": 8.28,
                     "contaminant_mask": true
                 }
             },
@@ -3254,7 +3254,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 28.67,
-                    "psf_fwhm_arcsec": 0.2181,
+                    "psf_fwhm_arcsec": 0.1968,
                     "resolution_factor": 1.0,
                     "score": 28.67,
                     "contaminant_mask": true
@@ -3341,7 +3341,7 @@
                 },
                 "f606W": {
                     "arc_snr": 30.45,
-                    "psf_fwhm_arcsec": 0.2158,
+                    "psf_fwhm_arcsec": 0.1953,
                     "resolution_factor": 1.0,
                     "score": 30.45,
                     "contaminant_mask": true
@@ -3361,21 +3361,21 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 3.41,
-                    "psf_fwhm_arcsec": 0.2159,
+                    "psf_fwhm_arcsec": 0.1951,
                     "resolution_factor": 1.0,
                     "score": 3.41,
                     "contaminant_mask": true
                 },
                 "f606W_visit2": {
                     "arc_snr": 9.19,
-                    "psf_fwhm_arcsec": 0.2172,
+                    "psf_fwhm_arcsec": 0.1961,
                     "resolution_factor": 1.0,
                     "score": 9.19,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 2.54,
-                    "psf_fwhm_arcsec": 0.2115,
+                    "psf_fwhm_arcsec": 0.2073,
                     "resolution_factor": 1.0,
                     "score": 2.54,
                     "contaminant_mask": true
@@ -3395,9 +3395,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": -0.37,
-                    "psf_fwhm_arcsec": 0.2169,
-                    "resolution_factor": 0.927,
-                    "score": -0.35,
+                    "psf_fwhm_arcsec": 0.1963,
+                    "resolution_factor": 1.0,
+                    "score": -0.37,
                     "contaminant_mask": true
                 }
             },
@@ -3429,14 +3429,14 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 43.9,
-                    "psf_fwhm_arcsec": 0.215,
+                    "psf_fwhm_arcsec": 0.1942,
                     "resolution_factor": 1.0,
                     "score": 43.9,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 13.41,
-                    "psf_fwhm_arcsec": 0.2125,
+                    "psf_fwhm_arcsec": 0.2084,
                     "resolution_factor": 1.0,
                     "score": 13.41,
                     "contaminant_mask": true
@@ -3553,7 +3553,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 109.36,
-                    "psf_fwhm_arcsec": 0.2169,
+                    "psf_fwhm_arcsec": 0.1958,
                     "resolution_factor": 1.0,
                     "score": 109.36,
                     "contaminant_mask": true
@@ -3575,7 +3575,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 115.69,
-                    "psf_fwhm_arcsec": 0.2169,
+                    "psf_fwhm_arcsec": 0.1961,
                     "resolution_factor": 1.0,
                     "score": 115.69,
                     "contaminant_mask": true
@@ -3602,7 +3602,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 265.26,
-                    "psf_fwhm_arcsec": 0.2171,
+                    "psf_fwhm_arcsec": 0.1966,
                     "resolution_factor": 1.0,
                     "score": 265.26,
                     "contaminant_mask": true
@@ -3622,7 +3622,7 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 1.78,
-                    "psf_fwhm_arcsec": 0.2111,
+                    "psf_fwhm_arcsec": 0.1891,
                     "resolution_factor": 1.0,
                     "score": 1.78,
                     "contaminant_mask": true
@@ -3633,36 +3633,36 @@
     },
     "swells": {
         "J0820+4847": {
-            "best_band_arc_snr": "f814W",
+            "best_band_arc_snr": "f606W",
             "best_band_visual": null,
             "measurable": true,
             "min_arc_snr": 15.0,
-            "primary_band": "f814W",
+            "primary_band": "f606W",
             "primary_band_source": "arc_snr",
             "r0": 5.0,
             "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted).",
-            "reviewed": true,
+            "reviewed": false,
             "reviewed_date": "2026-12-18",
             "scores": {
                 "f450W": {
-                    "arc_snr": 5.02,
-                    "psf_fwhm_arcsec": 0.2169,
-                    "resolution_factor": 0.756,
-                    "score": 3.79,
+                    "arc_snr": 5.34,
+                    "psf_fwhm_arcsec": 0.2007,
+                    "resolution_factor": 0.817,
+                    "score": 4.36,
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": 35.87,
-                    "psf_fwhm_arcsec": 0.2165,
-                    "resolution_factor": 0.758,
-                    "score": 27.18,
+                    "arc_snr": 36.4,
+                    "psf_fwhm_arcsec": 0.1952,
+                    "resolution_factor": 0.84,
+                    "score": 30.58,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 38.33,
-                    "psf_fwhm_arcsec": 0.2138,
-                    "resolution_factor": 0.767,
-                    "score": 29.41,
+                    "psf_fwhm_arcsec": 0.2087,
+                    "resolution_factor": 0.786,
+                    "score": 30.12,
                     "contaminant_mask": true
                 }
             },
@@ -3716,14 +3716,14 @@
                 },
                 "f450W": {
                     "arc_snr": 13.64,
-                    "psf_fwhm_arcsec": 0.2173,
+                    "psf_fwhm_arcsec": 0.2012,
                     "resolution_factor": 1.0,
                     "score": 13.64,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 49.27,
-                    "psf_fwhm_arcsec": 0.2161,
+                    "psf_fwhm_arcsec": 0.1952,
                     "resolution_factor": 1.0,
                     "score": 49.27,
                     "contaminant_mask": true
@@ -3808,9 +3808,9 @@
             "scores": {
                 "f606W": {
                     "arc_snr": 42.08,
-                    "psf_fwhm_arcsec": 0.2168,
-                    "resolution_factor": 0.835,
-                    "score": 35.14,
+                    "psf_fwhm_arcsec": 0.1967,
+                    "resolution_factor": 0.921,
+                    "score": 38.74,
                     "contaminant_mask": true
                 }
             },
@@ -3864,16 +3864,16 @@
                 },
                 "f450W": {
                     "arc_snr": 23.8,
-                    "psf_fwhm_arcsec": 0.2164,
-                    "resolution_factor": 0.93,
-                    "score": 22.13,
+                    "psf_fwhm_arcsec": 0.2001,
+                    "resolution_factor": 1.0,
+                    "score": 23.8,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 84.95,
-                    "psf_fwhm_arcsec": 0.2169,
-                    "resolution_factor": 0.927,
-                    "score": 78.78,
+                    "psf_fwhm_arcsec": 0.1964,
+                    "resolution_factor": 1.0,
+                    "score": 84.95,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -3905,16 +3905,16 @@
                 },
                 "f450W": {
                     "arc_snr": 5.22,
-                    "psf_fwhm_arcsec": 0.2166,
-                    "resolution_factor": 0.954,
-                    "score": 4.97,
+                    "psf_fwhm_arcsec": 0.2002,
+                    "resolution_factor": 1.0,
+                    "score": 5.22,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 35.98,
-                    "psf_fwhm_arcsec": 0.2165,
-                    "resolution_factor": 0.954,
-                    "score": 34.32,
+                    "psf_fwhm_arcsec": 0.1946,
+                    "resolution_factor": 1.0,
+                    "score": 35.98,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -3953,16 +3953,16 @@
             "scores": {
                 "f450W": {
                     "arc_snr": 29.82,
-                    "psf_fwhm_arcsec": 0.2152,
-                    "resolution_factor": 0.947,
-                    "score": 28.22,
+                    "psf_fwhm_arcsec": 0.1994,
+                    "resolution_factor": 1.0,
+                    "score": 29.82,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 121.77,
-                    "psf_fwhm_arcsec": 0.2175,
-                    "resolution_factor": 0.937,
-                    "score": 114.06,
+                    "psf_fwhm_arcsec": 0.1956,
+                    "resolution_factor": 1.0,
+                    "score": 121.77,
                     "contaminant_mask": true
                 },
                 "f814W": {
@@ -4015,24 +4015,24 @@
             "reviewed": false,
             "scores": {
                 "f450W": {
-                    "arc_snr": 14.16,
-                    "psf_fwhm_arcsec": 0.218,
-                    "resolution_factor": 0.707,
-                    "score": 10.01,
+                    "arc_snr": 14.57,
+                    "psf_fwhm_arcsec": 0.2013,
+                    "resolution_factor": 0.765,
+                    "score": 11.15,
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": -0.58,
-                    "psf_fwhm_arcsec": 0.2162,
-                    "resolution_factor": 0.712,
-                    "score": -0.41,
+                    "arc_snr": 1.06,
+                    "psf_fwhm_arcsec": 0.1937,
+                    "resolution_factor": 0.795,
+                    "score": 0.84,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 20.18,
-                    "psf_fwhm_arcsec": 0.2139,
-                    "resolution_factor": 0.72,
-                    "score": 14.53,
+                    "psf_fwhm_arcsec": 0.2088,
+                    "resolution_factor": 0.738,
+                    "score": 14.88,
                     "contaminant_mask": true
                 }
             },
@@ -4066,7 +4066,7 @@
             "theta_e": 0.71
         },
         "J1203+2535": {
-            "best_band_arc_snr": "f814W",
+            "best_band_arc_snr": "f606W",
             "best_band_visual": "f450W",
             "measurable": true,
             "min_arc_snr": 15.0,
@@ -4077,30 +4077,30 @@
             "scores": {
                 "f450W": {
                     "arc_snr": 31.98,
-                    "psf_fwhm_arcsec": 0.2159,
-                    "resolution_factor": 0.806,
-                    "score": 25.77,
+                    "psf_fwhm_arcsec": 0.1999,
+                    "resolution_factor": 0.87,
+                    "score": 27.83,
                     "contaminant_mask": true
                 },
                 "f450W_visit2": {
                     "arc_snr": 21.18,
-                    "psf_fwhm_arcsec": 0.2153,
-                    "resolution_factor": 0.808,
-                    "score": 17.12,
+                    "psf_fwhm_arcsec": 0.1991,
+                    "resolution_factor": 0.874,
+                    "score": 18.52,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 64.89,
-                    "psf_fwhm_arcsec": 0.2167,
-                    "resolution_factor": 0.803,
-                    "score": 52.11,
+                    "psf_fwhm_arcsec": 0.1958,
+                    "resolution_factor": 0.889,
+                    "score": 57.67,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 66.37,
-                    "psf_fwhm_arcsec": 0.2136,
-                    "resolution_factor": 0.814,
-                    "score": 54.06,
+                    "psf_fwhm_arcsec": 0.2085,
+                    "resolution_factor": 0.835,
+                    "score": 55.4,
                     "contaminant_mask": true
                 }
             },
@@ -4126,10 +4126,10 @@
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": -6.51,
-                    "psf_fwhm_arcsec": 0.2162,
-                    "resolution_factor": 0.778,
-                    "score": -5.06,
+                    "arc_snr": -5.52,
+                    "psf_fwhm_arcsec": 0.194,
+                    "resolution_factor": 0.867,
+                    "score": -4.78,
                     "contaminant_mask": true
                 }
             },
@@ -4146,10 +4146,10 @@
             "reviewed": false,
             "scores": {
                 "f606W": {
-                    "arc_snr": 52.28,
-                    "psf_fwhm_arcsec": 0.2156,
-                    "resolution_factor": 0.492,
-                    "score": 25.7,
+                    "arc_snr": 52.04,
+                    "psf_fwhm_arcsec": 0.1945,
+                    "resolution_factor": 0.545,
+                    "score": 28.35,
                     "contaminant_mask": true
                 }
             },
@@ -4169,23 +4169,23 @@
             "scores": {
                 "f450W": {
                     "arc_snr": 3.5,
-                    "psf_fwhm_arcsec": 0.2162,
-                    "resolution_factor": 0.888,
-                    "score": 3.11,
+                    "psf_fwhm_arcsec": 0.1997,
+                    "resolution_factor": 0.962,
+                    "score": 3.36,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 18.61,
-                    "psf_fwhm_arcsec": 0.2159,
-                    "resolution_factor": 0.889,
-                    "score": 16.55,
+                    "psf_fwhm_arcsec": 0.1946,
+                    "resolution_factor": 0.987,
+                    "score": 18.37,
                     "contaminant_mask": true
                 },
                 "f814W": {
                     "arc_snr": 10.26,
-                    "psf_fwhm_arcsec": 0.2132,
-                    "resolution_factor": 0.901,
-                    "score": 9.24,
+                    "psf_fwhm_arcsec": 0.2082,
+                    "resolution_factor": 0.922,
+                    "score": 9.46,
                     "contaminant_mask": true
                 }
             },
@@ -4205,16 +4205,16 @@
             "scores": {
                 "f450W": {
                     "arc_snr": -4.42,
-                    "psf_fwhm_arcsec": 0.2155,
-                    "resolution_factor": 0.817,
-                    "score": -3.61,
+                    "psf_fwhm_arcsec": 0.1988,
+                    "resolution_factor": 0.885,
+                    "score": -3.92,
                     "contaminant_mask": true
                 },
                 "f606W": {
                     "arc_snr": 37.79,
-                    "psf_fwhm_arcsec": 0.2167,
-                    "resolution_factor": 0.812,
-                    "score": 30.7,
+                    "psf_fwhm_arcsec": 0.1959,
+                    "resolution_factor": 0.898,
+                    "score": 33.95,
                     "contaminant_mask": true
                 }
             },

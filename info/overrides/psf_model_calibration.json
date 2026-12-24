@@ -271,20 +271,20 @@
             "err_frac": 0.0122
         },
         "WFPC2_F606W": {
-            "n_stars": 13,
-            "err_frac": 0.05394
+            "n_stars": 39,
+            "err_frac": 0.02467
         },
         "WFPC2_F814W": {
-            "n_stars": 1,
-            "err_frac": 0.0753
+            "n_stars": 5,
+            "err_frac": 0.0258
         },
         "ACSWFC_F435W": {
             "n_stars": 20,
             "err_frac": 0.01246
         },
         "WFPC2_F450W": {
-            "n_stars": 2,
-            "err_frac": 0.03383
+            "n_stars": 5,
+            "err_frac": 0.03316
         },
         "WFC3UVIS_F475X": {
             "n_stars": 186,
@@ -365,7 +365,7 @@
         },
         "WFPC2": {
             "F606W": 1.0,
-            "F814W": 0.9445,
+            "F814W": 1.0,
             "F450W": 1.0
         }
     },
@@ -807,21 +807,22 @@
                     0.0,
                     0.0,
                     0.0,
-                    4.965e-05,
-                    5.671e-05,
-                    4.499e-05,
                     3.225e-05,
-                    2.054e-05,
-                    8.386e-06
+                    5.932e-05,
+                    4.747e-05,
+                    3.475e-05,
+                    2.152e-05,
+                    1.139e-05
                 ],
-                "flux": 0.04332,
-                "flux_err": 0.00301,
-                "source": "standards",
-                "n_fields": 0,
-                "n_stars": 0,
+                "flux": 0.04531,
+                "flux_err": 0.00294,
+                "source": "field stars + standards",
+                "n_fields": 4,
+                "n_stars": 4,
                 "n_standard_programmes": 14,
                 "n_standard_exposures": 16,
-                "flux_standards": 0.03983
+                "flux_field_stars": 0.20177,
+                "flux_standards": 0.03133
             },
             "F606W": {
                 "radius_px": [
@@ -836,25 +837,25 @@
                     22.5
                 ],
                 "per_px": [
-                    2.396e-05,
-                    3.022e-05,
-                    4.705e-05,
-                    7.397e-05,
-                    5.571e-05,
-                    3.567e-05,
-                    2.897e-05,
-                    1.915e-05,
-                    1.267e-05
+                    0.0,
+                    0.0,
+                    0.0,
+                    5.165e-05,
+                    5.902e-05,
+                    4.176e-05,
+                    3.589e-05,
+                    2.126e-05,
+                    1.608e-05
                 ],
-                "flux": 0.05027,
-                "flux_err": 0.003,
+                "flux": 0.05009,
+                "flux_err": 0.00649,
                 "source": "field stars + standards",
-                "n_fields": 7,
-                "n_stars": 7,
+                "n_fields": 27,
+                "n_stars": 32,
                 "n_standard_programmes": 14,
                 "n_standard_exposures": 19,
-                "flux_field_stars": 0.07137,
-                "flux_standards": 0.04419
+                "flux_field_stars": 0.07188,
+                "flux_standards": 0.03186
             },
             "F814W": {
                 "radius_px": [
@@ -869,26 +870,34 @@
                     22.5
                 ],
                 "per_px": [
-                    4.336e-05,
-                    0.0001354,
-                    0.0001307,
-                    8.207e-05,
-                    3.079e-05,
-                    3.023e-05,
-                    2.058e-05,
+                    0.0,
+                    0.0,
+                    0.0,
+                    5.345e-05,
+                    7.29e-05,
+                    3.647e-05,
+                    2.063e-05,
                     1.141e-05,
                     8.173e-06
                 ],
-                "flux": 0.04743,
-                "flux_err": 0.00142,
+                "flux": 0.03787,
+                "flux_err": 0.00143,
                 "source": "field stars + standards",
-                "n_fields": 1,
-                "n_stars": 1,
+                "n_fields": 3,
+                "n_stars": 5,
                 "n_standard_programmes": 22,
                 "n_standard_exposures": 23,
-                "flux_field_stars": 0.06378,
-                "flux_standards": 0.04623
+                "flux_field_stars": 0.04886,
+                "flux_standards": 0.03066
             }
         }
+    },
+    "error_maps_from_frames": {
+        "_note": "written by the satellite (build_wfpc2_epsf.py --error-maps); psf_star_check --error-maps leaves these alone",
+        "keys": [
+            "WFPC2_F450W",
+            "WFPC2_F606W",
+            "WFPC2_F814W"
+        ]
     }
 }

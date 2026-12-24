@@ -1065,7 +1065,7 @@ lens are not lensing-useful** (see bullets above) — treat F606W (all 15 lenses
 F814W/F438W (**all 6** of the lenses that have them, J1110+2808 included) as science-ready,
 with the F438W qualification: **arc yes, deflector no.**
 
-## PSF error maps recalibrated on the native grids (2026-12-22, for data v3.1)
+## PSF error maps recalibrated on the native grids (2026-12-22, for data v4)
 
 Rule: an error map describes the kernel shipped beside it, on that kernel's pixel grid. Data
 v3 broke it for the re-drizzled cameras: the WFPC2 and WFC3/IR `psf_err.fits` still used
@@ -1086,8 +1086,8 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05�
   calibration alone describes the injected kernel; the analytic one lacks the drizzle
   broadening and sits 0.04–0.12 from it. The focus-diverse jackknife (0.002–0.010) missed
   that offset. Star-built kernels, not used in the map, mostly differ from the analytic ones
-  by 0.05–0.08; the F160W field stars by 0.13 against a map of 0.11. WFPC2 keeps its
-  archive-star ensemble (0.09–0.11).
+  by 0.05–0.08; the F160W field stars by 0.13 against a map of 0.11. WFPC2 kept its
+  archive-star ensemble until 2026-12-24.
 - **J1213+6708 f814W moved from `tweakreg` to `mast`** (2026-12-23), the last TweakReg band.
   The override rested on a stacked width (0.206″ against 0.227″) that was twice a real star.
   TweakReg had erased the dither in the staged frames, so the comparison mosaic was smeared
@@ -1098,7 +1098,7 @@ model-vs-star residuals (or, for F450W, the analytic ensemble) measured at 0.05�
 - Guards: `make_psf_err_injected.py` refuses a calibration from another pixel scale, and
   `make_release_zips.py` warns when `psf_err.fits` is missing.
 
-## PSF kernels rebuilt: pooled wing, UVIS focus, WFPC2 fit (2026-12-23, for data v3.1)
+## PSF kernels rebuilt: pooled wing, UVIS focus, WFPC2 fit (2026-12-23, for data v4)
 
 **Supersedes** the hybrid kernels, the star-built and donor-median F475X/F600LP kernels, the WFPC2
 F606W/F450W width scales, and every description of negative or missing wings in the sections above
@@ -1118,8 +1118,7 @@ as "cosmetic" or "documented".
 | pooled wing | squared residual at 8-12 px on calibrated frames against the bare model, held-out field | 0.00-0.09 in the 12 filters with field stars |
 | pooled wing | the same at 5-8 px | 0.02-0.91; UVIS F438W 2.65, where the kernel is 1% of the core flux too bright (3 fields) |
 | UVIS focus model | median star/model width by filter | F438W 1.00, F475X 1.01, F600LP 0.99, F606W 1.01, F814W 0.99 |
-| WFPC2 F606W fit | 12 bright stars, drizzled as the science | light inside 1.5 px 0.99 of the model's, chi^2 x0.84 |
-| WFPC2 F450W fit | 5 stars, same test | 1.05 (old model 1.08), FWHM 0.97 (old 0.80), chi^2 x0.36 |
+| WFPC2 fits | superseded the next day | see *WFPC2 core model rebuilt* |
 
 **Wing flux, % of the light inside 5 px.** Measured on calibrated frames, on the fields' own stars and
 on archive exposures of flux standards. The two agree to 0.6 or better wherever five or more fields have
@@ -1138,31 +1137,72 @@ UVIS F438W (3 fields) differs by 1.5:
 | WFC3/UVIS F600LP | 7.2 ± 0.2 | 7.2 (19, 7) | 7.0 (11) |
 | WFC3/UVIS F606W | 5.5 ± 0.2 | 5.5 (25, 9) | 5.7 (29) |
 | WFC3/UVIS F814W | 6.1 ± 0.1 | 6.2 (1, 1) | 6.1 (33) |
-| WFPC2 F450W | 4.3 ± 0.3 | - (0, 0) | 4.0 (16) |
-| WFPC2 F606W | 5.0 ± 0.3 | 7.1 (7, 7) | 4.4 (19) |
-| WFPC2 F814W | 4.7 ± 0.1 | 6.4 (1, 1) | 4.6 (23) |
+| WFPC2 F450W | 4.5 ± 0.3 | 20 ± 8 (4, 4) | 3.1 (16) |
+| WFPC2 F606W | 5.0 ± 0.6 | 7.2 (32, 27) | 3.2 (19) |
+| WFPC2 F814W | 3.8 ± 0.1 | 4.9 (5, 3) | 3.1 (23) |
+
+WFPC2 values are those of 2026-12-24, about the rebuilt core model.
 
 **A first version of the same day measured the wing on the mosaics and was wrong**: 6.4-13.4%, a third to
 a half too strong, and at 5-8 px usually worse than no wing. Source noise in the drizzle weights dims a
 bright star's core there by 20-60%. The same stars on calibrated frames give the values above, F160W's
 excess over STScI's encircled energy disappears, and WFPC2 F450W/F814W no longer borrow F606W's wing.
 
-**Median peak change of the trimmed kernel against data v3:** ACS -0.5 to -1.4%, F160W -1.5%, UVIS F438W
--7%, F475X -4%, F600LP -11%, F606W +3%, F814W -1%, WFPC2 F606W -7%, F814W -2%, F450W +26%.
+**Median peak change of the trimmed kernel against data v3**, from the published archives:
+
+| camera | filter: change in peak |
+|---|---|
+| ACS/WFC | F435W -0.5%, F555W -0.7%, F606W +7% (J0217-0513 only), F814W -1.4% |
+| WFC3/IR | F160W -1.5% |
+| WFC3/UVIS | F438W -7%, F475X -3%, F600LP -11%, F606W +3%, F814W -0.3% |
+| WFPC2 | F450W +41%, F606W +9%, F814W -0.5% |
 
 **Rejected on the way:** a WFPC2 F606W model built from this repo's own field stars. It beat the archive
 model on the held-out stars, but about half of those are compact galaxies; on genuine point sources drizzled
 as the science the stars were 15% more concentrated than it.
 
-**Limits.** On held-out field stars the WFPC2 F606W and F814W kernels still hold 2.0% and 1.6% of the core
-flux too little beyond 5 px; every other filter is within 1.1%. WFPC2 F450W's wing rests on the standards alone, and its core was tested on five stars. The
-error-map model term for WFPC2 F606W (0.054) rests on 13 stars.
+**Limits.** On held-out field stars every ACS and WFC3 filter is within 1.1% of the core flux beyond 5 px.
+For WFPC2 see the next section.
 
 **Ties made the same day**, each checked by cross-correlation to 13 mas or better: gallery F438W of
 J0755+3445, J2342-0120, J1110+2808 and J0918+5104, J0232-0408 F606W, J1037+3517 F450W. J2342-0120 F814W's
 frames were re-registered; its offset from F606W, about 33 mas, remains.
 
-## Frame registration (2026-12-23, for data v3.1)
+## WFPC2 core model rebuilt on certain stars (2026-12-24, for data v4)
+
+**What was wrong.** The WFPC2 core models rested on the MAST PSF-database cutouts, chosen for matching the
+database's own template. They were too broad: in the frames the brightest pixel was 21-37% too faint. Earlier
+tests missed it because (a) half the "stars" picked on the mosaics are compact galaxies, and (b) the
+cosmic-ray masks remove a bright star's core from a WFPC2 mosaic. **A WFPC2 mosaic cannot test a PSF; use
+the calibrated frames.**
+
+**Fix.** `scripts/find_wfpc2_field_stars.py` lists the Gaia DR3 stars in the lens exposures that are certain
+from proper motion or parallax: 39 in 30 fields (F606W), 5 (F450W), 5 (F814W). `scripts/build_wfpc2_epsf.py`
+fits them together with the archive flux standards (weight 0.5) and the database cutouts (0.3). One recipe
+serves all three filters and no width scale is applied.
+
+Shipped kernels against the certain stars, drizzle averaging included (star over kernel, 1 = perfect):
+
+| filter (stars) | centre pixel: v3, now | light < 1.5 px: v3, now | light < 2.5 px: v3, now |
+|---|---|---|---|
+| F450W (5) | 1.39, 0.94 | 1.12, 0.96 | 1.01, 0.99 |
+| F606W (39) | 1.07, 0.97 | 1.06, 0.99 | 1.00, 0.99 |
+| F814W (5) | 1.04, 1.00 | 1.02, 1.01 | 0.99, 0.99 |
+
+With each star's field left out of the model, the centre pixel is within about 3% and the residual is
+0.028-0.031 of the flux. Lower weights for the standards were tried and raised the residual. At 5-8 px the F606W
+model now matches the stars to 0.05% of the core flux per annulus, so its wing matters only beyond 8 px.
+
+**Error maps.** v3 and the first v4 build had them wrong in both directions: F606W 0.055, F814W 0.10, F450W
+0.011-0.019 (a scatter between bootstrap models, not an error). They are now the residual of the certain
+stars about a model without their field, by radius, measured on the frames (`--error-maps`): F606W 0.025,
+F450W 0.033, F814W 0.026, before the sub-pixel term. `psf_analytic_err.fits` of the 117 WFPC2 bands now
+includes the analytic-minus-injected term, as for the other cameras (0.07-0.10).
+
+**Limits.** F450W and F814W rest on five field stars each. At 8-14 px the field stars hold 0.7-0.8% of the
+core flux more than the F606W and F814W kernels; beyond 14 px they are too faint to say.
+
+## Frame registration (2026-12-23, for data v4)
 
 The exposures of 27 bands disagreed in their delivered WCS, so their stacks were smeared while
 the injected kernels were not. All 27 were re-drizzled with the measured corrections in

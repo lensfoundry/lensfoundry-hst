@@ -1,35 +1,44 @@
 #!/usr/bin/env python
-"""Build the shared WFPC2/WF3 F606W and F450W ePSFs with a regularised fit.
+"""Build the shared WFPC2/WF3 F450W, F606W and F814W ePSFs with a regularised fit.
 
-photutils' EPSFBuilder amplifies noise on these small, undersampled samples: its F450W model
-needed a 0.80 width correction and F606W 0.945. Here the ePSF is a cubic-spline surface on a
-4x grid, solved by least squares with a curvature penalty that grows outward, iterated with each
-star's position, flux and background, with robust weights. No width correction is needed.
+The ePSF is a cubic-spline surface on a 4x grid, solved by least squares with a curvature penalty
+that grows outward, iterated with each star's position, flux and background, with robust weights
+(photutils' EPSFBuilder amplifies noise on these small, undersampled samples). One fit per filter
+takes three kinds of star, down-weighted by how far each stands from a lens exposure:
 
-The stars are the MAST PSF-database cutouts already cached by psf_models. F814W is not rebuilt:
-the regularised model was no better there.
+  1    certain (Gaia) stars in the lens exposures themselves, at most 4 frames per star
+       (info/overrides/wfpc2_field_stars.json, scripts/find_wfpc2_field_stars.py)
+  0.5  archive flux standards (data/reference_files/standard_stars/, scripts/fetch_standard_stars.py):
+       seconds-long exposures, 2-7% more concentrated than the lens exposures
+  0.3  the MAST PSF-database cutouts, 2-8% less concentrated
 
-Validated 2026-12-23 by injecting each model at bright stars and drizzling as the science
-(genuine point sources only; star over model, 1 = perfect):
-  F606W, 12 stars: light within 1.5 px 0.99, FWHM 0.98 (old model 0.97, 0.99); chi^2 x0.84
-  F450W,  5 stars: light within 1.5 px 1.05, FWHM 0.97 (old model 1.08, 0.80); chi^2 x0.36
-Do NOT build from this repo's own field stars, or score a model on them without a concentration
-cut: about half the WFPC2 "stars" are compact galaxies, and a model built from them was 15% too
-broad while scoring well against the same contaminated sample.
+Validated 2026-12-24 on the certain stars with their fields held out, previous model to this one
+(star over model, 1 = perfect; residual = rms over the light within 5 px):
+             light < 1.5 px     brightest pixel    residual         stars
+  F606W      1.081 to 1.003     1.37 to 1.06       0.090 to 0.050   41
+  F450W      1.061 to 0.997     1.23 to 1.04       0.075 to 0.074    6
+  F814W      1.039 to 1.003     1.21 to 1.14       0.065 to 0.043    5
+No width correction is applied to any of them.
+Never build from, or score on, "stars" picked on the mosaics: about half are compact galaxies.
 
-    uv run python scripts/build_wfpc2_epsf.py      # both filters, with bootstrap error ensembles
+    uv run python scripts/build_wfpc2_epsf.py               # all three filters, with bootstrap ensembles
+    uv run python scripts/build_wfpc2_epsf.py --error-maps  # after lensfoundry.psf_wing --measure
 
 Writes data/reference_files/wfpc2_<filt>_psfdb/wf3_<filt>_epsf{,_ensemble}.fits (the files
 psf_models reads); an EPSFBuilder product already there is kept as *_epsfbuilder.fits.
+--error-maps writes data/psf/_model_error/WFPC2_<FILT>.fits, which make_psf_err_injected.py ships.
+The mosaics cannot give it: their cosmic-ray masks remove the sharp core of a bright star.
 """
 import argparse
 import glob
+import json
 import os
 import sys
 from multiprocessing import Pool
 
 import numpy as np
 from astropy.io import fits
+from scipy.ndimage import map_coordinates, uniform_filter
 from scipy.optimize import least_squares
 from scipy.sparse import csr_matrix, diags, eye, identity, kron, vstack
 from scipy.sparse.linalg import spsolve
@@ -39,8 +48,11 @@ sys.path.insert(0, os.path.join(ws_path, 'scripts'))
 import psf_models                                                          # noqa: E402
 
 OV, REACH, HALF = 4, 9.0, 8           # samples per WF3 px; ePSF radius and stamp half-size, px
-LAM, R_STIFF = 1e-4, 2.0              # curvature penalty and the radius beyond which it stiffens
+LAM, R_STIFF = 3e-5, 2.0              # curvature penalty and the radius beyond which it stiffens
 GAIN, MODEL_ERR = 7.0, 0.02
+R_PROTECT, PROTECT = 1.5, 0.1          # px: robust weights ten times softer inside this radius
+W_STANDARD, W_DATABASE, MAX_FRAMES = 0.5, 0.3, 4
+PEAK = 3300                           # DN: WF3 saturates above this
 N_BOOT = 40
 NG = 2 * int(REACH * OV) + 9
 C0 = NG // 2
@@ -111,6 +123,10 @@ def build(stamps, n_iter=8):
             pars[m] = [*fit.x, *c]
             z = (mod * c[0] + c[1] - d1) / np.hypot(e.ravel(), .03 * np.clip(d1, 0, None))
             rob[m] = 1 / np.sqrt(1 + (z / 3) ** 2)
+            # near the peak a misfit is the model's error, not a cosmic ray: down-weighting it there
+            # keeps the peak too low for good
+            core = np.hypot(xx - pars[m][0], yy - pars[m][1]).ravel() < R_PROTECT
+            rob[m][core] = 1 / np.sqrt(1 + (z[core] * PROTECT / 3) ** 2)
         o = np.arange(-2, 2.01, .25)                  # keep the ePSF centred on its core
         X, Y = np.meshgrid(o, o)
         v = np.clip((design(X, Y) @ P).reshape(X.shape), 0, None) * (np.hypot(X, Y) <= 2)
@@ -151,20 +167,189 @@ def database_stars(filt):
     return out
 
 
+def _cut(data, x, y, gain, weight):
+    """(sky-subtracted stamp, sigma, concentration) of the star peaking at pixel (x, y)."""
+    n = 24
+    c = np.array(data[y - n:y + n + 1, x - n:x + n + 1], float)
+    r = np.hypot(*np.indices(c.shape) - n)
+    sky = c[r > 18]                       # whole DN with a sky near zero: a clipped mean, not a median
+    med = np.median(sky)
+    sky = sky[abs(sky - med) < 3 * max(1.48 * np.median(abs(sky - med)), 1)]
+    c = (c - sky.mean())[n - HALF:n + HALF + 1, n - HALF:n + HALF + 1]
+    p = np.clip(c, 0, None)
+    sig = np.sqrt(max(sky.std(), .7) ** 2 + p / gain + (MODEL_ERR * p) ** 2) / weight
+    w = p * (rr < 3)
+    q = np.hypot(xx - (w * xx).sum() / w.sum(), yy - (w * yy).sum() / w.sum())
+    return c, sig, c[q < 1.5].sum() / c[q < 5].sum()
+
+
+def field_stars(filt):
+    """[(star, stamp, sigma)] of the certain stars in the lens exposures."""
+    from find_wfpc2_field_stars import OUT, stamp_paths, wf3
+    with open(OUT) as f:
+        listed = json.load(f)
+    out = []
+    for sample, lenses in listed.items():
+        for lens, bands in lenses.items() if sample != '_note' else ():
+            for band, stars in bands.items():
+                if band.split('_')[0].upper() != filt:
+                    continue
+                folder = os.path.join(ws_path, 'data', 'calibrated', stamp_paths.lens_rel(sample, lens), band)
+                for star, s in stars.items():
+                    for name, (x, y) in list(s['frames'].items())[:MAX_FRAMES]:
+                        path = os.path.join(folder, name)
+                        d, e, _ = _cut(wf3(path)[0], x, y, float(fits.getval(path, 'ATODGAIN')), 1)
+                        out.append((f'{lens} {star}', d, e))
+    return out
+
+
+def standard_stars(filt):
+    """[(exposure, stamp, sigma)] of the archive standards near the lens position on WF3."""
+    from find_wfpc2_field_stars import wf3
+    out = []
+    for path in sorted(glob.glob(os.path.join(ws_path, 'data', 'reference_files', 'standard_stars',
+                                              f'WFPC2_{filt}', '*.fits'))):
+        got = wf3(path)
+        if got is None:
+            continue
+        s = uniform_filter(got[0], 5)
+        s[:75] = s[-75:] = s[:, :75] = s[:, -75:] = -np.inf
+        y, x = np.unravel_index(s.argmax(), s.shape)
+        v, u = np.unravel_index(got[0][y - 3:y + 4, x - 3:x + 4].argmax(), (7, 7))
+        y, x = y + v - 3, x + u - 3
+        if not (200 < x < 650 and 200 < y < 650):
+            continue
+        d, e, conc = _cut(got[0], x, y, float(fits.getval(path, 'ATODGAIN')), W_STANDARD)
+        # a saturated star, a cosmic ray or a trailed star fails the peak or concentration cut
+        if d.max() < PEAK and .55 < conc < .86 and d[rr < 5].sum() > 2500:
+            out.append((os.path.basename(path), d, e))
+    return out
+
+
 def _build(stamps):
     return build([s[1:] for s in stamps])
+
+
+def star_residual(epsf, wing, frames):
+    """(residual, variance) of one star about its model on the drizzled grid, in units of the star's
+    flux, from its frames. For equal pixels the square drizzle drop (pixfrac 1) is bilinear
+    interpolation, so each frame's residual is interpolated to the star's centre and averaged."""
+    offs = np.arange(-HALF + 1, HALF)
+    U, V = np.meshgrid(offs, offs)
+    res, var = [], []
+    for d, e in frames:
+        def model(q):
+            r = np.hypot(xx - q[0], yy - q[1])
+            k = map_coordinates(epsf, [50 + OV * (yy - q[1]), 50 + OV * (xx - q[0])], order=3)
+            h = np.exp(np.interp(r, wing['radius_px'], np.log(np.maximum(wing['per_px'], 1e-6))))
+            return k / k[r < 5].sum() + h * np.clip(r - 4.5, 0, 1), r
+
+        w = np.ones(d.shape)
+        p = np.clip(d, 0, None) * (rr < 3)
+        q = [(p * xx).sum() / p.sum(), (p * yy).sum() / p.sum()]
+        for _ in range(4):
+            def misfit(q, full=False):
+                k, r = model(q)
+                g = (w / e).ravel()
+                c = np.linalg.lstsq(np.c_[k.ravel(), np.ones(k.size)] * g[:, None], d.ravel() * g, rcond=None)[0]
+                z = c[0] * k + c[1] - d
+                return (z, c, k, r) if full else z.ravel() * g
+            q = least_squares(misfit, q, x_scale=.1, diff_step=1e-2, max_nfev=8).x
+            z, c, k, r = misfit(q, True)
+            soft = np.where(r < R_PROTECT, PROTECT, 1)
+            w = 1 / np.sqrt(1 + (z / e * soft / 4) ** 2)
+        z[(abs(z / e) > 12) & (r > R_PROTECT)] = 0            # cosmic rays, which the drizzle rejects
+        noise = e ** 2 - (MODEL_ERR * np.clip(d, 0, None)) ** 2
+        total = c[0] * k.sum()
+        i, j = np.floor(q[0]), np.floor(q[1])
+        a, b = q[0] - i, q[1] - j
+        A, N = 0, 0
+        for di, wi in ((0, 1 - a), (1, a)):
+            for dj, wj in ((0, 1 - b), (1, b)):
+                y = np.clip(V + int(j) + dj + HALF, 0, 2 * HALF)
+                x = np.clip(U + int(i) + di + HALF, 0, 2 * HALF)
+                A, N = A + wi * wj * z[y, x], N + (wi * wj) ** 2 * noise[y, x]
+        res.append(A / total)
+        var.append(N / total ** 2)
+    return np.mean(res, 0), np.mean(var, 0) / len(var)
+
+
+def error_map(pool, filt, size=71, folds=4):
+    """Rms residual of the certain stars about a model built without their field, by radius."""
+    from astropy.stats import sigma_clip
+    from lensfoundry import psf_wing
+    wing = psf_wing.entry('WFPC2', filt)
+    field = field_stars(filt)
+    rest = standard_stars(filt) + [(n, d, e / W_DATABASE) for n, d, e in database_stars(filt)]
+    lenses = sorted({n.split()[0] for n, *_ in field})
+    fold = {n: lenses.index(n.split()[0]) % folds for n, *_ in field}
+    models = pool.map(_build, [[s for s in field if fold[s[0]] != k] + rest for k in range(folds)], chunksize=1)
+    names = sorted(fold)
+    got = pool.starmap(star_residual, [(models[fold[n]], wing, [s[1:] for s in field if s[0] == n])
+                                       for n in names])
+    sq = np.array([r ** 2 - v for r, v in got])
+    r = np.hypot(*(np.indices(sq.shape[1:]) - HALF + 1))
+    edges = np.array([0, .5, 1.2, 1.7, 2.5, 3.5, 4.5, 6, 7.5])
+    level = [np.sqrt(max(np.ma.mean(sigma_clip(sq[:, (r >= a) & (r < b)], sigma=4)), 0))
+             for a, b in zip(edges[:-1], edges[1:])]
+    c = size // 2
+    R = np.hypot(*(np.indices((size, size)) - c))
+    out = np.interp(R, [r[(r >= a) & (r < b)].mean() for a, b in zip(edges[:-1], edges[1:])], level)
+    # farther out: the field stars and the standards disagree by about 0.3 of the wing
+    far = .3 * np.exp(np.interp(R, wing['radius_px'], np.log(np.maximum(wing['per_px'], 1e-6))))
+    out = np.where(R > edges[-1], far / (1 + wing['flux']), out)
+    each = [np.sqrt(max((v).sum(), 0)) for v in sq]
+    return out, len(names), np.array(each)
+
+
+def write_error_maps(pool):
+    path = os.path.join(ws_path, 'info', 'overrides', 'psf_model_calibration.json')
+    with open(path) as f:
+        cal = json.load(f)
+    keys = []
+    for filt in ('F606W', 'F450W', 'F814W'):
+        em, n, each = error_map(pool, filt)
+        key = f'WFPC2_{filt}'
+        h = fits.Header()
+        h['PSFEKEY'] = (key, 'camera_filter')
+        h['PSFERR'] = ('model_vs_stars', 'rms star residual, held-out model')
+        h['PSFESRC'] = ('calibrated frames', 'build_wfpc2_epsf.py --error-maps')
+        h['PSFPXSCL'] = (0.0996, 'pixel scale of the map (arcsec)')
+        h['PSFNSTAR'] = (n, 'Gaia stars in the lens exposures')
+        fits.writeto(os.path.join(ws_path, 'data', 'psf', '_model_error', f'{key}.fits'), em.astype(np.float32),
+                     h, overwrite=True)
+        frac = float(np.sqrt((em ** 2).sum()))
+        cal['model_error'][key] = dict(n_stars=n, err_frac=round(frac, 5))
+        keys.append(key)
+        print(f'{key}: {n} stars, model error fraction {frac:.4f}; per star median {np.median(each):.4f}, '
+              f'16-84% {np.percentile(each, 16):.4f}-{np.percentile(each, 84):.4f}; centre px {em.max():.4f}')
+    cal['error_maps_from_frames'] = dict(_note='written by the satellite (build_wfpc2_epsf.py --error-maps); '
+                                               'psf_star_check --error-maps leaves these alone', keys=sorted(keys))
+    with open(path, 'w') as f:
+        json.dump(cal, f, indent=4)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     p.add_argument('--workers', type=int, default=10)
+    p.add_argument('--error-maps', action='store_true')
     a = p.parse_args()
     with Pool(a.workers) as pool:
-        for filt in ('F606W', 'F450W'):
-            stars = database_stars(filt)
+        if a.error_maps:
+            return write_error_maps(pool)
+        for filt in ('F606W', 'F450W', 'F814W'):
+            groups = [field_stars(filt), standard_stars(filt),
+                      [(n, d, e / W_DATABASE) for n, d, e in database_stars(filt)]]
+            stars = sum(groups, [])
             rng = np.random.default_rng(0)
-            draws = [stars] + [[stars[i] for i in rng.integers(0, len(stars), len(stars))]
-                               for _ in range(N_BOOT)]
+            draws = [stars]
+            for _ in range(N_BOOT):               # whole stars, within each kind
+                draw = []
+                for g in groups:
+                    names = sorted({s[0] for s in g})
+                    for k in rng.integers(0, len(names), len(names)):
+                        draw += [s for s in g if s[0] == names[k]]
+                draws.append(draw)
             out = pool.map(_build, draws, chunksize=1)
             base = os.path.join(psf_models._wfpc2_db_cache(filt), f'wf3_{filt.lower()}_epsf')
             for suffix, data in (('', out[0]), ('_ensemble', np.stack(out[1:]))):
@@ -173,13 +358,15 @@ def main():
                     os.replace(path, f'{base}{suffix}_epsfbuilder.fits')
                 h = fits.Header()
                 h['PSFBUILD'] = ('regularised', 'scripts/build_wfpc2_epsf.py')
-                h['PSFSRC'] = ('MAST PSF DB', 'where the stars come from')
+                h['PSFSRC'] = ('field+standards+MAST PSF DB', 'where the stars come from')
                 h['NSTARS'] = (len(stars), 'star cutouts used')
+                for k, g, c in zip(('NFIELD', 'NSTAND', 'NDB'), groups, ('field-star', 'standard-star', 'database')):
+                    h[k] = (len(g), f'{c} cutouts')
                 h['PIXSCALE'] = (round(0.0996 / OV, 5), 'ePSF arcsec/pixel')
                 if suffix:
                     h['ENSMETH'], h['NMEMBER'] = 'bootstrap', len(out) - 1
                 fits.writeto(path, data, h, overwrite=True)
-            print(f'{filt}: {len(stars)} star cutouts, peak scatter over the bootstrap '
+            print(f'{filt}: {" + ".join(str(len(g)) for g in groups)} field, standard and database cutouts, peak scatter over the bootstrap '
                   f'{np.std([o.max() for o in out[1:]]) / out[0].max():.1%} -> {base}.fits')
 
 

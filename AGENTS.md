@@ -2062,13 +2062,14 @@ runs inside `trim_kernel_to_amplitude` and on every full kernel in `lensfoundry.
 `lensfoundry.make_psf_inject` — it also removes the small detached blobs (≤0.3% of flux) that field
 companions print into the empirical wings of some f160W/f475X/f600LP kernels.
 
-**Since 2026-12-23 F606W and F450W use a regularised fit instead of EPSFBuilder**
-(`scripts/build_wfpc2_epsf.py`: the same archive cutouts and gates, a spline surface solved by
-least squares with a curvature penalty). It needs no width correction (`width_scale` 1.0 for both).
-On bright stars drizzled as the science, chi^2 falls to 0.84 (F606W, 12 stars) and 0.36 (F450W, 5
-stars) of the old models'. F814W keeps the EPSFBuilder ePSF (0.9445): the new fit was no better.
-**Never build or score a WFPC2 model on this repo's own field stars without a concentration cut**:
-about half are compact galaxies, and a model built from them was ~15% too broad yet scored well.
+**Since 2026-12-24 all three WFPC2 filters use a regularised fit to three kinds of star, not
+EPSFBuilder** (`scripts/build_wfpc2_epsf.py`): certain Gaia stars in the lens exposures (weight 1,
+listed by `scripts/find_wfpc2_field_stars.py`), archive flux standards (0.5) and the database cutouts
+(0.3). No width scale. Details and tests: `DECISIONS.md` § *WFPC2 core model rebuilt*.
+**Never build, score or make an error map of a WFPC2 PSF from the mosaics**: about half the "stars" on
+them are compact galaxies, and the cosmic-ray masks remove a bright star's core. After a change of
+model: rebuild the PSFs, `psf_wing --measure` and `--apply`, `build_wfpc2_epsf.py --error-maps`,
+then `make_psf_err_injected.py` with and without `--analytic`.
 
 **The 2026-11-17/18 blob-fix campaign and the old F450W width scale** are recorded in
 `DECISIONS.md` § *PSF investigations*. Current width scales live in
@@ -2378,10 +2379,9 @@ single bad star, low-count (≤~6, e.g. J0029 at 3) ones don't. Gate thresholds 
 core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC2,
 `pedestal_bad`/`scatter_bad`=3e-3) generalised fine — no retune needed. Open items:
 - **PSF uncertainty — every product carries an error map, but the maps do not all mean the
-  same thing** (ensemble scatter vs measured model-vs-truth; always check `err_method` /
-  `err_lower_bound` before pooling them in a fit). Today: 81 empirical (62 `bootstrap` + 19
-  `jackknife`), 48 `ensemble_broadened` lower bounds (46 WFPC2 MAST-DB + 2 ACS
-  focus-diverse), 22 `calibrated_vs_empirical` (every STDPSF product).
+  same thing** (always check `err_method` / `err_lower_bound`). Since data v4 all 303 shipped maps
+  are `model_vs_stars` (+ sub-pixel term); WFPC2's are measured on the calibrated frames by
+  `build_wfpc2_epsf.py --error-maps`. The ensemble routes below remain as fallbacks.
 - **Fixed 2026-09-26: injected error maps had been mislabelled and double-broadened** (the
   promotion moved an already-injected `_err` aside under the analytic name, and it was
   broadened again). Now `_promote` deletes a canonical `_err` carrying `PSFINJ=True`, and
@@ -2411,10 +2411,10 @@ core ≥15× outskirt, flux floor 5%, `fwhm_tol_hi=1.4`, `star_size=35` for WFPC
   ensemble). Measured: J1213+6708 f814W (jackknife) `psf_err_frac` 3.83e-04; all 23 WFPC2
   F606W lenses cluster at 0.0555–0.0593 (same shared ensemble, only the per-lens rotation
   differs).
-- **The shipped ACS/WFC3 analytic error maps are not these ensembles** (since data v3.1): run
+- **The shipped analytic error maps are not these ensembles** (since data v4): run
   `make_psf_err_injected.py --analytic` after any PSF rebuild. It writes
   sqrt(model_vs_stars² + (analytic − injected)²), because an ensemble of model realisations
-  misses the drizzle broadening the analytic kernel lacks. WFPC2 keeps its ensemble map.
+  misses the drizzle broadening the analytic kernel lacks.
 - **These write to `psf_kernel_analytic_err.fits` / `psf_analytic_err.fits`, not the
   canonical `_err` names** — a model-tier build immediately auto-chains the injection
   promotion, which replaces the canonical kernel. `make_psf_inject._promote` moves the

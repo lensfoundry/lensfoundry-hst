@@ -61,7 +61,7 @@ from psf_model_error import (align_resid, build_model_kernel, collect_targets,
                              split_residuals, unit, ws_path)
 
 PSF_JSON = os.path.join(ws_path, 'info', 'provenance', 'lens_psf.json')
-MIN_ERR_STARS = 4     # stars a model-vs-star map needs (WFC3/UVIS F814W has 4; WFPC2 F814W 1, F450W 2)
+MIN_ERR_STARS = 4     # stars a model-vs-star map needs
 
 
 # ── Target selection ────────────────────────────────────────────────────────────
@@ -325,20 +325,20 @@ def analytic_targets(samples=None, filts=None, lenses=None):
 
 
 def write_analytic_maps(targets, dry_run):
-    """psf_analytic_err.fits for the STDPSF and focus-diverse analytic kernels.
+    """psf_analytic_err.fits for every library-built analytic kernel.
 
     The model-vs-star calibration is about the injected kernel, and the analytic kernel is
     sharper (it lacks the drizzle broadening), so the calibration alone is several times too
     small for it. The map is sqrt(model_vs_stars^2 + (analytic - injected)^2) per pixel. The
-    focus-diverse ensemble is a scatter between model realisations and misses that offset too.
-    The WFPC2 analytic kernels keep their own map: an ensemble of real archive stars."""
+    focus-diverse ensemble and the WFPC2 bootstrap are scatters between model realisations and
+    miss that offset too."""
     for sample, lens, filt, rec in targets:
         psf_dir = os.path.join(ws_path, 'data', 'psf', stamp_paths.lens_rel(sample, lens), filt)
         stamps_dir = stamp_paths.psf_stamp_dir(ws_path, sample, lens, filt)
         full, trim = (os.path.join(psf_dir, 'psf_kernel_analytic.fits'),
                       os.path.join(stamps_dir, 'psf_analytic.fits'))
         khdr = fits.getheader(full)
-        if khdr.get('PSFMETH') not in ('model', 'model_acs_fdpsf'):
+        if khdr.get('PSFMETH') not in ('model', 'model_acs_fdpsf', 'model_wfpc2_psfdb'):
             continue
         scale = float(khdr['PSFPXSCL'])
         entry = dict(instrument=instrument_of(sample, lens, filt), filter=filt.split('_')[0].upper())
@@ -388,7 +388,7 @@ def main():
     p.add_argument('--dry-run', action='store_true',
                    help='report what would be written, touch nothing')
     p.add_argument('--analytic', action='store_true',
-                   help='write psf_analytic_err.fits for the STDPSF and focus-diverse analytic kernels instead')
+                   help='write psf_analytic_err.fits for the library-built analytic kernels instead')
     a = p.parse_args()
     if a.analytic:
         return write_analytic_maps(analytic_targets(a.sample, a.filt, a.lens), a.dry_run)

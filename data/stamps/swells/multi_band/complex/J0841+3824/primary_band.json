@@ -17,14 +17,14 @@
         },
         "f450W": {
             "arc_snr": 13.64,
-            "psf_fwhm_arcsec": 0.2173,
+            "psf_fwhm_arcsec": 0.2012,
             "resolution_factor": 1.0,
             "score": 13.64,
             "contaminant_mask": true
         },
         "f606W": {
             "arc_snr": 49.27,
-            "psf_fwhm_arcsec": 0.2161,
+            "psf_fwhm_arcsec": 0.1952,
             "resolution_factor": 1.0,
             "score": 49.27,
             "contaminant_mask": true
