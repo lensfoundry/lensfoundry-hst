@@ -10,14 +10,14 @@
     "scores": {
         "f555W": {
             "arc_snr": 42.93,
-            "psf_fwhm_arcsec": 0.1074,
+            "psf_fwhm_arcsec": 0.108,
             "resolution_factor": 1.0,
             "score": 42.93,
             "contaminant_mask": true
         },
         "f814W": {
             "arc_snr": 116.66,
-            "psf_fwhm_arcsec": 0.1084,
+            "psf_fwhm_arcsec": 0.1086,
             "resolution_factor": 1.0,
             "score": 116.66,
             "contaminant_mask": true

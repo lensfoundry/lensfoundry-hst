@@ -10,7 +10,7 @@
     "scores": {
         "f814W": {
             "arc_snr": -0.6,
-            "psf_fwhm_arcsec": 0.1106,
+            "psf_fwhm_arcsec": 0.1108,
             "resolution_factor": 1.0,
             "score": -0.6,
             "contaminant_mask": true

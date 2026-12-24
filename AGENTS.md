@@ -465,7 +465,7 @@ Figure: `diagnostics/cr_defects/J1142+1001_f606W_visit_split.png`.
 
 ### Frame registration (`info/overrides/frame_registration.json`, `scripts/frame_registration.py`)
 
-`--align mast` trusts the delivered WCS of every exposure. On 27 bands the exposures of one band
+`--align mast` trusts the delivered WCS of every exposure. On 29 bands the exposures of one band
 disagree by 0.01–0.6″, which smears the stack. **The injected PSF cannot show it**: the artificial
 star is placed through the same wrong WCS, so the image is blurred and the kernel is not. Since
 2026-12-23 those bands carry a measured per-frame correction (shift, and rotation/scale where the
@@ -2465,13 +2465,14 @@ The findings and verdicts are in `DECISIONS.md` § *PSF investigations → The 2
 audit*; what they changed in the product follows.
 
 **The pooled wing (2026-12-23, `lensfoundry.psf_wing`): model core + one measured wing per camera and
-filter.** The library models fade out about 6 px from the core. The missing light (4-7% of the light
+filter.** The library models fade out about 6 px from the core. The missing light (4-8% of the light
 inside 5 px, by filter) is nearly the same in every field, so it is measured once, as the median of
 (stars - bare model) in annuli from 5 to 25 px, and added to every injected kernel, which is then
 renormalised.
 
 ```bash
 uv run python scripts/fetch_standard_stars.py            # archive standards, about 2.5 GB, once
+uv run python scripts/find_gaia_field_stars.py           # field stars certain from Gaia; queries VizieR
 uv run python -m lensfoundry.psf_wing --measure          # needs calibrated/ and the star checks
 uv run python -m lensfoundry.psf_wing --apply [--lens L] [--filt F]
 ```
@@ -2483,6 +2484,9 @@ uv run python -m lensfoundry.psf_wing --apply [--lens L] [--filt F]
   `lensfoundry.psf_star_check --error-maps`, `make_psf_err_injected.py` and
   `make_psf_err_injected.py --analytic`.
 - **Re-run `--measure` whenever a camera's core model changes.**
+- **Stars and models must go through identical steps** (resampled onto the output grid, same annulus mean, no
+  clipping at zero). When they did not, the wing lost up to 1.3% of the core flux.
+- Only stars in `info/overrides/gaia_field_stars.json` are used: certain from proper motion or parallax.
 - It replaced the hybrid of 2026-11-03 (each field's own ePSF beyond 12 px), whose wings were
   dominated by star-stack noise: negative flux in 103 of 303 full kernels, and, once core v1.2.1
   clipped the negatives, a false positive halo in at least 10.

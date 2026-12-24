@@ -12,7 +12,7 @@
             "arc_snr": 117.79,
             "psf_fwhm_arcsec": 0.195,
             "resolution_factor": 0.887,
-            "score": 104.44,
+            "score": 104.43,
             "contaminant_mask": true
         }
     },

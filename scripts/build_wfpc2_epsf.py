@@ -234,6 +234,7 @@ def star_residual(epsf, wing, frames):
     """(residual, variance) of one star about its model on the drizzled grid, in units of the star's
     flux, from its frames. For equal pixels the square drizzle drop (pixfrac 1) is bilinear
     interpolation, so each frame's residual is interpolated to the star's centre and averaged."""
+    from lensfoundry import psf_wing
     offs = np.arange(-HALF + 1, HALF)
     U, V = np.meshgrid(offs, offs)
     res, var = [], []
@@ -241,8 +242,7 @@ def star_residual(epsf, wing, frames):
         def model(q):
             r = np.hypot(xx - q[0], yy - q[1])
             k = map_coordinates(epsf, [50 + OV * (yy - q[1]), 50 + OV * (xx - q[0])], order=3)
-            h = np.exp(np.interp(r, wing['radius_px'], np.log(np.maximum(wing['per_px'], 1e-6))))
-            return k / k[r < 5].sum() + h * np.clip(r - 4.5, 0, 1), r
+            return k / k[r < 5].sum() + psf_wing.light(wing, r), r
 
         w = np.ones(d.shape)
         p = np.clip(d, 0, None) * (rr < 3)
@@ -296,7 +296,7 @@ def error_map(pool, filt, size=71, folds=4):
     R = np.hypot(*(np.indices((size, size)) - c))
     out = np.interp(R, [r[(r >= a) & (r < b)].mean() for a, b in zip(edges[:-1], edges[1:])], level)
     # farther out: the field stars and the standards disagree by about 0.3 of the wing
-    far = .3 * np.exp(np.interp(R, wing['radius_px'], np.log(np.maximum(wing['per_px'], 1e-6))))
+    far = .3 * np.abs(psf_wing.light(wing, R))
     out = np.where(R > edges[-1], far / (1 + wing['flux']), out)
     each = [np.sqrt(max((v).sum(), 0)) for v in sq]
     return out, len(names), np.array(each)

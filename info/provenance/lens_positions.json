@@ -2642,11 +2642,10 @@
                         "deflector_tie_px": 0.154,
                         "filt": "f606W",
                         "grid": {
-                            "shape": [
-                                120,
-                                120
+                            "centre_radec": [
+                                38.21485845,
+                                -4.13996038
                             ],
-                            "pixel_scale_arcsec": 0.0996,
                             "crpix": [
                                 60.0314,
                                 56.0751
@@ -2655,9 +2654,10 @@
                                 38.21487145,
                                 -4.14008281
                             ],
-                            "centre_radec": [
-                                38.21485845,
-                                -4.13996038
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                120,
+                                120
                             ]
                         },
                         "prefix": "stamp12",
@@ -2741,11 +2741,10 @@
             },
             "f606W": {
                 "grid": {
-                    "shape": [
-                        120,
-                        120
+                    "centre_radec": [
+                        38.21485845,
+                        -4.13996038
                     ],
-                    "pixel_scale_arcsec": 0.0996,
                     "crpix": [
                         60.0314,
                         56.0751
@@ -2754,9 +2753,10 @@
                         38.21487145,
                         -4.14008281
                     ],
-                    "centre_radec": [
-                        38.21485845,
-                        -4.13996038
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
                     ]
                 },
                 "pixel_scale_arcsec": 0.0996,
@@ -4225,11 +4225,10 @@
                         "deflector_tie_px": null,
                         "filt": "f438W",
                         "grid": {
-                            "shape": [
-                                303,
-                                303
+                            "centre_radec": [
+                                7.36416841,
+                                25.73378861
                             ],
-                            "pixel_scale_arcsec": 0.0396,
                             "crpix": [
                                 165.672,
                                 154.0467
@@ -4238,9 +4237,10 @@
                                 7.36400146,
                                 25.73381112
                             ],
-                            "centre_radec": [
-                                7.36416841,
-                                25.73378861
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
                             ]
                         },
                         "prefix": "stamp12",
@@ -4645,11 +4645,10 @@
                         "deflector_tie_px": null,
                         "filt": "f438W",
                         "grid": {
-                            "shape": [
-                                758,
-                                758
+                            "centre_radec": [
+                                118.84715759,
+                                34.76045137
                             ],
-                            "pixel_scale_arcsec": 0.0396,
                             "crpix": [
                                 311.8006,
                                 433.5693
@@ -4658,9 +4657,10 @@
                                 118.84806405,
                                 34.76104613
                             ],
-                            "centre_radec": [
-                                118.84715759,
-                                34.76045137
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                758,
+                                758
                             ]
                         },
                         "prefix": "stamp30",
@@ -4860,11 +4860,10 @@
                         "deflector_tie_px": null,
                         "filt": "f438W",
                         "grid": {
-                            "shape": [
-                                303,
-                                303
+                            "centre_radec": [
+                                139.74672044,
+                                51.08118373
                             ],
-                            "pixel_scale_arcsec": 0.0396,
                             "crpix": [
                                 151.9684,
                                 159.6793
@@ -4873,9 +4872,10 @@
                                 139.74672099,
                                 51.0812682
                             ],
-                            "centre_radec": [
-                                139.74672044,
-                                51.08118373
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
                             ]
                         },
                         "prefix": "stamp12",
@@ -5066,11 +5066,10 @@
                         "deflector_tie_px": null,
                         "filt": "f438W",
                         "grid": {
-                            "shape": [
-                                303,
-                                303
+                            "centre_radec": [
+                                167.61293106,
+                                28.14403344
                             ],
-                            "pixel_scale_arcsec": 0.0396,
                             "crpix": [
                                 147.2499,
                                 147.516
@@ -5079,9 +5078,10 @@
                                 167.61299032,
                                 28.14398411
                             ],
-                            "centre_radec": [
-                                167.61293106,
-                                28.14403344
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
                             ]
                         },
                         "prefix": "stamp12",
@@ -5771,11 +5771,10 @@
                         "deflector_tie_px": null,
                         "filt": "f438W",
                         "grid": {
-                            "shape": [
-                                303,
-                                303
+                            "centre_radec": [
+                                355.70283633,
+                                -1.34239817
                             ],
-                            "pixel_scale_arcsec": 0.0396,
                             "crpix": [
                                 151.4991,
                                 158.8479
@@ -5784,9 +5783,10 @@
                                 355.70284184,
                                 -1.34232285
                             ],
-                            "centre_radec": [
-                                355.70283633,
-                                -1.34239817
+                            "pixel_scale_arcsec": 0.0396,
+                            "shape": [
+                                303,
+                                303
                             ]
                         },
                         "prefix": "stamp12",
@@ -9697,16 +9697,16 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        135.81334491,
-                        41.26922363
+                        135.8133447,
+                        41.26922357
                     ],
                     "crpix": [
                         61.2302,
                         59.8756
                     ],
                     "crval": [
-                        135.81331803,
-                        41.26920636
+                        135.81331782,
+                        41.2692063
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -9717,28 +9717,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.515863,
-                        0.872097
+                        0.515649,
+                        0.871529
                     ],
                     [
-                        -0.634137,
-                        -1.327904
+                        -0.63435,
+                        -1.328472
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.515863,
-                            0.872097
+                            0.515649,
+                            0.871529
                         ],
                         [
-                            -0.634137,
-                            -1.327904
+                            -0.63435,
+                            -1.328472
                         ]
                     ]
                 ],
-                "reprojection_shift_mas": 46.35,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "reprojection_shift_mas": 0.61,
+                "rereferenced": "exposures re-registered 2026-12-24: old stamp -> new stamp through sky coords"
             },
             "f814W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -9775,16 +9775,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                135.81334491,
-                                41.26922363
+                                135.8133447,
+                                41.26922357
                             ],
                             "crpix": [
                                 61.2302,
                                 59.8756
                             ],
                             "crval": [
-                                135.81331803,
-                                41.26920636
+                                135.81331782,
+                                41.2692063
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -19280,11 +19280,10 @@
         "J1037+3517": {
             "f450W": {
                 "grid": {
-                    "shape": [
-                        201,
-                        201
+                    "centre_radec": [
+                        159.43747606,
+                        35.29190303
                     ],
-                    "pixel_scale_arcsec": 0.0996,
                     "crpix": [
                         95.9621,
                         102.416
@@ -19293,9 +19292,10 @@
                         159.43764683,
                         35.29194221
                     ],
-                    "centre_radec": [
-                        159.43747606,
-                        35.29190303
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        201,
+                        201
                     ]
                 },
                 "pixel_scale_arcsec": 0.0996,
@@ -19340,11 +19340,10 @@
                         "deflector_tie_px": 1.48,
                         "filt": "f450W",
                         "grid": {
-                            "shape": [
-                                201,
-                                201
+                            "centre_radec": [
+                                159.43747606,
+                                35.29190303
                             ],
-                            "pixel_scale_arcsec": 0.0996,
                             "crpix": [
                                 95.9621,
                                 102.416
@@ -19353,9 +19352,10 @@
                                 159.43764683,
                                 35.29194221
                             ],
-                            "centre_radec": [
-                                159.43747606,
-                                35.29190303
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                201,
+                                201
                             ]
                         },
                         "prefix": "stamp20",
@@ -21005,6 +21005,46 @@
                                 98.2698
                             ],
                             "crval": [
+                                325.47781768,
+                                -0.02011654
+                            ],
+                            "pixel_scale_arcsec": 0.0996,
+                            "shape": [
+                                201,
+                                201
+                            ]
+                        },
+                        "note": "positions broadcast with the 2026-11-16 SWELLS F450W reduction (lens deliberately empty; not in the original broadcast_to)",
+                        "prefix": "stamp20"
+                    }
+                ],
+                "deliberately_empty": "image positions too uncertain to mark (2026-09-26); empty Grid2DIrregular written so the lens is not re-offered",
+                "grid": {
+                    "centre_radec": [
+                        325.4778116,
+                        -0.0200381
+                    ],
+                    "crpix": [
+                        100.2145,
+                        99.3652
+                    ],
+                    "crval": [
+                        325.47783333,
+                        -0.02008333
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        201,
+                        201
+                    ]
+                },
+                "marked_filt": "f606W",
+                "n_positions": 0,
+                "positions_arcsec": []
+            }
+        }
+    }
+}crval": [
                                 325.47781768,
                                 -0.02011654
                             ],

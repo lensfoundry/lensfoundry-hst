@@ -22636,16 +22636,16 @@
                 "star_pass": "cr",
                 "stars": [
                     {
-                        "x": 480.67,
-                        "y": 322.19,
-                        "flux": 0.3001,
-                        "peak_snr": 25.8,
-                        "fwhm_real": 0.2474,
-                        "fwhm_twin": 0.18248,
-                        "ratio": 1.3558,
-                        "peak_frac_real": 4.86218796928538e+28,
-                        "peak_frac_twin": 0.1947,
-                        "chi2_per_px": 2.229,
+                        "x": 480.77,
+                        "y": 322.29,
+                        "flux": 0.3175,
+                        "peak_snr": 26.9,
+                        "fwhm_real": 0.24178,
+                        "fwhm_twin": 0.18631,
+                        "ratio": 1.2977,
+                        "peak_frac_real": 5.156379542942114e+28,
+                        "peak_frac_twin": 0.1877,
+                        "chi2_per_px": 2.177,
                         "extended": true
                     }
                 ],
@@ -31405,31 +31405,44 @@
                 "star_pass": "cr"
             },
             "f606W_visit2": {
-                "n_stars": 1,
+                "n_stars": 2,
                 "scale": 0.0995999999999976,
                 "instrument": "WFPC2",
                 "star_pass": "cr",
                 "stars": [
                     {
-                        "x": 619.93,
-                        "y": 186.62,
-                        "flux": 0.1812,
-                        "peak_snr": 11.1,
-                        "fwhm_real": 0.20672,
-                        "fwhm_twin": 0.20156,
-                        "ratio": 1.0256,
-                        "peak_frac_real": 0.3096,
-                        "peak_frac_twin": 0.1511,
-                        "chi2_per_px": 0.54,
+                        "x": 381.18,
+                        "y": 724.19,
+                        "flux": 0.7619,
+                        "peak_snr": 26.9,
+                        "fwhm_real": 0.12958,
+                        "fwhm_twin": 0.15884,
+                        "ratio": 0.8158,
+                        "peak_frac_real": 0.2498,
+                        "peak_frac_twin": 0.2317,
+                        "chi2_per_px": 3.085,
+                        "extended": false
+                    },
+                    {
+                        "x": 619.91,
+                        "y": 186.5,
+                        "flux": 0.1798,
+                        "peak_snr": 10.9,
+                        "fwhm_real": 0.20937,
+                        "fwhm_twin": 0.19763,
+                        "ratio": 1.0594,
+                        "peak_frac_real": 0.2881,
+                        "peak_frac_twin": 0.165,
+                        "chi2_per_px": 0.657,
                         "extended": false
                     }
                 ],
                 "n_extended": 0,
-                "n_point": 1,
-                "median_ratio": 1.0256,
+                "n_point": 2,
+                "median_ratio": 0.9376,
                 "model": "inject_wfpc2_psfdb",
                 "blur_sigma_det_px": 0.0,
-                "seconds": 9.0
+                "seconds": 8.7
             },
             "f814W": {
                 "n_stars": 2,

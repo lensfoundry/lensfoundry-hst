@@ -1120,28 +1120,26 @@ as "cosmetic" or "documented".
 | UVIS focus model | median star/model width by filter | F438W 1.00, F475X 1.01, F600LP 0.99, F606W 1.01, F814W 0.99 |
 | WFPC2 fits | superseded the next day | see *WFPC2 core model rebuilt* |
 
-**Wing flux, % of the light inside 5 px.** Measured on calibrated frames, on the fields' own stars and
-on archive exposures of flux standards. The two agree to 0.6 or better wherever five or more fields have
-stars, except WFPC2 F606W (7 faint stars, 7.1 against 4.4); the standards then carry most of the weight.
-UVIS F438W (3 fields) differs by 1.5:
+**Wing flux, % of the light inside 5 px**, on calibrated frames:
 
 | filter | wing used | field stars (stars, fields) | standards (exposures) |
 |---|---|---|---|
-| ACS/WFC F435W | 4.8 ± 0.1 | 5.1 (5, 3) | 4.8 (11) |
-| ACS/WFC F555W | 3.7 ± 0.2 | 3.6 (75, 16) | 4.0 (12) |
-| ACS/WFC F606W | 3.9 ± 0.1 | 4.8 (5, 1) | 3.7 (12) |
-| ACS/WFC F814W | 5.0 ± 0.1 | 5.0 (314, 72) | 4.6 (14) |
-| WFC3/IR F160W | 6.9 ± 0.3 | 6.9 (55, 20) | 6.3 (25) |
-| WFC3/UVIS F438W | 4.8 ± 0.2 | 3.6 (6, 3) | 5.1 (25) |
-| WFC3/UVIS F475X | 5.3 ± 0.2 | 5.3 (60, 20) | 5.6 (10) |
-| WFC3/UVIS F600LP | 7.2 ± 0.2 | 7.2 (19, 7) | 7.0 (11) |
-| WFC3/UVIS F606W | 5.5 ± 0.2 | 5.5 (25, 9) | 5.7 (29) |
-| WFC3/UVIS F814W | 6.1 ± 0.1 | 6.2 (1, 1) | 6.1 (33) |
-| WFPC2 F450W | 4.5 ± 0.3 | 20 ± 8 (4, 4) | 3.1 (16) |
-| WFPC2 F606W | 5.0 ± 0.6 | 7.2 (32, 27) | 3.2 (19) |
-| WFPC2 F814W | 3.8 ± 0.1 | 4.9 (5, 3) | 3.1 (23) |
+| ACS/WFC F435W | 5.2 ± 0.1 | 5.7 (4, 2) | 5.1 (11) |
+| ACS/WFC F555W | 4.7 ± 0.1 | 4.7 (71, 15) | 4.3 (12) |
+| ACS/WFC F606W | 3.8 ± 0.2 | 6.2 (4, 1; one beside a bright neighbour) | 3.8 (11) |
+| ACS/WFC F814W | 5.5 ± 0.1 | 5.5 (165, 54) | 4.5 (14) |
+| WFC3/IR F160W | 7.7 ± 0.2 | 7.7 (15, 9) | 7.3 (25) |
+| WFC3/UVIS F438W | 6.4 ± 0.4 | 6.2 (6, 3) | 6.7 (27) |
+| WFC3/UVIS F475X | 6.6 ± 0.2 | 6.6 (43, 20) | 6.3 (10) |
+| WFC3/UVIS F600LP | 8.1 ± 0.3 | 8.1 (18, 6) | 7.2 (11) |
+| WFC3/UVIS F606W | 7.0 ± 0.3 | 7.0 (12, 7) | 7.1 (23) |
+| WFC3/UVIS F814W | 6.7 ± 0.2 | 7.3 (1, 1) | 6.7 (33) |
+| WFPC2 F450W | 4.5 ± 0.2 | 4.5 (4, 4) | 4.4 (17) |
+| WFPC2 F606W | 4.8 ± 0.3 | 5.3 (30, 26) | 4.5 (20) |
+| WFPC2 F814W | 4.9 ± 0.1 | 6.5 (4, 3) | 4.8 (25) |
 
-WFPC2 values are those of 2026-12-24, about the rebuilt core model.
+These are the values of the 2026-12-24 audit (see *Audit of the v4 products*), measured on Gaia-certain
+stars only. The first values of 2026-12-23 were 0.2-1.6 lower in every filter but ACS F606W and WFPC2 F606W.
 
 **A first version of the same day measured the wing on the mosaics and was wrong**: 6.4-13.4%, a third to
 a half too strong, and at 5-8 px usually worse than no wing. Source noise in the drizzle weights dims a
@@ -1152,17 +1150,16 @@ excess over STScI's encircled energy disappears, and WFPC2 F450W/F814W no longer
 
 | camera | filter: change in peak |
 |---|---|
-| ACS/WFC | F435W -0.5%, F555W -0.7%, F606W +7% (J0217-0513 only), F814W -1.4% |
-| WFC3/IR | F160W -1.5% |
-| WFC3/UVIS | F438W -7%, F475X -3%, F600LP -11%, F606W +3%, F814W -0.3% |
-| WFPC2 | F450W +41%, F606W +9%, F814W -0.5% |
+| ACS/WFC | F435W -0.5%, F555W -1.9%, F606W +8% (J0217-0513 only), F814W -2.1% |
+| WFC3/IR | F160W -3.9% |
+| WFC3/UVIS | F438W -8%, F475X -4%, F600LP -11%, F606W +1%, F814W -0.6% |
+| WFPC2 | F450W +42%, F606W +9%, F814W -1.3% |
 
 **Rejected on the way:** a WFPC2 F606W model built from this repo's own field stars. It beat the archive
 model on the held-out stars, but about half of those are compact galaxies; on genuine point sources drizzled
 as the science the stars were 15% more concentrated than it.
 
-**Limits.** On held-out field stars every ACS and WFC3 filter is within 1.1% of the core flux beyond 5 px.
-For WFPC2 see the next section.
+**Limits.** See *Audit of the v4 products*.
 
 **Ties made the same day**, each checked by cross-correlation to 13 mas or better: gallery F438W of
 J0755+3445, J2342-0120, J1110+2808 and J0918+5104, J0232-0408 F606W, J1037+3517 F450W. J2342-0120 F814W's
@@ -1199,10 +1196,12 @@ stars about a model without their field, by radius, measured on the frames (`--e
 F450W 0.033, F814W 0.026, before the sub-pixel term. `psf_analytic_err.fits` of the 117 WFPC2 bands now
 includes the analytic-minus-injected term, as for the other cameras (0.07-0.10).
 
-**Limits.** F450W and F814W rest on five field stars each. At 8-14 px the field stars hold 0.7-0.8% of the
-core flux more than the F606W and F814W kernels; beyond 14 px they are too faint to say.
+**Limits.** F450W and F814W rest on five field stars each. Between 5 and 17 px the field stars hold about 0.8%
+of the core flux more than the F606W and F814W kernels.
 
 ## Frame registration (2026-12-23, for data v4)
+
+(The audit of 2026-12-24 added two more bands; see below.)
 
 The exposures of 27 bands disagreed in their delivered WCS, so their stacks were smeared while
 the injected kernels were not. All 27 were re-drizzled with the measured corrections in
@@ -1255,3 +1254,50 @@ the injected kernels were not. All 27 were re-drizzled with the measured correct
 - **`choose_primary_band` reads J0044+0113 as unmeasurable** (arc S/N 22 → 0.8). That is the metric:
   the deflector sits 1 px off the stamp centre it assumes, and a 0.5 px change of centre moves the
   value between −21 and +63. The lens has one band, so nothing depends on it.
+
+## Audit of the v4 products (2026-12-24)
+
+A review of every v4 change against raw frames, Gaia and STScI's published values, before release.
+
+**Stars, not galaxies.** Seen on the raw frames, the light inside 2.5 px relative to the kernel has the same
+median (0.985-1.01) for stars certain from Gaia motion or parallax, for other Gaia sources and for sources not in
+Gaia. A few single sources are broad, 5 of 187 non-Gaia ones in ACS F814W. The wing now uses only the 444
+certain stars (`scripts/find_gaia_field_stars.py`, `info/overrides/gaia_field_stars.json`), which moved
+the ACS F814W wing by 0.2% of the core flux.
+
+**Published light profiles.** Light inside the first radius over light inside the second:
+
+| filter | radii | kernel | STScI |
+|---|---|---|---|
+| ACS F435W / F555W / F606W / F814W | 0.5", 1.0" | 0.965 / 0.970 / 0.969 / 0.964 | 0.964 / 0.967 / 0.967 / 0.963 |
+| UVIS F438W / F600LP / F606W / F814W | 0.28", 0.79" | 0.944 / 0.926 / 0.935 / 0.926 | 0.942 / 0.924 / 0.937 / 0.925 |
+| UVIS F475X | 0.28", 0.79" | 0.941 | 0.913 (the published table is not monotonic) |
+| IR F160W | 0.39", 2.0" | 0.854 | 0.862 |
+
+**Faults found and fixed.**
+
+1. *The wing was too weak.* Stars were averaged with a sector median, models with a mean; stars were not resampled
+   as the drizzle does; negative annuli were clipped. This lost 0.4-1.3% of the core flux at 5-17 px and gave
+   WFPC2 a dip and a bump at 9-11 px. Stars and models now go through the same steps. In the filters with five
+   or more fields, the ACS and WFC3 kernels match their stars at 5-17 px to 0.3% of the core flux.
+2. *The sky of the WFPC2 standards was too high* by about 1.5e-5 of the core flux per pixel; it is now levelled at 20-30 px.
+3. *Three WFPC2 F606W "star images" were cosmic rays* in aborted 0.5 s exposures (J0822+2652, J1142+1001).
+   `find_wfpc2_field_stars.py` now skips exposures under 10 s. The kernels moved by under 1%.
+4. *22 F160W stamps held NaN* where no exposure has data (2-38 px, at least 5.2" from the lens), in v3 too, not
+   always masked. `lensfoundry.make_stamps` now writes sci 0 and noise 1e8 there.
+5. *Two more bands were misregistered* by about 34 mas (4% of the peak): J0903+4116 f606W and J1644+2625
+   f606W_visit2. After correction 1-2 mas. Masks stay valid; the grids moved < 0.01 px.
+6. *75 ACS kernels (60 F814W, 15 F555W) still carried the November width setting*, 0.4% off at the peak; rebuilt.
+
+**Known limits, left as they are.**
+
+- *UVIS F475X and F600LP cores depend on the star's colour.* These filters are very wide. The kernels are 1.3-1.7%
+  too concentrated for blue stars and 3-3.6% for the reddest. Arcs are blue, so no blur was added.
+- *WFPC2 F450W* is 4.7% too concentrated inside 1.5 px, from four stars.
+- *The drizzle weights bias the mosaics slightly low*, in every data version, because they include each pixel's own
+  source noise: a frame that caught less light in a pixel counts for more. Against equal weights (cosmic rays
+  excluded), light a little above the sky is low by 0-2%, 4% in UVIS F475X, and bright lens cores by about 6% in
+  F160W, 4-5% in WFPC2 and 2-4% in ACS and UVIS. Blank sky comes out low too: in the shipped ACS and UVIS stamps
+  with little galaxy light at the edge it sits at -0.1 to -0.25 of the noise map. A re-drizzle with sky-only weights would remove both.
+- *Registration left in other WFPC2 bands* costs at most 2.5% of the peak (J0225-0454), 1.5% elsewhere.
+- *The ACS and WFC3 error maps* come from stars on the mosaics, whose cores carry the dimming above.

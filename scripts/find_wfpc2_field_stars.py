@@ -34,6 +34,7 @@ COLS = 'Source,RA_ICRS,DE_ICRS,pmRA,pmDE,e_pmRA,e_pmDE,Plx,e_Plx,Gmag,RUWE'
 PEAK = (150, 3300)                    # DN: bright enough, and below WF3 saturation
 SEARCH, AGREE = 12, 1.8               # px: match radius, scatter about a frame's shift
 LOW, HIGH = 98, 762                   # px: WF3's first ~60 rows and columns are vignetted
+MIN_EXPTIME = 10.0          # s
 
 
 def wf3(path):
@@ -65,6 +66,8 @@ def find(row):
     sample, lens, band = row
     files = sorted(glob.glob(os.path.join(ws_path, 'data', 'calibrated', stamp_paths.lens_rel(sample, lens),
                                           band, '*_c0m.fits')))
+    # an aborted 0.5 s exposure shows no star, only cosmic rays (the drizzle drops these frames too)
+    files = [f for f in files if fits.getheader(f)['EXPTIME'] >= MIN_EXPTIME]
     frames = [(f, wf3(f)) for f in files]
     frames = [(f, v) for f, v in frames if v]
     if not frames:

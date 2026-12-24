@@ -1248,6 +1248,54 @@
     "method": "deflector and arcs, leave-one-out; rotation from 21 field sources"
    }
   },
+  "J0903+4116": {
+   "f606W": {
+    "frames": {
+     "ua1l2501m": {
+      "crval": [
+       135.81296873724,
+       41.269047332323
+      ],
+      "north_mas": -15.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -8.75
+     },
+     "ua1l2502m": {
+      "crval": [
+       135.81317679395,
+       41.269035112492
+      ],
+      "north_mas": -2.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -16.75
+     },
+     "ua1l2503m": {
+      "crval": [
+       135.81331354594,
+       41.268938601978
+      ],
+      "north_mas": 27.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 22.25
+     },
+     "ua1l2504m": {
+      "crval": [
+       135.81311304224,
+       41.268941969978
+      ],
+      "north_mas": -10.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 3.25
+     }
+    },
+    "measured": "2026-12-24",
+    "method": "deflector and arcs against the stack"
+   }
+  },
   "J1313+4615": {
    "f606W": {
     "frames": {
@@ -1438,6 +1486,54 @@
     },
     "measured": "2026-12-23",
     "method": "deflector and arcs, leave-one-out; rotation from 31 field sources"
+   }
+  },
+  "J1644+2625": {
+   "f606W_visit2": {
+    "frames": {
+     "u9op5901m": {
+      "crval": [
+       251.1794222626,
+       26.423482187151
+      ],
+      "north_mas": 5.25,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 15.25
+     },
+     "u9op5902m": {
+      "crval": [
+       251.17956133731,
+       26.4235731886
+      ],
+      "north_mas": -10.75,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 2.25
+     },
+     "u9op5903m": {
+      "crval": [
+       251.17973350249,
+       26.423578910119
+      ],
+      "north_mas": -21.75,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 4.25
+     },
+     "u9op5904m": {
+      "crval": [
+       251.17960868985,
+       26.42349351979
+      ],
+      "north_mas": 27.25,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -21.75
+     }
+    },
+    "measured": "2026-12-24",
+    "method": "deflector and arcs against the stack"
    }
   },
   "J2302-0840": {

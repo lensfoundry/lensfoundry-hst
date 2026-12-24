@@ -6,7 +6,7 @@ top), so the whole story is in one place whichever version you land on.
 
 ## Version 4 (in preparation)
 
-**Every PSF is rebuilt, and 34 bands are re-aligned.**
+**Every PSF is rebuilt, and 36 bands are re-aligned.**
 
 *PSFs.* Each `psf.fits` is now a model of the camera's PSF plus the faint outer light that real stars show and
 the model lacks, measured once per camera and filter on field stars and archive standard stars. No kernel has
@@ -15,17 +15,22 @@ Gaia; the old ones were too broad, most of all in F450W. Median change of the ke
 
 | camera | filter: change in peak |
 |---|---|
-| ACS/WFC | F435W -0.5%, F555W -0.7%, F606W +7% (J0217-0513 only), F814W -1.4% |
-| WFC3/IR | F160W -1.5% |
-| WFC3/UVIS | F438W -7%, F475X -3%, F600LP -11%, F606W +3%, F814W -0.3% |
-| WFPC2 | F450W +41%, F606W +9%, F814W -0.5% |
+| ACS/WFC | F435W -0.5%, F555W -1.9%, F606W +8% (J0217-0513 only), F814W -2.1% |
+| WFC3/IR | F160W -3.9% |
+| WFC3/UVIS | F438W -8%, F475X -4%, F600LP -11%, F606W +1%, F814W -0.6% |
+| WFPC2 | F450W +42%, F606W +9%, F814W -1.3% |
 
 Kernels are now 15 to 21 pixels on a side, so read the size from the file. All error maps (`psf_err.fits`,
 `psf_analytic_err.fits`) are remade for the kernels beside them; the v3 WFPC2 and F160W maps were unreliable.
 
-*Alignment.* The exposures of 27 bands did not line up, which blurred their images; they are re-aligned and
+*Alignment.* The exposures of 29 bands did not line up, which blurred their images; they are re-aligned and
 re-drizzled. J0728+3835 f606W now uses both visits. Seven more bands were moved to match their lens's other
-bands. Images, noise maps, masks and positions of these 34 bands all change.
+bands. Images and noise maps of these 36 bands change, except J0232-0408 f606W, where only the coordinates do.
+Mask pixels change in six: f438W of J0029+2544, J0755+3445, J0918+5104, J1110+2808 and J2342-0120, and
+f450W of J1037+3517.
+
+*F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
+which could break a fit. They now hold 0 in the image and 1e8 in the noise map. All other pixels are unchanged.
 
 J1213+6708 f814W had a kernel that was off-centre and about 35% too peaked; it is replaced.
 
