@@ -9,10 +9,10 @@
     "theta_e": 0.7951,
     "scores": {
         "f606W": {
-            "arc_snr": 0.83,
-            "psf_fwhm_arcsec": 0.1968,
-            "resolution_factor": 0.808,
-            "score": 0.67,
+            "arc_snr": -0.12,
+            "psf_fwhm_arcsec": 0.1971,
+            "resolution_factor": 0.807,
+            "score": -0.1,
             "contaminant_mask": true
         }
     },

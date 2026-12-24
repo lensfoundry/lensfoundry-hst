@@ -9,10 +9,10 @@
     "theta_e": 1.274,
     "scores": {
         "f475X": {
-            "arc_snr": 11.75,
-            "psf_fwhm_arcsec": 0.0916,
+            "arc_snr": 10.03,
+            "psf_fwhm_arcsec": 0.0925,
             "resolution_factor": 1.0,
-            "score": 11.75,
+            "score": 10.03,
             "contaminant_mask": true
         }
     },

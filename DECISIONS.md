@@ -1297,7 +1297,7 @@ the ACS F814W wing by 0.2% of the core flux.
   source noise: a frame that caught less light in a pixel counts for more. Against equal weights (cosmic rays
   excluded), light a little above the sky is low by 0-2%, 4% in UVIS F475X, and bright lens cores by about 6% in
   F160W, 4-5% in WFPC2 and 2-4% in ACS and UVIS. Blank sky comes out low too: in the shipped ACS and UVIS stamps
-  with little galaxy light at the edge it sits at -0.1 to -0.25 of the noise map. A re-drizzle with sky-only weights would remove both.
+  with little galaxy light at the edge it sits at -0.1 to -0.25 of the noise map. Removed the same day: see *Sky-only drizzle weights*.
 - *Registration left in other WFPC2 bands* costs at most 2.5% of the peak (J0225-0454), 1.5% elsewhere.
 - *The ACS and WFC3 error maps* come from stars on the mosaics, whose cores carry the dimming above.
 
@@ -1322,9 +1322,11 @@ Numbers are star over kernel, light inside 1.5 px (1 = perfect), on Gaia-certain
   it makes a star look 1-2% broader than its model. Use the fitted position.
 - A colour trend remains: about +-0.5% in F475X; in F600LP the reddest stars are 1% broader than the kernel.
 
-## Sky-only drizzle weights: test (2026-12-24)
+## Sky-only drizzle weights (2026-12-24, for data v4)
 
-The shipped weights include each pixel's own source noise, so a frame that caught less light in a pixel counts for
+Every band is drizzled with weights from the sky, read noise and dark only (`scripts/sky_weights.py`).
+
+**The test that led to it.** The earlier weights included each pixel's own source noise, so a frame that caught less light in a pixel counts for
 more, and images come out low. Six bands were re-drizzled with weights from sky, read noise and dark only, on real
 data and on simulations with a known answer. Error of the flux inside 0.3":
 
@@ -1343,7 +1345,51 @@ data and on simulations with a known answer. Error of the flux inside 0.3":
 - The output grids do not change, so masks and positions stay valid.
 - The PSFs hardly depend on the choice: in the six bands the kernel, averaged over 25 injected stars, changes by at most
   0.7% at the peak. A single star at the exact lens centre changes by 1-5%, because only there do the shipped weights see the lens core.
-- **The products still use the shipped weights.** Adopting sky-only weights means re-drizzling every band.
+
+"Shipped" above means data v3 and the first v4 products.
+
+**What changed over all 303 bands** (median; same grids, so masks and positions stay valid):
+
+| camera, filter | bands | flux inside 0.3" | noise in the core | noise at the edge |
+|---|---|---|---|---|
+| ACS F435W, F555W, F606W, F814W | 97 | +2.1%, +1.3%, +3.5%, +2.1% | 0 to +1% | +1 to +2% |
+| UVIS F475X, F600LP, F606W, F814W | 59 | +4.1%, +2.1%, +2.5%, +2.6% | 0 to +1% | +1 to +2% |
+| WFC3/IR F160W | 24 | +7.0% | -1% | 0 |
+| WFPC2 F450W, F606W, F814W | 117 | +4.4%, +4.4%, +4.6% | +2% | +0.4 to +0.9% |
+
+UVIS F438W (6 bands) has no useful core ratio: the deflector is barely detected. Blank sky rises by 0.1-0.3 of the
+noise per pixel. In the simulations the flux inside 1" is recovered to 0.1%; what stays is a constant sky offset of about
+-0.2 of the noise per pixel, which comes from the sky subtraction, not from the weights.
+
+**Three things the old weights had hidden, and how they are handled.**
+
+1. *Edges of cosmic rays.* LACosmic leaves 100-400 of them per 40" ACS field. A bright pixel used to get a small weight, so
+   they did not show; with sky-only weights they stand at 10-40 sigma. AstroDrizzle's comparison with the median of the other
+   exposures (`driz_cr`) now runs after LACosmic, with loose thresholds (`8.0 5.0`, scale `2.0 1.2`). Scale `5.0 3.0` was tried
+   and is wrong: it leaves real hits in lens cores (J1226+5457, J1110+3649, J0801+4727: 33-72% extra light in one exposure).
+   At `2.0 1.2` one core is clipped, J1451-0239 F814W, where the four exposures agree to 0.7% in flux; that band uses `3.0 2.0`
+   (`second_cr_scale` in `lens_cr_params.json`). **Judge such a flag by the flux in a 5x5 box, exposure by exposure**: a cosmic
+   ray adds light, an undersampled peak only moves it between pixels.
+2. *Hits beside the bad column at x = 2148 of ACS chip 1 (EXTVER 2).* LACosmic does not flag them, and in the two-exposure SWELLS
+   bands the other exposure can have the same column there. 12 such hits, and one in J1215+0047 F814W, are flagged by
+   hand (`extra_cr_boxes` in the same file). The noise map is high or 1e8 there: no clean data exists.
+3. *Warm pixels.* They keep their own noise. The test for "warm" allows for ERR's 1% flat-field term; without it the cores of
+   stars above about 20,000 electrons per pixel lost their weight.
+
+The no-CR comparison mosaic keeps the ERR weights: with sky-only ones its cosmic rays pass for stars in the PSF check.
+
+**Found on the way.** The mosaics of J0959+0410, J1205+4910, J1402+6321 and J1420+6019 F555W had been re-drizzled without their
+tie to F814W (0.5-1.3" off); the shipped stamps were right, and the tie is back. J0912+0029 F555W had used one 2005 exposure
+with a GSC240 position besides the four of 2006; the stamp is now cut from the four, so its noise is 11% higher and its grid moved 0.3 px.
+
+**Noise factors.** All were re-measured on the new mosaics with the patch-median statistic (`AGENTS.md`, *Drizzle correlated
+noise*): 1-8% lower than in v3, F160W 2% higher. The UVIS F438W, F606W, F814W and ACS F555W values had still come from the region-wide
+statistic, which bright neighbours pull up. The noise changes in the table above are for the weights alone.
+
+**The PSF check in F160W.** F160W's science mosaic is named `nocrrej`, like the ERR-weighted comparison mosaics of the other cameras,
+so the check first gave its model stars ERR weights and read bands up to 13% off. `psf_star_check.py` now goes by the `WHTMODEL` card, and real stars
+are 2% narrower than the model, as before. ERR weights had also cut into bright stars: one in J0822+2652 kept 43% of the light
+its exposures hold. The F160W error maps are about 37% larger than with the old weights; the misfit is the same at every star brightness.
 
 ## Positions record repaired (2026-12-24)
 

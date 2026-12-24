@@ -37,6 +37,7 @@ import stamp_paths
 mmap_fits_write.install()
 import mast_target_names
 import mast_archive
+import sky_weights
 from lensfoundry import info_json
 
 # ── Configuration ──────────────────────────────────────────────────────────────
@@ -63,12 +64,14 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 MIN_EXPTIME = 10.0
 _p.add_argument('--cr',          action='store_true', default=False)
 _p.add_argument('--_subprocess', action='store_true', default=False, help=argparse.SUPPRESS)
-# Drizzle output weight type. 'ERR' (default) makes the WHT extension a full
+# Drizzle output weight type. 'SKY' (default since data v4) is ERR without the source's own noise
+# (sky_weights.py): the images are unbiased, and make_stamps puts the source noise back into the
+# noise map. 'ERR', the default up to v3, biased images low by 2-9% in lens cores. It makes the WHT extension a full
 # inverse-variance map (source Poisson + sky + read + dark), so 1/sqrt(WHT) is a
 # CALIBRATED per-pixel noise map -- what make_stamps uses. AstroDrizzle's own
 # default 'EXP' is only an effective-exposure-time map (uncalibrated, missing
 # source shot noise). See DrizzlePac Handbook pp.103,139 and Bayer et al. 2023.
-_p.add_argument('--wht-type',    default='ERR', choices=['ERR', 'IVM', 'EXP'])
+_p.add_argument('--wht-type',    default='SKY', choices=['SKY', 'ERR', 'IVM', 'EXP'])
 # Output-sampling overrides for variant tests (e.g. --out-suffix _s08 --scale 0.08
 # --kernel square). Default None means 'flag not passed' so the IR_OUT_SCALE /
 # IR_OUT_PIXFRAC / FINAL_KERNEL constants below win; an explicit flag always wins.
@@ -141,6 +144,7 @@ try:
     print(f'=== Common WCS: North-up, centre ({_lc.ra.deg:.5f}, {_lc.dec.deg:.5f}) ===')
 except (KeyError, ImportError):
     _common_wcs = {}
+    _lc = None
     print('=== Common WCS: lens not in lens_coords -> native drizzle WCS ===')
 
 
@@ -363,8 +367,9 @@ def run_lacosmic(files, sigclip, objlim):
 def drizzle_weighting(files):
     """(drizzle input, final_wht_type, is_mixed) for these FLTs (cwd = work dir)."""
     exps = sorted({round(float(fits.getheader(f)['EXPTIME']), 2) for f in files})
-    if _a.wht_type != 'ERR' or len(exps) <= 1:
-        return files, _a.wht_type, False
+    wht = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type     # SKY: ERR already rewritten
+    if wht != 'ERR' or len(exps) <= 1:
+        return files, wht, False
     lines = []
     for f in files:
         ivm_name = os.path.basename(f).replace('_flt.fits', '_ivmexp.fits')
@@ -627,6 +632,10 @@ os.system('crds bestrefs --files *flt.fits --sync-references=1 --update-bestrefs
 # error. The TweakReg threshold/searchrad tuning kept below was fixing failures in a
 # step that should not run at all; it is retained only for --align tweakreg.
 flt_files = sorted(glob.glob('*flt.fits'))
+if _a.wht_type == 'SKY':
+    if _lc is None:
+        raise SystemExit('--wht-type SKY needs the lens in info/coords/lens_coords.py')
+    sky_weights.apply(flt_files, _lc)
 _driz_in, _driz_wht, _mixed = drizzle_weighting(flt_files)
 
 if _a.align == 'tweakreg':
@@ -766,6 +775,9 @@ if do_cr:
 for fname in _copy:
     shutil.copy(fname, output_path)
     print(f'  {fname}')
+if _a.wht_type == 'SKY':
+    sky_weights.stamp([os.path.join(output_path, f) for f in _copy],
+                      sky_weights.frames_poisson_factor(flt_files))
 
 # ── Plots ──────────────────────────────────────────────────────────────────────
 print('\n=== Saving plots ===')

@@ -91,6 +91,8 @@ def star_cuts(sample, lens, filt, rel):
     order = np.argsort(-np.asarray(tbl['flux'], float))[:MAX_STARS] if 'flux' in tbl.colnames else slice(MAX_STARS)
     x, y = np.asarray(tbl['x'], float)[order], np.asarray(tbl['y'], float)[order]
     sky = np.transpose(w.wcs_pix2world(x, y, 0)) if len(x) else np.zeros((0, 2))
+    # stars found in the no-CR mosaic: ignore the frames' cosmic-ray flags, which sit on star cores
+    dq_ok = DQ_OK | 4096 if fld['star_pass'] == 'nocrrej' else DQ_OK
     out = {}
     for f in sorted(glob.glob(os.path.join(ws_path, 'data', 'drizzle_files', rel, filt, '*_flc.fits'))):
         root = os.path.basename(f).split('_flc')[0]
@@ -113,7 +115,9 @@ def star_cuts(sample, lens, filt, rel):
                     if q.data[s].shape != rr.shape:
                         continue
                     d, e = q.data[s].astype(float), h['ERR', q.ver].data[s].astype(float)
-                    ok = (e > 0) & ((h['DQ', q.ver].data[s].astype(int) & ~DQ_OK) == 0)
+                    if h['ERR', q.ver].header.get('SKYERR'):      # sky-only drizzle weights
+                        e = np.sqrt(e ** 2 + np.clip(d, 0, None))
+                    ok = (e > 0) & ((h['DQ', q.ver].data[s].astype(int) & ~dq_ok) == 0)
                     snr = (d[rr <= 3] - np.median(d[rr > 5])).sum() / np.sqrt((e[rr <= 3] ** 2).sum())
                     if snr >= MIN_SNR and ok[rr <= 1.5].all() and ok[rr <= 4].mean() >= .9:
                         out[root].append((chip, float(i), float(j), d, e, ok))

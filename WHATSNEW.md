@@ -6,7 +6,15 @@ top), so the whole story is in one place whichever version you land on.
 
 ## Version 4 (in preparation)
 
-**Every PSF is rebuilt, and 36 bands are re-aligned.**
+**Every image and noise map is re-drizzled with better weights, every PSF is rebuilt, and 36 bands are re-aligned.**
+
+*Images and noise maps.* Until v3 the weights used to combine exposures included each pixel's own source noise, which
+made images slightly too faint wherever there is light. The weights now hold only sky, read noise and dark. Median
+change of the flux within 0.3" of the lens centre: ACS +1 to +4%, WFC3/UVIS +2 to +4%, WFPC2 +4 to +5%, F160W +7%. Blank sky
+rises by 0.1 to 0.3 of the noise per pixel. The noise maps still include the source noise.
+Their correction factors (`NOISECOR`) are measured again in every band, now all with one method. Median change of the
+noise: ACS 0 to -2%, F160W +1 to +2%, WFPC2 0 to -4%, WFC3/UVIS -1 to -5%, UVIS F814W -6 to -8%. Cosmic
+rays are removed more completely. Pixel grids do not change because of this, so masks and positions stay valid.
 
 *PSFs.* Each `psf.fits` is now a model of the camera's PSF plus the faint outer light that real stars show and
 the model lacks, measured once per camera and filter on field stars and archive standard stars. No kernel has
@@ -15,9 +23,9 @@ Gaia; the old ones were too broad, most of all in F450W. Median change of the ke
 
 | camera | filter: change in peak |
 |---|---|
-| ACS/WFC | F435W -0.5%, F555W -1.9%, F606W +8% (J0217-0513 only), F814W -2.1% |
-| WFC3/IR | F160W -3.9% |
-| WFC3/UVIS | F438W -8%, F475X -5%, F600LP -11%, F606W +1%, F814W -0.6% |
+| ACS/WFC | F435W -0.3%, F555W -2.0%, F606W +8% (J0217-0513 only), F814W -2.1% |
+| WFC3/IR | F160W -4.0% |
+| WFC3/UVIS | F438W -7%, F475X -5%, F600LP -11%, F606W +1%, F814W -0.6% |
 | WFPC2 | F450W +53%, F606W +9%, F814W -1.3% |
 
 Kernels are now 15 to 21 pixels on a side, so read the size from the file. All error maps (`psf_err.fits`,
@@ -25,12 +33,12 @@ Kernels are now 15 to 21 pixels on a side, so read the size from the file. All e
 
 *Alignment.* The exposures of 29 bands did not line up, which blurred their images; they are re-aligned and
 re-drizzled. J0728+3835 f606W now uses both visits. Seven more bands were moved to match their lens's other
-bands. Images and noise maps of these 36 bands change, except J0232-0408 f606W, where only the coordinates do.
+bands. J0912+0029 f555W now uses four exposures instead of five, and its grid moves by 0.3 pixel.
 Mask pixels change in six: f438W of J0029+2544, J0755+3445, J0918+5104, J1110+2808 and J2342-0120, and
 f450W of J1037+3517.
 
 *F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
-which could break a fit. They now hold 0 in the image and 1e8 in the noise map. All other pixels are unchanged.
+which could break a fit. They now hold 0 in the image and 1e8 in the noise map.
 
 J1213+6708 f814W had a kernel that was off-centre and about 35% too peaked; it is replaced.
 

@@ -561,12 +561,20 @@ the internal history file § WCS.
 
 ## Weight maps and noise: `final_wht_type` and `stamp12_noise.fits`
 
-All scripts take `--wht-type {ERR,IVM,EXP}`. `stamp12_noise.fits` is `1/sqrt(WHT)`, so the
-weight type *is* the noise model. Default **`ERR`** for ACS/WFC3/NICMOS, **`IVM`** for
-WFPC2 (override below).
+All scripts take `--wht-type`; the default is **`SKY`** (since 2026-12-24, data v4), for every camera.
 
-- **`ERR`** — full inverse-variance (source Poisson + sky + read + dark): the correct
-  per-pixel σ for modelling. The blank-sky floor is *included* — don't "add it back".
+- **`SKY`** — weights from sky, read noise and dark only (`scripts/sky_weights.py`, which rewrites the
+  ERR arrays, or the WFPC2 IVM, of the *working copies*). Weights that hold each pixel's own source
+  noise favour the frame that caught less light, and make images 2–9% too faint in lens cores.
+  **The mosaic's `1/sqrt(WHT)` is then the sky noise only.** The products carry `WHTMODEL='SKY'` and
+  `POISSK`, and `lensfoundry.make_stamps` puts the source noise back:
+  σ² = K²/WHT · (1 + POISSK · max(SCI, 0)). Anything that reads a mosaic's weight map must do the same.
+  Needs core ≥ v1.2.2; an older core gives a noise map without source noise.
+- **The no-CR mosaic (`--nocrrej`) keeps `ERR`**, and runs first, before the ERR arrays are rewritten.
+- The rest of this section describes the older types, still available.
+
+- **`ERR`** — full inverse-variance (source Poisson + sky + read + dark): the right
+  σ per pixel, but biased as a weight (above). The blank-sky floor is *included* — don't "add it back".
 - **`EXP`** — uncalibrated exposure-time map, no source shot noise (core/sky ratio ~1.04).
   Not for a likelihood.
 - **`IVM`** — inverse-variance map; DrizzlePac's auto one is background-only, but the WFPC2
@@ -630,7 +638,16 @@ with a warning. This aligns orientation + tangent point, not absolute
 astrometry (still the delivered WCS's job, and `align_wfpc2_to_acs.py`'s for F606W — gallery
 has no equivalent cross-band tie script, and doesn't need one; see *BELLS GALLERY* below).
 
-## Cosmic-ray rejection: LACosmic, not `driz_cr` (ACS **and** WFPC2)
+## Cosmic-ray rejection: LACosmic, then a loose `driz_cr` (ACS, UVIS, WFPC2)
+
+**Since 2026-12-24 the CR pass has two steps.** LACosmic runs as described below; then, with sky-only
+weights and two or more frames, AstroDrizzle's own median/blot/`driz_cr` runs too
+(`sky_weights.SECOND_CR_PASS`: snr `8.0 5.0`, scale `2.0 1.2`), because LACosmic leaves faint cosmic-ray
+edges that the old weights hid. Do not change those thresholds without comparing the flux of each
+exposure in a 5×5 box at the lens cores (`DECISIONS.md` § *Sky-only drizzle weights*). Two more
+per-lens keys in `lens_cr_params.json`, read by the ACS script only: `second_cr_scale` (J1451-0239 f814W) and
+`extra_cr_boxes` (hits flagged by hand, mostly beside the ACS bad column at x = 2148).
+Where the text below says the CR pass is a plain mean without `driz_cr`, it describes `--wht-type ERR`.
 
 `--cr` masks CRs per frame with LACosmic (default
 `--cr-method lacosmic`) then drizzles a plain weighted mean (`median=False, blot=False,
@@ -643,7 +660,7 @@ header). Mask written to DQ bit 4096 with `resetbits=0`.
 this JSON (`{sample:{lens:{filt:{"lacosmic_sigclip":…,"lacosmic_objlim":…}}}}`) else the
 hardcoded `4.5`/`5.0`; an explicit CLI flag always wins (precedence: default < JSON < CLI,
 same as `info/overrides/psf_stars.json`). This **persists** a lens that needed non-default CR tuning so
-a blind re-drizzle keeps it instead of reverting to the default. Currently eight entries, all `sigclip 10 / objlim 12` within a
+a blind re-drizzle keeps it instead of reverting to the default. Currently eight LACosmic entries, all `sigclip 10 / objlim 12` within a
 `lacosmic_relax_radius` of the lens: **J1420+6019 f814W** (the original case), **J1538+5817
 f606W** and **J2302-0840 f606W**, **J0841+3824 f606W** (3.0″) and **J0959+0206 f606W**
 (2.5″), **J0808+4706 f606W** (2.5″), **J1330-0148 f606W** (2.0″) and **J1204+0358 f606W**
@@ -760,22 +777,24 @@ standard stamp's noise map carries it** (`NOISECOR`, since 2026-09-26):
 
 | band / detector | drop window | **factor** | C(0) | `CASR` = 1/√C(0)_drizzle |
 |---|---|---|---|---|
-| F814W ACS/WFC | ±1 px | **1.17** (2026-10-06; was 1.18) | 0.57 | 1.50 |
-| F555W ACS/WFC | ±1 px | **1.17** (2026-09-26, not re-measured) | 0.57 | 1.50 |
-| F606W ACS/WFC | ±1 px | **1.20** (J0217-0513 only) | | |
-| F450W WFPC2 | ±1 px | **1.15** (native grid, 2026-12-15) | | |
-| F606W WFPC2 | ±1 px | **1.10** (native grid, 2026-12-15; was 1.04 at 0.05″) | | |
-| F814W WFPC2 | ±1 px | **1.09** (native grid, 2026-12-15) | | |
-| F160W WFC3/IR | ±1 px | **1.10** (native grid, 2026-12-18; was 1.00 at 0.06″) | | |
-| F475X / F600LP WFC3/UVIS | ±1 px | **1.21 / 1.19** (SL2S; 9 F475X overrides) | | 1.30 |
-| F438W / F606W / F814W WFC3/UVIS | ±1 px | **1.24 / 1.18 / 1.26** (gallery, 2026-09-26, not re-measured) | 0.72–0.84 | 1.30 |
+| F814W ACS/WFC | ±1 px | **1.16** (was 1.17) | 0.57 | 1.50 |
+| F555W ACS/WFC | ±1 px | **1.14** (was 1.17) | 0.57 | 1.50 |
+| F435W ACS/WFC | ±1 px | **1.19** (was 1.20) | | |
+| F606W ACS/WFC | ±1 px | **1.18** (J0217-0513 only; was 1.20) | | |
+| F450W WFPC2 | ±1 px | **1.10** (was 1.15) | | |
+| F606W WFPC2 | ±1 px | **1.08** (was 1.10) | | |
+| F814W WFPC2 | ±1 px | **1.05** (was 1.09) | | |
+| F160W WFC3/IR | ±1 px | **1.12** (was 1.10) | | |
+| F475X / F600LP WFC3/UVIS | ±1 px | **1.19 / 1.13** (was 1.21 / 1.19; 9 F475X overrides) | | 1.30 |
+| F438W / F606W / F814W WFC3/UVIS | ±1 px | **1.16 / 1.14 / 1.16** (was 1.24 / 1.18 / 1.26; 2 F606W overrides) | 0.72–0.84 | 1.30 |
+
+All values were re-measured on 2026-12-24 on the 303 sky-weighted mosaics of data v4, every band
+with the patch-median statistic below ("was" is the v3 value).
 
 ### Repo-wide factors and the patch-median statistic (2026-10-06)
 
 **One value per camera/band, measured across every sample that has it, plus rule-based
 per-lens overrides** — the factor tracks observing conditions (epoch, sky level), not sample.
-GALLERY UVIS and SLACS F555W keep their 2026-09-26 values; their mosaics were not rebuilt
-in the 2026-10-06 campaign.
 
 **Statistic: the patch-median ACF** (`lensfoundry.measure_corr_factor`, `acf_patch`) — the same
 kernel-window ACF computed on every 10″ sub-patch of the ±30″ region and medianed. The old
@@ -786,9 +805,12 @@ a structure outlier.
 
 **Override rule:** a lens's patch median is more than 0.10 from its band median, AND the band
 median lies outside the lens's own 16–84% patch range (a "3 band-σ" form can't fire on a
-bimodal band). It yields exactly the 9 low-sky GO-17130 F475X fields (1.32–1.43; MDRIZSKY
+bimodal band). It yields the 9 low-sky GO-17130 F475X fields (1.29–1.35; MDRIZSKY
 below ~29 e⁻), consistent with the UVIS pixel-based CTE correction adding noise at low
-background by 2023. The 2009–10 GO-11588 snapshots sit at 1.14–1.20 even at 7–14 e⁻.
+background by 2023. The 2009–10 GO-11588 snapshots sit at 1.11–1.16 even at 7–14 e⁻.
+It also yields the two 12-exposure UVIS F606W bands, J1110+3649 (1.24) and J1201+4743 (1.30).
+Before accepting a new override, repeat it with the 1.5σ source mask: J0819+4534 F160W passes the rule
+at 1.26 but falls to 1.11, so faint sources cause it and it has no override.
 
 **Camera ageing:** ACS F814W rises 1.18 (2004–07, n = 42) to 1.20 (2010–11, n = 25) —
 about 2.5σ but under 2% in the noise map, inside the lens-to-lens scatter, so one value covers
@@ -2640,10 +2662,8 @@ Written by hand:
   `bcfill` branch (`on_main: false`): exact commands, tracks kept, pixels filled, the noise
   caveat. Read it before trusting a per-pixel noise value on those branch stamps.
 - **`info/overrides/lens_cr_params.json`**, **`psf_stars.json`** — per-lens overrides (see *Cosmic-ray
-  rejection*, *PSF generation*). **lens_cr_params.json currently has five entries** (SLACS
-  J1420+6019 f814W, J1538+5817 f606W, J2302-0840 f606W; swells J0841+3824 f606W; dinos
-  J0959+0206 f606W — the last two added 2026-11-16 for LACosmic eating the arc knots into
-  zero-weight holes; see `DECISIONS.md` § *Mask verdicts*).
+  rejection*, *PSF generation*). The entries and the reasons for them are listed in
+  *Cosmic-ray rejection*.
 - **`noise_corr_factors.json`** — `{instrument/detector: {filter: factor}}` plus
   `_lens_overrides: {sample: {lens: {filter: factor}}}` (the 9 low-sky GO-17130 F475X fields): the
   noise-map inflation `lensfoundry.make_stamps` applies by default — an ERR deficit plus faint
@@ -3144,8 +3164,8 @@ matching the SLACS convention.
 
 ## AstroDrizzle key parameters
 
-- **CR pass** (default for ACS + WFPC2): **LACosmic** — mask CRs per frame, then a
-  plain-mean drizzle (`median=False, blot=False, driz_cr=False`, `resetbits=0`). This is the
+- **CR pass** (default for ACS + WFPC2): **LACosmic** — mask CRs per frame, then a loose
+  median/blot/`driz_cr` (`sky_weights.SECOND_CR_PASS`) and a weighted-mean drizzle (`resetbits=0`). This is the
   product downstream reads. `--cr-method drizcr` restores the AstroDrizzle route (which eats
   the core).
 - **No-CR pass** (`median=False, blot=False, driz_cr=False`): uncleaned, opt-in via
@@ -3239,8 +3259,8 @@ target), F814W second, and does **not** `rm` the output dir first (unlike
   Excess noise is only slightly above native ACS at the drop scale (1.18–1.26 visible UVIS vs
   1.17–1.18 ACS). `lensfoundry.make_stamps` applies the measured factor by default — see *Drizzle
   correlated noise*.
-- **CR pass, ERR weighting**: same LACosmic-then-plain-mean route as ACS/WFPC2
-  (`resetbits=0` on the CR pass, `4096` on no-CR), same `--wht-type ERR` with `K=1` (UVIS
+- **CR pass, sky-only weighting**: same route as ACS/WFPC2
+  (`resetbits=0` on the CR pass, `4096` on no-CR), same `--wht-type SKY` with `K=1` (UVIS
   FLC ERR is in electrons, like ACS, not electrons/s like WFC3/IR).
 - **F225W/F275W are unusable for lens science, sample-wide — confirmed, not just a faint
   deflector.** A 2026-07-29 same-stretch S/N check found the *arc* undetected too, not only the

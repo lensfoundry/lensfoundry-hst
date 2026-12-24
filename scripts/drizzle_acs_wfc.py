@@ -40,6 +40,7 @@ import mast_target_names
 import mast_archive
 import frame_registration
 import visit_wcs
+import sky_weights
 from lensfoundry import info_json
 import stamp_paths
 
@@ -97,13 +98,15 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 # `> 0` does not catch. 10s matches WFPC2's own MIN_EXPTIME (drizzle_wfpc2_wf3.py) --
 # below it a frame is noise, not science.
 MIN_EXPTIME = 10.0
-# Drizzle output weight type. 'ERR' (default) makes the WHT extension a full
+# Drizzle output weight type. 'SKY' (default since data v4) is ERR without the source's own noise
+# (sky_weights.py): the images are unbiased, and make_stamps puts the source noise back into the
+# noise map. 'ERR', the default up to v3, biased images low by 2-9% in lens cores. It makes the WHT extension a full
 # inverse-variance map (source Poisson + sky + read + dark), so 1/sqrt(WHT) is a
 # CALIBRATED per-pixel noise map -- what make_stamps uses. AstroDrizzle's own
 # default is 'EXP', which is only an effective-exposure-time map (uncalibrated, and
 # missing source shot noise), so 1/sqrt(EXP-WHT) is not a physical noise map. See
 # DrizzlePac Handbook pp.103,139 and Bayer et al. 2023 (sigma=sqrt(N/W+sigma_sky^2)).
-_p.add_argument('--wht-type',    default='ERR', choices=['ERR', 'IVM', 'EXP'])
+_p.add_argument('--wht-type',    default='SKY', choices=['SKY', 'ERR', 'IVM', 'EXP'])
 _p.add_argument('--block-exptime', type=float, default=None,
                 help='override the %.0fs total-exposure block threshold for this run '
                      '(e.g. 400 to admit a single 420s SLACS SNAP frame). Does not change '
@@ -231,6 +234,7 @@ filt           = _a.filt
 do_cr          = _a.cr
 do_nocrrej     = _a.nocrrej
 _is_subprocess = _a._subprocess
+_driz_wht      = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type   # what AstroDrizzle is told
 if not do_cr and not do_nocrrej:
     _p.error('nothing to do: --no-cr given without --nocrrej (no drizzle pass requested)')
 
@@ -591,7 +595,7 @@ if _is_subprocess:
                                resetbits=4096,
                                final_fillval=None, final_bits='256,64,16',
                                final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -922,13 +926,21 @@ LACOSMIC_DEFAULTS = (4.5, 5.0)   # (sigclip, objlim): the values used without an
 ACS_NATIVE_SCALE = 0.05          # arcsec/px, ACS/WFC
 
 
-def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None):
+def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None, extra=None):
     """Flag cosmic rays into DQ bit 4096 of each FLC, in place.
 
     relax_radius (arcsec, info/overrides/lens_cr_params.json `lacosmic_relax_radius`): the per-lens
     relaxed sigclip/objlim apply only within this radius of the lens; the defaults apply
     everywhere else. This is the same rule as drizzle_wfpc2_wf3.py, for J1420+6019, whose
-    frame-wide relaxed setting left cosmic rays in the blank sky."""
+    frame-wide relaxed setting left cosmic rays in the blank sky.
+
+    extra (`extra_cr_boxes` in the same file): {rootname: [[EXTVER, x0, x1, y0, y1], ...]}, 0-based
+    inclusive pixel boxes to flag as well: hits checked by eye that no automatic pass can find,
+    mostly where the only other exposure has its bad column on the same sky."""
+    extra = extra or {}
+    unknown = set(extra) - {os.path.basename(f).split('_')[0] for f in files}
+    if unknown:
+        raise SystemExit(f'extra_cr_boxes names frames this band does not have: {sorted(unknown)}')
     import astroscrappy
     total = 0
     for fname in files:
@@ -952,11 +964,42 @@ def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None):
                     inner = (np.hypot(xx - float(x), yy - float(y)) * ACS_NATIVE_SCALE
                              <= relax_radius)
                     mask = np.where(inner, mask, _detect(*LACOSMIC_DEFAULTS))
+                for e, x0, x1, y0, y1 in extra.get(os.path.basename(fname).split('_')[0], []):
+                    if e == ext:
+                        mask[y0:y1 + 1, x0:x1 + 1] = True
                 dq[mask] |= CR_BIT
                 total += int(mask.sum())
                 hdul['DQ', ext].data = dq
     print(f'  LACosmic flagged {total} pixels across {len(files)} frames')
 
+
+# ── AstroDrizzle, no CR rejection: first, in a subprocess to free memory ──────
+# Only when requested (--nocrrej): a comparison product, which only the star check of make_psf
+# reads. It keeps the ERR weights: with sky-only ones its cosmic rays count fully and pass for
+# stars. So it runs before the ERR arrays are rewritten, and before LACosmic writes its flags.
+_noncr_wht = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type
+if do_cr and do_nocrrej:
+    print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
+    _result = subprocess.run(
+        [sys.executable, os.path.abspath(__file__),
+         '--lens', lens, '--filt', filt, '--sample', sample,
+         '--wht-type', _noncr_wht, '--_subprocess']
+        # bcfill/crfill only affect which work dir the subprocess reads (the FLCs there
+        # are already filled); pass the flags so it resolves the right
+        # data/drizzle_files[_bcfill][_crfill]/ tree.
+        + (['--bcfill'] if _a.bcfill else [])
+        + (['--crfill'] if _a.crfill else []),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+    )
+    sys.stdout.write(_result.stdout)
+    sys.stdout.flush()
+    if _result.returncode != 0:
+        raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
+
+if do_cr and _a.wht_type == 'SKY':
+    if _lc is None:
+        raise SystemExit('--wht-type SKY needs the lens in info/coords/lens_coords.py')
+    sky_weights.apply(flc_files, _lc)
 
 # ── AstroDrizzle pass 1: with CR rejection ────────────────────────────────────
 if do_cr:
@@ -969,7 +1012,8 @@ if do_cr:
             print(f'  relaxed sigclip={_a.lacosmic_sigclip}/objlim={_a.lacosmic_objlim} within '
                   f'{_relax_r}" of the lens only; defaults {LACOSMIC_DEFAULTS} elsewhere')
         run_lacosmic(flc_files, _a.lacosmic_sigclip, _a.lacosmic_objlim,
-                     relax_radius=_relax_r, lens_coord=_lc)
+                     relax_radius=_relax_r, lens_coord=_lc,
+                     extra=_cr_ovr.get('extra_cr_boxes'))
         # --crfill goes HERE: after the flags exist, before anything drizzles them away.
         if _a.crfill:
             print('\n=== crfill: filling LACosmic cosmic rays (DQ 4096) pre-drizzle ===')
@@ -985,14 +1029,15 @@ if do_cr:
                                    skysub=True, skymethod='localmin',
                                    driz_sep_wcs=True, driz_sep_scale=0.05,
                                    driz_sep_bits='256,64,16', driz_sep_fillval=-1,
-                                   median=False, blot=False, driz_cr=False,
+                                   **sky_weights.second_cr_pass(_a.wht_type, len(flc_files),
+                                                                _cr_ovr.get('second_cr_scale')),
                                    # resetbits defaults to 4096 and would clear the very
                                    # bit LACosmic just wrote, silently reverting to an
                                    # unmasked drizzle that still looks plausible.
                                    resetbits=0,
                                    final_fillval=None, final_bits='256,64,16',
                                    final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                    num_cores=_num_cores)
     else:
@@ -1009,7 +1054,7 @@ if do_cr:
                                    driz_cr_snr=_a.driz_cr_snr, driz_cr_scale=_a.driz_cr_scale,
                                    final_fillval=None, final_bits='256,64,16',
                                    final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                    num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -1017,27 +1062,6 @@ if do_cr:
 
     print('\n=== Cropping (CR) ===')
     crop_to_coverage('acs_wfc_flc_cr_drc_sci.fits', 'acs_wfc_flc_cr_drc_wht.fits')
-
-    # ── AstroDrizzle pass 2: no CR rejection in subprocess to free memory ─────
-    # Only when explicitly requested (--nocrrej); it is a comparison product, not
-    # consumed downstream. The subprocess gets a clean memory slate after the CR pass.
-    if do_nocrrej:
-        print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
-        _result = subprocess.run(
-            [sys.executable, os.path.abspath(__file__),
-             '--lens', lens, '--filt', filt, '--sample', sample,
-             '--wht-type', _a.wht_type, '--_subprocess']
-            # bcfill/crfill only affect which work dir the subprocess reads (the FLCs there
-            # are already filled); pass the flags so it resolves the right
-            # data/drizzle_files[_bcfill][_crfill]/ tree.
-            + (['--bcfill'] if _a.bcfill else [])
-            + (['--crfill'] if _a.crfill else []),
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
-        )
-        sys.stdout.write(_result.stdout)
-        sys.stdout.flush()
-        if _result.returncode != 0:
-            raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
 
 else:
     # ── AstroDrizzle pass 2: no CR rejection ──────────────────────────────────
@@ -1057,7 +1081,7 @@ else:
                                resetbits=4096,
                                final_fillval=None, final_bits='256,64,16',
                                final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -1087,6 +1111,10 @@ if do_nocrrej:
 for fname in _copy:
     shutil.copy(fname, output_path)
     print(f'  {fname}')
+
+if do_cr and _a.wht_type == 'SKY':
+    sky_weights.stamp([os.path.join(output_path, f) for f in _copy if '_cr_' in f],
+                      sky_weights.frames_poisson_factor(flc_files))
 
 # Record the bad-column fill in the product header so a stamp cut from data/drizzled_bcfill/
 # is self-identifying, not distinguishable only by which tree it came out of.
