@@ -127,9 +127,11 @@ def backfill_positions(dry_run):
                         b['grid'] = grid
                         n_added += 1
     if n_added and not dry_run:
-        with open(prov_path, 'w') as f:
+        tmp = f'{prov_path}.{os.getpid()}.tmp'
+        with open(tmp, 'w') as f:
             json.dump(data, f, indent=4, sort_keys=True)
             f.write('\n')
+        os.replace(tmp, prov_path)
     return n_added, n_ok, n_missing
 
 

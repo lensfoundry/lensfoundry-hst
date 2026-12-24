@@ -24,6 +24,7 @@ Example:
         --old-stamp <path-to-old-grid stamp sci.fits>
 """
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -162,6 +163,9 @@ def main():
     # ---- positions ----
     pos_path = os.path.join(band_dir, f'{prefix}_positions.json')
     prov_path = os.path.join(WS, 'info', 'provenance', 'lens_positions.json')
+    # one lock for the whole read-change-write: two bands regridded at once corrupted this file on 2026-12-24
+    lock = open(prov_path + '.lock', 'w')
+    fcntl.flock(lock, fcntl.LOCK_EX)
     data = info_json.load(prov_path)
     lens_recs = data.setdefault(a.sample, {}).setdefault(a.lens, {})
     grid = grid_record(new_hdr)
@@ -195,8 +199,11 @@ def main():
         for b in rec.get('broadcast_to', []):
             if b.get('filt') == a.filt:
                 b['grid'] = grid
-    with open(prov_path, 'w') as f:
+    tmp = f'{prov_path}.{os.getpid()}.tmp'
+    with open(tmp, 'w') as f:
         json.dump(data, f, indent=4, sort_keys=True)
+    os.replace(tmp, prov_path)
+    lock.close()
     print('=== done ===')
 
 

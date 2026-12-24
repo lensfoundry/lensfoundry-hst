@@ -1341,4 +1341,13 @@ data and on simulations with a known answer. Error of the flux inside 0.3":
   the shipped weights leave in rings and blank sky.
 - The noise map, sky plus the image's own Poisson noise, stays within 4% of the shipped one: no loss of depth.
 - The output grids do not change, so masks and positions stay valid.
+- The PSFs hardly depend on the choice: in the six bands the kernel, averaged over 25 injected stars, changes by at most
+  0.7% at the peak. A single star at the exact lens centre changes by 1-5%, because only there do the shipped weights see the lens core.
 - **The products still use the shipped weights.** Adopting sky-only weights means re-drizzling every band.
+
+## Positions record repaired (2026-12-24)
+
+Two bands regridded at the same moment corrupted `info/provenance/lens_positions.json`: it held a complete document followed by
+leftovers, and lost the J1644+2625 f606W_visit2 update. The record is restored, and those of J0232-0408 f606W and J1037+3517 f450W
+now match their position files. The position files themselves were right: in the bands tied to their lens's other bands the
+marks sit on the lensed images better than in v3. `regrid_stamp_extras.py` now holds a lock and swaps the file in whole.

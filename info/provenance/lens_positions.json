@@ -2762,44 +2762,43 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        1.110377,
-                        0.225354
+                        1.09469,
+                        0.308062
                     ],
                     [
-                        0.318377,
-                        -0.843846
+                        0.30269,
+                        -0.761138
                     ],
                     [
-                        -0.830023,
-                        -0.289446
+                        -0.84571,
+                        -0.206739
                     ],
                     [
-                        -0.394423,
-                        1.096554
+                        -0.41011,
+                        1.179261
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            1.110377,
-                            0.225354
+                            1.09469,
+                            0.308062
                         ],
                         [
-                            0.318377,
-                            -0.843846
+                            0.30269,
+                            -0.761138
                         ],
                         [
-                            -0.830023,
-                            -0.289446
+                            -0.84571,
+                            -0.206739
                         ],
                         [
-                            -0.394423,
-                            1.096554
+                            -0.41011,
+                            1.179261
                         ]
                     ]
                 ],
-                "reprojection_shift_mas": 51.27,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "tied to the other bands 2026-12-23: old stamp -> new stamp through sky coords"
             }
         },
         "J0849-0412": {
@@ -16264,16 +16263,16 @@
                         "filt": "f606W_visit2",
                         "grid": {
                             "centre_radec": [
-                                251.1795547,
-                                26.42374367
+                                251.17955465,
+                                26.42374376
                             ],
                             "crpix": [
                                 60.4721,
                                 59.5601
                             ],
                             "crval": [
-                                251.17955556,
-                                26.42371766
+                                251.17955551,
+                                26.42371776
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -16367,6 +16366,52 @@
                 "snap_moved_px_max": 0.91,
                 "snap_moved_px_mean": 0.88,
                 "snap_radius_px": 1
+            },
+            "f606W_visit2": {
+                "grid": {
+                    "centre_radec": [
+                        251.17955465,
+                        26.42374376
+                    ],
+                    "crpix": [
+                        60.4721,
+                        59.5601
+                    ],
+                    "crval": [
+                        251.17955551,
+                        26.42371776
+                    ],
+                    "pixel_scale_arcsec": 0.0996,
+                    "shape": [
+                        120,
+                        120
+                    ]
+                },
+                "pixel_scale_arcsec": 0.0996,
+                "positions_arcsec": [
+                    [
+                        -0.746667,
+                        0.348446
+                    ],
+                    [
+                        1.842933,
+                        0.348446
+                    ]
+                ],
+                "positions_arcsec_by_set": [
+                    [
+                        [
+                            -0.746667,
+                            0.348446
+                        ],
+                        [
+                            1.842933,
+                            0.348446
+                        ]
+                    ]
+                ],
+                "reprojection_shift_mas": 0.36,
+                "rereferenced": "exposures re-registered 2026-12-24: old stamp -> new stamp through sky coords"
             }
         },
         "J1709+2324": {
@@ -19301,36 +19346,35 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        1.369557,
-                        -0.016771
+                        1.461101,
+                        -0.052229
                     ],
                     [
-                        -2.830443,
-                        0.183229
+                        -2.738899,
+                        0.14777
                     ],
                     [
-                        -1.380443,
-                        -1.016771
+                        -1.288899,
+                        -1.052229
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            1.369557,
-                            -0.016771
+                            1.461101,
+                            -0.052229
                         ],
                         [
-                            -2.830443,
-                            0.183229
+                            -2.738899,
+                            0.14777
                         ],
                         [
-                            -1.380443,
-                            -1.016771
+                            -1.288899,
+                            -1.052229
                         ]
                     ]
                 ],
-                "reprojection_shift_mas": 49.78,
-                "rereferenced": "2026-12-23 frame registration re-drizzle: old stamp -> new stamp through sky coords"
+                "rereferenced": "tied to the other bands 2026-12-23: old stamp -> new stamp through sky coords"
             },
             "f606W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -21005,46 +21049,6 @@
                                 98.2698
                             ],
                             "crval": [
-                                325.47781768,
-                                -0.02011654
-                            ],
-                            "pixel_scale_arcsec": 0.0996,
-                            "shape": [
-                                201,
-                                201
-                            ]
-                        },
-                        "note": "positions broadcast with the 2026-11-16 SWELLS F450W reduction (lens deliberately empty; not in the original broadcast_to)",
-                        "prefix": "stamp20"
-                    }
-                ],
-                "deliberately_empty": "image positions too uncertain to mark (2026-09-26); empty Grid2DIrregular written so the lens is not re-offered",
-                "grid": {
-                    "centre_radec": [
-                        325.4778116,
-                        -0.0200381
-                    ],
-                    "crpix": [
-                        100.2145,
-                        99.3652
-                    ],
-                    "crval": [
-                        325.47783333,
-                        -0.02008333
-                    ],
-                    "pixel_scale_arcsec": 0.0996,
-                    "shape": [
-                        201,
-                        201
-                    ]
-                },
-                "marked_filt": "f606W",
-                "n_positions": 0,
-                "positions_arcsec": []
-            }
-        }
-    }
-}crval": [
                                 325.47781768,
                                 -0.02011654
                             ],
