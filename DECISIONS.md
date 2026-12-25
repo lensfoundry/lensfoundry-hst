@@ -1286,6 +1286,17 @@ copy of the marked band (largest J1251-0208, J1032+5322 and J0959+0206); copied 
 the hand-made marks sit where they did relative to the lens light in v3. Of 142 band pairs, 140 could be measured from field sources:
 median offset 10 mas, 90% under 35. The largest confirmed by the image content near the lens is J1251-0208 f160W, 67 mas.
 
+**26 bands tied, 2026-12-25.** Every offset of 25 mas or more that is above 3 sigma and that the image content near the lens
+confirms to 25 mas is removed. Median offset now 6 mas, 90% under 18. The amounts are in `lens_field_ties.json`.
+- f160W to f814W: J0252+0039, J0808+4706, J0903+4116, J1020+1122, J1023+4230, J1029+0420, J1153+4612, J1430+4105.
+- WFPC2 f606W: J0008-0004, J1331+3638, J1430+4105 to f814W; J0226-0420, J0959+0206, J1358+5459 to f475X; J1419+5117 to
+  f600LP; J1251-0208 to f160W. WFPC2 f450W to f814W: J0841+3824, J1032+5322, J1117+4704, J1331+3638.
+- ACS to f814W: J0216-0813 and J1205+4910 f555W, J1111+2234 f435W. UVIS f814W to f606W: J0755+3445, J0918+5104, J2342-0120
+  (f438W is tied to f606W there, so moving f814W keeps all three together).
+- The stamps keep exactly the same pixels: their CRVAL was updated, then they were cut again with `--center-from` themselves.
+- Left alone, not firm: J0820+4847 f450W (35 +/- 12 mas) and J2141-0001 f450W (10 faint sources say 62, its galaxy light 8).
+- J1358+5459 f606W is the weakest tie: f475X and f600LP agree to 2 mas but give f606W offsets 31 mas apart; their mean is used.
+
 ## Audit of the v4 products (2026-12-24)
 
 A review of every v4 change against raw frames, Gaia and STScI's published values, before release.

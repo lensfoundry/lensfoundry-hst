@@ -134,6 +134,16 @@
                         "n_sources": 25,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f475X",
+                        "dE_mas": -9.4,
+                        "dN_mas": 31.3,
+                        "err_mas": 8.5,
+                        "n_sources": 16,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -223,6 +233,16 @@
                         "n_sources": 22,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f475X",
+                        "dE_mas": -45.6,
+                        "dN_mas": -6.7,
+                        "err_mas": 7.2,
+                        "n_sources": 10,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             },
@@ -364,6 +384,21 @@
                         "residual_after": "13 mas"
                     }
                 ]
+            },
+            "f814W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f606W",
+                        "dE_mas": -24.2,
+                        "dN_mas": -24.9,
+                        "err_mas": 3.3,
+                        "n_sources": 40,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
             }
         },
         "J0918+5104": {
@@ -379,6 +414,21 @@
                         "n_sources": 5,
                         "files": 2,
                         "residual_after": "0 mas"
+                    }
+                ]
+            },
+            "f814W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f606W",
+                        "dE_mas": -13.3,
+                        "dN_mas": -37.7,
+                        "err_mas": 2.8,
+                        "n_sources": 29,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -413,6 +463,21 @@
                         "n_sources": 13,
                         "files": 2,
                         "residual_after": "0 mas"
+                    }
+                ]
+            },
+            "f814W": {
+                "ref": "f606W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f606W",
+                        "dE_mas": -21.3,
+                        "dN_mas": -24.1,
+                        "err_mas": 2.7,
+                        "n_sources": 62,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -474,6 +539,16 @@
                         "n_sources": 20,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f475X",
+                        "dE_mas": -34.3,
+                        "dN_mas": 0.8,
+                        "err_mas": 7.3,
+                        "n_sources": 34,
+                        "files": 2,
+                        "method": "field sources, weighted mean of f475X and f600LP"
                     }
                 ]
             }
@@ -531,7 +606,7 @@
         },
         "J1419+5117": {
             "f606W": {
-                "ref": "f475X",
+                "ref": "f600LP",
                 "history": [
                     {
                         "date": "2026-10-14",
@@ -542,6 +617,16 @@
                         "n_sources": 31,
                         "files": 2,
                         "residual_after": "0 mas"
+                    },
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f600LP",
+                        "dE_mas": -5.9,
+                        "dN_mas": 33.6,
+                        "err_mas": 4.3,
+                        "n_sources": 37,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -565,6 +650,23 @@
         }
     },
     "slacs": {
+        "J0008-0004": {
+            "f606W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -27.7,
+                        "dN_mas": 14.4,
+                        "err_mas": 7.4,
+                        "n_sources": 15,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
         "J0029-0055": {
             "f160W": {
                 "ref": "f814W",
@@ -579,6 +681,142 @@
                         "files": 2,
                         "method": "field sources",
                         "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
+        "J0216-0813": {
+            "f555W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -18.1,
+                        "dN_mas": -17.9,
+                        "err_mas": 1.4,
+                        "n_sources": 273,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J0252+0039": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -30.5,
+                        "dN_mas": -1.1,
+                        "err_mas": 5.8,
+                        "n_sources": 59,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J0808+4706": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 26.3,
+                        "dN_mas": 23.8,
+                        "err_mas": 4.8,
+                        "n_sources": 84,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J0903+4116": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -39.8,
+                        "dN_mas": -7.8,
+                        "err_mas": 2.4,
+                        "n_sources": 161,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1020+1122": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 25.7,
+                        "dN_mas": 19.5,
+                        "err_mas": 3.4,
+                        "n_sources": 56,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1023+4230": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -2.7,
+                        "dN_mas": -49.4,
+                        "err_mas": 4.2,
+                        "n_sources": 106,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1153+4612": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -21.7,
+                        "dN_mas": -19.9,
+                        "err_mas": 2.7,
+                        "n_sources": 123,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1205+4910": {
+            "f555W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -29.6,
+                        "dN_mas": -3.4,
+                        "err_mas": 1.3,
+                        "n_sources": 353,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -616,9 +854,92 @@
                     }
                 ]
             }
+        },
+        "J1430+4105": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -16.3,
+                        "dN_mas": 25.2,
+                        "err_mas": 4.2,
+                        "n_sources": 132,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            },
+            "f606W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 23.1,
+                        "dN_mas": 39.1,
+                        "err_mas": 4.3,
+                        "n_sources": 47,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
         }
     },
     "swells": {
+        "J0841+3824": {
+            "f450W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -18.7,
+                        "dN_mas": -19.5,
+                        "err_mas": 7.3,
+                        "n_sources": 19,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1029+0420": {
+            "f160W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 33.3,
+                        "dN_mas": -34.2,
+                        "err_mas": 5.3,
+                        "n_sources": 82,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1032+5322": {
+            "f450W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -11.4,
+                        "dN_mas": -30.6,
+                        "err_mas": 7.5,
+                        "n_sources": 10,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
         "J1037+3517": {
             "f450W": {
                 "ref": "f606W",
@@ -632,6 +953,40 @@
                         "n_sources": 41,
                         "files": 2,
                         "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
+        "J1111+2234": {
+            "f435W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -20.9,
+                        "dN_mas": -46.8,
+                        "err_mas": 2.0,
+                        "n_sources": 117,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1117+4704": {
+            "f450W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": -22.4,
+                        "dN_mas": 16.8,
+                        "err_mas": 6.3,
+                        "n_sources": 10,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }
@@ -686,6 +1041,55 @@
                         "n_sources": 5,
                         "files": 2,
                         "residual_after": "0 mas"
+                    }
+                ]
+            }
+        },
+        "J1251-0208": {
+            "f606W": {
+                "ref": "f160W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f160W",
+                        "dE_mas": -6.3,
+                        "dN_mas": -66.8,
+                        "err_mas": 8.5,
+                        "n_sources": 26,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            }
+        },
+        "J1331+3638": {
+            "f450W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 9.3,
+                        "dN_mas": 27.3,
+                        "err_mas": 7.9,
+                        "n_sources": 12,
+                        "files": 2,
+                        "method": "field sources"
+                    }
+                ]
+            },
+            "f606W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 26.0,
+                        "dN_mas": -2.1,
+                        "err_mas": 7.2,
+                        "n_sources": 21,
+                        "files": 2,
+                        "method": "field sources"
                     }
                 ]
             }

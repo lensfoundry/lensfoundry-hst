@@ -47,6 +47,10 @@ off). J1636+4707, J1614+4522, J1436-0000, J0157-0056 and J2302-0840 are cut agai
 off). The images are the same, moved by 1 or 2 whole pixels; masks and positions move with them. J1306+0600 f606W
 is also moved by 0.06″ to match its f814W; its pixels do not change, only its coordinates and copied positions.
 
+A further 26 bands on 24 lenses were 0.026-0.067″ from their lens's other bands and are moved onto them in the same way:
+pixels, noise maps, PSFs and masks are unchanged; coordinates and the image positions copied between bands are corrected.
+The typical offset between the bands of a lens is now 0.006″. The bands are listed in `DECISIONS.md`.
+
 *F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
 which could break a fit. They now hold 0 in the image and 1e8 in the noise map.
 
