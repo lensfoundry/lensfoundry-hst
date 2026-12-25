@@ -3114,28 +3114,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        -0.361055,
-                        -0.711007
+                        -0.387264,
+                        -0.718198
                     ],
                     [
-                        1.460545,
-                        1.070993
+                        1.434336,
+                        1.063802
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -0.361055,
-                            -0.711007
+                            -0.387264,
+                            -0.718198
                         ],
                         [
-                            1.460545,
-                            1.070993
+                            1.434336,
+                            1.063802
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 37.8,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: record brought in step with the positions file"
             }
         },
         "J0959+0206": {
@@ -3297,44 +3297,44 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        -0.751355,
-                        0.031463
+                        -0.77932,
+                        0.033595
                     ],
                     [
-                        0.476245,
-                        0.387863
+                        0.44828,
+                        0.389995
                     ],
                     [
-                        -0.394955,
-                        -0.681337
+                        -0.42292,
+                        -0.679205
                     ],
                     [
-                        0.159445,
-                        -0.760537
+                        0.13148,
+                        -0.758405
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -0.751355,
-                            0.031463
+                            -0.77932,
+                            0.033595
                         ],
                         [
-                            0.476245,
-                            0.387863
+                            0.44828,
+                            0.389995
                         ],
                         [
-                            -0.394955,
-                            -0.681337
+                            -0.42292,
+                            -0.679205
                         ],
                         [
-                            0.159445,
-                            -0.760537
+                            0.13148,
+                            -0.758405
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 47.26,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: copied again exactly from f475X"
             }
         },
         "J1359+5535": {
@@ -3717,36 +3717,36 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        1.500827,
-                        1.091407
+                        1.504395,
+                        1.086937
                     ],
                     [
-                        -1.350374,
-                        0.061812
+                        -1.346807,
+                        0.057341
                     ],
                     [
-                        -0.162376,
-                        -1.16579
+                        -0.158809,
+                        -1.170261
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            1.500827,
-                            1.091407
+                            1.504395,
+                            1.086937
                         ],
                         [
-                            -1.350374,
-                            0.061812
+                            -1.346807,
+                            0.057341
                         ],
                         [
-                            -0.162376,
-                            -1.16579
+                            -0.158809,
+                            -1.170261
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 36.24,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: copied again exactly from f475X"
             }
         },
         "J1406+5226": {
@@ -3874,28 +3874,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.011711,
-                        -0.711555
+                        -0.020636,
+                        -0.706908
                     ],
                     [
-                        -0.067484,
-                        1.070445
+                        -0.099834,
+                        1.075093
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.011711,
-                            -0.711555
+                            -0.020636,
+                            -0.706908
                         ],
                         [
-                            -0.067484,
-                            1.070445
+                            -0.099834,
+                            1.075093
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 35.43,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: record brought in step with the positions file"
             }
         },
         "J2203+0205": {
@@ -7730,28 +7730,28 @@
                 "pixel_scale_arcsec": 0.1283,
                 "positions_arcsec": [
                     [
-                        0.850646,
-                        0.601953
+                        0.771603,
+                        0.545123
                     ],
                     [
-                        -0.749354,
-                        -0.298047
+                        -0.828397,
+                        -0.354877
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.850646,
-                            0.601953
+                            0.771603,
+                            0.545123
                         ],
                         [
-                            -0.749354,
-                            -0.298047
+                            -0.828397,
+                            -0.354877
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 39.32,
-                "rereferenced": "2026-12-18 WFC3/IR native production: old stamp -> new stamp through sky coords"
+                "rereferenced": "2026-12-25: record brought in step with the positions file"
             },
             "f606W": {
                 "grid": {
@@ -8419,36 +8419,36 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.085471,
-                        -0.939774
+                        0.085806,
+                        -0.941568
                     ],
                     [
-                        0.335471,
-                        1.060226
+                        0.335806,
+                        1.058432
                     ],
                     [
-                        -0.714529,
-                        0.810226
+                        -0.714194,
+                        0.808432
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.085471,
-                            -0.939774
+                            0.085806,
+                            -0.941568
                         ],
                         [
-                            0.335471,
-                            1.060226
+                            0.335806,
+                            1.058432
                         ],
                         [
-                            -0.714529,
-                            0.810226
+                            -0.714194,
+                            0.808432
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 37.21,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: copied again exactly from f814W"
             },
             "f814W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -9149,28 +9149,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        -0.954863,
-                        -1.080271
+                        -0.952364,
+                        -1.077093
                     ],
                     [
-                        1.495137,
-                        0.26973
+                        1.497636,
+                        0.272907
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -0.954863,
-                            -1.080271
+                            -0.952364,
+                            -1.077093
                         ],
                         [
-                            1.495137,
-                            0.26973
+                            1.497636,
+                            0.272907
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 48.8,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: copied again exactly from f814W"
             },
             "f814W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -9684,28 +9684,28 @@
                 "pixel_scale_arcsec": 0.1283,
                 "positions_arcsec": [
                     [
-                        0.436536,
-                        0.836877
+                        0.428611,
+                        0.817093
                     ],
                     [
-                        -0.713463,
-                        -1.363123
+                        -0.721389,
+                        -1.382907
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.436536,
-                            0.836877
+                            0.428611,
+                            0.817093
                         ],
                         [
-                            -0.713463,
-                            -1.363123
+                            -0.721389,
+                            -1.382907
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 4.79,
-                "rereferenced": "2026-12-18 WFC3/IR native production: old stamp -> new stamp through sky coords"
+                "rereferenced": "2026-12-25: copied again exactly from f814W"
             },
             "f606W": {
                 "grid": {
@@ -13665,47 +13665,48 @@
                 "n_positions": 4,
                 "n_sets": 2,
                 "note": "2026-12-17: the four marks split into two position sets, one per source clump: set 1 = bottom + right, set 2 = left + upper-right. Under the no-marks EPLS fit (HST_analysis census, 2026-12-16) each pair traces to 0.10-0.13\" while all four as one set spread 0.63\".",
-                "pixel_scale_arcsec": 0.05,
+                "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.425,
-                        -1.375
+                        -1.4006,
+                        0.0506
                     ],
                     [
-                        -1.425,
-                        0.075
+                        0.3994,
+                        2.0006
                     ],
                     [
-                        0.375,
-                        2.025
+                        0.4494,
+                        -1.3994
                     ],
                     [
-                        1.475,
-                        1.575
+                        1.4994,
+                        1.5506
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -1.425,
-                            0.075
+                            -1.4006,
+                            0.0506
                         ],
                         [
-                            0.375,
-                            2.025
+                            0.3994,
+                            2.0006
                         ]
                     ],
                     [
                         [
-                            0.425,
-                            -1.375
+                            0.4494,
+                            -1.3994
                         ],
                         [
-                            1.475,
-                            1.575
+                            1.4994,
+                            1.5506
                         ]
                     ]
                 ],
+                "rereferenced": "2026-12-25: record brought in step with the positions file",
                 "source": "review 2026-11-01 suggestions, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px; J1318: the hand-marked position near image 2 kept exactly"
             }
         },
@@ -14863,28 +14864,28 @@
                 "pixel_scale_arcsec": 0.1283,
                 "positions_arcsec": [
                     [
-                        -2.137196,
-                        0.860721
+                        -2.136191,
+                        0.860742
                     ],
                     [
-                        1.562804,
-                        1.410721
+                        1.563809,
+                        1.410742
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -2.137196,
-                            0.860721
+                            -2.136191,
+                            0.860742
                         ],
                         [
-                            1.562804,
-                            1.410721
+                            1.563809,
+                            1.410742
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 56.87,
-                "rereferenced": "2026-12-18 WFC3/IR native production: old stamp -> new stamp through sky coords"
+                "rereferenced": "2026-12-25: copied again exactly from f606W"
             },
             "f606W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -19142,28 +19143,28 @@
                 "pixel_scale_arcsec": 0.1283,
                 "positions_arcsec": [
                     [
-                        -0.671184,
-                        -0.638239
+                        -0.69628,
+                        -0.659928
                     ],
                     [
-                        0.62882,
-                        0.961758
+                        0.603724,
+                        0.940068
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -0.671184,
-                            -0.638239
+                            -0.69628,
+                            -0.659928
                         ],
                         [
-                            0.62882,
-                            0.961758
+                            0.603724,
+                            0.940068
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 38.78,
-                "rereferenced": "2026-12-18 WFC3/IR native production: old stamp -> new stamp through sky coords"
+                "rereferenced": "2026-12-25: copied again exactly from f450W"
             },
             "f450W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -20411,28 +20412,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.699803,
-                        0.293593
+                        0.700813,
+                        0.298331
                     ],
                     [
-                        -0.212232,
-                        -0.894398
+                        -0.211222,
+                        -0.88966
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.699803,
-                            0.293593
+                            0.700813,
+                            0.298331
                         ],
                         [
-                            -0.212232,
-                            -0.894398
+                            -0.211222,
+                            -0.88966
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 14.34,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: copied again exactly from f450W"
             },
             "f606W": {
                 "grid": {
@@ -20551,36 +20552,36 @@
                 "pixel_scale_arcsec": 0.1283,
                 "positions_arcsec": [
                     [
-                        -1.131522,
-                        -0.106959
+                        -1.161522,
+                        -0.076959
                     ],
                     [
-                        0.468478,
-                        0.143041
+                        0.438478,
+                        0.173041
                     ],
                     [
-                        0.468478,
-                        0.143041
+                        0.438478,
+                        0.173041
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -1.131522,
-                            -0.106959
+                            -1.161522,
+                            -0.076959
                         ],
                         [
-                            0.468478,
-                            0.143041
+                            0.438478,
+                            0.173041
                         ],
                         [
-                            0.468478,
-                            0.143041
+                            0.438478,
+                            0.173041
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 28.1,
-                "rereferenced": "2026-12-18 WFC3/IR native production: old stamp -> new stamp through sky coords"
+                "rereferenced": "2026-12-25: copied again exactly from f606W"
             },
             "f606W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",

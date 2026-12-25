@@ -1279,7 +1279,12 @@ later re-cut keeps it. `deflector_radec` now treats only multi_galaxy lenses as 
 - J1306+0600 f606W was 56 mas from f814W (21 field sources); removed, residual 0. All three bands now agree.
 - **A re-cut must also move `stamp<S>_mask_arcs.fits`** (optional, gitignored): three of these bands have one.
 - The arc S/N of `choose_primary_band` moves a lot with centring: J1636+4707 goes from f160W 96 / f606W 31 to 11 / 21. Its
-  reviewed choice, f160W, is kept until it is looked at again.
+  best band is now f606W, chosen by eye.
+
+**Copied marks corrected and every band pair re-measured, 2026-12-25.** Nine bands had copied marks 1-42 mas from an exact
+copy of the marked band (largest J1251-0208, J1032+5322 and J0959+0206); copied again. All 302 files now agree to 1 mas, and
+the hand-made marks sit where they did relative to the lens light in v3. Of 142 band pairs, 140 could be measured from field sources:
+median offset 10 mas, 90% under 35. The largest confirmed by the image content near the lens is J1251-0208 f160W, 67 mas.
 
 ## Audit of the v4 products (2026-12-24)
 

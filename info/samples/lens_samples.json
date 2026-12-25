@@ -1052,7 +1052,9 @@
                 "stamp_center": [
                     "16:36:02.6116",
                     "+47:07:29.419"
-                ]
+                ],
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-25); the best arc-S/N band (choose_primary_band.py) was f160W."
             },
             "J1644+2625": {
                 "band_mode": "multi_band",

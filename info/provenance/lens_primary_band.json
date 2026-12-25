@@ -3321,29 +3321,29 @@
             "theta_e": 1.7777
         },
         "J1636+4707": {
-            "best_band_arc_snr": "f160W",
-            "best_band_visual": null,
+            "best_band_arc_snr": "f606W",
+            "best_band_visual": "f606W",
             "measurable": true,
             "min_arc_snr": 15.0,
-            "primary_band": "f160W",
-            "primary_band_source": "arc_snr",
+            "primary_band": "f606W",
+            "primary_band_source": "visual",
             "r0": 5.0,
             "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted).",
-            "reviewed": true,
+            "reviewed": false,
             "reviewed_date": "2026-12-18",
             "scores": {
                 "f160W": {
-                    "arc_snr": 96.42,
+                    "arc_snr": 11.43,
                     "psf_fwhm_arcsec": 0.2468,
                     "resolution_factor": 0.879,
-                    "score": 84.77,
+                    "score": 10.05,
                     "contaminant_mask": true
                 },
                 "f606W": {
-                    "arc_snr": 30.66,
+                    "arc_snr": 20.99,
                     "psf_fwhm_arcsec": 0.1952,
                     "resolution_factor": 1.0,
-                    "score": 30.66,
+                    "score": 20.99,
                     "contaminant_mask": true
                 }
             },
