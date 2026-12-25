@@ -13100,12 +13100,12 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        196.55682186,
-                        6.00620604
+                        196.55687749,
+                        6.00617838
                     ],
                     "crpix": [
-                        58.5897,
-                        58.0727
+                        60.5897,
+                        59.0727
                     ],
                     "crval": [
                         196.556875,
@@ -13120,38 +13120,38 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.869963,
-                        -0.119978
+                        0.770363,
+                        0.079222
                     ],
                     [
-                        -1.680037,
-                        -0.419978
+                        -1.779637,
+                        -0.220778
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.869963,
-                            -0.119978
+                            0.770363,
+                            0.079222
                         ],
                         [
-                            -1.680037,
-                            -0.419978
+                            -1.779637,
+                            -0.220778
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 35.95,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: stamp re-centred on the lens; marks carried through sky coords"
             },
             "f606W_visit2": {
                 "grid": {
                     "centre_radec": [
                         196.55686269,
-                        6.00624266
+                        6.00618733
                     ],
                     "crpix": [
                         62.3882,
-                        60.445
+                        62.445
                     ],
                     "crval": [
                         196.55681016,
@@ -13166,28 +13166,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.932482,
-                        -0.040444
+                        0.802589,
+                        0.026211
                     ],
                     [
-                        -1.617518,
-                        -0.340444
+                        -1.747411,
+                        -0.273789
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.932482,
-                            -0.040444
+                            0.802589,
+                            0.026211
                         ],
                         [
-                            -1.617518,
-                            -0.340444
+                            -1.747411,
+                            -0.273789
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 45.41,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: stamp re-centred on the lens; marks carried through sky coords"
             },
             "f814W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -13198,12 +13198,12 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                196.55682186,
-                                6.00620604
+                                196.55687749,
+                                6.00617838
                             ],
                             "crpix": [
-                                58.5897,
-                                58.0727
+                                60.5897,
+                                59.0727
                             ],
                             "crval": [
                                 196.556875,
@@ -13225,11 +13225,11 @@
                         "grid": {
                             "centre_radec": [
                                 196.55686269,
-                                6.00624266
+                                6.00618733
                             ],
                             "crpix": [
                                 62.3882,
-                                60.445
+                                62.445
                             ],
                             "crval": [
                                 196.55681016,
@@ -13251,11 +13251,11 @@
                         "grid": {
                             "centre_radec": [
                                 196.55685397,
-                                6.00622944
+                                6.00620178
                             ],
                             "crpix": [
                                 59.7441,
-                                57.2269
+                                58.2269
                             ],
                             "crval": [
                                 196.556875,
@@ -13281,11 +13281,11 @@
                 "grid": {
                     "centre_radec": [
                         196.55685397,
-                        6.00622944
+                        6.00620178
                     ],
                     "crpix": [
                         59.7441,
-                        57.2269
+                        58.2269
                     ],
                     "crval": [
                         196.556875,
@@ -13304,28 +13304,28 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        0.9542,
+                        0.8546,
                         -0.005
                     ],
                     [
-                        -1.5958,
+                        -1.6954,
                         -0.305
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            0.9542,
+                            0.8546,
                             -0.005
                         ],
                         [
-                            -1.5958,
+                            -1.6954,
                             -0.305
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 35.39,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)",
+                "rereferenced": "2026-12-25: stamp re-centred on the lens; marks carried through sky coords",
                 "search_box_size": 2,
                 "snap_moved_px_max": 0.65,
                 "snap_moved_px_mean": 0.45
@@ -16631,12 +16631,12 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        259.89236117,
-                        29.65738789
+                        259.89232933,
+                        29.65741555
                     ],
                     "crpix": [
-                        61.9592,
-                        62.2442
+                        60.9592,
+                        61.2442
                     ],
                     "crval": [
                         259.89231471,
@@ -16651,36 +16651,36 @@
                 "pixel_scale_arcsec": 0.0996,
                 "positions_arcsec": [
                     [
-                        -0.16765,
-                        -1.367613
+                        -0.06805,
+                        -1.467213
                     ],
                     [
-                        -0.56765,
-                        1.132387
+                        -0.46805,
+                        1.032787
                     ],
                     [
-                        -1.26765,
-                        0.182387
+                        -1.16805,
+                        0.082787
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
-                            -0.16765,
-                            -1.367613
+                            -0.06805,
+                            -1.467213
                         ],
                         [
-                            -0.56765,
-                            1.132387
+                            -0.46805,
+                            1.032787
                         ],
                         [
-                            -1.26765,
-                            0.182387
+                            -1.16805,
+                            0.082787
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 30.82,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)"
+                "rereferenced": "2026-12-25: stamp re-centred on the lens; marks carried through sky coords"
             },
             "f814W": {
                 "broadcast": "sky (WCS pixel->world->pixel per band)",
@@ -16689,12 +16689,12 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                259.89236117,
-                                29.65738789
+                                259.89232933,
+                                29.65741555
                             ],
                             "crpix": [
-                                61.9592,
-                                62.2442
+                                60.9592,
+                                61.2442
                             ],
                             "crval": [
                                 259.89231471,
@@ -16712,11 +16712,11 @@
                         "filt": "f814W",
                         "grid": {
                             "centre_radec": [
-                                259.89238297,
+                                259.8923193,
                                 29.65739229
                             ],
                             "crpix": [
-                                62.0591,
+                                60.0591,
                                 58.369
                             ],
                             "crval": [
@@ -16734,11 +16734,11 @@
                 ],
                 "grid": {
                     "centre_radec": [
-                        259.89238297,
+                        259.8923193,
                         29.65739229
                     ],
                     "crpix": [
-                        62.0591,
+                        60.0591,
                         58.369
                     ],
                     "crval": [
@@ -16758,35 +16758,35 @@
                 "positions_arcsec": [
                     [
                         -0.1518,
-                        -1.2994
+                        -1.4986
                     ],
                     [
                         -0.5518,
-                        1.2006
+                        1.0014
                     ],
                     [
                         -1.2518,
-                        0.2506
+                        0.0514
                     ]
                 ],
                 "positions_arcsec_by_set": [
                     [
                         [
                             -0.1518,
-                            -1.2994
+                            -1.4986
                         ],
                         [
                             -0.5518,
-                            1.2006
+                            1.0014
                         ],
                         [
                             -1.2518,
-                            0.2506
+                            0.0514
                         ]
                     ]
                 ],
                 "reprojection_shift_mas": 37.06,
-                "rereferenced": "0.08\" rebuild: old stamp -> new stamp through sky coords (2026-12-09)",
+                "rereferenced": "2026-12-25: stamp re-centred on the lens; marks carried through sky coords",
                 "source": "review 2026-11-01 suggestions accepted by Sam, written by a one-off local script: each suggested pixel snapped to the isophote-subtracted residual peak within +-2 px"
             }
         },

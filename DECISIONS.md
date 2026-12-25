@@ -1265,6 +1265,12 @@ J1359+5535 (56, -152); J0029-0055 f160W (-71, -49) to f814W. Residuals 0-1 mas o
   its offset comes from one bright star and the galaxy light (they agree to 20 mas).
 - A sweep of all multi-band lenses, by field sources and by image content, finds no other pair more than 70 mas apart.
 
+**J1719+2939 and J1306+0600 re-centred, 2026-12-25.** The lens sat up to 0.22″ from the stamp centre because later
+re-cuts used `--center-from` an old stamp, which keeps masks valid but also keeps an old centring error. Cut again with
+the normal rule (F814W peak): 0.02-0.07″ off now. Masks and marks were carried with the data. In every other lens (the
+multi_galaxy stamps are centred on the group on purpose) the offset is 0.15″ or less, close to the half-pixel limit of
+a whole-pixel cut.
+
 ## Audit of the v4 products (2026-12-24)
 
 A review of every v4 change against raw frames, Gaia and STScI's published values, before release.
