@@ -34,7 +34,7 @@ category, or reopening a settled question about a specific lens.
 > `stamp_paths.find_stamp` / `find_prefix`, never by spelling the name, and raise
 > `AmbiguousStampError` if two reductions ever share a dir.
 
-## Current state of the products (verified on disk 2026-12-22)
+## Current state of the products (verified on disk 2026-12-25)
 
 303 science bands on 163 lenses. "dataset" is the `_dataset.png` QC subplot (see *Dataset QC
 subplots*). `info/manifest.csv` lists every band (see *Manifest and release archives*).
@@ -569,7 +569,7 @@ All scripts take `--wht-type`; the default is **`SKY`** (since 2026-12-24, data 
   **The mosaic's `1/sqrt(WHT)` is then the sky noise only.** The products carry `WHTMODEL='SKY'` and
   `POISSK`, and `lensfoundry.make_stamps` puts the source noise back:
   σ² = K²/WHT · (1 + POISSK · max(SCI, 0)). Anything that reads a mosaic's weight map must do the same.
-  Needs core ≥ v1.2.2; an older core gives a noise map without source noise.
+  Needs core ≥ v1.3.0; an older core gives a noise map without source noise.
 - **The no-CR mosaic (`--nocrrej`) keeps `ERR`**, and runs first, before the ERR arrays are rewritten.
 - The rest of this section describes the older types, still available.
 

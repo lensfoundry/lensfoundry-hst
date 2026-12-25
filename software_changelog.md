@@ -5,6 +5,28 @@ mean for the products, not every line that changed. The git history and the GitH
 releases carry the detail; the per-lens and per-instrument decisions live in
 `DECISIONS.md`, and the data record's own history is `WHATSNEW.md`.
 
+## v4.0.0 (2026-12-25)
+
+**The products are re-made; the major version follows the data record (v4).** Images, noise maps and PSFs all change, so
+results from v3 files do not carry over. `WHATSNEW.md` has the changes per product.
+
+**Drizzle weights hold only sky, read noise and dark.** Weights that include a pixel's own source noise favour exposures
+that fluctuated low, and make bright regions too faint. The source noise is now added back when the noise map is made.
+
+**One PSF route for every band.** Each kernel is a library model injected into the exposures and drizzled like the data,
+plus an outer wing measured once per camera and filter. Star stacks of single fields are no longer shipped: their wings
+were mostly noise. UVIS models follow each exposure's focus, and WFPC2 models are fitted to stars confirmed by Gaia.
+Error maps are always remade with the kernel they describe.
+
+**Alignment is measured, not assumed.** The delivered pointing is checked between the exposures of a band
+(`frame_registration.json`) and between the bands of a lens (`lens_field_ties.json`), with field sources and the lens's own
+light. A re-drizzle drops the ties between bands, so `align_field_sources.py` must run again after one.
+
+**Stamps are centred on the lens to about 0.1″ in every band**, with a measured `stamp_center` in the
+roster where the brightest-pixel rule is not good enough on the coarse grids.
+
+Needs core v1.3.0. With an older core the noise maps would lack source noise.
+
 ## v3.0.1 (2026-12-23)
 
 **Repin to core v1.2.1 — PSF kernels centred to their sub-pixel phase.** The core fixed
