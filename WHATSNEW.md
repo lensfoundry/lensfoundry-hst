@@ -43,7 +43,9 @@ too, and J2141-0001 f450W, whose position is now measured from its star and gala
 masks move with the image, and the image positions copied into these bands are corrected.
 
 All bands of J1719+2939 and J1306+0600 are cut again so that the lens sits at the stamp centre (it was up to 0.22″
-off). The image is the same, moved by 1 or 2 whole pixels; masks and positions move with it.
+off). J1636+4707, J1614+4522, J1436-0000, J0157-0056 and J2302-0840 are cut again for the same reason (up to 0.15″
+off). The images are the same, moved by 1 or 2 whole pixels; masks and positions move with them. J1306+0600 f606W
+is also moved by 0.06″ to match its f814W; its pixels do not change, only its coordinates and copied positions.
 
 *F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
 which could break a fit. They now hold 0 in the image and 1e8 in the noise map.

@@ -584,6 +584,22 @@
             }
         },
         "J1306+0600": {
+            "f606W": {
+                "ref": "f814W",
+                "history": [
+                    {
+                        "date": "2026-12-25",
+                        "ref": "f814W",
+                        "dE_mas": 32.3,
+                        "dN_mas": -46.4,
+                        "err_mas": 3.8,
+                        "n_sources": 21,
+                        "files": 2,
+                        "method": "field sources",
+                        "residual_after": "0 mas"
+                    }
+                ]
+            },
             "f606W_visit2": {
                 "ref": "f814W",
                 "history": [

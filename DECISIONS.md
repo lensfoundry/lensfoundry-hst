@@ -1268,8 +1268,18 @@ J1359+5535 (56, -152); J0029-0055 f160W (-71, -49) to f814W. Residuals 0-1 mas o
 **J1719+2939 and J1306+0600 re-centred, 2026-12-25.** The lens sat up to 0.22″ from the stamp centre because later
 re-cuts used `--center-from` an old stamp, which keeps masks valid but also keeps an old centring error. Cut again with
 the normal rule (F814W peak): 0.02-0.07″ off now. Masks and marks were carried with the data. In every other lens (the
-multi_galaxy stamps are centred on the group on purpose) the offset is 0.15″ or less, close to the half-pixel limit of
-a whole-pixel cut.
+multi_galaxy stamps are centred on the group on purpose) the offset was 0.15″ or less.
+
+**Five more lenses re-centred and J1306+0600 f606W tied, 2026-12-25.** J1636+4707, J1614+4522, J1436-0000, J0157-0056
+and J2302-0840 were 0.12-0.15″ off in one band. The normal rule centres on the brightest whole pixel, which on 0.10-0.13″
+grids can be a pixel from the light centre; it fixed J2302-0840 only. The other four carry a measured `stamp_center` in
+`lens_samples.json` (windowed centroid of f160W, f606W or f814W, stable to 10 mas against the window size), so every
+later re-cut keeps it. `deflector_radec` now treats only multi_galaxy lenses as group-centred. No lens is now more than
+0.11″ off in any band.
+- J1306+0600 f606W was 56 mas from f814W (21 field sources); removed, residual 0. All three bands now agree.
+- **A re-cut must also move `stamp<S>_mask_arcs.fits`** (optional, gitignored): three of these bands have one.
+- The arc S/N of `choose_primary_band` moves a lot with centring: J1636+4707 goes from f160W 96 / f606W 31 to 11 / 21. Its
+  reviewed choice, f160W, is kept until it is looked at again.
 
 ## Audit of the v4 products (2026-12-24)
 

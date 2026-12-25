@@ -1807,30 +1807,42 @@
         },
         "J0157-0056": {
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 1820,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "n_added_px": 426,
+                "n_erased_px": 0,
+                "n_excluded_px": 1771,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 1539,
-                "n_added_px": 426,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": -1,
+                    "net_masked_px_change": -49
+                },
+                "source": "edited_from_f606W"
             },
             "f814W": {
+                "bcfill": true,
                 "brush_radius_px": 6,
                 "brush_width": 0.025,
                 "display": "S/N, radial-subtracted + as-observed",
                 "drizzle_pass": "cr",
-                "n_excluded_px": 3609,
+                "n_excluded_px": 3593,
                 "pixel_scale_arcsec": 0.05,
                 "prefix": "stamp12",
-                "source": "drawn",
-                "bcfill": true
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": 0,
+                    "net_masked_px_change": -16
+                },
+                "source": "drawn"
             }
         },
         "J0216-0813": {
@@ -2930,6 +2942,13 @@
                 "brush_width": 0.05,
                 "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "drizzle_pass": "cr",
+                "field_tie_shift": {
+                    "date": "2026-12-25",
+                    "drow_px": 0,
+                    "dcol_px": 0,
+                    "net_masked_px_change": 0,
+                    "ref": "f814W"
+                },
                 "n_added_px": 553,
                 "n_erased_px": 199,
                 "n_excluded_px": 578,
@@ -3382,19 +3401,25 @@
         },
         "J1436-0000": {
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 1636,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "n_added_px": 1331,
+                "n_erased_px": 0,
+                "n_excluded_px": 1656,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 762,
-                "n_added_px": 1331,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": -1,
+                    "net_masked_px_change": 20
+                },
+                "source": "edited_from_f606W"
             }
         },
         "J1443+0304": {
@@ -3510,34 +3535,46 @@
         },
         "J1614+4522": {
             "f160W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "nocrrej",
-                "pixel_scale_arcsec": 0.1283,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f160W",
-                "n_excluded_px": 368,
-                "brush_width": 0.06383,
                 "brush_radius_px": 5,
+                "brush_width": 0.06383,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "drizzle_pass": "nocrrej",
+                "n_added_px": 275,
+                "n_erased_px": 0,
+                "n_excluded_px": 369,
+                "pixel_scale_arcsec": 0.1283,
+                "prefix": "stamp12",
                 "proposal_from": "f160W",
                 "proposal_px": 253,
-                "n_added_px": 275,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": -1,
+                    "net_masked_px_change": 1
+                },
+                "source": "edited_from_f160W"
             },
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 596,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "n_added_px": 471,
+                "n_erased_px": 0,
+                "n_excluded_px": 619,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 298,
-                "n_added_px": 471,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": 0,
+                    "dcol_px": -1,
+                    "net_masked_px_change": 23
+                },
+                "source": "edited_from_f606W"
             }
         },
         "J1621+3931": {
@@ -3615,34 +3652,46 @@
         },
         "J1636+4707": {
             "f160W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "nocrrej",
-                "pixel_scale_arcsec": 0.1283,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f160W",
-                "n_excluded_px": 397,
-                "brush_width": 0.06383,
                 "brush_radius_px": 5,
+                "brush_width": 0.06383,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f160W mask outlined)",
+                "drizzle_pass": "nocrrej",
+                "n_added_px": 124,
+                "n_erased_px": 0,
+                "n_excluded_px": 403,
+                "pixel_scale_arcsec": 0.1283,
+                "prefix": "stamp12",
                 "proposal_from": "f160W",
                 "proposal_px": 317,
-                "n_added_px": 124,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": 0,
+                    "dcol_px": 1,
+                    "net_masked_px_change": 6
+                },
+                "source": "edited_from_f160W"
             },
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 716,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "n_added_px": 287,
+                "n_erased_px": 0,
+                "n_excluded_px": 716,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 553,
-                "n_added_px": 287,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": 0,
+                    "dcol_px": 1,
+                    "net_masked_px_change": 0
+                },
+                "source": "edited_from_f606W"
             }
         },
         "J1644+2625": {
@@ -3828,19 +3877,25 @@
         },
         "J2302-0840": {
             "f606W": {
-                "prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.0996,
-                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
                 "bcfill": false,
-                "source": "edited_from_f606W",
-                "n_excluded_px": 700,
-                "brush_width": 0.05,
                 "brush_radius_px": 6,
+                "brush_width": 0.05,
+                "display": "S/N, radial-subtracted + as-observed (Scribbler arcsinh stretch) (f606W mask outlined)",
+                "drizzle_pass": "cr",
+                "n_added_px": 560,
+                "n_erased_px": 0,
+                "n_excluded_px": 689,
+                "pixel_scale_arcsec": 0.0996,
+                "prefix": "stamp12",
                 "proposal_from": "f606W",
                 "proposal_px": 327,
-                "n_added_px": 560,
-                "n_erased_px": 0
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": -1,
+                    "net_masked_px_change": -11
+                },
+                "source": "edited_from_f606W"
             }
         },
         "J2303+1422": {
