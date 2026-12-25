@@ -20,6 +20,8 @@ cluster over a flat background of chance pairs), refined to a median within 60 m
   median to ~0.
 - A FIXED tight match radius (0.3") drops every true pair once the offset exceeds it: J1406 F606W
   (0.35") came out as 31 +/- 111 mas of pure noise. Search wide, then take the mode.
+- Without a weight cut (added 2026-12-25) the mosaic edges are detected as sources and match each other at
+  zero offset: J2141-0001 F450W read 1 mas where the truth is 415.
 Validate any change by shifting CRVAL by a known amount: the measurement must move by exactly that.
 
 Apply (`--apply`) shifts CRVAL1/2 of every drizzled product of the target band, so that band's
@@ -62,6 +64,10 @@ from stamp_paths import find_prefix  # noqa: E402
 
 TIES_JSON = os.path.join(WS, 'info', 'provenance', 'lens_field_ties.json')
 MASKS_JSON = os.path.join(WS, 'info', 'provenance', 'lens_masks.json')
+
+# Sources need this fraction of the mosaic's median weight. Without the cut, the noisy mosaic edges (98% of
+# the detections on J2141-0001) give a false offset of zero, because the edges sit at the same place in both bands.
+MIN_WEIGHT = 0.3
 
 
 def mosaic(sample, lens, band):
@@ -108,6 +114,8 @@ def _catalogue(path, snr_min):
     sc = abs(w.pixel_scale_matrix[1, 1]) * 3600
     snr = _snr(d)
     pk = (snr == ndi.maximum_filter(snr, size=max(5, int(0.4 / sc)))) & (snr > snr_min)
+    wht = np.nan_to_num(fits.getdata(path.replace('_sci.fits', '_wht.fits')).astype(float))
+    pk &= wht > MIN_WEIGHT * np.median(wht[wht > 0])
     rad = max(2, int(round(0.1 / sc)))
     xy = []
     for y, x in zip(*np.nonzero(pk)):

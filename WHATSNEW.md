@@ -37,6 +37,11 @@ bands. J0912+0029 f555W now uses four exposures instead of five, and its grid mo
 Mask pixels change in six: f438W of J0029+2544, J0755+3445, J0918+5104, J1110+2808 and J2342-0120, and
 f450W of J1037+3517.
 
+Six more bands were off from their lens's other bands and are moved onto them: J1306+0600 f606W_visit2 (0.44″),
+f606W of J1406+5226 (0.30″), J0904-0059 (0.24″) and J1359+5535 (0.16″), J0029-0055 f160W (0.09″), all wrong in v3
+too, and J2141-0001 f450W, whose position is now measured from its star and galaxy light. Their stamps are cut again;
+masks move with the image, and the image positions copied into these bands are corrected.
+
 *F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
 which could break a fit. They now hold 0 in the image and 1e8 in the noise map.
 

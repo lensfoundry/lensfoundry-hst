@@ -3025,16 +3025,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                136.03306076,
-                                -0.99807816
+                                136.03305876,
+                                -0.99808544
                             ],
                             "crpix": [
-                                61.2492,
-                                60.7736
+                                63.2492,
+                                59.7736
                             ],
                             "crval": [
-                                136.03304003,
-                                -0.99807059
+                                136.03298269,
+                                -0.99810553
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -3094,16 +3094,16 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        136.03306076,
-                        -0.99807816
+                        136.03305876,
+                        -0.99808544
                     ],
                     "crpix": [
-                        61.2492,
-                        60.7736
+                        63.2492,
+                        59.7736
                     ],
                     "crval": [
-                        136.03304003,
-                        -0.99807059
+                        136.03298269,
+                        -0.99810553
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -3377,16 +3377,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                209.95673244,
-                                55.59735995
+                                209.95670467,
+                                55.59734689
                             ],
                             "crpix": [
                                 59.0711,
-                                54.3084
+                                56.3084
                             ],
                             "crval": [
-                                209.95680241,
-                                55.59718865
+                                209.95677464,
+                                55.59723092
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -3785,16 +3785,16 @@
                         "filt": "f606W",
                         "grid": {
                             "centre_radec": [
-                                211.70956098,
-                                52.43857889
+                                211.7095631,
+                                52.43856991
                             ],
                             "crpix": [
-                                62.4641,
+                                59.4641,
                                 58.9706
                             ],
                             "crval": [
-                                211.70947184,
-                                52.43853658
+                                211.70961011,
+                                52.4385276
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -3854,16 +3854,16 @@
             "f606W": {
                 "grid": {
                     "centre_radec": [
-                        211.70956098,
-                        52.43857889
+                        211.7095631,
+                        52.43856991
                     ],
                     "crpix": [
-                        62.4641,
+                        59.4641,
                         58.9706
                     ],
                     "crval": [
-                        211.70947184,
-                        52.43853658
+                        211.70961011,
+                        52.4385276
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -7710,16 +7710,16 @@
             "f160W": {
                 "grid": {
                     "centre_radec": [
-                        7.28244346,
-                        -0.93071623
+                        7.28242768,
+                        -0.93073819
                     ],
                     "crpix": [
-                        49.4208,
-                        48.1113
+                        48.4208,
+                        49.1113
                     ],
                     "crval": [
-                        7.282375,
-                        -0.93069444
+                        7.28239486,
+                        -0.93068076
                     ],
                     "pixel_scale_arcsec": 0.1283,
                     "shape": [
@@ -7808,16 +7808,16 @@
                         "filt": "f160W",
                         "grid": {
                             "centre_radec": [
-                                7.28244346,
-                                -0.93071623
+                                7.28242768,
+                                -0.93073819
                             ],
                             "crpix": [
-                                49.4208,
-                                48.1113
+                                48.4208,
+                                49.1113
                             ],
                             "crval": [
-                                7.282375,
-                                -0.93069444
+                                7.28239486,
+                                -0.93068076
                             ],
                             "pixel_scale_arcsec": 0.1283,
                             "shape": [
@@ -8226,7 +8226,105 @@
         },
         "J0216-0813": {
             "f814W": {
+                "broadcast": "sky (WCS pixel->world->pixel per band)",
+                "broadcast_to": [
+                    {
+                        "band_tie_mas": 30.239971851986482,
+                        "band_tie_method": "lens core (fallback)",
+                        "band_tie_n_sources": 1,
+                        "band_tie_px": 0.605,
+                        "filt": "f555W",
+                        "grid": {
+                            "centre_radec": [
+                                34.21895081,
+                                -8.2292519
+                            ],
+                            "crpix": [
+                                122.933,
+                                120.6367
+                            ],
+                            "crval": [
+                                34.21891667,
+                                -8.22925
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 23.59
+                    },
+                    {
+                        "band_tie_mas": null,
+                        "band_tie_method": null,
+                        "band_tie_n_sources": null,
+                        "band_tie_px": null,
+                        "filt": "f814W",
+                        "grid": {
+                            "centre_radec": [
+                                34.21895549,
+                                -8.22925653
+                            ],
+                            "crpix": [
+                                123.2665,
+                                120.9702
+                            ],
+                            "crval": [
+                                34.21891667,
+                                -8.22925
+                            ],
+                            "pixel_scale_arcsec": 0.05,
+                            "shape": [
+                                240,
+                                240
+                            ]
+                        },
+                        "prefix": "stamp12",
+                        "reprojection_shift_mas": 0.0
+                    }
+                ],
+                "clicked_filts": [
+                    "f814W",
+                    "f814W"
+                ],
+                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
+                "display_bands": [
+                    "f555W",
+                    "f814W"
+                ],
+                "display_hidden_contaminant_px": 5856,
+                "display_mask_center_arcsec": null,
+                "display_side_by_side": true,
+                "display_subtract": "isophote",
+                "display_subtract_radial": false,
+                "display_vmax_value": null,
+                "drizzle_pass": "cr",
+                "grid": {
+                    "centre_radec": [
+                        34.21895549,
+                        -8.22925653
+                    ],
+                    "crpix": [
+                        123.2665,
+                        120.9702
+                    ],
+                    "crval": [
+                        34.21891667,
+                        -8.22925
+                    ],
+                    "pixel_scale_arcsec": 0.05,
+                    "shape": [
+                        240,
+                        240
+                    ]
+                },
+                "marked_filt": "f814W",
+                "marked_prefix": "stamp12",
                 "n_positions": 2,
+                "n_positions_on_contaminant": 0,
+                "pixel_scale_arcsec": 0.05,
                 "positions_arcsec": [
                     [
                         -0.225,
@@ -8237,107 +8335,9 @@
                         1.475
                     ]
                 ],
-                "marked_filt": "f814W",
-                "clicked_filts": [
-                    "f814W",
-                    "f814W"
-                ],
-                "display_bands": [
-                    "f555W",
-                    "f814W"
-                ],
-                "marked_prefix": "stamp12",
-                "drizzle_pass": "cr",
-                "pixel_scale_arcsec": 0.05,
-                "grid": {
-                    "shape": [
-                        240,
-                        240
-                    ],
-                    "pixel_scale_arcsec": 0.05,
-                    "crpix": [
-                        123.2665,
-                        120.9702
-                    ],
-                    "crval": [
-                        34.21891667,
-                        -8.22925
-                    ],
-                    "centre_radec": [
-                        34.21895549,
-                        -8.22925653
-                    ]
-                },
-                "snap_radius_px": 1,
                 "snap_moved_px_max": 0.94,
                 "snap_moved_px_mean": 0.86,
-                "broadcast": "sky (WCS pixel->world->pixel per band)",
-                "display": "S/N, as-observed + isophote-subtracted (contaminants blanked)",
-                "display_mask_center_arcsec": null,
-                "display_vmax_value": null,
-                "display_subtract": "isophote",
-                "display_subtract_radial": false,
-                "display_side_by_side": true,
-                "display_hidden_contaminant_px": 5856,
-                "n_positions_on_contaminant": 0,
-                "broadcast_to": [
-                    {
-                        "filt": "f555W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                240,
-                                240
-                            ],
-                            "pixel_scale_arcsec": 0.05,
-                            "crpix": [
-                                122.933,
-                                120.6367
-                            ],
-                            "crval": [
-                                34.21891667,
-                                -8.22925
-                            ],
-                            "centre_radec": [
-                                34.21895081,
-                                -8.2292519
-                            ]
-                        },
-                        "reprojection_shift_mas": 23.59,
-                        "band_tie_mas": 30.239971851986482,
-                        "band_tie_px": 0.605,
-                        "band_tie_method": "lens core (fallback)",
-                        "band_tie_n_sources": 1
-                    },
-                    {
-                        "filt": "f814W",
-                        "prefix": "stamp12",
-                        "grid": {
-                            "shape": [
-                                240,
-                                240
-                            ],
-                            "pixel_scale_arcsec": 0.05,
-                            "crpix": [
-                                123.2665,
-                                120.9702
-                            ],
-                            "crval": [
-                                34.21891667,
-                                -8.22925
-                            ],
-                            "centre_radec": [
-                                34.21895549,
-                                -8.22925653
-                            ]
-                        },
-                        "reprojection_shift_mas": 0.0,
-                        "band_tie_mas": null,
-                        "band_tie_px": null,
-                        "band_tie_method": null,
-                        "band_tie_n_sources": null
-                    }
-                ]
+                "snap_radius_px": 1
             }
         },
         "J0252+0039": {
@@ -13146,16 +13146,16 @@
             "f606W_visit2": {
                 "grid": {
                     "centre_radec": [
-                        196.55684407,
-                        6.00622341
+                        196.55686269,
+                        6.00624266
                     ],
                     "crpix": [
-                        59.3882,
-                        57.445
+                        62.3882,
+                        60.445
                     ],
                     "crval": [
-                        196.556875,
-                        6.00613889
+                        196.55681016,
+                        6.00624114
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -13224,16 +13224,16 @@
                         "filt": "f606W_visit2",
                         "grid": {
                             "centre_radec": [
-                                196.55684407,
-                                6.00622341
+                                196.55686269,
+                                6.00624266
                             ],
                             "crpix": [
-                                59.3882,
-                                57.445
+                                62.3882,
+                                60.445
                             ],
                             "crval": [
-                                196.556875,
-                                6.00613889
+                                196.55681016,
+                                6.00624114
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [
@@ -21058,16 +21058,16 @@
             "f450W": {
                 "grid": {
                     "centre_radec": [
-                        325.47781652,
-                        -0.02004101
+                        325.4778133,
+                        -0.02003834
                     ],
                     "crpix": [
-                        100.958,
-                        98.2698
+                        99.958,
+                        102.2698
                     ],
                     "crval": [
-                        325.47781768,
-                        -0.02011654
+                        325.47784213,
+                        -0.02000321
                     ],
                     "pixel_scale_arcsec": 0.0996,
                     "shape": [
@@ -21108,16 +21108,16 @@
                         "filt": "f450W",
                         "grid": {
                             "centre_radec": [
-                                325.47781652,
-                                -0.02004101
+                                325.4778133,
+                                -0.02003834
                             ],
                             "crpix": [
-                                100.958,
-                                98.2698
+                                99.958,
+                                102.2698
                             ],
                             "crval": [
-                                325.47781768,
-                                -0.02011654
+                                325.47784213,
+                                -0.02000321
                             ],
                             "pixel_scale_arcsec": 0.0996,
                             "shape": [

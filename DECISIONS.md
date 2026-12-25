@@ -1255,6 +1255,16 @@ the injected kernels were not. All 27 were re-drizzled with the measured correct
   the deflector sits 1 px off the stamp centre it assumes, and a 0.5 px change of centre moves the
   value between −21 and +63. The lens has one band, so nothing depends on it.
 
+**Six bands re-tied, 2026-12-25.** Offsets removed (East, North, mas): J2141-0001 f450W (-88, -408) to f606W;
+J1306+0600 f606W_visit2 (232, -368) to f814W; f606W to f475X on J1406+5226 (-303, 32), J0904-0059 (206, 126) and
+J1359+5535 (56, -152); J0029-0055 f160W (-71, -49) to f814W. Residuals 0-1 mas on the five measured from field sources.
+- The three f606W bands had been tied to f475X on 2026-10-14; the native re-drizzle dropped the tie and only the
+  deflector centroid was re-applied, which arcs pull. **Re-run the field-source tie after every re-drizzle.**
+- J2141-0001 was mis-tied on 2026-12-23: `align_field_sources.py` had matched the noisy mosaic edges, which line up
+  at zero offset in any two bands. It now ignores pixels below 0.3 of the median weight. That band has few stars, so
+  its offset comes from one bright star and the galaxy light (they agree to 20 mas).
+- A sweep of all multi-band lenses, by field sources and by image content, finds no other pair more than 70 mas apart.
+
 ## Audit of the v4 products (2026-12-24)
 
 A review of every v4 change against raw frames, Gaia and STScI's published values, before release.
