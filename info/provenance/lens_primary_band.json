@@ -3634,11 +3634,11 @@
     "swells": {
         "J0820+4847": {
             "best_band_arc_snr": "f814W",
-            "best_band_visual": null,
+            "best_band_visual": "f606W",
             "measurable": true,
             "min_arc_snr": 15.0,
-            "primary_band": "f814W",
-            "primary_band_source": "arc_snr",
+            "primary_band": "f606W",
+            "primary_band_source": "visual",
             "r0": 5.0,
             "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted).",
             "reviewed": false,

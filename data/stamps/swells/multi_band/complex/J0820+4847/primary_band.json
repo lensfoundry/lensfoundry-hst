@@ -1,10 +1,10 @@
 {
     "lens": "J0820+4847",
     "sample": "swells",
-    "primary_band": "f814W",
-    "primary_band_source": "arc_snr",
+    "primary_band": "f606W",
+    "primary_band_source": "visual",
     "reviewed": false,
-    "best_band_visual": null,
+    "best_band_visual": "f606W",
     "best_band_arc_snr": "f814W",
     "theta_e": 0.82,
     "scores": {
