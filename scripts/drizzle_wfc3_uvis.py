@@ -47,7 +47,9 @@ from lensfoundry import mmap_fits_write
 import stamp_paths
 mmap_fits_write.install()
 import mast_target_names
+import frame_registration
 import visit_wcs
+import sky_weights
 from lensfoundry import info_json
 
 # WFC3/UVIS native plate scale, UVIS1 x-axis (WFC3 DHB 2024 s4.1.1: 0.0396"/px x,
@@ -119,12 +121,14 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 # `> 0` does not catch. 10s matches WFPC2's own MIN_EXPTIME (drizzle_wfpc2_wf3.py) --
 # below it a frame is noise, not science.
 MIN_EXPTIME = 10.0
-# Drizzle output weight type. 'ERR' (default) makes the WHT extension a full
+# Drizzle output weight type. 'SKY' (default since data v4) is ERR without the source's own noise
+# (sky_weights.py): the images are unbiased, and make_stamps puts the source noise back into the
+# noise map. 'ERR', the default up to v3, biased images low by 2-9% in lens cores. It makes the WHT extension a full
 # inverse-variance map (source Poisson + sky + read + dark), so 1/sqrt(WHT) is a
 # CALIBRATED per-pixel noise map -- what make_stamps uses. The UVIS FLC ERR array is
 # in electrons (like ACS FLC), so 1/sqrt(WHT) is a sigma map with K=1 (no per-frame
 # EXPTIME rescale, unlike WFC3/IR whose ERR is in electrons/s). See noise_map_err_units.
-_p.add_argument('--wht-type',    default='ERR', choices=['ERR', 'IVM', 'EXP'])
+_p.add_argument('--wht-type',    default='SKY', choices=['SKY', 'ERR', 'IVM', 'EXP'])
 # Default None means 'flag not passed' so info/overrides/lens_cr_params.json (else the 4.5/5.0
 # hardcoded default) is used; an explicit flag always wins. See the resolution below.
 _p.add_argument('--lacosmic-sigclip', type=float, default=None)
@@ -147,6 +151,7 @@ filt           = _a.filt
 do_cr          = _a.cr
 do_nocrrej     = _a.nocrrej
 _is_subprocess = _a._subprocess
+_driz_wht      = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type   # what AstroDrizzle is told
 if not do_cr and not do_nocrrej:
     _p.error('nothing to do: --no-cr given without --nocrrej (no drizzle pass requested)')
 
@@ -257,7 +262,7 @@ if _is_subprocess:
                                resetbits=4096,
                                final_fillval=None, final_bits=_DQ_GOOD,
                                final_wcs=True, final_scale=FINAL_SCALE, final_pixfrac=FINAL_PIXFRAC,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -474,6 +479,8 @@ os.system('crds bestrefs --files *flc.fits --sync-references=1 --update-bestrefs
 # PSF looks off, compare --align mast vs tweakreg (stacked stellar FWHM) before trusting
 # a batch run. --align tweakreg restores the re-solve for that comparison.
 flc_files = sorted(glob.glob('*flc.fits'))
+# Exposures whose delivered WCSs disagree: info/overrides/frame_registration.json
+frame_registration.apply(flc_files, sample, lens, filt, align=_a.align)
 
 if _a.align == 'tweakreg':
     print('\n=== updatewcs ===')
@@ -541,6 +548,29 @@ def run_lacosmic(files, sigclip, objlim):
     print(f'  LACosmic flagged {total} pixels across {len(files)} frames')
 
 
+# ── AstroDrizzle, no CR rejection: first, in a subprocess to free memory ──────
+# Only when requested (--nocrrej): a comparison product, which only the star check of make_psf
+# reads. It keeps the ERR weights: with sky-only ones its cosmic rays count fully and pass for
+# stars. So it runs before the ERR arrays are rewritten, and before LACosmic writes its flags.
+_noncr_wht = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type
+if do_cr and do_nocrrej:
+    print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
+    _result = subprocess.run(
+        [sys.executable, os.path.abspath(__file__),
+         '--lens', lens, '--filt', filt, '--sample', sample,
+         '--wht-type', _noncr_wht, '--_subprocess'],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+    )
+    sys.stdout.write(_result.stdout)
+    sys.stdout.flush()
+    if _result.returncode != 0:
+        raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
+
+if do_cr and _a.wht_type == 'SKY':
+    if _lc is None:
+        raise SystemExit('--wht-type SKY needs the lens in info/coords/lens_coords.py')
+    sky_weights.apply(flc_files, _lc)
+
 # ── AstroDrizzle pass 1: with CR rejection ────────────────────────────────────
 if do_cr:
     if _a.cr_method == 'lacosmic':
@@ -553,14 +583,14 @@ if do_cr:
                                    skysub=True, skymethod='localmin',
                                    driz_sep_wcs=True, driz_sep_scale=FINAL_SCALE,
                                    driz_sep_bits=_DQ_GOOD, driz_sep_fillval=-1,
-                                   median=False, blot=False, driz_cr=False,
+                                   **sky_weights.second_cr_pass(_a.wht_type, len(flc_files)),
                                    # resetbits defaults to 4096 and would clear the very
                                    # bit LACosmic just wrote, silently reverting to an
                                    # unmasked drizzle that still looks plausible.
                                    resetbits=0,
                                    final_fillval=None, final_bits=_DQ_GOOD,
                                    final_wcs=True, final_scale=FINAL_SCALE, final_pixfrac=FINAL_PIXFRAC,
-                                   final_wht_type=_a.wht_type,
+                                   final_wht_type=_driz_wht,
                                    **_common_wcs,
                                    num_cores=_num_cores)
     else:
@@ -577,7 +607,7 @@ if do_cr:
                                    driz_cr_snr=_a.driz_cr_snr, driz_cr_scale=_a.driz_cr_scale,
                                    final_fillval=None, final_bits=_DQ_GOOD,
                                    final_wcs=True, final_scale=FINAL_SCALE, final_pixfrac=FINAL_PIXFRAC,
-                                   final_wht_type=_a.wht_type,
+                                   final_wht_type=_driz_wht,
                                    **_common_wcs,
                                    num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -585,20 +615,6 @@ if do_cr:
 
     print('\n=== Cropping (CR) ===')
     crop_to_coverage('wfc3_uvis_flc_cr_drc_sci.fits', 'wfc3_uvis_flc_cr_drc_wht.fits')
-
-    # ── AstroDrizzle pass 2: no CR rejection in subprocess to free memory ─────
-    if do_nocrrej:
-        print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
-        _result = subprocess.run(
-            [sys.executable, os.path.abspath(__file__),
-             '--lens', lens, '--filt', filt, '--sample', sample,
-             '--wht-type', _a.wht_type, '--_subprocess'],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
-        )
-        sys.stdout.write(_result.stdout)
-        sys.stdout.flush()
-        if _result.returncode != 0:
-            raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
 
 else:
     # ── AstroDrizzle pass 2: no CR rejection ──────────────────────────────────
@@ -613,7 +629,7 @@ else:
                                resetbits=4096,
                                final_fillval=None, final_bits=_DQ_GOOD,
                                final_wcs=True, final_scale=FINAL_SCALE, final_pixfrac=FINAL_PIXFRAC,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -643,6 +659,9 @@ if do_nocrrej:
 for fname in _copy:
     shutil.copy(fname, output_path)
     print(f'  {fname}')
+if do_cr and _a.wht_type == 'SKY':
+    sky_weights.stamp([os.path.join(output_path, f) for f in _copy if '_cr_' in f],
+                      sky_weights.frames_poisson_factor(flc_files))
 
 # ── Plots ──────────────────────────────────────────────────────────────────────
 print('\n=== Saving plots ===')

@@ -154,12 +154,14 @@ git checkout main
 ### Things worth knowing before you model
 
 - **The noise maps already include a measured correction.** HST's own error estimates come
-  out too small on most of these images: by 4–26% depending on camera and filter, and up to
-  ~40% on a few low-background F475X fields (the infrared F160W needs none). Each noise map
+  out too small on most of these images: by 5–19% depending on camera and filter, and by up
+  to 35% on a few low-background WFC3/UVIS fields. Each noise map
   has been scaled up by the measured factor, recorded in the `NOISECOR` header keyword.
   Neighbouring pixels also share some noise (a side effect of combining several exposures).
   The noise maps are correct for anything summed over a few pixels or more, which is what
   matters for a lensed arc.
+- **A small sky level is left in the images.** It is measured beyond the lens's halo and given in the science header
+  (`SKYLEV`, error `SKYLEVER`), but not subtracted. Use it as a prior on a sky term, and only where `SKYFLAG` is 0.
 - **Some masks are judgement calls.** A short verdict for every lens where it mattered —
   which nearby objects are contaminants and which are lensed images, which masks are
   provisional, and which lenses need something extra in the model (a second source, a

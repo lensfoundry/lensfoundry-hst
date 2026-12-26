@@ -83,13 +83,16 @@ def main():
                 print(('rescaled ' if a.apply else 'would rescale ') + tag)
                 n_change += 1
                 if a.apply:
-                    h[0].data = (np.asarray(h[0].data, dtype=np.float64) * (new / old)
-                                 ).astype(h[0].data.dtype)
+                    noise = np.asarray(h[0].data, dtype=np.float64)
+                    # 1e8 marks a pixel without data and stays 1e8
+                    h[0].data = np.where(noise < 1e7, noise * (new / old), noise
+                                         ).astype(h[0].data.dtype)
                     hdr['NOISECOR'] = (new, 'noise-map inflation applied (see NOISECRS)')
                     hdr['NOISECRS'] = (src, 'NOISECOR source: json/lens/cli/none')
                     hdr['NOISERSC'] = (f'{old:g}->{new:g}', 'rescaled in place by rescale_noise_factor.py')
-                    h.flush()
-                    _refresh_acfwsg(nf, new)
+            # after the file is closed: closing it writes its own copy of the header back
+            if a.apply:
+                _refresh_acfwsg(nf, new)
     print(f'{n_change} {"rescaled" if a.apply else "to rescale"}, {n_skip} skipped (PSF error folded)')
 
 

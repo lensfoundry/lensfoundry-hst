@@ -1,18 +1,18 @@
 {
     "lens": "J0220-0949",
     "sample": "dinos",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f475X",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
     "theta_e": 0.914,
     "scores": {
         "f475X": {
-            "arc_snr": -3.29,
-            "psf_fwhm_arcsec": 0.0861,
+            "arc_snr": -0.4,
+            "psf_fwhm_arcsec": 0.0921,
             "resolution_factor": 1.0,
-            "score": -3.29,
+            "score": -0.4,
             "contaminant_mask": true
         }
     },

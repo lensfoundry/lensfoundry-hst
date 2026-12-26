@@ -387,7 +387,7 @@
     },
     "gallery": {
         "coords": "info/coords/gallery_coords.py",
-        "description": "BELLS GALLERY (HST proposals 14189, 16734), WFC3/UVIS multi-band (F438W, F606W, F814W; the F225W/F275W products were found unusable for lens science and deleted 2026-09-29). Restricted to Shu et al. 2016 Table 1 classification E-S-A (early-type, single lens, clear multiple imaging) \u2014 L-S-X, E-M-A, E-S-X, and E-S-M systems excluded. mast_target holds each lens's full SDSS coordinate designation, the MAST target name for this sample (see 'Non-standard MAST target names' in AGENTS.md). Reduced with drizzle_wfc3_uvis.py.",
+        "description": "BELLS GALLERY (HST proposals 14189, 16734), WFC3/UVIS multi-band (F438W, F606W, F814W; the F225W/F275W products were found unusable for lens science and deleted 2026-09-29). Restricted to Shu et al. 2016 Table 1 classification E-S-A (early-type, single lens, clear multiple imaging) — L-S-X, E-M-A, E-S-X, and E-S-M systems excluded. mast_target holds each lens's full SDSS coordinate designation, the MAST target name for this sample (see 'Non-standard MAST target names' in AGENTS.md). Reduced with drizzle_wfc3_uvis.py.",
         "lenses": {
             "J0029+2544": {
                 "band_mode": "multi_band",
@@ -646,7 +646,11 @@
                 "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-18); the best arc-S/N band (choose_primary_band.py) was none (arcs too faint to measure).",
                 "category": "complex",
                 "category_reason": "double marked 2026-11-25; extended red source; trace-back unifies at 7.7 mas (q 0.8, shear 0.10)",
-                "etherington_gold": true
+                "etherington_gold": true,
+                "stamp_center": [
+                    "01:57:58.9400",
+                    "-00:56:26.015"
+                ]
             },
             "J0216-0813": {
                 "band_mode": "multi_band",
@@ -917,7 +921,7 @@
             "J1330-0148": {
                 "band_mode": "single_band",
                 "category": "limited",
-                "category_reason": "positions deliberately empty (2026-12-19): lens-source blending; possible CR-eaten feature near the position-0 mark \u2014 frame-level check pending",
+                "category_reason": "positions deliberately empty (2026-12-19): lens-source blending; possible CR-eaten feature near the position-0 mark — frame-level check pending",
                 "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph S0."
             },
             "J1402+6321": {
@@ -979,7 +983,11 @@
             "J1436-0000": {
                 "band_mode": "single_band",
                 "category": "complex",
-                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product"
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; every band is a native-scale WFPC2 product",
+                "stamp_center": [
+                    "14:36:27.4969",
+                    "-00:00:28.763"
+                ]
             },
             "J1443+0304": {
                 "band_mode": "single_band",
@@ -1014,7 +1022,11 @@
                 "band_mode": "multi_band",
                 "category": "complex",
                 "category_reason": "double marked 2026-11-25 (counter-image detected in f160W)",
-                "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E."
+                "note": "Bolton 2008 E-S-B, promoted to Auger et al. 2009 (SLACS IX) grade A; Auger morph E.",
+                "stamp_center": [
+                    "16:14:37.7408",
+                    "+45:22:53.315"
+                ]
             },
             "J1621+3931": {
                 "band_mode": "single_band",
@@ -1036,7 +1048,13 @@
             "J1636+4707": {
                 "band_mode": "multi_band",
                 "category": "complex",
-                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; both bands (WFPC2 f606W, WFC3/IR f160W) are native-scale products"
+                "category_reason": "loss of detail from the 2026-12 native-scale re-drizzle; both bands (WFPC2 f606W, WFC3/IR f160W) are native-scale products",
+                "stamp_center": [
+                    "16:36:02.6116",
+                    "+47:07:29.419"
+                ],
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-25); the best arc-S/N band (choose_primary_band.py) was f160W."
             },
             "J1644+2625": {
                 "band_mode": "multi_band",
@@ -1131,7 +1149,9 @@
                 "band_mode": "multi_band",
                 "category": "complex",
                 "category_reason": "provisional, pending review: dusty edge-on disk deflector (all eight SLACS-overlap SWELLS disks are complex)",
-                "note": "SWELLS grade A (Treu+2011). GO-11978 WFPC2 F450W/F606W/F814W."
+                "note": "SWELLS grade A (Treu+2011). GO-11978 WFPC2 F450W/F606W/F814W.",
+                "best_band_visual": "f606W",
+                "best_band_visual_note": "Chosen by eye with choose_best_band.py (2026-12-25); the best arc-S/N band (choose_primary_band.py) was f814W."
             },
             "J0822+1828": {
                 "band_mode": "multi_band",

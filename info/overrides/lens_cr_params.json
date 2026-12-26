@@ -42,6 +42,11 @@
                 "lacosmic_relax_radius": 2.5,
                 "note": "2026-12-22: LACosmic over-flagged the real southern arc knot (17 px in u9qc8801m incl. the genuine 718/438-DN CR spike, 9 px of clean arc in u9qc8802m, 18 px in u9qc8804m around the 846/1196-DN CR track) -> deep weight hole at the knot (72k vs 400k WHT, S/N dimple). Relaxed params keep only the true CRs flagged, verified on all three frames."
             }
+        },
+        "J1451-0239": {
+            "f814W": {
+                "second_cr_scale": "3.0 2.0"
+            }
         }
     },
     "dinos": {
@@ -59,6 +64,88 @@
                 "lacosmic_sigclip": 10.0,
                 "lacosmic_objlim": 12.0,
                 "lacosmic_relax_radius": 3.0
+            }
+        },
+        "J0915+4211": {
+            "f435W": {
+                "extra_cr_boxes": {
+                    "jbgq02dfq": [
+                        [2, 2143, 2145, 805, 808]
+                    ],
+                    "jbgq02dgq": [
+                        [2, 2146, 2152, 1032, 1034]
+                    ]
+                }
+            },
+            "f814W": {
+                "extra_cr_boxes": {
+                    "jbgq02diq": [
+                        [2, 2141, 2143, 1145, 1147]
+                    ],
+                    "jbgq02dkq": [
+                        [2, 2149, 2149, 1035, 1035]
+                    ]
+                }
+            }
+        },
+        "J0822+1828": {
+            "f435W": {
+                "extra_cr_boxes": {
+                    "jbgq65kkq": [
+                        [2, 2149, 2151, 1058, 1060],
+                        [2, 2149, 2150, 1061, 1061],
+                        [2, 2149, 2149, 1062, 1062],
+                        [2, 2147, 2147, 1062, 1063]
+                    ],
+                    "jbgq65kjq": [
+                        [2, 2142, 2144, 1086, 1088]
+                    ]
+                }
+            }
+        },
+        "J1135+3720": {
+            "f814W": {
+                "extra_cr_boxes": {
+                    "jbgq01grq": [
+                        [2, 2143, 2144, 1240, 1241],
+                        [2, 2141, 2144, 1188, 1192],
+                        [2, 2142, 2145, 953, 957]
+                    ]
+                }
+            },
+            "f435W": {
+                "extra_cr_boxes": {
+                    "jbgq01goq": [
+                        [2, 2142, 2143, 927, 929]
+                    ]
+                }
+            }
+        },
+        "J1021+2028": {
+            "f435W": {
+                "extra_cr_boxes": {
+                    "jbgq67c6q": [
+                        [2, 2149, 2149, 969, 970]
+                    ]
+                }
+            },
+            "f814W": {
+                "extra_cr_boxes": {
+                    "jbgq67c8q": [
+                        [2, 2143, 2144, 1029, 1031]
+                    ]
+                }
+            }
+        }
+    },
+    "bells": {
+        "J1215+0047": {
+            "f814W": {
+                "extra_cr_boxes": {
+                    "jbiv19n3q": [
+                        [2, 2060, 2061, 999, 1000]
+                    ]
+                }
             }
         }
     }

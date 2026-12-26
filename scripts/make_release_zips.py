@@ -16,7 +16,7 @@ and dataset QC PNGs, matched by name (INCLUDE_PATTERNS). The regenerable renders
 (stamp<S>.png, stamp<S>_positions.png) stay out, as does everything else. Regenerate
 info/manifest.csv first (make_manifest.py); this script refuses a band the manifest lists
 that has no product files, and warns when a core product (sci, noise, mask, positions,
-psf.fits) is missing.
+psf.fits, psf_err.fits) is missing.
 
 Output: release/<sample>_all.zip and release/<sample>_<filter>.zip (gitignored). The Zenodo
 upload itself is manual.
@@ -51,7 +51,7 @@ INCLUDE_PATTERNS = ('psf*.fits', 'stamp*_sci.fits', 'stamp*_noise.fits', 'stamp*
 # into every per-filter zip of its lens, so any one archive of a lens carries its colour map.
 LENS_PATTERNS = ('stamp*_colour_index.fits', 'stamp*_colour_index.png')
 CORE_PRODUCTS = ('stamp*_sci.fits', 'stamp*_noise.fits', 'stamp*_mask.fits',
-                 'stamp*_positions.json', 'psf.fits')
+                 'stamp*_positions.json', 'psf.fits', 'psf_err.fits')
 
 
 def product_files(rows):

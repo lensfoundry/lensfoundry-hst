@@ -135,7 +135,9 @@ file name to its folder.
 
 - **`lens_cr_params.json`**: per-lens LACosmic settings (`lacosmic_sigclip`,
   `lacosmic_objlim`, and `lacosmic_relax_radius`, the radius about the lens inside which the
-  relaxed values apply). Precedence: script default < this file < CLI flag.
+  relaxed values apply). Precedence: script default < this file < CLI flag. ACS only: `second_cr_scale`
+  (scale of the second CR pass) and `extra_cr_boxes` (`{rootname: [[EXTVER, x0, x1, y0, y1], ...]}`, 0-based
+  inclusive pixel boxes flagged as cosmic rays by hand).
 - **`psf_stars.json`**: per-lens PSF-star selection overrides (`include` / `exclude`
   positions or boxes `[xmin, xmax, ymin, ymax]`, and any `make_psf` parameter such as
   `max_stars`, `min_snr`, `satlevel`, `psf_star_pass`, `psf_err`). Same precedence.

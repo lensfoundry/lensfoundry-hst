@@ -36,8 +36,10 @@ from stwcs.updatewcs import updatewcs
 
 # Resolve MAST target names (some lenses are archived under GAL-* not SDSS<LENS>).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import frame_registration
 import mast_target_names
 from lensfoundry import info_json
+import sky_weights
 import stamp_paths
 
 # Route large FITS output writes through mmap+memcpy (vm_fault path) instead of
@@ -75,8 +77,10 @@ _p.add_argument('--align',   default='mast', choices=['mast', 'tweakreg'],
                 help="'mast' (default) runs updatewcs and trusts the delivered WCS; "
                      "'tweakreg' additionally re-solves with TweakReg, which the "
                      "per-lens audit rejected for every lens -- comparison runs only.")
-# Drizzle output weight type. 'IVM' (default HERE, unlike the other three drizzle
-# scripts which default to 'ERR') makes the WHT extension a full inverse-variance
+# Drizzle output weight type. 'SKY' (default since data v4) weights each frame by the inverse of its
+# sky variance, sky/gain + floor^2, without the source's own noise (sky_weights.py): the images are
+# unbiased, and make_stamps puts the source noise back into the noise map. 'IVM', the default up to
+# v3, biased images low by 3-5% in lens cores. It makes the WHT extension a full inverse-variance
 # map (source Poisson + sky + read + dark), so 1/sqrt(WHT) is a CALIBRATED
 # per-pixel noise map -- what make_stamps uses. AstroDrizzle's own default 'EXP'
 # is only an effective-exposure-time map (uncalibrated, missing source shot
@@ -99,7 +103,7 @@ _p.add_argument('--align',   default='mast', choices=['mast', 'tweakreg'],
 # i.e. Poisson applied to DN as if DN were electrons -- no gain conversion, no
 # read-noise term. It overstates the true noise by ~2.1x at sky level. The model
 # used instead is var_DN = SCI/gain + floor^2, with the floor measured per frame.
-_p.add_argument('--wht-type',    default='IVM', choices=['ERR', 'IVM', 'EXP'])
+_p.add_argument('--wht-type',    default='SKY', choices=['SKY', 'ERR', 'IVM', 'EXP'])
 # CR-rejection method for the CR pass. 'lacosmic' (default) masks cosmic rays per
 # frame with astroscrappy; 'drizcr' is the old AstroDrizzle median/blot/driz_cr route.
 # WFPC2's driz_cr punches holes and masks real core pixels exactly like it did on ACS
@@ -120,8 +124,8 @@ _p.add_argument('--nocrrej', action=argparse.BooleanOptionalAction, default=Fals
 # within 1 deg of that PA_V3 (one guide-star solution -> clean MAST registration);
 # --out-suffix tags the output/work dir (e.g. f606W -> f606W_visit2) so the two visits do
 # not overwrite each other -- empty (default) for the primary, longer-exptime visit,
-# same as any other filter. Used for J0728+3835 / J0822+2652, whose two visits have a
-# 14-15 deg roll split that TweakReg cannot co-register below ~0.3": drizzle each visit
+# same as any other filter. Used for J0822+2652, whose two visits have a
+# 14 deg roll split that TweakReg cannot co-register below ~0.3": drizzle each visit
 # separately and let the modelling (PyAutoLens DatasetModel.grid_offset) fit the offset.
 _p.add_argument('--pa',          type=float, default=None)
 # --visit keeps only the frames of one visit: those whose rootname starts with the given
@@ -293,8 +297,8 @@ filt_key             = filt  # e.g. 'f606W' — the MAST filter name, used for q
 # (--out-suffix _visit2) is recorded under 'f606W_visit2', not 'f606W' -- only the primary
 # (longer-exptime, empty-suffix) visit takes the bare filter key. Writing every visit
 # under the bare filter name is what once left J0728+3835 claiming a combined
-# 6600s/6-obsid f606W product that has never existed on disk (the real product is
-# now 'f606W', 4400s/4 frames — its 2-frame visit is dropped for want of dither phase).
+# 6600s/6-obsid f606W product that did not then exist on disk. (Since 2026-12-23 it does:
+# both visits are combined after info/overrides/frame_registration.json aligns them.)
 # That error was invisible precisely because the key was present and plausible.
 product_key          = filt + _a.out_suffix
 json_path            = os.path.join(ws_path, 'info', 'provenance', 'lens_products.json')
@@ -613,6 +617,10 @@ os.system('crds bestrefs --files u*flt.fits --sync-references=1 --update-bestref
 # solution back from the astrometry database (IDC_ta81040lu-GSC240).
 print('\n=== updatewcs ===')
 updatewcs('u*flt.fits', use_db=(_a.align == 'mast'))
+# Exposures whose WCSs disagree: info/overrides/frame_registration.json. After updatewcs, which
+# would overwrite the correction, and before the WF3 extraction, which copies the SCI header.
+frame_registration.apply(sorted(glob.glob('u*flt.fits')), sample, lens, product_key,
+                         ref_extver=3, align=_a.align)
 
 if _a.align == 'tweakreg':
     # ── TweakReg: align exposures ─────────────────────────────────────────────
@@ -800,7 +808,9 @@ def build_ivm_files(wf3_files):
         # Poisson on total collected counts (sky + source; bias and dark are already
         # subtracted by CALWFPC2, so their variance sits in the floor). Negative
         # pixels are noise excursions about zero, not negative variance.
-        var = np.clip(sci, 0.0, None) / gain + floor2
+        # SKY leaves the source out: one value per frame.
+        counts = np.full(sci.shape, max(sky, 0.0)) if _a.wht_type == 'SKY' else np.clip(sci, 0.0, None)
+        var = counts / gain + floor2
         ivm = np.zeros(sci.shape, dtype=np.float32)
         good = np.isfinite(var) & (var > 0)
         ivm[good] = (1.0 / var[good]).astype(np.float32)
@@ -819,7 +829,7 @@ def build_ivm_files(wf3_files):
               f'{floor2:5.3f} DN^2 (floor {np.sqrt(floor2) * gain:.1f} e)')
     return ivm_files
 
-if _a.wht_type == 'IVM':
+if _a.wht_type in ('SKY', 'IVM'):
     print('\n=== Building per-frame IVM files (SCI/gain + floor^2) — WFPC2 ERR weighting is unsupported by DrizzlePac ===')
     _ivm_files = build_ivm_files(flt_wf3_files)
     _ivm_assoc_path = 'wf3_ivm_association.lst'
@@ -831,6 +841,7 @@ if _a.wht_type == 'IVM':
 else:
     drizzle_input = flt_wf3_files
 
+_driz_wht = 'IVM' if _a.wht_type == 'SKY' else _a.wht_type       # what AstroDrizzle is told
 _num_cores = 1
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
@@ -937,7 +948,7 @@ if _a.cr_method == 'lacosmic':
                                skysub=True, skymethod='localmin',
                                driz_sep_wcs=True, driz_sep_scale=WF3_NATIVE_SCALE,
                                driz_sep_bits='8,1024', driz_sep_fillval=-1,
-                               median=False, blot=False, driz_cr=False,
+                               **sky_weights.second_cr_pass(_a.wht_type, len(flt_wf3_files)),
                                # resetbits defaults to 4096 and would clear the very
                                # bit LACosmic just wrote, silently reverting to an
                                # unmasked drizzle that still looks plausible.
@@ -946,7 +957,7 @@ if _a.cr_method == 'lacosmic':
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
                                final_kernel=final_kernel,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
 else:
@@ -963,7 +974,7 @@ else:
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
                                final_kernel=final_kernel,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
 for f in glob.glob('*ask.fits'):
@@ -987,7 +998,7 @@ if do_nocrrej:
                                final_wcs=True, final_scale=out_scale,
                                final_pixfrac=out_pixfrac,
                                final_kernel=final_kernel,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -1026,7 +1037,7 @@ info_json.update(exptime_json_path, sample, lens, product_key, exptime)
 # IVM built from the bogus ERR=sqrt(SCI) array), and they are not separable by
 # inspection -- so lensfoundry.make_stamps keys its "do not use for a likelihood" warning on
 # this keyword rather than on the instrument name.
-_ivm_model = ('SCI/gain+floor^2' if _a.wht_type == 'IVM' else _a.wht_type)
+_ivm_model = {'SKY': 'sky/gain+floor^2', 'IVM': 'SCI/gain+floor^2'}.get(_a.wht_type, _a.wht_type)
 print('\n=== Copying final products to output directory ===')
 _copy_files = ['wfpc2_wf3_cr_drw_sci.fits', 'wfpc2_wf3_cr_drw_wht.fits']
 if do_nocrrej:
@@ -1048,6 +1059,13 @@ for fname in _copy_files:
             _h[0].header['BCFILL'] = (True, 'WF3 dead columns (DQ 2|256) interpolated pre-drizzle')
     shutil.copy(fname, output_path)
     print(f'  {fname}')
+if _a.wht_type == 'SKY':
+    _iv = [fits.getheader(f, 'IVM') for f in _ivm_files]
+    _g = [h['IVMGAIN'] for h in _iv]
+    sky_weights.stamp([os.path.join(output_path, f) for f in _copy_files],
+                      sky_weights.poisson_factor([fits.getheader(f)['EXPTIME'] for f in flt_wf3_files],
+                                                 [max(h['IVMSKY'], 0.0) / g + h['IVMFLOOR']
+                                                  for h, g in zip(_iv, _g)], _g))
 
 # ── Plots ──────────────────────────────────────────────────────────────────────
 print('\n=== Saving plots ===')

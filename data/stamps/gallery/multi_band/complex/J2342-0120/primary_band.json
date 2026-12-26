@@ -9,28 +9,26 @@
     "theta_e": 1.11,
     "scores": {
         "f438W": {
-            "arc_snr": 1.32,
-            "psf_fwhm_arcsec": 0.0901,
+            "arc_snr": 8.63,
+            "psf_fwhm_arcsec": 0.0943,
             "resolution_factor": 1.0,
-            "score": 1.32,
+            "score": 8.63,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 40.79,
-            "psf_fwhm_arcsec": 0.0993,
+            "arc_snr": 41.12,
+            "psf_fwhm_arcsec": 0.1056,
             "resolution_factor": 1.0,
-            "score": 40.79,
+            "score": 41.12,
             "contaminant_mask": true
         },
         "f814W": {
-            "arc_snr": 8.88,
-            "psf_fwhm_arcsec": 0.0948,
+            "arc_snr": 8.98,
+            "psf_fwhm_arcsec": 0.0947,
             "resolution_factor": 1.0,
-            "score": 8.88,
+            "score": 8.98,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-12-18",
-    "review_note": "best_band_visual removed 2026-12-18: it equalled the measured band (f606W) and had been written by the 2026-11-10 port-day GUI, which recorded every pick as visual; the arc_snr choice is the reviewed record again."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

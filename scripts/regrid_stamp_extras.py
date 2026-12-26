@@ -24,6 +24,7 @@ Example:
         --old-stamp <path-to-old-grid stamp sci.fits>
 """
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -84,6 +85,9 @@ def main():
                    help='sci stamp on the OLD grid (the grid the masks/positions belong to)')
     p.add_argument('--note', default='2026-12-09 0.08" rebuild',
                    help='provenance note recorded in the regridded string')
+    p.add_argument('--keep-masks', action='store_true',
+                   help='same pixel scale and shape, stamp moved by under a pixel: keep the '
+                        'mask pixels exactly as drawn (the overlap regrid would grow them)')
     a = p.parse_args()
 
     band_dir = stamp_paths.band_dir(WS, 'stamps', a.sample, a.lens, a.filt)
@@ -110,6 +114,16 @@ def main():
             print(f'  REFUSED {mask_file}: mask shape {old_mask.shape} != old stamp '
                   f'shape {(old_hdr["NAXIS2"], old_hdr["NAXIS1"])} -- is --old-stamp the '
                   f'grid this mask was drawn on?')
+            continue
+        if a.keep_masks:
+            x, y = WCS(new_hdr).world_to_pixel(stamp_centre(old_hdr))
+            off = max(abs(x - (new_hdr['NAXIS1'] - 1) / 2), abs(y - (new_hdr['NAXIS2'] - 1) / 2))
+            if old_mask.shape != (new_hdr['NAXIS2'], new_hdr['NAXIS1']) or off > 0.75:
+                sys.exit(f'--keep-masks: {mask_file} is {old_mask.shape}, stamp moved {off:.2f} px; '
+                         f'use the overlap regrid.')
+            with fits.open(path, mode='update') as hl:
+                hl[0].header.update(WCS(new_hdr).celestial.to_header())
+            print(f'  {mask_file}: pixels kept as drawn (stamp moved {off:.2f} px)')
             continue
         arcs = old_cards.get('MASKTYPE') == 'ARCS'
         active = 0.0 if arcs else 1.0
@@ -149,6 +163,9 @@ def main():
     # ---- positions ----
     pos_path = os.path.join(band_dir, f'{prefix}_positions.json')
     prov_path = os.path.join(WS, 'info', 'provenance', 'lens_positions.json')
+    # one lock for the whole read-change-write: two bands regridded at once corrupted this file on 2026-12-24
+    lock = open(prov_path + '.lock', 'w')
+    fcntl.flock(lock, fcntl.LOCK_EX)
     data = info_json.load(prov_path)
     lens_recs = data.setdefault(a.sample, {}).setdefault(a.lens, {})
     grid = grid_record(new_hdr)
@@ -182,8 +199,11 @@ def main():
         for b in rec.get('broadcast_to', []):
             if b.get('filt') == a.filt:
                 b['grid'] = grid
-    with open(prov_path, 'w') as f:
+    tmp = f'{prov_path}.{os.getpid()}.tmp'
+    with open(tmp, 'w') as f:
         json.dump(data, f, indent=4, sort_keys=True)
+    os.replace(tmp, prov_path)
+    lock.close()
     print('=== done ===')
 
 

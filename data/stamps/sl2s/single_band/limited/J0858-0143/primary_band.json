@@ -1,18 +1,18 @@
 {
     "lens": "J0858-0143",
     "sample": "sl2s",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f606W",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
     "theta_e": 0.9,
     "scores": {
         "f606W": {
-            "arc_snr": 2.57,
-            "psf_fwhm_arcsec": 0.212,
-            "resolution_factor": 0.849,
-            "score": 2.19,
+            "arc_snr": 3.3,
+            "psf_fwhm_arcsec": 0.1964,
+            "resolution_factor": 0.916,
+            "score": 3.02,
             "contaminant_mask": true
         }
     },

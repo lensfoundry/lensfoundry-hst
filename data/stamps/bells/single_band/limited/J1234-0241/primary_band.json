@@ -1,18 +1,18 @@
 {
     "lens": "J1234-0241",
     "sample": "bells",
-    "primary_band": null,
-    "primary_band_source": null,
+    "primary_band": "f814W",
+    "primary_band_source": "single_band",
     "reviewed": false,
     "best_band_visual": null,
     "best_band_arc_snr": null,
     "theta_e": 0.533,
     "scores": {
         "f814W": {
-            "arc_snr": 5.63,
-            "psf_fwhm_arcsec": 0.1127,
-            "resolution_factor": 0.946,
-            "score": 5.33,
+            "arc_snr": 6.53,
+            "psf_fwhm_arcsec": 0.1133,
+            "resolution_factor": 0.941,
+            "score": 6.15,
             "contaminant_mask": true
         }
     },

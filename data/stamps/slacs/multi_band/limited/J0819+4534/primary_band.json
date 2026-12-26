@@ -9,21 +9,19 @@
     "theta_e": 0.8474,
     "scores": {
         "f160W": {
-            "arc_snr": 79.8,
-            "psf_fwhm_arcsec": 0.2423,
-            "resolution_factor": 0.7,
-            "score": 55.83,
+            "arc_snr": 78.22,
+            "psf_fwhm_arcsec": 0.2426,
+            "resolution_factor": 0.699,
+            "score": 54.65,
             "contaminant_mask": true
         },
         "f606W": {
-            "arc_snr": 20.9,
-            "psf_fwhm_arcsec": 0.2124,
-            "resolution_factor": 0.798,
-            "score": 16.68,
+            "arc_snr": 22.31,
+            "psf_fwhm_arcsec": 0.1959,
+            "resolution_factor": 0.865,
+            "score": 19.3,
             "contaminant_mask": true
         }
     },
-    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction).",
-    "reviewed_date": "2026-12-18",
-    "review_note": "Confirmed by eye with choose_best_band.py (the measured band accepted)."
+    "how": "best_band_arc_snr: choose_primary_band.py (measured); best_band_visual: choose_best_band.py (by eye). reviewed: the arc_snr choice has been confirmed by eye (visual choices are reviewed by construction)."
 }

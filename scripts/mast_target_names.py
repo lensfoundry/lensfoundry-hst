@@ -55,6 +55,8 @@ quirks, query MAST as ``SDSS<LENS>``" (beyond the two layout keys). Eight keys a
                    stamp is centred on, skipping lensfoundry.make_stamps's peak search. For a
                    multi-galaxy deflector, the light-weighted centroid of its member galaxies
                    (the multi_galaxy lenses, 2026-10-29), so the whole group sits in the stamp.
+                   For a single deflector, its measured light centre, where the peak search
+                   (whole pixels) lands a pixel off on a coarse grid (2026-12-25).
   ``note``         free text recording why the lens is in the sample; not read by code.
 
 Output and directory names always stay in the J convention (the lens keys) regardless of
@@ -329,14 +331,14 @@ def deflector_radec(lens, sample=None):
     """(ra, dec, exact) of the deflector when it is NOT the stamp centre, else None.
 
     Only the group-centred multi_galaxy stamps (``stamp_center``) qualify: every other stamp
-    is cut on the deflector itself, and the isophote fit refines from the stamp centre instead.
+    is cut on the deflector itself (some with a measured ``stamp_center``), and the isophote fit refines from the stamp centre instead.
     The position is the catalogue one (``info/coords/lens_coords.py``), parsed as plain units
     -- the caller builds the SkyCoord in the stamp WCS's own frame (the FK5/ICRS trap,
     AGENTS.md *Orientation*) -- so ``exact`` is False: the fit should centroid-refine from it
     (a catalogue position can sit ~1" off the core on a group stamp). Profile seam of the
     merged GUI tools (isophote_model.deflector_pixel).
     """
-    if not stamp_center(lens, sample):
+    if not stamp_center(lens, sample) or _entry(lens, sample).get('category') != 'multi_galaxy':
         return None
     import sys
     coords_dir = os.path.join(_INFO_DIR, 'coords')

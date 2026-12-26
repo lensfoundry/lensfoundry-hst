@@ -1,0 +1,1686 @@
+{
+ "bells": {
+  "J0830+5116": {
+   "f814W": {
+    "frames": {
+     "jbiv08b6q": {
+      "crval": [
+       127.74917665999,
+       51.287490436405
+      ],
+      "north_mas": -5.145,
+      "rot_mrad": 0.024,
+      "scale_mrad": 0.04,
+      "west_mas": 0.574
+     },
+     "jbiv08b8q": {
+      "crval": [
+       127.7491670981,
+       51.287569710995
+      ],
+      "north_mas": -11.679,
+      "rot_mrad": -0.093,
+      "scale_mrad": 0.413,
+      "west_mas": 38.822
+     },
+     "jbiv08byq": {
+      "crval": [
+       127.74924717811,
+       51.287548565133
+      ],
+      "north_mas": -19.108,
+      "rot_mrad": -0.184,
+      "scale_mrad": -0.023,
+      "west_mas": -7.042
+     },
+     "jbiv08c0q": {
+      "crval": [
+       127.74925399998,
+       51.287473118687
+      ],
+      "north_mas": 35.923,
+      "rot_mrad": 0.253,
+      "scale_mrad": -0.43,
+      "west_mas": -32.358
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "32 field stars"
+   }
+  },
+  "J1352+3216": {
+   "f814W": {
+    "frames": {
+     "jbiv28d7q": {
+      "crval": [
+       208.09795059068,
+       32.256949824132
+      ],
+      "north_mas": 11.106,
+      "rot_mrad": 0.188,
+      "scale_mrad": -0.007,
+      "west_mas": 0.214
+     },
+     "jbiv28d9q": {
+      "crval": [
+       208.09804275178,
+       32.256963660557
+      ],
+      "north_mas": 4.023,
+      "rot_mrad": -0.131,
+      "scale_mrad": 0.146,
+      "west_mas": 12.198
+     },
+     "jbiv28dbq": {
+      "crval": [
+       208.09803057367,
+       32.256912132642
+      ],
+      "north_mas": 7.043,
+      "rot_mrad": 0.003,
+      "scale_mrad": 0.103,
+      "west_mas": 5.263
+     },
+     "jbiv28dhq": {
+      "crval": [
+       208.09794983648,
+       32.256897591004
+      ],
+      "north_mas": -22.172,
+      "rot_mrad": -0.061,
+      "scale_mrad": -0.242,
+      "west_mas": -17.675
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "17 field stars"
+   }
+  }
+ },
+ "dinos": {
+  "J0212-0555": {
+   "f475X": {
+    "frames": {
+     "iewp02vvq": {
+      "crval": [
+       33.217958973454,
+       -5.9443257310282
+      ],
+      "north_mas": 52.846,
+      "rot_mrad": 0.581,
+      "scale_mrad": 0.378,
+      "west_mas": 24.091
+     },
+     "iewp02vwq": {
+      "crval": [
+       33.218002357406,
+       -5.9442957453987
+      ],
+      "north_mas": 17.567,
+      "rot_mrad": 0.113,
+      "scale_mrad": -0.127,
+      "west_mas": 9.091
+     },
+     "iewp02vyq": {
+      "crval": [
+       33.218024694161,
+       -5.9443252207012
+      ],
+      "north_mas": -6.919,
+      "rot_mrad": -0.118,
+      "scale_mrad": -0.215,
+      "west_mas": -21.865
+     },
+     "iewp02vzq": {
+      "crval": [
+       33.217986670836,
+       -5.9443597049475
+      ],
+      "north_mas": -48.503,
+      "rot_mrad": -0.44,
+      "scale_mrad": -0.027,
+      "west_mas": -8.645
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "7 field stars"
+   }
+  },
+  "J0217-0513": {
+   "f475X": {
+    "frames": {
+     "iewp04xyq": {
+      "crval": [
+       34.423516161074,
+       -5.2383391190948
+      ],
+      "north_mas": -0.245,
+      "rot_mrad": -0.313,
+      "scale_mrad": -0.083,
+      "west_mas": 7.807
+     },
+     "iewp04xzq": {
+      "crval": [
+       34.423558383139,
+       -5.2383255112242
+      ],
+      "north_mas": -8.639,
+      "rot_mrad": 0.093,
+      "scale_mrad": -0.032,
+      "west_mas": -15.091
+     },
+     "iewp04y1q": {
+      "crval": [
+       34.423571536782,
+       -5.238352151187
+      ],
+      "north_mas": 2.303,
+      "rot_mrad": -0.009,
+      "scale_mrad": 0.157,
+      "west_mas": -1.168
+     },
+     "iewp04y2q": {
+      "crval": [
+       34.423520547007,
+       -5.2383777839231
+      ],
+      "north_mas": 5.027,
+      "rot_mrad": 0.176,
+      "scale_mrad": -0.033,
+      "west_mas": 6.457
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "9 field stars"
+   },
+   "f606W": {
+    "frames": {
+     "jbew0zigq": {
+      "crval": [
+       34.365239834695,
+       -5.2284823240397
+      ],
+      "north_mas": 36.489,
+      "rot_mrad": 0.247,
+      "scale_mrad": -0.271,
+      "west_mas": 169.913
+     },
+     "jbew0zijq": {
+      "crval": [
+       34.365254521553,
+       -5.2282375616625
+      ],
+      "north_mas": 36.489,
+      "rot_mrad": 0.247,
+      "scale_mrad": -0.271,
+      "west_mas": 169.913
+     },
+     "jbew1cm8q": {
+      "crval": [
+       34.399091290576,
+       -5.2655519310371
+      ],
+      "north_mas": -17.817,
+      "rot_mrad": -0.009,
+      "scale_mrad": 0.099,
+      "west_mas": -57.924
+     },
+     "jbew1cmbq": {
+      "crval": [
+       34.393991937172,
+       -5.2656239464009
+      ],
+      "north_mas": -17.817,
+      "rot_mrad": -0.009,
+      "scale_mrad": 0.099,
+      "west_mas": -57.924
+     },
+     "jbew2ssnq": {
+      "crval": [
+       34.364522224763,
+       -5.2292781593843
+      ],
+      "north_mas": 22.774,
+      "rot_mrad": 0.003,
+      "scale_mrad": -0.243,
+      "west_mas": -64.858
+     },
+     "jbew2ssqq": {
+      "crval": [
+       34.36453261795,
+       -5.2290282563582
+      ],
+      "north_mas": 22.774,
+      "rot_mrad": 0.003,
+      "scale_mrad": -0.243,
+      "west_mas": -64.858
+     },
+     "jbew4zmrq": {
+      "crval": [
+       34.398861463968,
+       -5.2281205776936
+      ],
+      "north_mas": -10.695,
+      "rot_mrad": -0.127,
+      "scale_mrad": 0.191,
+      "west_mas": 18.639
+     },
+     "jbew4zmuq": {
+      "crval": [
+       34.393763560194,
+       -5.2281930342256
+      ],
+      "north_mas": -10.695,
+      "rot_mrad": -0.127,
+      "scale_mrad": 0.191,
+      "west_mas": 18.639
+     },
+     "jbew5lodq": {
+      "crval": [
+       34.398077478974,
+       -5.2289208034327
+      ],
+      "north_mas": -12.14,
+      "rot_mrad": -0.123,
+      "scale_mrad": 0.111,
+      "west_mas": -9.323
+     },
+     "jbew5logq": {
+      "crval": [
+       34.392980011816,
+       -5.2289930778116
+      ],
+      "north_mas": -12.14,
+      "rot_mrad": -0.123,
+      "scale_mrad": 0.111,
+      "west_mas": -9.323
+     },
+     "jbewekafq": {
+      "crval": [
+       34.39828595405,
+       -5.2663470028491
+      ],
+      "north_mas": -20.067,
+      "rot_mrad": 0.003,
+      "scale_mrad": 0.125,
+      "west_mas": -59.028
+     },
+     "jbewekaiq": {
+      "crval": [
+       34.393189811591,
+       -5.2664179934756
+      ],
+      "north_mas": -20.067,
+      "rot_mrad": 0.003,
+      "scale_mrad": 0.125,
+      "west_mas": -59.028
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out, one value per visit; rotation from field sources"
+   },
+   "f814W": {
+    "frames": {
+     "jbew0ziaq": {
+      "crval": [
+       34.365101707738,
+       -5.2281854233229
+      ],
+      "north_mas": 42.427,
+      "rot_mrad": -0.034,
+      "scale_mrad": 0.012,
+      "west_mas": 132.938
+     },
+     "jbew0zicq": {
+      "crval": [
+       34.365088388497,
+       -5.2284302635941
+      ],
+      "north_mas": 42.427,
+      "rot_mrad": -0.034,
+      "scale_mrad": 0.012,
+      "west_mas": 132.938
+     },
+     "jbew1clxq": {
+      "crval": [
+       34.398938178999,
+       -5.2654949980875
+      ],
+      "north_mas": -9.677,
+      "rot_mrad": -0.333,
+      "scale_mrad": -0.1,
+      "west_mas": -33.513
+     },
+     "jbew1cm0q": {
+      "crval": [
+       34.398924413544,
+       -5.265739783902
+      ],
+      "north_mas": -9.677,
+      "rot_mrad": -0.333,
+      "scale_mrad": -0.1,
+      "west_mas": -33.513
+     },
+     "jbew1cm4q": {
+      "crval": [
+       34.399077429571,
+       -5.265812962979
+      ],
+      "north_mas": -9.677,
+      "rot_mrad": -0.333,
+      "scale_mrad": -0.1,
+      "west_mas": -33.513
+     },
+     "jbew2sshq": {
+      "crval": [
+       34.364381346924,
+       -5.2289839148696
+      ],
+      "north_mas": -3.81,
+      "rot_mrad": 0.056,
+      "scale_mrad": -0.012,
+      "west_mas": -42.664
+     },
+     "jbew2ssjq": {
+      "crval": [
+       34.364364736809,
+       -5.2292277326594
+      ],
+      "north_mas": -3.81,
+      "rot_mrad": 0.056,
+      "scale_mrad": -0.012,
+      "west_mas": -42.664
+     },
+     "jbew4zmgq": {
+      "crval": [
+       34.398711543858,
+       -5.2280629630593
+      ],
+      "north_mas": -5.441,
+      "rot_mrad": 0.013,
+      "scale_mrad": -0.04,
+      "west_mas": 10.954
+     },
+     "jbew4zmjq": {
+      "crval": [
+       34.398696974713,
+       -5.2283086992632
+      ],
+      "north_mas": -5.441,
+      "rot_mrad": 0.013,
+      "scale_mrad": -0.04,
+      "west_mas": 10.954
+     },
+     "jbew4zmnq": {
+      "crval": [
+       34.398850531662,
+       -5.2283825311025
+      ],
+      "north_mas": -5.441,
+      "rot_mrad": 0.013,
+      "scale_mrad": -0.04,
+      "west_mas": 10.954
+     },
+     "jbew5lo2q": {
+      "crval": [
+       34.397939719408,
+       -5.2288642509987
+      ],
+      "north_mas": -17.129,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.033,
+      "west_mas": -68.665
+     },
+     "jbew5lo5q": {
+      "crval": [
+       34.39792499037,
+       -5.2291095703341
+      ],
+      "north_mas": -17.129,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.033,
+      "west_mas": -68.665
+     },
+     "jbew5lo9q": {
+      "crval": [
+       34.398078176153,
+       -5.2291842513104
+      ],
+      "north_mas": -17.129,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.033,
+      "west_mas": -68.665
+     },
+     "jbeweka4q": {
+      "crval": [
+       34.39810203337,
+       -5.2662936756561
+      ],
+      "north_mas": -7.034,
+      "rot_mrad": 0.269,
+      "scale_mrad": 0.097,
+      "west_mas": 2.848
+     },
+     "jbeweka7q": {
+      "crval": [
+       34.39807903581,
+       -5.2665351693987
+      ],
+      "north_mas": -7.034,
+      "rot_mrad": 0.269,
+      "scale_mrad": 0.097,
+      "west_mas": 2.848
+     },
+     "jbewekabq": {
+      "crval": [
+       34.398233184679,
+       -5.2666115445564
+      ],
+      "north_mas": -7.034,
+      "rot_mrad": 0.269,
+      "scale_mrad": 0.097,
+      "west_mas": 2.848
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out, one value per visit; rotation from field sources"
+   }
+  },
+  "J0232-0408": {
+   "f475X": {
+    "frames": {
+     "iewp09daq": {
+      "crval": [
+       38.192585469885,
+       -4.134909861475
+      ],
+      "north_mas": 7.441,
+      "rot_mrad": -0.183,
+      "scale_mrad": -0.412,
+      "west_mas": 52.343
+     },
+     "iewp09dbq": {
+      "crval": [
+       38.192554639027,
+       -4.1349431094707
+      ],
+      "north_mas": 5.986,
+      "rot_mrad": -0.114,
+      "scale_mrad": 0.408,
+      "west_mas": -0.244
+     },
+     "iewp09dgq": {
+      "crval": [
+       38.192557736476,
+       -4.1349198988472
+      ],
+      "north_mas": 11.338,
+      "rot_mrad": 0.013,
+      "scale_mrad": -0.092,
+      "west_mas": -50.502
+     },
+     "iewp09dhq": {
+      "crval": [
+       38.192571682152,
+       -4.134884750815
+      ],
+      "north_mas": -18.91,
+      "rot_mrad": 0.217,
+      "scale_mrad": 0.073,
+      "west_mas": -1.219
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "6 field stars"
+   }
+  },
+  "J1404+5200": {
+   "f475X": {
+    "frames": {
+     "iewp17b4q": {
+      "crval": [
+       211.19280865752,
+       52.01628185755
+      ],
+      "north_mas": 7.808,
+      "rot_mrad": 0.234,
+      "scale_mrad": -0.361,
+      "west_mas": 16.264
+     },
+     "iewp17b5q": {
+      "crval": [
+       211.19274336471,
+       52.016245937515
+      ],
+      "north_mas": 8.837,
+      "rot_mrad": -0.067,
+      "scale_mrad": -0.021,
+      "west_mas": -7.736
+     },
+     "iewp17beq": {
+      "crval": [
+       211.1927144793,
+       52.016269848414
+      ],
+      "north_mas": 2.702,
+      "rot_mrad": 0.077,
+      "scale_mrad": -0.392,
+      "west_mas": 22.756
+     },
+     "iewp17bgq": {
+      "crval": [
+       211.1927579127,
+       52.016300992267
+      ],
+      "north_mas": -15.059,
+      "rot_mrad": -0.19,
+      "scale_mrad": 0.602,
+      "west_mas": -24.35
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "12 field stars"
+   }
+  }
+ },
+ "gallery": {
+  "J0029+2544": {
+   "f606W": {
+    "frames": {
+     "icv201cyq": {
+      "crval": [
+       7.3452847759949,
+       25.726792405627
+      ],
+      "north_mas": 16.388,
+      "rot_mrad": -0.105,
+      "scale_mrad": -0.009,
+      "west_mas": 7.641
+     },
+     "icv201czq": {
+      "crval": [
+       7.345334824645,
+       25.726805606318
+      ],
+      "north_mas": -42.352,
+      "rot_mrad": 0.335,
+      "scale_mrad": -0.638,
+      "west_mas": 34.277
+     },
+     "icv201d1q": {
+      "crval": [
+       7.3453495625221,
+       25.726777890121
+      ],
+      "north_mas": 36.468,
+      "rot_mrad": -0.249,
+      "scale_mrad": 0.614,
+      "west_mas": -52.827
+     },
+     "icv201d3q": {
+      "crval": [
+       7.3452887269899,
+       25.72675598766
+      ],
+      "north_mas": -10.504,
+      "rot_mrad": 0.018,
+      "scale_mrad": 0.033,
+      "west_mas": 10.908
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "13 field stars"
+   }
+  },
+  "J0918+5104": {
+   "f814W": {
+    "frames": {
+     "iep209szq": {
+      "crval": [
+       139.72065805565,
+       51.073377309651
+      ],
+      "north_mas": 19.625,
+      "rot_mrad": -0.221,
+      "scale_mrad": -0.022,
+      "west_mas": 3.777
+     },
+     "iep209t1q": {
+      "crval": [
+       139.72095569691,
+       51.073372671218
+      ],
+      "north_mas": -21.342,
+      "rot_mrad": 0.171,
+      "scale_mrad": -0.173,
+      "west_mas": 1.052
+     },
+     "iep209t3q": {
+      "crval": [
+       139.7212492557,
+       51.073374024449
+      ],
+      "north_mas": 1.717,
+      "rot_mrad": 0.05,
+      "scale_mrad": 0.195,
+      "west_mas": -4.829
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "21 field stars"
+   }
+  },
+  "J1110+2808": {
+   "f606W": {
+    "frames": {
+     "icv211erq": {
+      "crval": [
+       167.59541217029,
+       28.153707873124
+      ],
+      "north_mas": -24.136,
+      "rot_mrad": -0.011,
+      "scale_mrad": 0.133,
+      "west_mas": -32.065
+     },
+     "icv211esq": {
+      "crval": [
+       167.59544388569,
+       28.153687633993
+      ],
+      "north_mas": -7.775,
+      "rot_mrad": 0.268,
+      "scale_mrad": -0.181,
+      "west_mas": 34.536
+     },
+     "icv211euq": {
+      "crval": [
+       167.5954199029,
+       28.153665362
+      ],
+      "north_mas": 3.205,
+      "rot_mrad": -0.156,
+      "scale_mrad": 0.235,
+      "west_mas": 0.791
+     },
+     "icv211ewq": {
+      "crval": [
+       167.59538426595,
+       28.153695966449
+      ],
+      "north_mas": 28.706,
+      "rot_mrad": -0.102,
+      "scale_mrad": -0.186,
+      "west_mas": -3.262
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "12 field stars"
+   },
+   "f814W": {
+    "frames": {
+     "iep204g1q": {
+      "crval": [
+       167.59329535428,
+       28.149375695407
+      ],
+      "north_mas": -7.263,
+      "rot_mrad": 0.316,
+      "scale_mrad": -0.153,
+      "west_mas": 11.243
+     },
+     "iep204g3q": {
+      "crval": [
+       167.59354879637,
+       28.149296021254
+      ],
+      "north_mas": 9.82,
+      "rot_mrad": -0.154,
+      "scale_mrad": 0.057,
+      "west_mas": -1.103
+     },
+     "iep204g5q": {
+      "crval": [
+       167.59347051026,
+       28.149149260366
+      ],
+      "north_mas": -11.036,
+      "rot_mrad": -0.323,
+      "scale_mrad": 0.324,
+      "west_mas": -27.44
+     },
+     "iep204g7q": {
+      "crval": [
+       167.59321201934,
+       28.149238588739
+      ],
+      "north_mas": 8.627,
+      "rot_mrad": 0.155,
+      "scale_mrad": -0.225,
+      "west_mas": 17.072
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "7 field stars"
+   }
+  },
+  "J1201+4743": {
+   "f606W": {
+    "frames": {
+     "ie5h09cyq": {
+      "crval": [
+       180.49324444845,
+       47.700384782027
+      ],
+      "north_mas": 4.653,
+      "rot_mrad": -0.005,
+      "scale_mrad": 0.02,
+      "west_mas": -2.579
+     },
+     "ie5h09czq": {
+      "crval": [
+       180.49330820244,
+       47.700361503392
+      ],
+      "north_mas": 8.985,
+      "rot_mrad": 0.021,
+      "scale_mrad": 0.078,
+      "west_mas": -6.282
+     },
+     "ie5h09d1q": {
+      "crval": [
+       180.4932780516,
+       47.700336415515
+      ],
+      "north_mas": 6.612,
+      "rot_mrad": 0.04,
+      "scale_mrad": 0.111,
+      "west_mas": -4.472
+     },
+     "ie5h09d3q": {
+      "crval": [
+       180.49321831,
+       47.700360007527
+      ],
+      "north_mas": 4.459,
+      "rot_mrad": -0.01,
+      "scale_mrad": 0.062,
+      "west_mas": -7.436
+     },
+     "ie5h09d5q": {
+      "crval": [
+       180.49324614792,
+       47.700385238267
+      ],
+      "north_mas": 7.468,
+      "rot_mrad": -0.09,
+      "scale_mrad": 0.022,
+      "west_mas": 3.08
+     },
+     "ie5h09d7q": {
+      "crval": [
+       180.49330879037,
+       47.700363208669
+      ],
+      "north_mas": 10.362,
+      "rot_mrad": -0.083,
+      "scale_mrad": 0.009,
+      "west_mas": 2.689
+     },
+     "ie5h09d9q": {
+      "crval": [
+       180.49328053063,
+       47.700337376148
+      ],
+      "north_mas": 4.83,
+      "rot_mrad": -0.063,
+      "scale_mrad": 0.031,
+      "west_mas": 0.372
+     },
+     "ie5h09dbq": {
+      "crval": [
+       180.49321783864,
+       47.700362237891
+      ],
+      "north_mas": 9.333,
+      "rot_mrad": -0.079,
+      "scale_mrad": 0.014,
+      "west_mas": 0.669
+     },
+     "ie5h09ddq": {
+      "crval": [
+       180.49324261399,
+       47.70038232841
+      ],
+      "north_mas": -11.508,
+      "rot_mrad": 0.023,
+      "scale_mrad": -0.069,
+      "west_mas": 3.33
+     },
+     "ie5h09dgq": {
+      "crval": [
+       180.49330275002,
+       47.700359183533
+      ],
+      "north_mas": -12.446,
+      "rot_mrad": 0.053,
+      "scale_mrad": -0.07,
+      "west_mas": 5.99
+     },
+     "ie5h09diq": {
+      "crval": [
+       180.49327397117,
+       47.700334808938
+      ],
+      "north_mas": -18.006,
+      "rot_mrad": 0.101,
+      "scale_mrad": -0.122,
+      "west_mas": 3.201
+     },
+     "ie5h09dlq": {
+      "crval": [
+       180.49321213512,
+       47.700358184682
+      ],
+      "north_mas": -14.474,
+      "rot_mrad": 0.093,
+      "scale_mrad": -0.084,
+      "west_mas": 1.213
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "37 field stars"
+   }
+  },
+  "J2342-0120": {
+   "f606W": {
+    "frames": {
+     "icv221qpq": {
+      "crval": [
+       355.69391628705,
+       -1.3583022972418
+      ],
+      "north_mas": -1.874,
+      "rot_mrad": 0.168,
+      "scale_mrad": 0.244,
+      "west_mas": -32.477
+     },
+     "icv221qqq": {
+      "crval": [
+       355.69393152886,
+       -1.3582617230704
+      ],
+      "north_mas": -0.118,
+      "rot_mrad": -0.084,
+      "scale_mrad": 0.183,
+      "west_mas": 16.368
+     },
+     "icv221qsq": {
+      "crval": [
+       355.69395653877,
+       -1.3582764059943
+      ],
+      "north_mas": 0.768,
+      "rot_mrad": -0.005,
+      "scale_mrad": -0.041,
+      "west_mas": 19.678
+     },
+     "icv221quq": {
+      "crval": [
+       355.69394151582,
+       -1.3583140854242
+      ],
+      "north_mas": 1.224,
+      "rot_mrad": -0.079,
+      "scale_mrad": -0.386,
+      "west_mas": -3.569
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "9 field stars"
+   },
+   "f814W": {
+    "frames": {
+     "iep213m8q": {
+      "crval": [
+       355.69137761763,
+       -1.3559834445993
+      ],
+      "north_mas": 9.801,
+      "rot_mrad": 0.062,
+      "scale_mrad": -0.283,
+      "west_mas": -1.854
+     },
+     "iep213maq": {
+      "crval": [
+       355.69154445046,
+       -1.3559120761408
+      ],
+      "north_mas": -7.988,
+      "rot_mrad": -0.082,
+      "scale_mrad": 0.047,
+      "west_mas": 8.249
+     },
+     "iep213mcq": {
+      "crval": [
+       355.69171415626,
+       -1.35583065462
+      ],
+      "north_mas": -1.813,
+      "rot_mrad": 0.02,
+      "scale_mrad": 0.236,
+      "west_mas": -6.395
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "12 field stars"
+   }
+  }
+ },
+ "sl2s": {
+  "J1358+5459": {
+   "f600LP": {
+    "frames": {
+     "ib4a63cwq": {
+      "crval": [
+       209.67879824545,
+       55.007717369689
+      ],
+      "north_mas": -2.719,
+      "rot_mrad": -0.184,
+      "scale_mrad": -0.245,
+      "west_mas": -16.712
+     },
+     "ib4a63d0q": {
+      "crval": [
+       209.67872107832,
+       55.007746942503
+      ],
+      "north_mas": 2.719,
+      "rot_mrad": 0.184,
+      "scale_mrad": 0.245,
+      "west_mas": 16.712
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "28 field stars"
+   }
+  },
+  "J1411+5651": {
+   "f475X": {
+    "frames": {
+     "ib4a79muq": {
+      "crval": [
+       212.92098022379,
+       56.87635048235
+      ],
+      "north_mas": 24.732,
+      "rot_mrad": -0.047,
+      "scale_mrad": -0.484,
+      "west_mas": 7.631
+     },
+     "ib4a79mxq": {
+      "crval": [
+       212.92098163365,
+       56.876394641679
+      ],
+      "north_mas": -24.732,
+      "rot_mrad": 0.047,
+      "scale_mrad": 0.484,
+      "west_mas": -7.631
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "23 field stars"
+   }
+  }
+ },
+ "slacs": {
+  "J0044+0113": {
+   "f606W": {
+    "frames": {
+     "u9qc8201m": {
+      "crval": [
+       11.012021078018,
+       1.2197895656165
+      ],
+      "north_mas": -187.608,
+      "rot_mrad": -1.41,
+      "scale_mrad": 0.0,
+      "west_mas": -156.069
+     },
+     "u9qc8202m": {
+      "crval": [
+       11.012075558823,
+       1.2199705962582
+      ],
+      "north_mas": 85.275,
+      "rot_mrad": 0.105,
+      "scale_mrad": 0.0,
+      "west_mas": 53.751
+     },
+     "u9qc8203m": {
+      "crval": [
+       11.012233878335,
+       1.2199794371887
+      ],
+      "north_mas": 55.709,
+      "rot_mrad": 0.875,
+      "scale_mrad": 0.0,
+      "west_mas": 38.628
+     },
+     "u9qc8204m": {
+      "crval": [
+       11.012113408519,
+       1.2198703892977
+      ],
+      "north_mas": 46.624,
+      "rot_mrad": 0.43,
+      "scale_mrad": 0.0,
+      "west_mas": 63.689
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 16 field sources"
+   }
+  },
+  "J0157-0056": {
+   "f606W": {
+    "frames": {
+     "ua1l1801m": {
+      "crval": [
+       29.495521676094,
+       -0.94089517559158
+      ],
+      "north_mas": 35.225,
+      "rot_mrad": -1.151,
+      "scale_mrad": 0.0,
+      "west_mas": 140.338
+     },
+     "ua1l1802m": {
+      "crval": [
+       29.495671698563,
+       -0.94080419444281
+      ],
+      "north_mas": -35.477,
+      "rot_mrad": 0.376,
+      "scale_mrad": 0.0,
+      "west_mas": -12.349
+     },
+     "ua1l1803m": {
+      "crval": [
+       29.495837787667,
+       -0.9407690376701
+      ],
+      "north_mas": 5.124,
+      "rot_mrad": 0.358,
+      "scale_mrad": 0.0,
+      "west_mas": -56.23
+     },
+     "ua1l1804m": {
+      "crval": [
+       29.495732498374,
+       -0.94088343630213
+      ],
+      "north_mas": -4.873,
+      "rot_mrad": 0.417,
+      "scale_mrad": 0.0,
+      "west_mas": -71.759
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 16 field sources"
+   }
+  },
+  "J0330-0020": {
+   "f606W": {
+    "frames": {
+     "ua1l2001m": {
+      "crval": [
+       52.550434260787,
+       -0.34802708234653
+      ],
+      "north_mas": 11.092,
+      "rot_mrad": 0.188,
+      "scale_mrad": 0.0,
+      "west_mas": -8.295
+     },
+     "ua1l2002m": {
+      "crval": [
+       52.550594368311,
+       -0.34802819313198
+      ],
+      "north_mas": -108.015,
+      "rot_mrad": 0.83,
+      "scale_mrad": 0.0,
+      "west_mas": -28.849
+     },
+     "ua1l2003m": {
+      "crval": [
+       52.55072286594,
+       -0.34804217604191
+      ],
+      "north_mas": 67.265,
+      "rot_mrad": -0.533,
+      "scale_mrad": 0.0,
+      "west_mas": 14.647
+     },
+     "ua1l2004m": {
+      "crval": [
+       52.550569149005,
+       -0.34808626024194
+      ],
+      "north_mas": 29.658,
+      "rot_mrad": -0.485,
+      "scale_mrad": 0.0,
+      "west_mas": 22.496
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 12 field sources"
+   }
+  },
+  "J0728+3835": {
+   "f606W": {
+    "frames": {
+     "ua1l2101m": {
+      "crval": [
+       112.02024760868,
+       38.590369410016
+      ],
+      "north_mas": 75.838,
+      "rot_mrad": -0.505,
+      "scale_mrad": 0.0,
+      "west_mas": -419.211
+     },
+     "ua1l2102m": {
+      "crval": [
+       112.02044617449,
+       38.590374350047
+      ],
+      "north_mas": 79.953,
+      "rot_mrad": -0.154,
+      "scale_mrad": 0.0,
+      "west_mas": -423.258
+     },
+     "ua1lt101m": {
+      "crval": [
+       112.02044361655,
+       38.590298798065
+      ],
+      "north_mas": -42.992,
+      "rot_mrad": 0.235,
+      "scale_mrad": 0.0,
+      "west_mas": 214.082
+     },
+     "ua1lt102m": {
+      "crval": [
+       112.02063225025,
+       38.590345459677
+      ],
+      "north_mas": -38.36,
+      "rot_mrad": 0.01,
+      "scale_mrad": 0.0,
+      "west_mas": 208.911
+     },
+     "ua1lt103m": {
+      "crval": [
+       112.02082208869,
+       38.590292646231
+      ],
+      "north_mas": -38.624,
+      "rot_mrad": 0.38,
+      "scale_mrad": 0.0,
+      "west_mas": 209.904
+     },
+     "ua1lt104m": {
+      "crval": [
+       112.02063173151,
+       38.590246804728
+      ],
+      "north_mas": -35.816,
+      "rot_mrad": 0.034,
+      "scale_mrad": 0.0,
+      "west_mas": 209.572
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 21 field sources"
+   }
+  },
+  "J0903+4116": {
+   "f606W": {
+    "frames": {
+     "ua1l2501m": {
+      "crval": [
+       135.81296873724,
+       41.269047332323
+      ],
+      "north_mas": -15.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -8.75
+     },
+     "ua1l2502m": {
+      "crval": [
+       135.81317679395,
+       41.269035112492
+      ],
+      "north_mas": -2.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -16.75
+     },
+     "ua1l2503m": {
+      "crval": [
+       135.81331354594,
+       41.268938601978
+      ],
+      "north_mas": 27.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 22.25
+     },
+     "ua1l2504m": {
+      "crval": [
+       135.81311304224,
+       41.268941969978
+      ],
+      "north_mas": -10.0,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 3.25
+     }
+    },
+    "measured": "2026-12-24",
+    "method": "deflector and arcs against the stack"
+   }
+  },
+  "J1313+4615": {
+   "f606W": {
+    "frames": {
+     "ua1l4001m": {
+      "crval": [
+       198.26173348875,
+       46.253818350951
+      ],
+      "north_mas": 389.823,
+      "rot_mrad": 0.563,
+      "scale_mrad": 0.0,
+      "west_mas": -161.103
+     },
+     "ua1l4002m": {
+      "crval": [
+       198.26181518129,
+       46.253570641727
+      ],
+      "north_mas": -120.626,
+      "rot_mrad": -0.187,
+      "scale_mrad": 0.0,
+      "west_mas": 54.951
+     },
+     "ua1l4003m": {
+      "crval": [
+       198.26185445245,
+       46.253415089937
+      ],
+      "north_mas": -134.669,
+      "rot_mrad": -0.145,
+      "scale_mrad": 0.0,
+      "west_mas": 49.441
+     },
+     "ua1l4004m": {
+      "crval": [
+       198.26168438419,
+       46.253519430824
+      ],
+      "north_mas": -134.528,
+      "rot_mrad": -0.23,
+      "scale_mrad": 0.0,
+      "west_mas": 56.711
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 19 field sources"
+   }
+  },
+  "J1330-0148": {
+   "f606W": {
+    "frames": {
+     "ua1l0301m": {
+      "crval": [
+       202.68944342413,
+       -1.8118395641059
+      ],
+      "north_mas": -64.372,
+      "rot_mrad": 0.006,
+      "scale_mrad": 0.0,
+      "west_mas": -14.841
+     },
+     "ua1l0302m": {
+      "crval": [
+       202.68959064099,
+       -1.8118107014377
+      ],
+      "north_mas": -12.431,
+      "rot_mrad": 0.293,
+      "scale_mrad": 0.0,
+      "west_mas": 7.567
+     },
+     "ua1l0303m": {
+      "crval": [
+       202.68972360811,
+       -1.8118676080024
+      ],
+      "north_mas": 76.765,
+      "rot_mrad": -0.519,
+      "scale_mrad": 0.0,
+      "west_mas": 7.423
+     },
+     "ua1l0304m": {
+      "crval": [
+       202.6895708314,
+       -1.8119021261632
+      ],
+      "north_mas": 0.038,
+      "rot_mrad": 0.219,
+      "scale_mrad": 0.0,
+      "west_mas": -0.15
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 30 field sources"
+   }
+  },
+  "J1430+4105": {
+   "f606W": {
+    "frames": {
+     "ua1l4501m": {
+      "crval": [
+       217.51699431645,
+       41.098860255004
+      ],
+      "north_mas": -21.446,
+      "rot_mrad": -0.81,
+      "scale_mrad": 0.0,
+      "west_mas": 36.703
+     },
+     "ua1l4502m": {
+      "crval": [
+       217.51713786666,
+       41.099001480302
+      ],
+      "north_mas": 46.095,
+      "rot_mrad": -0.108,
+      "scale_mrad": 0.0,
+      "west_mas": -10.186
+     },
+     "ua1l4503m": {
+      "crval": [
+       217.51733669789,
+       41.099023871042
+      ],
+      "north_mas": -28.614,
+      "rot_mrad": 0.882,
+      "scale_mrad": 0.0,
+      "west_mas": -14.363
+     },
+     "ua1l4504m": {
+      "crval": [
+       217.5172111487,
+       41.098907793336
+      ],
+      "north_mas": 3.965,
+      "rot_mrad": 0.035,
+      "scale_mrad": 0.0,
+      "west_mas": -12.155
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 30 field sources"
+   }
+  },
+  "J1432+6317": {
+   "f606W": {
+    "frames": {
+     "ua1l4601m": {
+      "crval": [
+       218.05533303108,
+       63.284675411077
+      ],
+      "north_mas": 31.049,
+      "rot_mrad": 0.38,
+      "scale_mrad": 0.0,
+      "west_mas": 16.914
+     },
+     "ua1l4602m": {
+      "crval": [
+       218.05535778,
+       63.284507705003
+      ],
+      "north_mas": -14.983,
+      "rot_mrad": -0.187,
+      "scale_mrad": 0.0,
+      "west_mas": -3.338
+     },
+     "ua1l4603m": {
+      "crval": [
+       218.05517825931,
+       63.284380128393
+      ],
+      "north_mas": -4.921,
+      "rot_mrad": -0.223,
+      "scale_mrad": 0.0,
+      "west_mas": -22.83
+     },
+     "ua1l4604m": {
+      "crval": [
+       218.05514357778,
+       63.284535256569
+      ],
+      "north_mas": -11.144,
+      "rot_mrad": 0.031,
+      "scale_mrad": 0.0,
+      "west_mas": 9.253
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out; rotation from 31 field sources"
+   }
+  },
+  "J1644+2625": {
+   "f606W_visit2": {
+    "frames": {
+     "u9op5901m": {
+      "crval": [
+       251.1794222626,
+       26.423482187151
+      ],
+      "north_mas": 5.25,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 15.25
+     },
+     "u9op5902m": {
+      "crval": [
+       251.17956133731,
+       26.4235731886
+      ],
+      "north_mas": -10.75,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 2.25
+     },
+     "u9op5903m": {
+      "crval": [
+       251.17973350249,
+       26.423578910119
+      ],
+      "north_mas": -21.75,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 4.25
+     },
+     "u9op5904m": {
+      "crval": [
+       251.17960868985,
+       26.42349351979
+      ],
+      "north_mas": 27.25,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -21.75
+     }
+    },
+    "measured": "2026-12-24",
+    "method": "deflector and arcs against the stack"
+   }
+  },
+  "J2302-0840": {
+   "f606W": {
+    "frames": {
+     "u9qc8301m": {
+      "crval": [
+       345.58392238459,
+       -8.6806733445895
+      ],
+      "north_mas": -12.942,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -50.468
+     },
+     "u9qc8302m": {
+      "crval": [
+       345.58401682501,
+       -8.6805664585754
+      ],
+      "north_mas": -5.535,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 29.694
+     },
+     "u9qc8303m": {
+      "crval": [
+       345.58417856552,
+       -8.680544979826
+      ],
+      "north_mas": 23.212,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 6.017
+     },
+     "u9qc8304m": {
+      "crval": [
+       345.58406104122,
+       -8.6806564842379
+      ],
+      "north_mas": -4.735,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 14.757
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out"
+   }
+  }
+ },
+ "swells": {
+  "J1037+3517": {
+   "f450W": {
+    "frames": {
+     "uba41901m": {
+      "crval": [
+       159.43782414214,
+       35.291839759973
+      ],
+      "north_mas": 0.314,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 22.123
+     },
+     "uba41902m": {
+      "crval": [
+       159.43772819061,
+       35.291973846943
+      ],
+      "north_mas": 0.723,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 6.112
+     },
+     "uba41903m": {
+      "crval": [
+       159.43774999576,
+       35.292128105023
+      ],
+      "north_mas": -5.554,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 16.353
+     },
+     "uba41904m": {
+      "crval": [
+       159.43784594732,
+       35.291994019183
+      ],
+      "north_mas": 4.517,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -44.588
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out"
+   }
+  },
+  "J2141-0001": {
+   "f450W": {
+    "frames": {
+     "uba42501m": {
+      "crval": [
+       325.47764722733,
+       -0.020365111952105
+      ],
+      "north_mas": 10.096,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 30.775
+     },
+     "uba42502m": {
+      "crval": [
+       325.47780266921,
+       -0.020189687235765
+      ],
+      "north_mas": 344.529,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -58.42
+     },
+     "uba42503m": {
+      "crval": [
+       325.47793449306,
+       -0.020373915570842
+      ],
+      "north_mas": -268.447,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": 28.456
+     },
+     "uba42504m": {
+      "crval": [
+       325.47781076646,
+       -0.020402471787017
+      ],
+      "north_mas": -86.178,
+      "rot_mrad": 0.0,
+      "scale_mrad": 0.0,
+      "west_mas": -0.811
+     }
+    },
+    "measured": "2026-12-23",
+    "method": "deflector and arcs, leave-one-out (two passes)"
+   }
+  }
+ }
+}

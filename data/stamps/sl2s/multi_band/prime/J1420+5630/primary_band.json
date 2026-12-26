@@ -9,17 +9,17 @@
     "theta_e": 1.4,
     "scores": {
         "f475X": {
-            "arc_snr": 24.3,
-            "psf_fwhm_arcsec": 0.0763,
+            "arc_snr": 23.11,
+            "psf_fwhm_arcsec": 0.0958,
             "resolution_factor": 1.0,
-            "score": 24.3,
+            "score": 23.11,
             "contaminant_mask": true
         },
         "f600LP": {
-            "arc_snr": 21.61,
-            "psf_fwhm_arcsec": 0.0847,
+            "arc_snr": 21.69,
+            "psf_fwhm_arcsec": 0.0949,
             "resolution_factor": 1.0,
-            "score": 21.61,
+            "score": 21.69,
             "contaminant_mask": true
         }
     },

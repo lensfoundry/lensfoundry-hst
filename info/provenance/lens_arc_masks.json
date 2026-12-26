@@ -763,7 +763,12 @@
                     "detect": 132,
                     "f814W": 5090
                 },
-                "proposal_overlap_px": 132
+                "proposal_overlap_px": 132,
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": 0
+                }
             }
         },
         "J0216-0813": {
@@ -2558,7 +2563,12 @@
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_arc_px": 1119
+                "n_arc_px": 1119,
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": 0,
+                    "dcol_px": 1
+                }
             }
         },
         "J2238-0754": {
@@ -2668,7 +2678,12 @@
             "f606W": {
                 "pixel_scale_arcsec": 0.0996,
                 "regridded": "240px @0.0500\" -> 120px @0.0996\", conservative overlap (2026-12-15 WFPC2 native production)",
-                "n_arc_px": 1350
+                "n_arc_px": 1350,
+                "recentred": {
+                    "date": "2026-12-25",
+                    "drow_px": -1,
+                    "dcol_px": -1
+                }
             }
         },
         "J2303+1422": {

@@ -1,0 +1,4279 @@
+{
+    "bells": {
+        "J0151+0049": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0018,
+                "err": 0.0736,
+                "halo": 0.0,
+                "slope": -0.0051,
+                "scatter": 0.0736,
+                "unit": "noise per pixel",
+                "sigma": 0.0085193,
+                "date": "2026-12-26"
+            }
+        },
+        "J0747+4448": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0433,
+                "err": 0.0915,
+                "halo": 0.0002,
+                "slope": -0.0034,
+                "scatter": 0.0915,
+                "unit": "noise per pixel",
+                "sigma": 0.0079813,
+                "date": "2026-12-26"
+            }
+        },
+        "J0747+5055": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 92,
+                "flag": 0,
+                "level": -0.089,
+                "err": 0.0882,
+                "halo": 0.0035,
+                "slope": 0.002,
+                "scatter": 0.0882,
+                "unit": "noise per pixel",
+                "sigma": 0.0079859,
+                "date": "2026-12-26"
+            }
+        },
+        "J0801+4727": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": -0.0303,
+                "err": 0.0683,
+                "halo": 0.0,
+                "slope": -0.0134,
+                "scatter": 0.0683,
+                "unit": "noise per pixel",
+                "sigma": 0.0082907,
+                "date": "2026-12-26"
+            }
+        },
+        "J0830+5116": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 93,
+                "flag": 0,
+                "level": 0.009,
+                "err": 0.0445,
+                "halo": 0.002,
+                "slope": 0.0288,
+                "scatter": 0.0444,
+                "unit": "noise per pixel",
+                "sigma": 0.0078355,
+                "date": "2026-12-26"
+            }
+        },
+        "J0944-0147": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0236,
+                "err": 0.0616,
+                "halo": 0.0015,
+                "slope": 0.0136,
+                "scatter": 0.0616,
+                "unit": "noise per pixel",
+                "sigma": 0.008157,
+                "date": "2026-12-26"
+            }
+        },
+        "J1159-0007": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": -0.0036,
+                "err": 0.0493,
+                "halo": 0.0,
+                "slope": 0.0068,
+                "scatter": 0.0493,
+                "unit": "noise per pixel",
+                "sigma": 0.009423,
+                "date": "2026-12-26"
+            }
+        },
+        "J1215+0047": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 94,
+                "flag": 0,
+                "level": -0.0296,
+                "err": 0.0358,
+                "halo": 0.0019,
+                "slope": 0.0101,
+                "scatter": 0.0357,
+                "unit": "noise per pixel",
+                "sigma": 0.008975,
+                "date": "2026-12-26"
+            }
+        },
+        "J1221+3806": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 94,
+                "flag": 0,
+                "level": 0.0481,
+                "err": 0.106,
+                "halo": 0.0,
+                "slope": 0.0187,
+                "scatter": 0.106,
+                "unit": "noise per pixel",
+                "sigma": 0.0078915,
+                "date": "2026-12-26"
+            }
+        },
+        "J1234-0241": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": -0.0102,
+                "err": 0.0388,
+                "halo": 0.0017,
+                "slope": 0.0173,
+                "scatter": 0.0387,
+                "unit": "noise per pixel",
+                "sigma": 0.0092811,
+                "date": "2026-12-26"
+            }
+        },
+        "J1318-0104": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": -0.0212,
+                "err": 0.0671,
+                "halo": 0.0,
+                "slope": 0.0074,
+                "scatter": 0.0671,
+                "unit": "noise per pixel",
+                "sigma": 0.0087431,
+                "date": "2026-12-26"
+            }
+        },
+        "J1352+3216": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 95,
+                "flag": 0,
+                "level": -0.0075,
+                "err": 0.0368,
+                "halo": 0.0004,
+                "slope": 0.0125,
+                "scatter": 0.0368,
+                "unit": "noise per pixel",
+                "sigma": 0.0091426,
+                "date": "2026-12-26"
+            }
+        },
+        "J1541+1812": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 93,
+                "flag": 0,
+                "level": -0.004,
+                "err": 0.0329,
+                "halo": 0.0009,
+                "slope": 0.0151,
+                "scatter": 0.0329,
+                "unit": "noise per pixel",
+                "sigma": 0.0091208,
+                "date": "2026-12-26"
+            }
+        },
+        "J1545+2748": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": -0.0204,
+                "err": 0.0601,
+                "halo": 0.0027,
+                "slope": 0.0211,
+                "scatter": 0.0601,
+                "unit": "noise per pixel",
+                "sigma": 0.0086511,
+                "date": "2026-12-26"
+            }
+        },
+        "J1601+2138": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": -0.0154,
+                "err": 0.0731,
+                "halo": 0.0013,
+                "slope": -0.0076,
+                "scatter": 0.0731,
+                "unit": "noise per pixel",
+                "sigma": 0.0075269,
+                "date": "2026-12-26"
+            }
+        },
+        "J1611+1705": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0481,
+                "err": 0.0574,
+                "halo": 0.002,
+                "slope": 0.0102,
+                "scatter": 0.0574,
+                "unit": "noise per pixel",
+                "sigma": 0.0075819,
+                "date": "2026-12-26"
+            }
+        },
+        "J1631+1854": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": 0.0025,
+                "err": 0.0912,
+                "halo": 0.0,
+                "slope": -0.0165,
+                "scatter": 0.0912,
+                "unit": "noise per pixel",
+                "sigma": 0.0092185,
+                "date": "2026-12-26"
+            }
+        },
+        "J1637+1439": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 92,
+                "flag": 0,
+                "level": -0.0516,
+                "err": 0.048,
+                "halo": 0.0001,
+                "slope": 0.0187,
+                "scatter": 0.048,
+                "unit": "noise per pixel",
+                "sigma": 0.0088835,
+                "date": "2026-12-26"
+            }
+        },
+        "J2122+0409": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0284,
+                "err": 0.065,
+                "halo": 0.001,
+                "slope": 0.0426,
+                "scatter": 0.065,
+                "unit": "noise per pixel",
+                "sigma": 0.0085626,
+                "date": "2026-12-26"
+            }
+        },
+        "J2125+0411": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": -0.014,
+                "err": 0.0838,
+                "halo": 0.0011,
+                "slope": -0.0228,
+                "scatter": 0.0838,
+                "unit": "noise per pixel",
+                "sigma": 0.0086608,
+                "date": "2026-12-26"
+            }
+        },
+        "J2303+0037": {
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0255,
+                "err": 0.1177,
+                "halo": 0.0,
+                "slope": -0.0113,
+                "scatter": 0.1177,
+                "unit": "noise per pixel",
+                "sigma": 0.0090146,
+                "date": "2026-12-26"
+            }
+        }
+    },
+    "dinos": {
+        "J0205-0930": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 95,
+                "flag": 0,
+                "level": 0.0517,
+                "err": 0.0622,
+                "halo": 0.0019,
+                "slope": 0.0018,
+                "scatter": 0.0622,
+                "unit": "noise per pixel",
+                "sigma": 0.0068005,
+                "date": "2026-12-26"
+            }
+        },
+        "J0212-0555": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0379,
+                "err": 0.0804,
+                "halo": 0.0003,
+                "slope": -0.0078,
+                "scatter": 0.0804,
+                "unit": "noise per pixel",
+                "sigma": 0.0067946,
+                "date": "2026-12-26"
+            }
+        },
+        "J0214-0405": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": 0.0404,
+                "err": 0.06,
+                "halo": 0.0037,
+                "slope": 0.0066,
+                "scatter": 0.0599,
+                "unit": "noise per pixel",
+                "sigma": 0.0075712,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0562,
+                "err": 0.1022,
+                "halo": 0.0,
+                "slope": 0.0149,
+                "scatter": 0.1022,
+                "unit": "noise per pixel",
+                "sigma": 0.016044,
+                "date": "2026-12-26"
+            }
+        },
+        "J0217-0513": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 74,
+                "flag": 0,
+                "level": -0.1805,
+                "err": 0.0575,
+                "halo": 0.0006,
+                "slope": 0.0005,
+                "scatter": 0.0575,
+                "unit": "noise per pixel",
+                "sigma": 0.022211,
+                "date": "2026-12-26"
+            },
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0476,
+                "err": 0.0897,
+                "halo": 0.0025,
+                "slope": -0.0119,
+                "scatter": 0.0897,
+                "unit": "noise per pixel",
+                "sigma": 0.0069902,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 86,
+                "flag": 0,
+                "level": 0.0321,
+                "err": 0.0299,
+                "halo": 0.0011,
+                "slope": 0.0065,
+                "scatter": 0.0299,
+                "unit": "noise per pixel",
+                "sigma": 0.0075463,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 84,
+                "flag": 0,
+                "level": 0.0113,
+                "err": 0.0624,
+                "halo": 0.0054,
+                "slope": 0.0474,
+                "scatter": 0.0622,
+                "unit": "noise per pixel",
+                "sigma": 0.0047424,
+                "date": "2026-12-26"
+            }
+        },
+        "J0218-0802": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0641,
+                "err": 0.0818,
+                "halo": 0.0041,
+                "slope": 0.0019,
+                "scatter": 0.0817,
+                "unit": "noise per pixel",
+                "sigma": 0.0068269,
+                "date": "2026-12-26"
+            }
+        },
+        "J0219-0829": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 91,
+                "flag": 0,
+                "level": 0.0425,
+                "err": 0.046,
+                "halo": 0.0073,
+                "slope": 0.0391,
+                "scatter": 0.0455,
+                "unit": "noise per pixel",
+                "sigma": 0.0068714,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.018,
+                "err": 0.0335,
+                "halo": 0.0006,
+                "slope": -0.0166,
+                "scatter": 0.0335,
+                "unit": "noise per pixel",
+                "sigma": 0.011266,
+                "date": "2026-12-26"
+            }
+        },
+        "J0220-0949": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0283,
+                "err": 0.0904,
+                "halo": 0.0,
+                "slope": -0.0041,
+                "scatter": 0.0904,
+                "unit": "noise per pixel",
+                "sigma": 0.0062075,
+                "date": "2026-12-26"
+            }
+        },
+        "J0226-0420": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0615,
+                "err": 0.0935,
+                "halo": 0.0043,
+                "slope": -0.0024,
+                "scatter": 0.0934,
+                "unit": "noise per pixel",
+                "sigma": 0.0070783,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 68,
+                "flag": 0,
+                "level": -0.0075,
+                "err": 0.0711,
+                "halo": 0.0029,
+                "slope": 0.0377,
+                "scatter": 0.071,
+                "unit": "noise per pixel",
+                "sigma": 0.0020674,
+                "date": "2026-12-26"
+            }
+        },
+        "J0232-0408": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0511,
+                "err": 0.0947,
+                "halo": 0.0022,
+                "slope": -0.0143,
+                "scatter": 0.0947,
+                "unit": "noise per pixel",
+                "sigma": 0.0074997,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 0,
+                "level": -0.0286,
+                "err": 0.0671,
+                "halo": 0.0,
+                "slope": 0.0195,
+                "scatter": 0.0671,
+                "unit": "noise per pixel",
+                "sigma": 0.0026409,
+                "date": "2026-12-26"
+            }
+        },
+        "J0849-0412": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": 0.0138,
+                "err": 0.0475,
+                "halo": 0.0035,
+                "slope": 0.0262,
+                "scatter": 0.0473,
+                "unit": "noise per pixel",
+                "sigma": 0.0056746,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0371,
+                "err": 0.0218,
+                "halo": 0.0,
+                "slope": -0.0106,
+                "scatter": 0.0218,
+                "unit": "noise per pixel",
+                "sigma": 0.010378,
+                "date": "2026-12-26"
+            }
+        },
+        "J0855-0147": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": 0.0293,
+                "err": 0.0412,
+                "halo": 0.0024,
+                "slope": -0.0093,
+                "scatter": 0.0411,
+                "unit": "noise per pixel",
+                "sigma": 0.0059151,
+                "date": "2026-12-26"
+            }
+        },
+        "J0904-0059": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": 0.0554,
+                "err": 0.0649,
+                "halo": 0.0016,
+                "slope": 0.0064,
+                "scatter": 0.0648,
+                "unit": "noise per pixel",
+                "sigma": 0.005703,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.0734,
+                "err": 0.0589,
+                "halo": 0.0026,
+                "slope": 0.0209,
+                "scatter": 0.0589,
+                "unit": "noise per pixel",
+                "sigma": 0.0020809,
+                "date": "2026-12-26"
+            }
+        },
+        "J0959+0206": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0254,
+                "err": 0.0531,
+                "halo": 0.0006,
+                "slope": -0.0163,
+                "scatter": 0.0531,
+                "unit": "noise per pixel",
+                "sigma": 0.0059681,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 0,
+                "level": -0.0855,
+                "err": 0.0631,
+                "halo": 0.0038,
+                "slope": 0.0416,
+                "scatter": 0.063,
+                "unit": "noise per pixel",
+                "sigma": 0.0020556,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0016,
+                "err": 0.032,
+                "halo": 0.0011,
+                "slope": -0.0075,
+                "scatter": 0.032,
+                "unit": "noise per pixel",
+                "sigma": 0.009104,
+                "date": "2026-12-26"
+            }
+        },
+        "J1359+5535": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 88,
+                "flag": 0,
+                "level": 0.0179,
+                "err": 0.0452,
+                "halo": 0.0042,
+                "slope": 0.0244,
+                "scatter": 0.045,
+                "unit": "noise per pixel",
+                "sigma": 0.0057752,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": 0.0527,
+                "err": 0.0731,
+                "halo": 0.0052,
+                "slope": 0.0464,
+                "scatter": 0.0729,
+                "unit": "noise per pixel",
+                "sigma": 0.0018046,
+                "date": "2026-12-26"
+            }
+        },
+        "J1404+5200": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": 0.0103,
+                "err": 0.0835,
+                "halo": 0.0043,
+                "slope": -0.012,
+                "scatter": 0.0834,
+                "unit": "noise per pixel",
+                "sigma": 0.0056678,
+                "date": "2026-12-26"
+            }
+        },
+        "J1405+5243": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 88,
+                "flag": 0,
+                "level": 0.0063,
+                "err": 0.0446,
+                "halo": 0.0045,
+                "slope": 0.0188,
+                "scatter": 0.0444,
+                "unit": "noise per pixel",
+                "sigma": 0.0058122,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0344,
+                "err": 0.024,
+                "halo": 0.002,
+                "slope": -0.002,
+                "scatter": 0.0239,
+                "unit": "noise per pixel",
+                "sigma": 0.010348,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.07,
+                "err": 0.0409,
+                "halo": 0.0048,
+                "slope": 0.0229,
+                "scatter": 0.0406,
+                "unit": "noise per pixel",
+                "sigma": 0.0018724,
+                "date": "2026-12-26"
+            }
+        },
+        "J1406+5226": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 88,
+                "flag": 0,
+                "level": 0.0432,
+                "err": 0.0293,
+                "halo": 0.0027,
+                "slope": 0.0174,
+                "scatter": 0.0291,
+                "unit": "noise per pixel",
+                "sigma": 0.0052674,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1496,
+                "err": 0.1236,
+                "halo": 0.0,
+                "slope": 0.0183,
+                "scatter": 0.1236,
+                "unit": "noise per pixel",
+                "sigma": 0.0019415,
+                "date": "2026-12-26"
+            }
+        },
+        "J2203+0205": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0437,
+                "err": 0.0937,
+                "halo": 0.0031,
+                "slope": -0.0159,
+                "scatter": 0.0937,
+                "unit": "noise per pixel",
+                "sigma": 0.0076925,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": -0.0019,
+                "err": 0.0244,
+                "halo": 0.0,
+                "slope": -0.0192,
+                "scatter": 0.0244,
+                "unit": "noise per pixel",
+                "sigma": 0.010811,
+                "date": "2026-12-26"
+            }
+        },
+        "J2205+0147": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0617,
+                "err": 0.1055,
+                "halo": 0.0048,
+                "slope": -0.0278,
+                "scatter": 0.1053,
+                "unit": "noise per pixel",
+                "sigma": 0.0077403,
+                "date": "2026-12-26"
+            }
+        },
+        "J2221+0115": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0402,
+                "err": 0.1076,
+                "halo": 0.0018,
+                "slope": -0.0385,
+                "scatter": 0.1075,
+                "unit": "noise per pixel",
+                "sigma": 0.0082031,
+                "date": "2026-12-26"
+            }
+        }
+    },
+    "gallery": {
+        "J0029+2544": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": 0.0757,
+                "err": 0.0291,
+                "halo": 0.0016,
+                "slope": 0.027,
+                "scatter": 0.0291,
+                "unit": "noise per pixel",
+                "sigma": 0.00751,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.0071,
+                "err": 0.0307,
+                "halo": 0.0,
+                "slope": -0.0264,
+                "scatter": 0.0307,
+                "unit": "noise per pixel",
+                "sigma": 0.0054542,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": -0.0322,
+                "err": 0.02,
+                "halo": 0.0,
+                "slope": -0.0186,
+                "scatter": 0.02,
+                "unit": "noise per pixel",
+                "sigma": 0.0079459,
+                "date": "2026-12-26"
+            }
+        },
+        "J0201+3228": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": 0.0667,
+                "err": 0.0408,
+                "halo": 0.0042,
+                "slope": 0.0059,
+                "scatter": 0.0406,
+                "unit": "noise per pixel",
+                "sigma": 0.005648,
+                "date": "2026-12-26"
+            }
+        },
+        "J0237-0641": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 53,
+                "flag": 0,
+                "level": 0.029,
+                "err": 0.0453,
+                "halo": 0.0,
+                "slope": -0.0405,
+                "scatter": 0.0453,
+                "unit": "noise per pixel",
+                "sigma": 0.0063119,
+                "date": "2026-12-26"
+            }
+        },
+        "J0742+3341": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": -0.0155,
+                "err": 0.0254,
+                "halo": 0.0,
+                "slope": -0.0236,
+                "scatter": 0.0254,
+                "unit": "noise per pixel",
+                "sigma": 0.010172,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 42,
+                "flag": 0,
+                "level": -0.0344,
+                "err": 0.0961,
+                "halo": 0.0,
+                "slope": -0.0399,
+                "scatter": 0.0961,
+                "unit": "noise per pixel",
+                "sigma": 0.0058483,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.0369,
+                "err": 0.0387,
+                "halo": 0.0,
+                "slope": -0.0367,
+                "scatter": 0.0387,
+                "unit": "noise per pixel",
+                "sigma": 0.01058,
+                "date": "2026-12-26"
+            }
+        },
+        "J0755+3445": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": 0.0166,
+                "err": 0.0188,
+                "halo": 0.0005,
+                "slope": 0.0007,
+                "scatter": 0.0188,
+                "unit": "noise per pixel",
+                "sigma": 0.0097779,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 54,
+                "flag": 0,
+                "level": 0.0415,
+                "err": 0.032,
+                "halo": 0.0019,
+                "slope": -0.0112,
+                "scatter": 0.0319,
+                "unit": "noise per pixel",
+                "sigma": 0.0058358,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 54,
+                "flag": 0,
+                "level": 0.0251,
+                "err": 0.0098,
+                "halo": 0.0008,
+                "slope": 0.0015,
+                "scatter": 0.0098,
+                "unit": "noise per pixel",
+                "sigma": 0.010174,
+                "date": "2026-12-26"
+            }
+        },
+        "J0856+2010": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": 0.0336,
+                "err": 0.0372,
+                "halo": 0.0002,
+                "slope": -0.0199,
+                "scatter": 0.0372,
+                "unit": "noise per pixel",
+                "sigma": 0.0061027,
+                "date": "2026-12-26"
+            }
+        },
+        "J0918+5104": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": 0.0575,
+                "err": 0.0215,
+                "halo": 0.0019,
+                "slope": 0.0211,
+                "scatter": 0.0214,
+                "unit": "noise per pixel",
+                "sigma": 0.0081949,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 54,
+                "flag": 0,
+                "level": 0.013,
+                "err": 0.0428,
+                "halo": 0.0,
+                "slope": -0.0217,
+                "scatter": 0.0428,
+                "unit": "noise per pixel",
+                "sigma": 0.0051967,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.0353,
+                "err": 0.039,
+                "halo": 0.0,
+                "slope": -0.0158,
+                "scatter": 0.039,
+                "unit": "noise per pixel",
+                "sigma": 0.00822,
+                "date": "2026-12-26"
+            }
+        },
+        "J1110+2808": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": 0.0309,
+                "err": 0.0209,
+                "halo": 0.0,
+                "slope": -0.0096,
+                "scatter": 0.0209,
+                "unit": "noise per pixel",
+                "sigma": 0.004897,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": -0.005,
+                "err": 0.0326,
+                "halo": 0.0,
+                "slope": -0.0284,
+                "scatter": 0.0326,
+                "unit": "noise per pixel",
+                "sigma": 0.0054559,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": -0.0419,
+                "err": 0.0547,
+                "halo": 0.0,
+                "slope": -0.0619,
+                "scatter": 0.0547,
+                "unit": "noise per pixel",
+                "sigma": 0.0046912,
+                "date": "2026-12-26"
+            }
+        },
+        "J1110+3649": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": 0.1232,
+                "err": 0.0696,
+                "halo": 0.0022,
+                "slope": 0.0046,
+                "scatter": 0.0696,
+                "unit": "noise per pixel",
+                "sigma": 0.0037206,
+                "date": "2026-12-26"
+            }
+        },
+        "J1116+0915": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": 0.017,
+                "err": 0.0349,
+                "halo": 0.0,
+                "slope": -0.0086,
+                "scatter": 0.0349,
+                "unit": "noise per pixel",
+                "sigma": 0.0060093,
+                "date": "2026-12-26"
+            }
+        },
+        "J1141+2216": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": 0.0587,
+                "err": 0.035,
+                "halo": 0.0,
+                "slope": -0.0015,
+                "scatter": 0.035,
+                "unit": "noise per pixel",
+                "sigma": 0.0055158,
+                "date": "2026-12-26"
+            }
+        },
+        "J1201+4743": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 93,
+                "flag": 0,
+                "level": 0.0276,
+                "err": 0.051,
+                "halo": 0.0017,
+                "slope": -0.0068,
+                "scatter": 0.051,
+                "unit": "noise per pixel",
+                "sigma": 0.003279,
+                "date": "2026-12-26"
+            }
+        },
+        "J1226+5457": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": 0.0388,
+                "err": 0.0672,
+                "halo": 0.0018,
+                "slope": -0.0583,
+                "scatter": 0.0672,
+                "unit": "noise per pixel",
+                "sigma": 0.0054179,
+                "date": "2026-12-26"
+            }
+        },
+        "J2228+1205": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": -0.0651,
+                "err": 0.0479,
+                "halo": 0.005,
+                "slope": 0.0024,
+                "scatter": 0.0476,
+                "unit": "noise per pixel",
+                "sigma": 0.0060185,
+                "date": "2026-12-26"
+            }
+        },
+        "J2342-0120": {
+            "f438W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": 0.0875,
+                "err": 0.013,
+                "halo": 0.0,
+                "slope": -0.005,
+                "scatter": 0.013,
+                "unit": "noise per pixel",
+                "sigma": 0.0086942,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": 0.0442,
+                "err": 0.071,
+                "halo": 0.0,
+                "slope": -0.0022,
+                "scatter": 0.071,
+                "unit": "noise per pixel",
+                "sigma": 0.0068682,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.0428,
+                "err": 0.0278,
+                "halo": 0.0,
+                "slope": -0.0103,
+                "scatter": 0.0278,
+                "unit": "noise per pixel",
+                "sigma": 0.010133,
+                "date": "2026-12-26"
+            }
+        }
+    },
+    "sl2s": {
+        "J0223-0651": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0296,
+                "err": 0.0416,
+                "halo": 0.0,
+                "slope": -0.0008,
+                "scatter": 0.0416,
+                "unit": "noise per pixel",
+                "sigma": 0.010654,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 88,
+                "flag": 0,
+                "level": 0.0231,
+                "err": 0.0196,
+                "halo": 0.0005,
+                "slope": -0.0045,
+                "scatter": 0.0196,
+                "unit": "noise per pixel",
+                "sigma": 0.01105,
+                "date": "2026-12-26"
+            }
+        },
+        "J0225-0454": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.239,
+                "err": 0.0835,
+                "halo": 0.0124,
+                "slope": 0.0755,
+                "scatter": 0.0826,
+                "unit": "noise per pixel",
+                "sigma": 0.0020822,
+                "date": "2026-12-26"
+            }
+        },
+        "J0226-0406": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.1304,
+                "err": 0.0664,
+                "halo": 0.01,
+                "slope": 0.0751,
+                "scatter": 0.0657,
+                "unit": "noise per pixel",
+                "sigma": 0.0020852,
+                "date": "2026-12-26"
+            }
+        },
+        "J0849-0251": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.0475,
+                "err": 0.0681,
+                "halo": 0.012,
+                "slope": 0.0644,
+                "scatter": 0.067,
+                "unit": "noise per pixel",
+                "sigma": 0.0021057,
+                "date": "2026-12-26"
+            }
+        },
+        "J0858-0143": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.097,
+                "err": 0.0735,
+                "halo": 0.0087,
+                "slope": 0.0943,
+                "scatter": 0.073,
+                "unit": "noise per pixel",
+                "sigma": 0.0021947,
+                "date": "2026-12-26"
+            }
+        },
+        "J0901-0259": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 0,
+                "level": -0.0876,
+                "err": 0.0584,
+                "halo": 0.0026,
+                "slope": 0.0485,
+                "scatter": 0.0583,
+                "unit": "noise per pixel",
+                "sigma": 0.002033,
+                "date": "2026-12-26"
+            }
+        },
+        "J1358+5459": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 81,
+                "flag": 0,
+                "level": 0.0564,
+                "err": 0.0261,
+                "halo": 0.0012,
+                "slope": -0.0048,
+                "scatter": 0.0261,
+                "unit": "noise per pixel",
+                "sigma": 0.013096,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": 0.0003,
+                "err": 0.0595,
+                "halo": 0.0002,
+                "slope": -0.028,
+                "scatter": 0.0595,
+                "unit": "noise per pixel",
+                "sigma": 0.012809,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": 0.0686,
+                "err": 0.0625,
+                "halo": 0.0,
+                "slope": 0.0513,
+                "scatter": 0.0625,
+                "unit": "noise per pixel",
+                "sigma": 0.0019004,
+                "date": "2026-12-26"
+            }
+        },
+        "J1401+5544": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": -0.0013,
+                "err": 0.0333,
+                "halo": 0.0,
+                "slope": -0.0102,
+                "scatter": 0.0333,
+                "unit": "noise per pixel",
+                "sigma": 0.010657,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": -0.0453,
+                "err": 0.0169,
+                "halo": 0.0018,
+                "slope": -0.0049,
+                "scatter": 0.0168,
+                "unit": "noise per pixel",
+                "sigma": 0.0099475,
+                "date": "2026-12-26"
+            }
+        },
+        "J1401+5557": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.0858,
+                "err": 0.0482,
+                "halo": 0.0004,
+                "slope": 0.0473,
+                "scatter": 0.0482,
+                "unit": "noise per pixel",
+                "sigma": 0.0019724,
+                "date": "2026-12-26"
+            }
+        },
+        "J1402+5505": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 79,
+                "flag": 0,
+                "level": 0.0215,
+                "err": 0.0195,
+                "halo": 0.002,
+                "slope": 0.005,
+                "scatter": 0.0194,
+                "unit": "noise per pixel",
+                "sigma": 0.014153,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 87,
+                "flag": 0,
+                "level": 0.0211,
+                "err": 0.0221,
+                "halo": 0.0027,
+                "slope": 0.0089,
+                "scatter": 0.0219,
+                "unit": "noise per pixel",
+                "sigma": 0.012105,
+                "date": "2026-12-26"
+            }
+        },
+        "J1411+5651": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.001,
+                "err": 0.0157,
+                "halo": 0.0001,
+                "slope": -0.0061,
+                "scatter": 0.0157,
+                "unit": "noise per pixel",
+                "sigma": 0.009589,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0233,
+                "err": 0.0243,
+                "halo": 0.0,
+                "slope": -0.0139,
+                "scatter": 0.0243,
+                "unit": "noise per pixel",
+                "sigma": 0.010131,
+                "date": "2026-12-26"
+            }
+        },
+        "J1419+5117": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": -0.0222,
+                "err": 0.073,
+                "halo": 0.0,
+                "slope": -0.0278,
+                "scatter": 0.073,
+                "unit": "noise per pixel",
+                "sigma": 0.010882,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": 0.019,
+                "err": 0.1052,
+                "halo": 0.0,
+                "slope": -0.027,
+                "scatter": 0.1052,
+                "unit": "noise per pixel",
+                "sigma": 0.012343,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 0,
+                "level": 0.0239,
+                "err": 0.0533,
+                "halo": 0.0,
+                "slope": 0.019,
+                "scatter": 0.0533,
+                "unit": "noise per pixel",
+                "sigma": 0.0019237,
+                "date": "2026-12-26"
+            }
+        },
+        "J1420+5630": {
+            "f475X": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": 0.0172,
+                "err": 0.0436,
+                "halo": 0.0012,
+                "slope": -0.0011,
+                "scatter": 0.0436,
+                "unit": "noise per pixel",
+                "sigma": 0.010659,
+                "date": "2026-12-26"
+            },
+            "f600LP": {
+                "rin": 20.0,
+                "n_cells": 91,
+                "flag": 0,
+                "level": 0.0588,
+                "err": 0.0436,
+                "halo": 0.0024,
+                "slope": -0.0069,
+                "scatter": 0.0435,
+                "unit": "noise per pixel",
+                "sigma": 0.012149,
+                "date": "2026-12-26"
+            }
+        },
+        "J1427+5516": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.0242,
+                "err": 0.0699,
+                "halo": 0.0003,
+                "slope": 0.0637,
+                "scatter": 0.0699,
+                "unit": "noise per pixel",
+                "sigma": 0.0019339,
+                "date": "2026-12-26"
+            }
+        },
+        "J2213-0009": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.1721,
+                "err": 0.0617,
+                "halo": 0.0064,
+                "slope": 0.07,
+                "scatter": 0.0614,
+                "unit": "noise per pixel",
+                "sigma": 0.0020918,
+                "date": "2026-12-26"
+            }
+        }
+    },
+    "slacs": {
+        "J0008-0004": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.0119,
+                "err": 0.066,
+                "halo": 0.0,
+                "slope": 0.0502,
+                "scatter": 0.066,
+                "unit": "noise per pixel",
+                "sigma": 0.0027642,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0318,
+                "err": 0.123,
+                "halo": 0.0087,
+                "slope": -0.0071,
+                "scatter": 0.1227,
+                "unit": "noise per pixel",
+                "sigma": 0.010959,
+                "date": "2026-12-26"
+            }
+        },
+        "J0029-0055": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 82,
+                "flag": 0,
+                "level": -0.1742,
+                "err": 0.0612,
+                "halo": 0.0109,
+                "slope": 0.0559,
+                "scatter": 0.0602,
+                "unit": "noise per pixel",
+                "sigma": 0.029131,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.1098,
+                "err": 0.0845,
+                "halo": 0.0064,
+                "slope": 0.0838,
+                "scatter": 0.0842,
+                "unit": "noise per pixel",
+                "sigma": 0.0010839,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0433,
+                "err": 0.1377,
+                "halo": 0.0,
+                "slope": -0.0069,
+                "scatter": 0.1377,
+                "unit": "noise per pixel",
+                "sigma": 0.0095335,
+                "date": "2026-12-26"
+            }
+        },
+        "J0037-0942": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 1,
+                "level": -0.2112,
+                "err": 0.1699,
+                "halo": 0.0405,
+                "slope": 0.2284,
+                "scatter": 0.165,
+                "unit": "noise per pixel",
+                "sigma": 0.0010383,
+                "date": "2026-12-26"
+            }
+        },
+        "J0044+0113": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 1,
+                "level": -0.1943,
+                "err": 0.1055,
+                "halo": 0.0364,
+                "slope": 0.1173,
+                "scatter": 0.099,
+                "unit": "noise per pixel",
+                "sigma": 0.0015199,
+                "date": "2026-12-26"
+            }
+        },
+        "J0157-0056": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.0606,
+                "err": 0.0789,
+                "halo": 0.0,
+                "slope": 0.0397,
+                "scatter": 0.0789,
+                "unit": "noise per pixel",
+                "sigma": 0.0014184,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.1491,
+                "err": 0.1292,
+                "halo": 0.0,
+                "slope": 0.0083,
+                "scatter": 0.1292,
+                "unit": "noise per pixel",
+                "sigma": 0.0093717,
+                "date": "2026-12-26"
+            }
+        },
+        "J0216-0813": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0429,
+                "err": 0.0829,
+                "halo": 0.0,
+                "slope": 0.0024,
+                "scatter": 0.0829,
+                "unit": "noise per pixel",
+                "sigma": 0.0082951,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": -0.0531,
+                "err": 0.0869,
+                "halo": 0.0084,
+                "slope": -0.0049,
+                "scatter": 0.0865,
+                "unit": "noise per pixel",
+                "sigma": 0.0098711,
+                "date": "2026-12-26"
+            }
+        },
+        "J0252+0039": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 81,
+                "flag": 0,
+                "level": -0.1828,
+                "err": 0.0529,
+                "halo": 0.0007,
+                "slope": -0.0141,
+                "scatter": 0.0529,
+                "unit": "noise per pixel",
+                "sigma": 0.028898,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 1,
+                "level": -0.1768,
+                "err": 0.0939,
+                "halo": 0.009,
+                "slope": 0.1323,
+                "scatter": 0.0935,
+                "unit": "noise per pixel",
+                "sigma": 0.001,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.1171,
+                "err": 0.1255,
+                "halo": 0.0,
+                "slope": -0.0114,
+                "scatter": 0.1255,
+                "unit": "noise per pixel",
+                "sigma": 0.0092442,
+                "date": "2026-12-26"
+            }
+        },
+        "J0330-0020": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.0747,
+                "err": 0.0758,
+                "halo": 0.0075,
+                "slope": 0.0976,
+                "scatter": 0.0755,
+                "unit": "noise per pixel",
+                "sigma": 0.0010092,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0959,
+                "err": 0.1,
+                "halo": 0.0,
+                "slope": 0.0056,
+                "scatter": 0.1,
+                "unit": "noise per pixel",
+                "sigma": 0.0091628,
+                "date": "2026-12-26"
+            }
+        },
+        "J0728+3835": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 69,
+                "flag": 0,
+                "level": -0.5135,
+                "err": 0.1875,
+                "halo": 0.0,
+                "slope": 0.1146,
+                "scatter": 0.1875,
+                "unit": "noise per pixel",
+                "sigma": 0.02838,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": -0.2647,
+                "err": 0.0926,
+                "halo": 0.028,
+                "slope": 0.0347,
+                "scatter": 0.0883,
+                "unit": "noise per pixel",
+                "sigma": 0.00087535,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 95,
+                "flag": 0,
+                "level": 0.1342,
+                "err": 0.1032,
+                "halo": 0.0,
+                "slope": 0.0198,
+                "scatter": 0.1032,
+                "unit": "noise per pixel",
+                "sigma": 0.0098075,
+                "date": "2026-12-26"
+            }
+        },
+        "J0737+3216": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": 0.1202,
+                "err": 0.0838,
+                "halo": 0.0056,
+                "slope": 0.0141,
+                "scatter": 0.0836,
+                "unit": "noise per pixel",
+                "sigma": 0.0078759,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0931,
+                "err": 0.1127,
+                "halo": 0.0116,
+                "slope": 0.0195,
+                "scatter": 0.1121,
+                "unit": "noise per pixel",
+                "sigma": 0.0092128,
+                "date": "2026-12-26"
+            }
+        },
+        "J0808+4706": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 78,
+                "flag": 0,
+                "level": -0.282,
+                "err": 0.076,
+                "halo": 0.0159,
+                "slope": 0.0803,
+                "scatter": 0.0743,
+                "unit": "noise per pixel",
+                "sigma": 0.028263,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 53,
+                "flag": 1,
+                "level": -0.7519,
+                "err": 0.7268,
+                "halo": 0.0803,
+                "slope": 0.7538,
+                "scatter": 0.7224,
+                "unit": "noise per pixel",
+                "sigma": 0.0011642,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 96,
+                "flag": 0,
+                "level": -0.146,
+                "err": 0.1127,
+                "halo": 0.0024,
+                "slope": -0.0197,
+                "scatter": 0.1127,
+                "unit": "noise per pixel",
+                "sigma": 0.010146,
+                "date": "2026-12-26"
+            }
+        },
+        "J0819+4534": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 79,
+                "flag": 0,
+                "level": -0.1951,
+                "err": 0.0747,
+                "halo": 0.0181,
+                "slope": 0.0872,
+                "scatter": 0.0725,
+                "unit": "noise per pixel",
+                "sigma": 0.02856,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.187,
+                "err": 0.08,
+                "halo": 0.0317,
+                "slope": 0.0968,
+                "scatter": 0.0735,
+                "unit": "noise per pixel",
+                "sigma": 0.00094988,
+                "date": "2026-12-26"
+            }
+        },
+        "J0822+2652": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 81,
+                "flag": 0,
+                "level": -0.158,
+                "err": 0.0908,
+                "halo": 0.0116,
+                "slope": 0.0564,
+                "scatter": 0.0901,
+                "unit": "noise per pixel",
+                "sigma": 0.03297,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 1,
+                "level": -0.1633,
+                "err": 0.1401,
+                "halo": 0.022,
+                "slope": 0.1668,
+                "scatter": 0.1384,
+                "unit": "noise per pixel",
+                "sigma": 0.0010318,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1027,
+                "err": 0.103,
+                "halo": 0.0158,
+                "slope": 0.071,
+                "scatter": 0.1018,
+                "unit": "noise per pixel",
+                "sigma": 0.0015442,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": -0.002,
+                "err": 0.065,
+                "halo": 0.0056,
+                "slope": 0.0131,
+                "scatter": 0.0648,
+                "unit": "noise per pixel",
+                "sigma": 0.0094447,
+                "date": "2026-12-26"
+            }
+        },
+        "J0903+4116": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 83,
+                "flag": 0,
+                "level": -0.2255,
+                "err": 0.0884,
+                "halo": 0.0121,
+                "slope": 0.0518,
+                "scatter": 0.0876,
+                "unit": "noise per pixel",
+                "sigma": 0.027942,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1039,
+                "err": 0.0981,
+                "halo": 0.0006,
+                "slope": 0.0653,
+                "scatter": 0.0981,
+                "unit": "noise per pixel",
+                "sigma": 0.0010874,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0223,
+                "err": 0.0703,
+                "halo": 0.0017,
+                "slope": -0.0013,
+                "scatter": 0.0702,
+                "unit": "noise per pixel",
+                "sigma": 0.0097094,
+                "date": "2026-12-26"
+            }
+        },
+        "J0912+0029": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0499,
+                "err": 0.072,
+                "halo": 0.0102,
+                "slope": 0.0347,
+                "scatter": 0.0713,
+                "unit": "noise per pixel",
+                "sigma": 0.0076392,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0352,
+                "err": 0.0822,
+                "halo": 0.0076,
+                "slope": 0.0453,
+                "scatter": 0.0818,
+                "unit": "noise per pixel",
+                "sigma": 0.0090675,
+                "date": "2026-12-26"
+            }
+        },
+        "J0935-0003": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": -0.2401,
+                "err": 0.1389,
+                "halo": 0.0234,
+                "slope": 0.0905,
+                "scatter": 0.1369,
+                "unit": "noise per pixel",
+                "sigma": 0.0010439,
+                "date": "2026-12-26"
+            }
+        },
+        "J0936+0913": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 69,
+                "flag": 0,
+                "level": -0.3377,
+                "err": 0.0975,
+                "halo": 0.0,
+                "slope": 0.0552,
+                "scatter": 0.0975,
+                "unit": "noise per pixel",
+                "sigma": 0.028696,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 1,
+                "level": -0.282,
+                "err": 0.1582,
+                "halo": 0.0264,
+                "slope": 0.1427,
+                "scatter": 0.156,
+                "unit": "noise per pixel",
+                "sigma": 0.0010215,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": -0.0129,
+                "err": 0.1042,
+                "halo": 0.0034,
+                "slope": 0.0022,
+                "scatter": 0.1042,
+                "unit": "noise per pixel",
+                "sigma": 0.010127,
+                "date": "2026-12-26"
+            }
+        },
+        "J0946+1006": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 79,
+                "flag": 0,
+                "level": -0.2082,
+                "err": 0.0835,
+                "halo": 0.0177,
+                "slope": 0.0735,
+                "scatter": 0.0816,
+                "unit": "noise per pixel",
+                "sigma": 0.02956,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.1523,
+                "err": 0.0719,
+                "halo": 0.0123,
+                "slope": 0.0431,
+                "scatter": 0.0708,
+                "unit": "noise per pixel",
+                "sigma": 0.0010685,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": -0.0332,
+                "err": 0.0519,
+                "halo": 0.0051,
+                "slope": -0.0033,
+                "scatter": 0.0517,
+                "unit": "noise per pixel",
+                "sigma": 0.011783,
+                "date": "2026-12-26"
+            }
+        },
+        "J0956+5100": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.1045,
+                "err": 0.087,
+                "halo": 0.0048,
+                "slope": 0.0269,
+                "scatter": 0.0869,
+                "unit": "noise per pixel",
+                "sigma": 0.0068659,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0557,
+                "err": 0.103,
+                "halo": 0.0077,
+                "slope": 0.0423,
+                "scatter": 0.1027,
+                "unit": "noise per pixel",
+                "sigma": 0.0081377,
+                "date": "2026-12-26"
+            }
+        },
+        "J0959+0410": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": -0.0011,
+                "err": 0.0644,
+                "halo": 0.0023,
+                "slope": -0.0188,
+                "scatter": 0.0644,
+                "unit": "noise per pixel",
+                "sigma": 0.0089972,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": -0.0119,
+                "err": 0.0718,
+                "halo": 0.0,
+                "slope": -0.0341,
+                "scatter": 0.0718,
+                "unit": "noise per pixel",
+                "sigma": 0.010976,
+                "date": "2026-12-26"
+            }
+        },
+        "J0959+4416": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 78,
+                "flag": 0,
+                "level": -0.1705,
+                "err": 0.0759,
+                "halo": 0.0,
+                "slope": 0.0536,
+                "scatter": 0.0759,
+                "unit": "noise per pixel",
+                "sigma": 0.027681,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1526,
+                "err": 0.1008,
+                "halo": 0.015,
+                "slope": 0.0703,
+                "scatter": 0.0997,
+                "unit": "noise per pixel",
+                "sigma": 0.0010097,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.1898,
+                "err": 0.1422,
+                "halo": 0.0028,
+                "slope": 0.0214,
+                "scatter": 0.1422,
+                "unit": "noise per pixel",
+                "sigma": 0.0085859,
+                "date": "2026-12-26"
+            }
+        },
+        "J1016+3859": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 80,
+                "flag": 0,
+                "level": -0.2026,
+                "err": 0.0644,
+                "halo": 0.0177,
+                "slope": 0.0524,
+                "scatter": 0.0619,
+                "unit": "noise per pixel",
+                "sigma": 0.028019,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 1,
+                "level": -0.1841,
+                "err": 0.1504,
+                "halo": 0.0292,
+                "slope": 0.1449,
+                "scatter": 0.1476,
+                "unit": "noise per pixel",
+                "sigma": 0.00093173,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.1223,
+                "err": 0.1108,
+                "halo": 0.0076,
+                "slope": 0.0283,
+                "scatter": 0.1105,
+                "unit": "noise per pixel",
+                "sigma": 0.01233,
+                "date": "2026-12-26"
+            }
+        },
+        "J1020+1122": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 50,
+                "flag": 0,
+                "level": -0.8076,
+                "err": 0.2309,
+                "halo": 0.0365,
+                "slope": 0.1664,
+                "scatter": 0.2279,
+                "unit": "noise per pixel",
+                "sigma": 0.029857,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 50,
+                "flag": 0,
+                "level": -0.1851,
+                "err": 0.1058,
+                "halo": 0.0012,
+                "slope": 0.0935,
+                "scatter": 0.1058,
+                "unit": "noise per pixel",
+                "sigma": 0.0011281,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 79,
+                "flag": 0,
+                "level": -0.0815,
+                "err": 0.2031,
+                "halo": 0.0089,
+                "slope": 0.0261,
+                "scatter": 0.2029,
+                "unit": "noise per pixel",
+                "sigma": 0.010296,
+                "date": "2026-12-26"
+            }
+        },
+        "J1023+4230": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 78,
+                "flag": 0,
+                "level": -0.2766,
+                "err": 0.1309,
+                "halo": 0.0121,
+                "slope": 0.0283,
+                "scatter": 0.1303,
+                "unit": "noise per pixel",
+                "sigma": 0.030177,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": -0.1148,
+                "err": 0.0703,
+                "halo": 0.0054,
+                "slope": 0.0483,
+                "scatter": 0.0701,
+                "unit": "noise per pixel",
+                "sigma": 0.0011303,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": 0.0408,
+                "err": 0.1212,
+                "halo": 0.0063,
+                "slope": 0.0078,
+                "scatter": 0.1211,
+                "unit": "noise per pixel",
+                "sigma": 0.0096413,
+                "date": "2026-12-26"
+            }
+        },
+        "J1029+6115": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.1079,
+                "err": 0.2286,
+                "halo": 0.0,
+                "slope": 0.0132,
+                "scatter": 0.2286,
+                "unit": "noise per pixel",
+                "sigma": 0.0010435,
+                "date": "2026-12-26"
+            }
+        },
+        "J1100+5329": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 0,
+                "level": -0.1328,
+                "err": 0.2107,
+                "halo": 0.002,
+                "slope": 0.0514,
+                "scatter": 0.2107,
+                "unit": "noise per pixel",
+                "sigma": 0.00098266,
+                "date": "2026-12-26"
+            }
+        },
+        "J1106+5228": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 1,
+                "level": -0.2608,
+                "err": 0.1835,
+                "halo": 0.0171,
+                "slope": 0.1541,
+                "scatter": 0.1827,
+                "unit": "noise per pixel",
+                "sigma": 0.0010284,
+                "date": "2026-12-26"
+            }
+        },
+        "J1112+0826": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 1,
+                "level": -0.1724,
+                "err": 0.1373,
+                "halo": 0.028,
+                "slope": 0.1664,
+                "scatter": 0.1345,
+                "unit": "noise per pixel",
+                "sigma": 0.0010578,
+                "date": "2026-12-26"
+            }
+        },
+        "J1134+6027": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 78,
+                "flag": 0,
+                "level": -0.2336,
+                "err": 0.0556,
+                "halo": 0.0114,
+                "slope": 0.0386,
+                "scatter": 0.0544,
+                "unit": "noise per pixel",
+                "sigma": 0.028539,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 0,
+                "level": -0.2281,
+                "err": 0.1219,
+                "halo": 0.0172,
+                "slope": 0.0842,
+                "scatter": 0.1207,
+                "unit": "noise per pixel",
+                "sigma": 0.00096817,
+                "date": "2026-12-26"
+            }
+        },
+        "J1142+1001": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.0552,
+                "err": 0.0626,
+                "halo": 0.0043,
+                "slope": 0.0874,
+                "scatter": 0.0625,
+                "unit": "noise per pixel",
+                "sigma": 0.0019437,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.1192,
+                "err": 0.0601,
+                "halo": 0.0069,
+                "slope": 0.0582,
+                "scatter": 0.0598,
+                "unit": "noise per pixel",
+                "sigma": 0.0018951,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": -0.0189,
+                "err": 0.097,
+                "halo": 0.0,
+                "slope": -0.0247,
+                "scatter": 0.097,
+                "unit": "noise per pixel",
+                "sigma": 0.012906,
+                "date": "2026-12-26"
+            }
+        },
+        "J1143-0144": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 1,
+                "level": 0.3271,
+                "err": 0.1687,
+                "halo": 0.0252,
+                "slope": 0.1831,
+                "scatter": 0.1668,
+                "unit": "noise per pixel",
+                "sigma": 0.0083256,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 83,
+                "flag": 1,
+                "level": 0.4083,
+                "err": 0.2678,
+                "halo": 0.0,
+                "slope": 0.3323,
+                "scatter": 0.2678,
+                "unit": "noise per pixel",
+                "sigma": 0.0091191,
+                "date": "2026-12-26"
+            }
+        },
+        "J1153+4612": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 75,
+                "flag": 0,
+                "level": -0.2227,
+                "err": 0.0463,
+                "halo": 0.006,
+                "slope": 0.0218,
+                "scatter": 0.0459,
+                "unit": "noise per pixel",
+                "sigma": 0.027006,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 1,
+                "level": -0.1745,
+                "err": 0.1162,
+                "halo": 0.0234,
+                "slope": 0.1012,
+                "scatter": 0.1139,
+                "unit": "noise per pixel",
+                "sigma": 0.00087174,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0511,
+                "err": 0.094,
+                "halo": 0.0,
+                "slope": 0.0017,
+                "scatter": 0.094,
+                "unit": "noise per pixel",
+                "sigma": 0.0085004,
+                "date": "2026-12-26"
+            }
+        },
+        "J1204+0358": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": -0.1819,
+                "err": 0.1,
+                "halo": 0.015,
+                "slope": 0.0799,
+                "scatter": 0.0989,
+                "unit": "noise per pixel",
+                "sigma": 0.0010987,
+                "date": "2026-12-26"
+            }
+        },
+        "J1205+4910": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": 0.1018,
+                "err": 0.0895,
+                "halo": 0.0021,
+                "slope": 0.0211,
+                "scatter": 0.0895,
+                "unit": "noise per pixel",
+                "sigma": 0.0069662,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": 0.1178,
+                "err": 0.1555,
+                "halo": 0.0076,
+                "slope": 0.0247,
+                "scatter": 0.1553,
+                "unit": "noise per pixel",
+                "sigma": 0.0079061,
+                "date": "2026-12-26"
+            }
+        },
+        "J1213+6708": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 1,
+                "level": -0.4198,
+                "err": 0.2939,
+                "halo": 0.0019,
+                "slope": 0.2004,
+                "scatter": 0.2939,
+                "unit": "noise per pixel",
+                "sigma": 0.00095677,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 95,
+                "flag": 0,
+                "level": 0.0718,
+                "err": 0.1302,
+                "halo": 0.0,
+                "slope": 0.0484,
+                "scatter": 0.1302,
+                "unit": "noise per pixel",
+                "sigma": 0.0080285,
+                "date": "2026-12-26"
+            }
+        },
+        "J1218+0830": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 1,
+                "level": -0.2379,
+                "err": 0.1743,
+                "halo": 0.0487,
+                "slope": 0.2196,
+                "scatter": 0.1674,
+                "unit": "noise per pixel",
+                "sigma": 0.0010683,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.113,
+                "err": 0.1132,
+                "halo": 0.0154,
+                "slope": 0.0699,
+                "scatter": 0.1121,
+                "unit": "noise per pixel",
+                "sigma": 0.0097135,
+                "date": "2026-12-26"
+            }
+        },
+        "J1250+0523": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0835,
+                "err": 0.1186,
+                "halo": 0.0,
+                "slope": 0.0006,
+                "scatter": 0.1186,
+                "unit": "noise per pixel",
+                "sigma": 0.0080632,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0187,
+                "err": 0.081,
+                "halo": 0.0053,
+                "slope": -0.0114,
+                "scatter": 0.0808,
+                "unit": "noise per pixel",
+                "sigma": 0.009438,
+                "date": "2026-12-26"
+            }
+        },
+        "J1250-0135": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 1,
+                "level": -0.3048,
+                "err": 0.1798,
+                "halo": 0.0371,
+                "slope": 0.2271,
+                "scatter": 0.176,
+                "unit": "noise per pixel",
+                "sigma": 0.0010888,
+                "date": "2026-12-26"
+            }
+        },
+        "J1306+0600": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.1585,
+                "err": 0.0831,
+                "halo": 0.0291,
+                "slope": 0.0759,
+                "scatter": 0.0778,
+                "unit": "noise per pixel",
+                "sigma": 0.0018887,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 1,
+                "level": -0.2203,
+                "err": 0.0933,
+                "halo": 0.0306,
+                "slope": 0.1044,
+                "scatter": 0.0881,
+                "unit": "noise per pixel",
+                "sigma": 0.0018617,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.2394,
+                "err": 0.0944,
+                "halo": 0.0252,
+                "slope": 0.0924,
+                "scatter": 0.091,
+                "unit": "noise per pixel",
+                "sigma": 0.0015393,
+                "date": "2026-12-26"
+            }
+        },
+        "J1313+4615": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 47,
+                "flag": 0,
+                "level": -0.2483,
+                "err": 0.0892,
+                "halo": 0.0208,
+                "slope": 0.0893,
+                "scatter": 0.0868,
+                "unit": "noise per pixel",
+                "sigma": 0.0018151,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 53,
+                "flag": 1,
+                "level": -0.2795,
+                "err": 0.1778,
+                "halo": 0.0339,
+                "slope": 0.1426,
+                "scatter": 0.1745,
+                "unit": "noise per pixel",
+                "sigma": 0.0016345,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 1,
+                "level": -0.2936,
+                "err": 0.2112,
+                "halo": 0.0168,
+                "slope": 0.1868,
+                "scatter": 0.2105,
+                "unit": "noise per pixel",
+                "sigma": 0.0015773,
+                "date": "2026-12-26"
+            }
+        },
+        "J1318-0313": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 0,
+                "level": -0.0795,
+                "err": 0.053,
+                "halo": 0.0042,
+                "slope": 0.0393,
+                "scatter": 0.0529,
+                "unit": "noise per pixel",
+                "sigma": 0.0020618,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1352,
+                "err": 0.0906,
+                "halo": 0.0185,
+                "slope": 0.0896,
+                "scatter": 0.0887,
+                "unit": "noise per pixel",
+                "sigma": 0.001899,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1352,
+                "err": 0.1002,
+                "halo": 0.0202,
+                "slope": 0.0815,
+                "scatter": 0.0982,
+                "unit": "noise per pixel",
+                "sigma": 0.0016243,
+                "date": "2026-12-26"
+            }
+        },
+        "J1319+1504": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 1,
+                "level": -0.1411,
+                "err": 0.0948,
+                "halo": 0.0118,
+                "slope": 0.1047,
+                "scatter": 0.094,
+                "unit": "noise per pixel",
+                "sigma": 0.0017949,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 0,
+                "level": -0.1213,
+                "err": 0.0896,
+                "halo": 0.0124,
+                "slope": 0.0603,
+                "scatter": 0.0887,
+                "unit": "noise per pixel",
+                "sigma": 0.0017605,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.112,
+                "err": 0.0714,
+                "halo": 0.0063,
+                "slope": 0.0556,
+                "scatter": 0.0711,
+                "unit": "noise per pixel",
+                "sigma": 0.0014915,
+                "date": "2026-12-26"
+            }
+        },
+        "J1330-0148": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 0,
+                "level": -0.1053,
+                "err": 0.0506,
+                "halo": 0.009,
+                "slope": 0.038,
+                "scatter": 0.0498,
+                "unit": "noise per pixel",
+                "sigma": 0.0010713,
+                "date": "2026-12-26"
+            }
+        },
+        "J1402+6321": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0304,
+                "err": 0.0931,
+                "halo": 0.0075,
+                "slope": 0.0201,
+                "scatter": 0.0928,
+                "unit": "noise per pixel",
+                "sigma": 0.0070667,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": -0.0154,
+                "err": 0.0814,
+                "halo": 0.0163,
+                "slope": 0.0191,
+                "scatter": 0.0798,
+                "unit": "noise per pixel",
+                "sigma": 0.0082373,
+                "date": "2026-12-26"
+            }
+        },
+        "J1403+0006": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.1049,
+                "err": 0.1127,
+                "halo": 0.011,
+                "slope": 0.0956,
+                "scatter": 0.1122,
+                "unit": "noise per pixel",
+                "sigma": 0.0010234,
+                "date": "2026-12-26"
+            }
+        },
+        "J1416+5136": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.0693,
+                "err": 0.5447,
+                "halo": 0.0,
+                "slope": 0.1092,
+                "scatter": 0.5447,
+                "unit": "noise per pixel",
+                "sigma": 0.0010105,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": 0.0513,
+                "err": 0.1423,
+                "halo": 0.0,
+                "slope": 0.0234,
+                "scatter": 0.1423,
+                "unit": "noise per pixel",
+                "sigma": 0.0083133,
+                "date": "2026-12-26"
+            }
+        },
+        "J1420+6019": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": -0.0158,
+                "err": 0.0621,
+                "halo": 0.0088,
+                "slope": 0.0078,
+                "scatter": 0.0615,
+                "unit": "noise per pixel",
+                "sigma": 0.0076027,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 95,
+                "flag": 0,
+                "level": -0.0485,
+                "err": 0.1917,
+                "halo": 0.0,
+                "slope": -0.0194,
+                "scatter": 0.1917,
+                "unit": "noise per pixel",
+                "sigma": 0.0094026,
+                "date": "2026-12-26"
+            }
+        },
+        "J1430+4105": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 71,
+                "flag": 0,
+                "level": -0.3342,
+                "err": 0.0745,
+                "halo": 0.0098,
+                "slope": 0.0167,
+                "scatter": 0.0739,
+                "unit": "noise per pixel",
+                "sigma": 0.026734,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 1,
+                "level": -0.1552,
+                "err": 0.1076,
+                "halo": 0.0064,
+                "slope": 0.1093,
+                "scatter": 0.1074,
+                "unit": "noise per pixel",
+                "sigma": 0.00088099,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.1264,
+                "err": 0.117,
+                "halo": 0.014,
+                "slope": 0.0304,
+                "scatter": 0.1161,
+                "unit": "noise per pixel",
+                "sigma": 0.0086642,
+                "date": "2026-12-26"
+            }
+        },
+        "J1432+6317": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 55,
+                "flag": 1,
+                "level": -0.2733,
+                "err": 0.1168,
+                "halo": 0.0562,
+                "slope": 0.1156,
+                "scatter": 0.1024,
+                "unit": "noise per pixel",
+                "sigma": 0.00090144,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0469,
+                "err": 0.1006,
+                "halo": 0.0,
+                "slope": 0.0469,
+                "scatter": 0.1006,
+                "unit": "noise per pixel",
+                "sigma": 0.0077751,
+                "date": "2026-12-26"
+            }
+        },
+        "J1436+3640": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 79,
+                "flag": 0,
+                "level": -0.1882,
+                "err": 0.0808,
+                "halo": 0.0093,
+                "slope": 0.0502,
+                "scatter": 0.0803,
+                "unit": "noise per pixel",
+                "sigma": 0.028308,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 0,
+                "level": -0.1731,
+                "err": 0.073,
+                "halo": 0.01,
+                "slope": 0.0609,
+                "scatter": 0.0723,
+                "unit": "noise per pixel",
+                "sigma": 0.0016672,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.0835,
+                "err": 0.0438,
+                "halo": 0.009,
+                "slope": 0.0407,
+                "scatter": 0.0428,
+                "unit": "noise per pixel",
+                "sigma": 0.0016074,
+                "date": "2026-12-26"
+            }
+        },
+        "J1436-0000": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 1,
+                "level": -0.1673,
+                "err": 0.1277,
+                "halo": 0.024,
+                "slope": 0.1364,
+                "scatter": 0.1254,
+                "unit": "noise per pixel",
+                "sigma": 0.0010042,
+                "date": "2026-12-26"
+            }
+        },
+        "J1443+0304": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 1,
+                "level": -0.1508,
+                "err": 0.1357,
+                "halo": 0.0131,
+                "slope": 0.1122,
+                "scatter": 0.135,
+                "unit": "noise per pixel",
+                "sigma": 0.00098107,
+                "date": "2026-12-26"
+            }
+        },
+        "J1451-0239": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0266,
+                "err": 0.0589,
+                "halo": 0.0069,
+                "slope": 0.0053,
+                "scatter": 0.0585,
+                "unit": "noise per pixel",
+                "sigma": 0.010001,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": -0.0564,
+                "err": 0.0851,
+                "halo": 0.0085,
+                "slope": -0.0161,
+                "scatter": 0.0847,
+                "unit": "noise per pixel",
+                "sigma": 0.012561,
+                "date": "2026-12-26"
+            }
+        },
+        "J1525+3327": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 53,
+                "flag": 1,
+                "level": -0.3227,
+                "err": 0.1276,
+                "halo": 0.0248,
+                "slope": 0.1172,
+                "scatter": 0.1251,
+                "unit": "noise per pixel",
+                "sigma": 0.00090517,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 86,
+                "flag": 0,
+                "level": 0.0485,
+                "err": 0.0768,
+                "halo": 0.0073,
+                "slope": 0.0118,
+                "scatter": 0.0764,
+                "unit": "noise per pixel",
+                "sigma": 0.0093065,
+                "date": "2026-12-26"
+            }
+        },
+        "J1531-0105": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 1,
+                "level": -0.2797,
+                "err": 0.2099,
+                "halo": 0.0508,
+                "slope": 0.2537,
+                "scatter": 0.2037,
+                "unit": "noise per pixel",
+                "sigma": 0.0010264,
+                "date": "2026-12-26"
+            }
+        },
+        "J1538+5817": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.2274,
+                "err": 0.2146,
+                "halo": 0.0,
+                "slope": 0.0509,
+                "scatter": 0.2146,
+                "unit": "noise per pixel",
+                "sigma": 0.00092946,
+                "date": "2026-12-26"
+            }
+        },
+        "J1614+4522": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 55,
+                "flag": 0,
+                "level": -0.4721,
+                "err": 0.1078,
+                "halo": 0.0141,
+                "slope": 0.088,
+                "scatter": 0.1069,
+                "unit": "noise per pixel",
+                "sigma": 0.027182,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1659,
+                "err": 0.0952,
+                "halo": 0.0129,
+                "slope": 0.0632,
+                "scatter": 0.0943,
+                "unit": "noise per pixel",
+                "sigma": 0.00084636,
+                "date": "2026-12-26"
+            }
+        },
+        "J1621+3931": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.1674,
+                "err": 0.0908,
+                "halo": 0.0126,
+                "slope": 0.0702,
+                "scatter": 0.09,
+                "unit": "noise per pixel",
+                "sigma": 0.00085578,
+                "date": "2026-12-26"
+            }
+        },
+        "J1627-0053": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.1034,
+                "err": 0.139,
+                "halo": 0.0,
+                "slope": 0.0163,
+                "scatter": 0.139,
+                "unit": "noise per pixel",
+                "sigma": 0.0078201,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0274,
+                "err": 0.0794,
+                "halo": 0.0084,
+                "slope": 0.0115,
+                "scatter": 0.079,
+                "unit": "noise per pixel",
+                "sigma": 0.0091457,
+                "date": "2026-12-26"
+            }
+        },
+        "J1630+4520": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0599,
+                "err": 0.0703,
+                "halo": 0.002,
+                "slope": 0.01,
+                "scatter": 0.0703,
+                "unit": "noise per pixel",
+                "sigma": 0.0070843,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0654,
+                "err": 0.0932,
+                "halo": 0.0077,
+                "slope": 0.0103,
+                "scatter": 0.0929,
+                "unit": "noise per pixel",
+                "sigma": 0.0081158,
+                "date": "2026-12-26"
+            }
+        },
+        "J1636+4707": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 66,
+                "flag": 0,
+                "level": -0.2794,
+                "err": 0.0575,
+                "halo": 0.0154,
+                "slope": 0.012,
+                "scatter": 0.0554,
+                "unit": "noise per pixel",
+                "sigma": 0.027116,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.2575,
+                "err": 0.0953,
+                "halo": 0.019,
+                "slope": 0.0611,
+                "scatter": 0.0934,
+                "unit": "noise per pixel",
+                "sigma": 0.00090467,
+                "date": "2026-12-26"
+            }
+        },
+        "J1644+2625": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 0,
+                "level": -0.1949,
+                "err": 0.0566,
+                "halo": 0.0204,
+                "slope": 0.04,
+                "scatter": 0.0528,
+                "unit": "noise per pixel",
+                "sigma": 0.0016963,
+                "date": "2026-12-26"
+            },
+            "f606W_visit2": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.1231,
+                "err": 0.1676,
+                "halo": 0.0092,
+                "slope": 0.0039,
+                "scatter": 0.1674,
+                "unit": "noise per pixel",
+                "sigma": 0.0017501,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.3357,
+                "err": 0.0501,
+                "halo": 0.0173,
+                "slope": 0.0417,
+                "scatter": 0.047,
+                "unit": "noise per pixel",
+                "sigma": 0.0014596,
+                "date": "2026-12-26"
+            }
+        },
+        "J1709+2324": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.0103,
+                "err": 0.052,
+                "halo": 0.0039,
+                "slope": 0.0417,
+                "scatter": 0.0518,
+                "unit": "noise per pixel",
+                "sigma": 0.0016627,
+                "date": "2026-12-26"
+            }
+        },
+        "J1718+6424": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 56,
+                "flag": 1,
+                "level": -0.3692,
+                "err": 0.3184,
+                "halo": 0.0629,
+                "slope": 0.2464,
+                "scatter": 0.3121,
+                "unit": "noise per pixel",
+                "sigma": 0.00091798,
+                "date": "2026-12-26"
+            }
+        },
+        "J1719+2939": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 1,
+                "level": -0.3033,
+                "err": 0.1587,
+                "halo": 0.014,
+                "slope": 0.1237,
+                "scatter": 0.1581,
+                "unit": "noise per pixel",
+                "sigma": 0.0011846,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.2445,
+                "err": 0.1124,
+                "halo": 0.0103,
+                "slope": 0.0893,
+                "scatter": 0.1119,
+                "unit": "noise per pixel",
+                "sigma": 0.0014717,
+                "date": "2026-12-26"
+            }
+        },
+        "J2238-0754": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0494,
+                "err": 0.0683,
+                "halo": 0.0066,
+                "slope": 0.0066,
+                "scatter": 0.068,
+                "unit": "noise per pixel",
+                "sigma": 0.0096938,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0263,
+                "err": 0.0942,
+                "halo": 0.0066,
+                "slope": -0.0359,
+                "scatter": 0.094,
+                "unit": "noise per pixel",
+                "sigma": 0.01186,
+                "date": "2026-12-26"
+            }
+        },
+        "J2300+0022": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": 0.0037,
+                "err": 0.0303,
+                "halo": 0.0015,
+                "slope": -0.0088,
+                "scatter": 0.0302,
+                "unit": "noise per pixel",
+                "sigma": 0.0096356,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0649,
+                "err": 0.094,
+                "halo": 0.0081,
+                "slope": 0.0103,
+                "scatter": 0.0936,
+                "unit": "noise per pixel",
+                "sigma": 0.012022,
+                "date": "2026-12-26"
+            }
+        },
+        "J2302-0840": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 46,
+                "flag": 1,
+                "level": -1.0425,
+                "err": 0.818,
+                "halo": 0.1972,
+                "slope": 0.7054,
+                "scatter": 0.7939,
+                "unit": "noise per pixel",
+                "sigma": 0.0015577,
+                "date": "2026-12-26"
+            }
+        },
+        "J2303+1422": {
+            "f555W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.0348,
+                "err": 0.1431,
+                "halo": 0.0006,
+                "slope": -0.0052,
+                "scatter": 0.1431,
+                "unit": "noise per pixel",
+                "sigma": 0.0079936,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 97,
+                "flag": 0,
+                "level": 0.0178,
+                "err": 0.1686,
+                "halo": 0.018,
+                "slope": 0.0218,
+                "scatter": 0.1676,
+                "unit": "noise per pixel",
+                "sigma": 0.0094211,
+                "date": "2026-12-26"
+            }
+        },
+        "J2321-0939": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 1,
+                "level": -0.3541,
+                "err": 0.2715,
+                "halo": 0.0898,
+                "slope": 0.2936,
+                "scatter": 0.2562,
+                "unit": "noise per pixel",
+                "sigma": 0.0012214,
+                "date": "2026-12-26"
+            }
+        },
+        "J2341+0000": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 1,
+                "level": -0.2041,
+                "err": 0.1185,
+                "halo": 0.0137,
+                "slope": 0.1237,
+                "scatter": 0.1177,
+                "unit": "noise per pixel",
+                "sigma": 0.0010488,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 100,
+                "flag": 0,
+                "level": 0.052,
+                "err": 0.0806,
+                "halo": 0.0048,
+                "slope": 0.0031,
+                "scatter": 0.0805,
+                "unit": "noise per pixel",
+                "sigma": 0.0093049,
+                "date": "2026-12-26"
+            }
+        },
+        "J2343-0030": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.183,
+                "err": 0.123,
+                "halo": 0.0235,
+                "slope": 0.0954,
+                "scatter": 0.1208,
+                "unit": "noise per pixel",
+                "sigma": 0.0020565,
+                "date": "2026-12-26"
+            }
+        },
+        "J2347-0005": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 60,
+                "flag": 1,
+                "level": -0.1035,
+                "err": 0.0961,
+                "halo": 0.0078,
+                "slope": 0.1004,
+                "scatter": 0.0958,
+                "unit": "noise per pixel",
+                "sigma": 0.0010729,
+                "date": "2026-12-26"
+            }
+        }
+    },
+    "swells": {
+        "J0820+4847": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 1,
+                "level": -0.1117,
+                "err": 0.0757,
+                "halo": 0.0144,
+                "slope": 0.1033,
+                "scatter": 0.0744,
+                "unit": "noise per pixel",
+                "sigma": 0.00061003,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1524,
+                "err": 0.0768,
+                "halo": 0.0137,
+                "slope": 0.0826,
+                "scatter": 0.0756,
+                "unit": "noise per pixel",
+                "sigma": 0.0017277,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.2186,
+                "err": 0.0601,
+                "halo": 0.0101,
+                "slope": 0.0751,
+                "scatter": 0.0592,
+                "unit": "noise per pixel",
+                "sigma": 0.0014765,
+                "date": "2026-12-26"
+            }
+        },
+        "J0822+1828": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0097,
+                "err": 0.0719,
+                "halo": 0.0038,
+                "slope": 0.0078,
+                "scatter": 0.0718,
+                "unit": "noise per pixel",
+                "sigma": 0.0094607,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 98,
+                "flag": 0,
+                "level": -0.0066,
+                "err": 0.0336,
+                "halo": 0.0047,
+                "slope": 0.0113,
+                "scatter": 0.0332,
+                "unit": "noise per pixel",
+                "sigma": 0.012841,
+                "date": "2026-12-26"
+            }
+        },
+        "J0841+3824": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 83,
+                "flag": 0,
+                "level": -0.2235,
+                "err": 0.0404,
+                "halo": 0.0,
+                "slope": 0.0357,
+                "scatter": 0.0404,
+                "unit": "noise per pixel",
+                "sigma": 0.030014,
+                "date": "2026-12-26"
+            },
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.2736,
+                "err": 0.0753,
+                "halo": 0.0252,
+                "slope": 0.0915,
+                "scatter": 0.071,
+                "unit": "noise per pixel",
+                "sigma": 0.00062585,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 59,
+                "flag": 1,
+                "level": -0.4179,
+                "err": 0.1204,
+                "halo": 0.0,
+                "slope": 0.1565,
+                "scatter": 0.1204,
+                "unit": "noise per pixel",
+                "sigma": 0.00099669,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": -0.0295,
+                "err": 0.0668,
+                "halo": 0.0,
+                "slope": -0.0042,
+                "scatter": 0.0668,
+                "unit": "noise per pixel",
+                "sigma": 0.010145,
+                "date": "2026-12-26"
+            }
+        },
+        "J0915+4211": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0152,
+                "err": 0.0429,
+                "halo": 0.0,
+                "slope": 0.0089,
+                "scatter": 0.0429,
+                "unit": "noise per pixel",
+                "sigma": 0.0095446,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0157,
+                "err": 0.0372,
+                "halo": 0.0,
+                "slope": -0.0021,
+                "scatter": 0.0372,
+                "unit": "noise per pixel",
+                "sigma": 0.012124,
+                "date": "2026-12-26"
+            }
+        },
+        "J0930+2855": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.0219,
+                "err": 0.0395,
+                "halo": 0.0015,
+                "slope": 0.0098,
+                "scatter": 0.0395,
+                "unit": "noise per pixel",
+                "sigma": 0.010164,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 101,
+                "flag": 0,
+                "level": -0.0041,
+                "err": 0.0431,
+                "halo": 0.0043,
+                "slope": 0.0132,
+                "scatter": 0.0429,
+                "unit": "noise per pixel",
+                "sigma": 0.013814,
+                "date": "2026-12-26"
+            }
+        },
+        "J0955+0101": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1017,
+                "err": 0.1367,
+                "halo": 0.0105,
+                "slope": 0.1027,
+                "scatter": 0.1363,
+                "unit": "noise per pixel",
+                "sigma": 0.0010642,
+                "date": "2026-12-26"
+            }
+        },
+        "J1021+2028": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 105,
+                "flag": 0,
+                "level": 0.007,
+                "err": 0.0411,
+                "halo": 0.0003,
+                "slope": 0.0045,
+                "scatter": 0.0411,
+                "unit": "noise per pixel",
+                "sigma": 0.0093725,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": -0.0211,
+                "err": 0.0459,
+                "halo": 0.0,
+                "slope": 0.001,
+                "scatter": 0.0459,
+                "unit": "noise per pixel",
+                "sigma": 0.012391,
+                "date": "2026-12-26"
+            }
+        },
+        "J1029+0420": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 81,
+                "flag": 0,
+                "level": -0.2256,
+                "err": 0.095,
+                "halo": 0.0073,
+                "slope": 0.0518,
+                "scatter": 0.0947,
+                "unit": "noise per pixel",
+                "sigma": 0.029015,
+                "date": "2026-12-26"
+            },
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.0467,
+                "err": 0.0657,
+                "halo": 0.0148,
+                "slope": 0.0591,
+                "scatter": 0.064,
+                "unit": "noise per pixel",
+                "sigma": 0.00065434,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 1,
+                "level": -0.1697,
+                "err": 0.1321,
+                "halo": 0.0345,
+                "slope": 0.1515,
+                "scatter": 0.1275,
+                "unit": "noise per pixel",
+                "sigma": 0.0010385,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": -0.0429,
+                "err": 0.0825,
+                "halo": 0.0,
+                "slope": -0.0289,
+                "scatter": 0.0825,
+                "unit": "noise per pixel",
+                "sigma": 0.013241,
+                "date": "2026-12-26"
+            }
+        },
+        "J1032+5322": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 82,
+                "flag": 0,
+                "level": -0.1561,
+                "err": 0.09,
+                "halo": 0.0138,
+                "slope": 0.0301,
+                "scatter": 0.0889,
+                "unit": "noise per pixel",
+                "sigma": 0.030218,
+                "date": "2026-12-26"
+            },
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": 0.0191,
+                "err": 0.0929,
+                "halo": 0.015,
+                "slope": 0.0702,
+                "scatter": 0.0917,
+                "unit": "noise per pixel",
+                "sigma": 0.00058132,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.0256,
+                "err": 0.4385,
+                "halo": 0.0,
+                "slope": 0.1107,
+                "scatter": 0.4385,
+                "unit": "noise per pixel",
+                "sigma": 0.0010341,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": 0.0461,
+                "err": 0.0397,
+                "halo": 0.0091,
+                "slope": 0.0045,
+                "scatter": 0.0387,
+                "unit": "noise per pixel",
+                "sigma": 0.0081088,
+                "date": "2026-12-26"
+            }
+        },
+        "J1037+3517": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.022,
+                "err": 0.055,
+                "halo": 0.0128,
+                "slope": 0.0592,
+                "scatter": 0.0535,
+                "unit": "noise per pixel",
+                "sigma": 0.00061067,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.1626,
+                "err": 0.0956,
+                "halo": 0.0238,
+                "slope": 0.0709,
+                "scatter": 0.0926,
+                "unit": "noise per pixel",
+                "sigma": 0.001754,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.0576,
+                "err": 0.0715,
+                "halo": 0.0191,
+                "slope": 0.0646,
+                "scatter": 0.0689,
+                "unit": "noise per pixel",
+                "sigma": 0.0014954,
+                "date": "2026-12-26"
+            }
+        },
+        "J1103+5322": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 67,
+                "flag": 1,
+                "level": -0.0638,
+                "err": 0.0893,
+                "halo": 0.0212,
+                "slope": 0.1172,
+                "scatter": 0.0867,
+                "unit": "noise per pixel",
+                "sigma": 0.00059043,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.1515,
+                "err": 0.1012,
+                "halo": 0.0013,
+                "slope": 0.0454,
+                "scatter": 0.1012,
+                "unit": "noise per pixel",
+                "sigma": 0.0009826,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 104,
+                "flag": 0,
+                "level": 0.0905,
+                "err": 0.1305,
+                "halo": 0.0,
+                "slope": 0.0051,
+                "scatter": 0.1305,
+                "unit": "noise per pixel",
+                "sigma": 0.0090049,
+                "date": "2026-12-26"
+            }
+        },
+        "J1111+2234": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.02,
+                "err": 0.0416,
+                "halo": 0.0019,
+                "slope": 0.0082,
+                "scatter": 0.0415,
+                "unit": "noise per pixel",
+                "sigma": 0.0093614,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 103,
+                "flag": 0,
+                "level": 0.0345,
+                "err": 0.0514,
+                "halo": 0.0028,
+                "slope": 0.0011,
+                "scatter": 0.0514,
+                "unit": "noise per pixel",
+                "sigma": 0.01332,
+                "date": "2026-12-26"
+            }
+        },
+        "J1117+4704": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1813,
+                "err": 0.0928,
+                "halo": 0.0075,
+                "slope": 0.088,
+                "scatter": 0.0925,
+                "unit": "noise per pixel",
+                "sigma": 0.00059961,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 49,
+                "flag": 0,
+                "level": -0.1188,
+                "err": 0.0492,
+                "halo": 0.007,
+                "slope": 0.0319,
+                "scatter": 0.0487,
+                "unit": "noise per pixel",
+                "sigma": 0.0016691,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 57,
+                "flag": 0,
+                "level": -0.062,
+                "err": 0.0857,
+                "halo": 0.0021,
+                "slope": 0.0443,
+                "scatter": 0.0857,
+                "unit": "noise per pixel",
+                "sigma": 0.0014608,
+                "date": "2026-12-26"
+            }
+        },
+        "J1135+3720": {
+            "f435W": {
+                "rin": 20.0,
+                "n_cells": 102,
+                "flag": 0,
+                "level": -0.0022,
+                "err": 0.0456,
+                "halo": 0.0006,
+                "slope": 0.0134,
+                "scatter": 0.0456,
+                "unit": "noise per pixel",
+                "sigma": 0.0085033,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 99,
+                "flag": 0,
+                "level": -0.029,
+                "err": 0.0517,
+                "halo": 0.0005,
+                "slope": 0.0081,
+                "scatter": 0.0517,
+                "unit": "noise per pixel",
+                "sigma": 0.010795,
+                "date": "2026-12-26"
+            }
+        },
+        "J1203+2535": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 66,
+                "flag": 0,
+                "level": -0.0722,
+                "err": 0.058,
+                "halo": 0.0073,
+                "slope": 0.0637,
+                "scatter": 0.0576,
+                "unit": "noise per pixel",
+                "sigma": 0.00070373,
+                "date": "2026-12-26"
+            },
+            "f450W_visit2": {
+                "rin": 20.0,
+                "n_cells": 62,
+                "flag": 0,
+                "level": -0.0798,
+                "err": 0.0547,
+                "halo": 0.008,
+                "slope": 0.0471,
+                "scatter": 0.0541,
+                "unit": "noise per pixel",
+                "sigma": 0.00086938,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": 0.017,
+                "err": 0.0906,
+                "halo": 0.0085,
+                "slope": 0.0618,
+                "scatter": 0.0902,
+                "unit": "noise per pixel",
+                "sigma": 0.0017413,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 65,
+                "flag": 0,
+                "level": -0.2316,
+                "err": 0.0671,
+                "halo": 0.0096,
+                "slope": 0.0648,
+                "scatter": 0.0664,
+                "unit": "noise per pixel",
+                "sigma": 0.0014964,
+                "date": "2026-12-26"
+            }
+        },
+        "J1251-0208": {
+            "f160W": {
+                "rin": 30.0,
+                "n_cells": 78,
+                "flag": 0,
+                "level": -0.1376,
+                "err": 0.0473,
+                "halo": 0.0035,
+                "slope": 0.0199,
+                "scatter": 0.0472,
+                "unit": "noise per pixel",
+                "sigma": 0.029175,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.1002,
+                "err": 0.0805,
+                "halo": 0.009,
+                "slope": 0.0798,
+                "scatter": 0.08,
+                "unit": "noise per pixel",
+                "sigma": 0.0010391,
+                "date": "2026-12-26"
+            }
+        },
+        "J1313+0506": {
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 61,
+                "flag": 0,
+                "level": -0.1115,
+                "err": 0.0959,
+                "halo": 0.0169,
+                "slope": 0.0998,
+                "scatter": 0.0944,
+                "unit": "noise per pixel",
+                "sigma": 0.0010317,
+                "date": "2026-12-26"
+            }
+        },
+        "J1331+3638": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 63,
+                "flag": 0,
+                "level": -0.1291,
+                "err": 0.0537,
+                "halo": 0.0165,
+                "slope": 0.0332,
+                "scatter": 0.0511,
+                "unit": "noise per pixel",
+                "sigma": 0.0005864,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.2307,
+                "err": 0.0801,
+                "halo": 0.017,
+                "slope": 0.072,
+                "scatter": 0.0782,
+                "unit": "noise per pixel",
+                "sigma": 0.0016491,
+                "date": "2026-12-26"
+            },
+            "f814W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.3664,
+                "err": 0.0613,
+                "halo": 0.0144,
+                "slope": 0.0472,
+                "scatter": 0.0596,
+                "unit": "noise per pixel",
+                "sigma": 0.001443,
+                "date": "2026-12-26"
+            }
+        },
+        "J2141-0001": {
+            "f450W": {
+                "rin": 20.0,
+                "n_cells": 64,
+                "flag": 0,
+                "level": -0.0538,
+                "err": 0.0462,
+                "halo": 0.001,
+                "slope": 0.0405,
+                "scatter": 0.0462,
+                "unit": "noise per pixel",
+                "sigma": 0.00076977,
+                "date": "2026-12-26"
+            },
+            "f606W": {
+                "rin": 20.0,
+                "n_cells": 58,
+                "flag": 0,
+                "level": -0.0341,
+                "err": 0.0614,
+                "halo": 0.0048,
+                "slope": 0.0682,
+                "scatter": 0.0612,
+                "unit": "noise per pixel",
+                "sigma": 0.0023859,
+                "date": "2026-12-26"
+            }
+        }
+    }
+}

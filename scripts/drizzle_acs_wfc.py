@@ -38,7 +38,9 @@ from lensfoundry import mmap_fits_write
 mmap_fits_write.install()
 import mast_target_names
 import mast_archive
+import frame_registration
 import visit_wcs
+import sky_weights
 from lensfoundry import info_json
 import stamp_paths
 
@@ -69,15 +71,15 @@ _p.add_argument('--cr-method',   default='lacosmic', choices=['lacosmic', 'drizc
 #
 # Per-lens alignment override. --align mast is right for ACS in general (the
 # delivered FIT_REL WCS beats anything TweakReg derives), but four lens/filter
-# combos ship a frame carrying no astrometric fit at all (bare IDC_4bb1536oj):
-# J0008-0004 f814W, J0912+0029 f814W/f555W, J1213+6708 f814W. Measured stacked
-# stellar FWHM on those, against a population median of 0.203":
-#     J0008-0004 f814W  mast 0.162"                 -> mast (sharpest in the sample)
-#     J0912+0029 f814W  mast 0.229"  tweakreg 0.265" -> mast
-#     J1213+6708 f814W  mast 0.227"  tweakreg 0.206" -> tweakreg   <- the one override
-# So an unfitted frame does not automatically mean TweakReg helps; measure, do not
-# assume. An explicit --align on the command line still wins over this table.
-ALIGN_OVERRIDES = {('J1213+6708', 'f814W'): 'tweakreg'}
+# combos once shipped a frame carrying no astrometric fit at all (bare IDC_4bb1536oj):
+# J0008-0004 f814W, J0912+0029 f814W/f555W, J1213+6708 f814W. J1213+6708 f814W was on
+# 'tweakreg' until 2026-12-23 on a stacked FWHM of 0.206" against 0.227" for mast, both
+# about twice a real ACS star. It was wrong: TweakReg erased the dither (four frames, one
+# CRVAL), the same stars measure 0.20" there against 0.09-0.10" on the MAST WCS the
+# science mosaic used, and the staged frames made PSF injection fail.
+# Judge an override on individual stars, not a stacked width. An explicit --align on the
+# command line still wins over this table.
+ALIGN_OVERRIDES = {}
 _p.add_argument('--align',       default=None, choices=['mast', 'tweakreg'])
 # Total-exposure-time gate (frames that reach the drizzle, i.e. EXPTIME>MIN_EXPTIME
 # only). non-Gold SLACS runs generally shorter total exposures than SLACS Gold; below
@@ -96,13 +98,15 @@ WARN_EXPTIME, BLOCK_EXPTIME = 1200.0, 500.0
 # `> 0` does not catch. 10s matches WFPC2's own MIN_EXPTIME (drizzle_wfpc2_wf3.py) --
 # below it a frame is noise, not science.
 MIN_EXPTIME = 10.0
-# Drizzle output weight type. 'ERR' (default) makes the WHT extension a full
+# Drizzle output weight type. 'SKY' (default since data v4) is ERR without the source's own noise
+# (sky_weights.py): the images are unbiased, and make_stamps puts the source noise back into the
+# noise map. 'ERR', the default up to v3, biased images low by 2-9% in lens cores. It makes the WHT extension a full
 # inverse-variance map (source Poisson + sky + read + dark), so 1/sqrt(WHT) is a
 # CALIBRATED per-pixel noise map -- what make_stamps uses. AstroDrizzle's own
 # default is 'EXP', which is only an effective-exposure-time map (uncalibrated, and
 # missing source shot noise), so 1/sqrt(EXP-WHT) is not a physical noise map. See
 # DrizzlePac Handbook pp.103,139 and Bayer et al. 2023 (sigma=sqrt(N/W+sigma_sky^2)).
-_p.add_argument('--wht-type',    default='ERR', choices=['ERR', 'IVM', 'EXP'])
+_p.add_argument('--wht-type',    default='SKY', choices=['SKY', 'ERR', 'IVM', 'EXP'])
 _p.add_argument('--block-exptime', type=float, default=None,
                 help='override the %.0fs total-exposure block threshold for this run '
                      '(e.g. 400 to admit a single 420s SLACS SNAP frame). Does not change '
@@ -230,6 +234,7 @@ filt           = _a.filt
 do_cr          = _a.cr
 do_nocrrej     = _a.nocrrej
 _is_subprocess = _a._subprocess
+_driz_wht      = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type   # what AstroDrizzle is told
 if not do_cr and not do_nocrrej:
     _p.error('nothing to do: --no-cr given without --nocrrej (no drizzle pass requested)')
 
@@ -590,7 +595,7 @@ if _is_subprocess:
                                resetbits=4096,
                                final_fillval=None, final_bits='256,64,16',
                                final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -733,6 +738,14 @@ if os.path.exists(os.path.join(output_path, _skip_sentinel)):
     print(f'=== {lens} {filt_key}: drizzled products already exist, skipping ===')
     sys.exit(0)
 
+# The output folder is emptied below: never let a single-pass run delete the other pass.
+_not_rebuilt = [f for f, rebuilt in (('acs_wfc_flc_cr_drc_sci.fits', do_cr),
+                                     ('acs_wfc_flc_nocrrej_drc_sci.fits', do_nocrrej))
+                if not rebuilt and os.path.exists(os.path.join(output_path, f))]
+if _not_rebuilt:
+    sys.exit(f'{output_path} holds {_not_rebuilt[0]}, which this run would delete and not '
+             f'rebuild. Request both passes (--cr --nocrrej) or move it aside first.')
+
 for p in (output_path, work_path):
     if os.path.exists(p):
         shutil.rmtree(p)
@@ -844,6 +857,8 @@ os.system('crds bestrefs --files *flc.fits --sync-references=1 --update-bestrefs
 # (e.g. WFPC2 combining two visits with different guide stars). It is wrong here.
 # --align tweakreg restores the old behaviour for comparison.
 flc_files = sorted(glob.glob('*flc.fits'))
+# Exposures whose delivered WCSs disagree: info/overrides/frame_registration.json
+frame_registration.apply(flc_files, sample, lens, filt, align=_a.align)
 
 if _a.align == 'tweakreg':
     print('\n=== updatewcs ===')
@@ -911,13 +926,21 @@ LACOSMIC_DEFAULTS = (4.5, 5.0)   # (sigclip, objlim): the values used without an
 ACS_NATIVE_SCALE = 0.05          # arcsec/px, ACS/WFC
 
 
-def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None):
+def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None, extra=None):
     """Flag cosmic rays into DQ bit 4096 of each FLC, in place.
 
     relax_radius (arcsec, info/overrides/lens_cr_params.json `lacosmic_relax_radius`): the per-lens
     relaxed sigclip/objlim apply only within this radius of the lens; the defaults apply
     everywhere else. This is the same rule as drizzle_wfpc2_wf3.py, for J1420+6019, whose
-    frame-wide relaxed setting left cosmic rays in the blank sky."""
+    frame-wide relaxed setting left cosmic rays in the blank sky.
+
+    extra (`extra_cr_boxes` in the same file): {rootname: [[EXTVER, x0, x1, y0, y1], ...]}, 0-based
+    inclusive pixel boxes to flag as well: hits checked by eye that no automatic pass can find,
+    mostly where the only other exposure has its bad column on the same sky."""
+    extra = extra or {}
+    unknown = set(extra) - {os.path.basename(f).split('_')[0] for f in files}
+    if unknown:
+        raise SystemExit(f'extra_cr_boxes names frames this band does not have: {sorted(unknown)}')
     import astroscrappy
     total = 0
     for fname in files:
@@ -941,11 +964,42 @@ def run_lacosmic(files, sigclip, objlim, relax_radius=None, lens_coord=None):
                     inner = (np.hypot(xx - float(x), yy - float(y)) * ACS_NATIVE_SCALE
                              <= relax_radius)
                     mask = np.where(inner, mask, _detect(*LACOSMIC_DEFAULTS))
+                for e, x0, x1, y0, y1 in extra.get(os.path.basename(fname).split('_')[0], []):
+                    if e == ext:
+                        mask[y0:y1 + 1, x0:x1 + 1] = True
                 dq[mask] |= CR_BIT
                 total += int(mask.sum())
                 hdul['DQ', ext].data = dq
     print(f'  LACosmic flagged {total} pixels across {len(files)} frames')
 
+
+# ── AstroDrizzle, no CR rejection: first, in a subprocess to free memory ──────
+# Only when requested (--nocrrej): a comparison product, which only the star check of make_psf
+# reads. It keeps the ERR weights: with sky-only ones its cosmic rays count fully and pass for
+# stars. So it runs before the ERR arrays are rewritten, and before LACosmic writes its flags.
+_noncr_wht = 'ERR' if _a.wht_type == 'SKY' else _a.wht_type
+if do_cr and do_nocrrej:
+    print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
+    _result = subprocess.run(
+        [sys.executable, os.path.abspath(__file__),
+         '--lens', lens, '--filt', filt, '--sample', sample,
+         '--wht-type', _noncr_wht, '--_subprocess']
+        # bcfill/crfill only affect which work dir the subprocess reads (the FLCs there
+        # are already filled); pass the flags so it resolves the right
+        # data/drizzle_files[_bcfill][_crfill]/ tree.
+        + (['--bcfill'] if _a.bcfill else [])
+        + (['--crfill'] if _a.crfill else []),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+    )
+    sys.stdout.write(_result.stdout)
+    sys.stdout.flush()
+    if _result.returncode != 0:
+        raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
+
+if do_cr and _a.wht_type == 'SKY':
+    if _lc is None:
+        raise SystemExit('--wht-type SKY needs the lens in info/coords/lens_coords.py')
+    sky_weights.apply(flc_files, _lc)
 
 # ── AstroDrizzle pass 1: with CR rejection ────────────────────────────────────
 if do_cr:
@@ -958,7 +1012,8 @@ if do_cr:
             print(f'  relaxed sigclip={_a.lacosmic_sigclip}/objlim={_a.lacosmic_objlim} within '
                   f'{_relax_r}" of the lens only; defaults {LACOSMIC_DEFAULTS} elsewhere')
         run_lacosmic(flc_files, _a.lacosmic_sigclip, _a.lacosmic_objlim,
-                     relax_radius=_relax_r, lens_coord=_lc)
+                     relax_radius=_relax_r, lens_coord=_lc,
+                     extra=_cr_ovr.get('extra_cr_boxes'))
         # --crfill goes HERE: after the flags exist, before anything drizzles them away.
         if _a.crfill:
             print('\n=== crfill: filling LACosmic cosmic rays (DQ 4096) pre-drizzle ===')
@@ -974,14 +1029,15 @@ if do_cr:
                                    skysub=True, skymethod='localmin',
                                    driz_sep_wcs=True, driz_sep_scale=0.05,
                                    driz_sep_bits='256,64,16', driz_sep_fillval=-1,
-                                   median=False, blot=False, driz_cr=False,
+                                   **sky_weights.second_cr_pass(_a.wht_type, len(flc_files),
+                                                                _cr_ovr.get('second_cr_scale')),
                                    # resetbits defaults to 4096 and would clear the very
                                    # bit LACosmic just wrote, silently reverting to an
                                    # unmasked drizzle that still looks plausible.
                                    resetbits=0,
                                    final_fillval=None, final_bits='256,64,16',
                                    final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                    num_cores=_num_cores)
     else:
@@ -998,7 +1054,7 @@ if do_cr:
                                    driz_cr_snr=_a.driz_cr_snr, driz_cr_scale=_a.driz_cr_scale,
                                    final_fillval=None, final_bits='256,64,16',
                                    final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                    num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -1006,27 +1062,6 @@ if do_cr:
 
     print('\n=== Cropping (CR) ===')
     crop_to_coverage('acs_wfc_flc_cr_drc_sci.fits', 'acs_wfc_flc_cr_drc_wht.fits')
-
-    # ── AstroDrizzle pass 2: no CR rejection in subprocess to free memory ─────
-    # Only when explicitly requested (--nocrrej); it is a comparison product, not
-    # consumed downstream. The subprocess gets a clean memory slate after the CR pass.
-    if do_nocrrej:
-        print('\n=== AstroDrizzle (no CR rejection) — launching subprocess ===')
-        _result = subprocess.run(
-            [sys.executable, os.path.abspath(__file__),
-             '--lens', lens, '--filt', filt, '--sample', sample,
-             '--wht-type', _a.wht_type, '--_subprocess']
-            # bcfill/crfill only affect which work dir the subprocess reads (the FLCs there
-            # are already filled); pass the flags so it resolves the right
-            # data/drizzle_files[_bcfill][_crfill]/ tree.
-            + (['--bcfill'] if _a.bcfill else [])
-            + (['--crfill'] if _a.crfill else []),
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
-        )
-        sys.stdout.write(_result.stdout)
-        sys.stdout.flush()
-        if _result.returncode != 0:
-            raise RuntimeError(f'no-CR subprocess exited with code {_result.returncode}')
 
 else:
     # ── AstroDrizzle pass 2: no CR rejection ──────────────────────────────────
@@ -1046,7 +1081,7 @@ else:
                                resetbits=4096,
                                final_fillval=None, final_bits='256,64,16',
                                final_wcs=True, final_scale=0.05,
-                               final_wht_type=_a.wht_type,
+                               final_wht_type=_driz_wht,
                                **_common_wcs,
                                num_cores=_num_cores)
     for f in glob.glob('*ask.fits'):
@@ -1076,6 +1111,10 @@ if do_nocrrej:
 for fname in _copy:
     shutil.copy(fname, output_path)
     print(f'  {fname}')
+
+if do_cr and _a.wht_type == 'SKY':
+    sky_weights.stamp([os.path.join(output_path, f) for f in _copy if '_cr_' in f],
+                      sky_weights.frames_poisson_factor(flc_files))
 
 # Record the bad-column fill in the product header so a stamp cut from data/drizzled_bcfill/
 # is self-identifying, not distinguishable only by which tree it came out of.
