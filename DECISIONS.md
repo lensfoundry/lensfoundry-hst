@@ -1439,3 +1439,30 @@ Two bands regridded at the same moment corrupted `info/provenance/lens_positions
 leftovers, and lost the J1644+2625 f606W_visit2 update. The record is restored, and those of J0232-0408 f606W and J1037+3517 f450W
 now match their position files. The position files themselves were right: in the bands tied to their lens's other bands the
 marks sit on the lensed images better than in v3. `regrid_stamp_extras.py` now holds a lock and swaps the file in whole.
+
+## Blank-sky level (2026-12-26, for data v4)
+
+**Decision: record the sky level in the science header, do not subtract it.** The drizzle takes one sky value off each exposure
+and leaves a small constant. The stamps cannot measure it: galaxy light still falls at the edge of 162 of 303 (17 of
+18 in 12" F160W). The mosaics can (`scripts/measure_sky_level.py`). A subtraction would build one estimate into the pixels; a
+header value lets a fit use it as a prior with its error.
+
+| camera | bands | usable | median level | 10-90% | median error |
+|---|---|---|---|---|---|
+| ACS/WFC | 97 | 95 | +0.019 | -0.039 to +0.104 | 0.081 |
+| WFC3/UVIS | 65 | 65 | +0.028 | -0.034 to +0.060 | 0.042 |
+| WFC3/IR | 24 | 24 | -0.223 | -0.432 to -0.162 | 0.076 |
+| WFPC2 | 117 | 84 | -0.113 | -0.239 to -0.023 | 0.076 |
+
+Levels and errors are in units of the noise per pixel. Tests that the halo is left out (`--validate`):
+- *Blank spots.* At 1706 unflagged spots 22-45" from the lenses, the level predicted from the rings around a spot is unbiased
+  (median error at most 0.009). It is within 2 errors in 98% (ACS, UVIS), 96% (WFPC2) and 93% (F160W). F160W spots inside 30" sit in
+  the real lens's halo; beyond it the scatter is 0.9-1.1 of the error.
+- *Injected halos.* A galaxy as bright at 5" as the lens, with an r^1/4 or n = 6 profile and Re up to 6", moves the level by 0.05
+  (F160W), 0.015 (WFPC2) and under 0.01 (ACS, UVIS) in the median. The largest single shift is 1.5 errors.
+- *Inner radius.* Starting at 35" changes the level by at most 0.5 errors (ACS, UVIS, F160W) and 1.4 (WFPC2).
+- *Lens brightness.* A leaking halo would raise the level around brighter lenses. In ACS and UVIS there is no significant trend; in
+  F160W and WFPC2 the level is LOWER there (rho -0.42 and -0.58): the drizzle's sky subtraction takes some galaxy light with it.
+
+`SKYFLAG = 1` in 35 bands (33 WFPC2, and J1143-0144 f555W and f814W): the level changes by more than about 0.1 between the inner and
+outer half of the region, from an extended halo, group light or a sloping background, which this measurement cannot tell apart.

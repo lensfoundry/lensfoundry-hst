@@ -25,6 +25,9 @@ light. A re-drizzle drops the ties between bands, so `align_field_sources.py` mu
 **Stamps are centred on the lens to about 0.1″ in every band**, with a measured `stamp_center` in the
 roster where the brightest-pixel rule is not good enough on the coarse grids.
 
+**The sky left in each image is measured and recorded, not subtracted** (`measure_sky_level.py`). It is taken from the mosaic
+beyond the lens's halo, with an error that reflects how uneven the background is.
+
 Needs core v1.3.0. With an older core the noise maps would lack source noise.
 
 ## v3.0.1 (2026-12-23)

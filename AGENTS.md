@@ -900,6 +900,19 @@ both headers on every rescale, so the files cannot drift apart; the backfill was
 re-run over all 303 kernels/maps (header-only). The product is regenerable and gitignored
 (`data/stamps/**/stamp*_noise_acf.fits`).
 
+### The blank-sky level (`scripts/measure_sky_level.py`, 2026-12-26)
+
+```bash
+uv run python scripts/measure_sky_level.py [--sample S] [--lens L] [--dry-run]
+uv run python scripts/measure_sky_level.py --validate      # blank spots and injected halos; writes nothing
+```
+
+Measured on the drizzled mosaic (disk layer) 20-65" from the lens (F160W 30-65"), sources masked, and written to the
+science stamp's header; the pixels never change. `SKYLEV` and `SKYLEVER` are in `BUNIT`. `SKYFLAG`: 0 usable, 1 the level
+still changes with radius, 2 too little clear sky. **Never subtract it, and never use a flagged level.** The record is
+`info/provenance/lens_sky_level.json`, in units of the noise per pixel. **Re-run it after every `make_stamps`**, which writes
+a new header without the cards. How it was tested: `DECISIONS.md` § *Blank-sky level*.
+
 ## Bad-column fill (`--bcfill`) and cosmic-ray fill (`--crfill`) — branch-only variants
 
 **Neither is the modelling input. `main` carries the standard drizzle for every band; the

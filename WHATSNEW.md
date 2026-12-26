@@ -51,6 +51,13 @@ Mask pixels differ from v3 in the seven re-centred lenses and in f438W of J0029+
 and J2342-0120, f606W of J0904-0059, J1359+5535 and J1406+5226, J1037+3517 f450W and J0029-0055 f160W. The J1451-0239 masks are
 redrawn to cover flux left by bad columns, and the marks of J0216-0813 are adjusted. Elsewhere the mask pixels are unchanged.
 
+*Sky level (new).* Each `stamp<S>_sci.fits` header now gives the blank-sky level around the lens (`SKYLEV`), its error
+(`SKYLEVER`) and a flag (`SKYFLAG`), measured on the full mosaic beyond the lens's halo, 20" to 65" from it (30" to 65" in
+F160W). **It is not subtracted from the image.** A 12" stamp cannot show it, because galaxy light reaches the edge of more
+than half of them. In units of the noise per pixel the typical level is -0.2 in F160W, -0.1 in WFPC2 and within 0.03 of zero in
+ACS and WFC3/UVIS, with errors of 0.04 to 0.08. Use it as a prior on a sky term in a fit, not as an exact value. In 35 bands
+the background is not flat around the lens (`SKYFLAG = 1`): do not use the level there.
+
 *F160W pixels without data.* In 22 F160W bands, 2 to 38 pixels near the stamp edge had no data and were `NaN`,
 which could break a fit. They now hold 0 in the image and 1e8 in the noise map.
 
