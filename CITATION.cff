@@ -34,7 +34,7 @@ keywords:
   - BELLS
   - SL2S
 version: "4.0.0"
-date-released: 2026-12-25
+date-released: 2026-12-26
 doi: 10.5281/zenodo.24591341
 references:
   - type: software
@@ -46,7 +46,7 @@ references:
         orcid: "https://orcid.org/0009-0007-0679-818X"
     repository-code: "https://github.com/lensfoundry/lensfoundry"
     version: "1.3.0"
-    date-released: 2026-12-25
+    date-released: 2026-12-26
     notes: >-
       The shared core package this repository's GUI, PSF and data tools run on,
       pinned in pyproject.toml.

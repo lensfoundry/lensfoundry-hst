@@ -4,7 +4,7 @@ Newest first. This history is mirrored in the description of every version of th
 [Zenodo record](https://doi.org/10.5281/zenodo.24052764) (that version's own entry on
 top), so the whole story is in one place whichever version you land on.
 
-## Version 4 (2026-12-25)
+## Version 4 (2026-12-26)
 
 **Every image and noise map is re-drizzled with better weights, every PSF is rebuilt, and the alignment of 65 bands is
 corrected.** The lenses, bands and pixel scales are the same as in v3. Use the v4 files together: do not combine v4

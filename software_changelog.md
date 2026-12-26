@@ -5,7 +5,7 @@ mean for the products, not every line that changed. The git history and the GitH
 releases carry the detail; the per-lens and per-instrument decisions live in
 `DECISIONS.md`, and the data record's own history is `WHATSNEW.md`.
 
-## v4.0.0 (2026-12-25)
+## v4.0.0 (2026-12-26)
 
 **The products are re-made; the major version follows the data record (v4).** Images, noise maps and PSFs all change, so
 results from v3 files do not carry over. `WHATSNEW.md` has the changes per product.
